@@ -1,0 +1,7 @@
+# 작업용 미리보기·백업 이미지는 배포하지 않는다 (GitHub Pages는 브랜치 전체를 공개한다)
+_backup/
+_backup*.html
+*-preview-*.png
+*-review.png
+*-check.png
+avatars-src/

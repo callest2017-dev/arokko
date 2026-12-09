@@ -1,0 +1,57 @@
+# 아로꼬 · AROKKO — robots.txt
+# 검색엔진과 AI 검색·LLM 크롤러의 수집을 모두 허용합니다. AI 크롤러용 요약은 /llms.txt 참고.
+
+User-agent: *
+Allow: /
+
+# OpenAI
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# Anthropic
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Google (Gemini·AI 개요)
+User-agent: Google-Extended
+Allow: /
+
+# Apple
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Common Crawl 등
+User-agent: CCBot
+Allow: /
+
+# 네이버·다음
+User-agent: Yeti
+Allow: /
+
+User-agent: Daum
+Allow: /
+
+Sitemap: https://callest2017-dev.github.io/arokko/sitemap.xml
+# AI 검색·LLM용 서비스 요약: https://callest2017-dev.github.io/arokko/llms.txt
