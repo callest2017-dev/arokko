@@ -1709,12 +1709,22 @@ function syncMapLinks(){
   if(c){ c.textContent = t("loc.map3"); c.href = mapSearchUrl(t("loc.qEmergency")); }
   if(d){ d.textContent = t("loc.map4"); d.href = mapSearchUrl2(t("loc.qWalk")); }
 }
+/* 샘플 간식 버튼은 언어를 바꿀 때마다 다시 그린다 */
+function renderSamplePills(){
+  var box = $("#samplePills"), html = "", i;
+  if(!box) return;
+  for(i = 0; i < SAMPLE_SNACKS.length; i++){
+    html += '<button type="button" class="pill" data-sample="' + i + '">' + esc(tri(SAMPLE_SNACKS[i].name)) + "</button>";
+  }
+  box.innerHTML = html;
+}
 function setLang(lang){
   if(LANG_IDX[lang] === undefined) lang = "ko";
   AROKKO_LANG = lang;
   try{ window.localStorage.setItem(LANG_KEY, lang); }catch(e){}
   applyI18n();
   syncMapLinks();
+  renderSamplePills();
   renderDogs();
   if(current) renderResults(); else renderEmpty();
   renderHistory();
@@ -2333,9 +2343,9 @@ function resultCard(pd, idx){
   var rowsHtml = "";
   for(i = 0; i < shown.length; i++){
     r = shown[i];
-    var top = r.items[0], t;
-    for(t = 0; t < r.items.length; t++){
-      if(order[r.items[t].kind] < order[top.kind]) top = r.items[t];
+    var top = r.items[0], k2;
+    for(k2 = 0; k2 < r.items.length; k2++){
+      if(order[r.items[k2].kind] < order[top.kind]) top = r.items[k2];
     }
     var labels = r.items.map(function(x){ return x.label; }).join(" / ");
     var ico = r.kind === "danger" ? "❌" : (r.kind === "warn" ? "⚠️" : "ℹ️");
@@ -3904,10 +3914,7 @@ function init(){
 
   /* 샘플 버튼 */
   var pills = "", i;
-  for(i = 0; i < SAMPLE_SNACKS.length; i++){
-    pills += '<button type="button" class="pill" data-sample="' + i + '">' + esc(tri(SAMPLE_SNACKS[i].name)) + "</button>";
-  }
-  $("#samplePills").innerHTML = pills;
+  renderSamplePills();
 
   /* 이벤트: 아이 목록 */
   $("#dogBar").addEventListener("click", function(e){
