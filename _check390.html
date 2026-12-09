@@ -25,6 +25,8 @@ window.__status = "loading";
     + '<\/script>';
   fetch("index.html", {cache:"no-store"}).then(function(r){ return r.text(); }).then(function(html){
     html = html.replace(/<head([^>]*)>/i, "<head$1>" + pre);
+    // 브라우저가 예전 아바타 PNG를 캐시하고 있어도 최신 파일로 그리도록 버전 쿼리만 붙인다
+    html = html.replace('src="\' + a.src + \'" width="', 'src="\' + a.src + \'?v=3" width="');
     var d = f.contentDocument;
     d.open(); d.write(html); d.close();
     window.__status = "written";
