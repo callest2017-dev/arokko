@@ -3417,12 +3417,13 @@ function fmtExpiry(){
   return (d.getMonth() + 1) + "/" + d.getDate() + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
 }
 
+function joinNames(arr){ return arr.join(AROKKO_LANG === "ja" ? "、" : ", "); }
 function guideText(){
   var dog = shareDog();
   if(!dog) return "";
   var al = allergyParts(dog), lines = [], br = seedText(String(dog.breed || "").trim());
   lines.push(t("share.guideTitle", {name:dog.name + (br ? " (" + br + ")" : "")}));
-  lines.push(t("share.guideAllergy", {v:(al.length ? al.join(", ") : t("share.noLimit"))}));
+  lines.push(t("share.guideAllergy", {v:(al.length ? joinNames(al) : t("share.noLimit"))}));
   lines.push(t("share.guideFood", {v:(SHARE.data.food || "—")}));
   lines.push(t("share.guideMeds", {v:(SHARE.data.meds || "—")}));
   lines.push(t("share.guideVet", {v:(SHARE.data.vet || "—")}));
@@ -3443,7 +3444,7 @@ function renderPreview(){
     '<div><div class="nm">' + esc(dog.name) + '</div><div class="sub">' + esc(seedText(dog.breed) || t("t1.breedNone")) + " · " + esc(t("share.expSoon", {label:expiryLabel(), time:fmtExpiry()})) + "</div></div>";
 
   var body = "";
-  body += '<div class="ro-sec"><h4>' + esc(t("share.secAllergy")) + '</h4><p>' + esc(al.length ? al.join(", ") : t("share.noLimit")) + "</p></div>";
+  body += '<div class="ro-sec"><h4>' + esc(t("share.secAllergy")) + '</h4><p>' + esc(al.length ? joinNames(al) : t("share.noLimit")) + "</p></div>";
   body += '<div class="ro-sec"><h4>' + esc(t("share.secFood")) + '</h4><p>' + esc(SHARE.data.food || t("share.emptyField")) + "</p></div>";
   body += '<div class="ro-sec"><h4>' + esc(t("share.secMeds")) + '</h4><p>' + esc(SHARE.data.meds || t("share.emptyField")) + "</p></div>";
   body += '<div class="ro-sec"><h4>' + esc(t("share.secVet")) + '</h4><p>' + esc(SHARE.data.vet || t("share.emptyField")) + "</p></div>";
