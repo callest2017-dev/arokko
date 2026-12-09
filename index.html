@@ -840,6 +840,74 @@
   .ro-sec h4{margin:0 0 3px;font-family:var(--display);font-weight:400;font-size:11.5px;color:var(--accent)}
   .ro-sec p{margin:0;font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
   .ro-foot{margin:11px 0 0;font-size:9.5px;color:var(--ink-soft);text-align:center;line-height:1.5}
+
+  /* ---------- 사진 탭: 곧 오픈 배지 · 실용 팁 ---------- */
+  .tabs button .soon{
+    display:inline-block;margin-left:5px;vertical-align:1px;
+    font-size:8px;font-weight:800;line-height:1.5;letter-spacing:.02em;
+    color:#fff;background:var(--amber);border-radius:999px;padding:1px 5px;
+  }
+  .tabs button[aria-selected="true"] .soon{background:#fff;color:var(--amber)}
+  .photo-tip{
+    display:grid;gap:8px;margin-top:11px;padding:11px 12px;
+    border:1px solid rgba(180,83,9,.28);background:rgba(180,83,9,.06);
+    border-radius:var(--r-mid);
+  }
+  .photo-tip .pt-head{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--amber)}
+  .photo-tip .pt-head .soon{font-size:8px;font-weight:800;color:#fff;background:var(--amber);border-radius:999px;padding:1px 6px}
+  .photo-tip p{margin:0;font-size:12px;line-height:1.6;color:var(--ink)}
+  .photo-tip .btn-ghost{justify-self:start;border:1px solid var(--line-2);background:var(--paper);padding:6px 11px;font-size:12px;font-weight:600}
+
+  /* ---------- 사용법 영상 버튼 ---------- */
+  .howto-btn{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    border:0;border-radius:999px;background:var(--accent);color:#fff;
+    font-family:var(--read);font-weight:700;font-size:10.5px;letter-spacing:.01em;
+    padding:4px 10px 4px 8px;cursor:pointer;white-space:nowrap;
+    box-shadow:0 4px 12px -8px rgba(17,17,19,.6);
+    transition:transform .12s,background .15s;
+  }
+  .howto-btn svg{width:11px;height:11px;display:block;flex:0 0 auto}
+  .howto-btn:hover{background:#000}
+  .howto-btn:active{transform:translateY(1px)}
+  @media (min-width:900px){.howto-btn{font-size:11.5px;padding:5px 12px 5px 10px}}
+
+  /* ---------- 사용법 영상 모달 ---------- */
+  .vid-sheet{align-items:center;padding:14px}
+  .vid-sheet .sheet-body{
+    width:auto;max-width:min(94vw,410px);max-height:94vh;
+    border-radius:20px;padding:10px 10px 12px;overflow:visible;
+  }
+  .vid-head{display:flex;align-items:center;gap:8px;padding:2px 4px 8px}
+  .vid-head h3{margin:0;font-size:15px;flex:1 1 auto}
+  .vid-close{
+    flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);
+    background:var(--paper2);color:var(--ink);font-size:13px;line-height:1;cursor:pointer;
+  }
+  .vid-frame{
+    position:relative;width:min(78vw,350px);aspect-ratio:9/16;margin:0 auto;
+    background:#000;border-radius:16px;overflow:hidden;
+    box-shadow:0 18px 46px -22px rgba(17,17,19,.7);
+  }
+  .vid-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+  .vid-cap{margin:8px 4px 0;font-size:10.5px;line-height:1.55;color:var(--ink-soft);text-align:center}
+
+  /* ---------- 검사지 가상 체험 ---------- */
+  .lab-virtual{display:grid;gap:8px}
+  .lv-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .lv-head b{font-family:var(--display);font-weight:400;font-size:14.5px}
+  .lv-tag{font-size:9px;font-weight:800;letter-spacing:.03em;color:var(--amber);background:var(--amber-soft);border-radius:999px;padding:2px 7px}
+  .lab-virtual .chips-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .lab-virtual .pick{
+    display:inline-flex;align-items:center;gap:6px;padding:8px 10px;font-size:11.5px;font-weight:600;
+    border-radius:10px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);
+    min-width:0;text-align:left;
+  }
+  .lab-virtual .pick .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lab-virtual .pick.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .lab-virtual .pick .av{display:block;width:20px;height:20px;border-radius:50%;overflow:hidden;flex:0 0 auto}
+  .lab-virtual .pick .av img{width:100%;height:100%;display:block;border-radius:50%}
+  .lab-virtual .minor{margin:0;font-size:10.5px;line-height:1.55;color:var(--ink-soft)}
 </style>
 </head>
 <body>
@@ -864,6 +932,10 @@
     </div>
   </div>
   <div class="head-util">
+    <button type="button" class="howto-btn" id="howtoOpen" aria-label="사용법 영상 열기 (약 20초)" data-i18n-aria="howto.btnAria">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4.6v14.8L20 12 8 4.6Z"/></svg>
+      <span data-i18n="howto.btn">사용법 (20초)</span>
+    </button>
     <span class="tape" data-i18n="hdr.tape">프로토타입</span>
     <div class="util-acts">
       <button type="button" class="head-bk" id="backupOpen" aria-label="내 데이터 저장(백업) 열기" title="내 데이터 저장(백업)" data-i18n-aria="bk.openAria" data-i18n-title="bk.openTitle">
@@ -930,7 +1002,7 @@
             <h2 id="h-ing"><span class="dot amber"></span><span data-i18n="t1.ing">성분표</span></h2>
             <div class="tabs" role="tablist" aria-label="성분표 입력 방식" data-i18n-aria="t1.modeAria">
               <button type="button" role="tab" id="tabText" aria-selected="true" aria-controls="panelText" data-i18n="t1.paste">글자 붙여넣기</button>
-              <button type="button" role="tab" id="tabPhoto" aria-selected="false" aria-controls="panelPhoto" data-i18n="t1.photo">사진 올리기</button>
+              <button type="button" role="tab" id="tabPhoto" aria-selected="false" aria-controls="panelPhoto"><span data-i18n="t1.photo">사진 올리기</span><span class="soon" data-i18n="t1.soon">곧 오픈</span></button>
             </div>
           </div>
 
@@ -948,6 +1020,11 @@
           </div>
 
           <div id="panelPhoto" role="tabpanel" aria-labelledby="tabPhoto" hidden>
+            <div class="photo-tip">
+              <div class="pt-head"><span data-i18n="t1.photoSoon">사진 자동 인식(OCR)은 준비 중이에요</span><span class="soon" data-i18n="t1.soon">곧 오픈</span></div>
+              <p data-i18n-html="t1.photoTip">스마트폰 카메라로 성분표를 찍어 <b>글자를 복사</b>한 뒤 <b>[글자 붙여넣기]</b>에 넣으면 바로 판독됩니다.</p>
+              <button type="button" class="btn-ghost" id="goTextTab" data-i18n="t1.photoTipBtn">글자 붙여넣기로 이동</button>
+            </div>
             <input type="file" id="photo" accept="image/*" capture="environment" hidden>
             <div class="photo-drop">
               <label class="btn-photo" for="photo">
@@ -1008,6 +1085,15 @@
   <!-- ===================== ② 검사지 번역 ===================== -->
   <section class="panel" id="panel-t2" role="tabpanel" aria-labelledby="rt2" hidden>
     <div class="wrap t2">
+
+      <section class="card lab-virtual" aria-labelledby="h-lab0">
+        <div class="lv-head">
+          <b id="h-lab0" data-i18n="lab.virtualTitle">가상 검사지로 바로 체험</b>
+          <span class="lv-tag" data-i18n="lab.virtualTag">가상 예시</span>
+        </div>
+        <div class="chips-row" id="labVirtual" role="group" aria-label="가상 검사지 불러오기" data-i18n-aria="lab.virtualTitle"></div>
+        <p class="minor" data-i18n-html="lab.virtualHint">수치를 하나씩 치지 않아도 돼요. 아이 이름을 누르면 <b>1차·2차 가상 검사지</b>가 채워지고, 쉬운 말 풀이와 수의사에게 물어볼 것까지 바로 나와요. 실제 검사 결과가 아닌 예시예요.</p>
+      </section>
 
       <section class="card" aria-labelledby="h-lab1">
         <div class="sec-head">
@@ -1288,6 +1374,20 @@
   </div>
 </div>
 
+<div class="sheet vid-sheet" id="howtoSheet" hidden>
+  <div class="sheet-bg" data-howtoclose="1"></div>
+  <div class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="howtoTitle">
+    <div class="vid-head">
+      <h3 id="howtoTitle" data-i18n="howto.title">아로꼬 사용법 — 20초</h3>
+      <button type="button" class="vid-close" id="howtoClose" aria-label="사용법 영상 닫기" data-i18n-aria="howto.close">✕</button>
+    </div>
+    <div class="vid-frame">
+      <video id="howtoVideo" src="howto.mp4" poster="howto-poster.jpg" playsinline preload="metadata" controls muted loop></video>
+    </div>
+    <p class="vid-cap" data-i18n="howto.cap">소리는 영상 오른쪽 아래 스피커를 눌러 켤 수 있어요. 자막만 봐도 바로 이해돼요.</p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -1399,7 +1499,7 @@ var STR = {
   "t1.localOnly": ["(이 기기에서만 미리보기)", "(preview only on this device)", "（この端末内のみプレビュー）"],
   "t1.honestBody": ["지금은 서버 AI·OCR 연동 전이라 사진 속 글자를 실제로 읽지 않아요. 사진은 <b>미리보기로만</b> 보이고(이 기기 밖으로 나가지 않아요), 대조 결과는 <b>글자 붙여넣기</b> 탭의 원재료 입력 또는 <b>샘플 인식</b>으로 확인할 수 있어요.", "OCR and AI reading aren't connected yet, so the text in photos isn't actually read. A photo is shown <b>as a preview only</b> (it never leaves this device); to see results, paste the ingredients or try a <b>sample</b>.", "現在はサーバーAI・OCRと連携していないため、写真の文字は実際には読み取りません。写真は<b>プレビュー表示のみ</b>（この端末の外には出ません）。照合結果は<b>テキスト貼り付け</b>か<b>サンプル</b>で確認できます。"],
   "t1.useSample": ["샘플 인식으로 체험하기", "Try a sample scan", "サンプルで試す"],
-  "t1.hintSeeded": ["지금은 <b>예시 프로필</b>이에요. 이름·알러지를 눌러 우리 아이 것으로 바꿔주세요. 켜둔 아이만 판독해요.", "These are <b>sample profiles</b>. Tap a name or allergy to make it yours. Only dogs you switch on are checked.", "今は<b>サンプルプロフィール</b>です。名前やアレルギーを押して、うちの子に変えてください。オンの犬だけを判定します。"],
+  "t1.hintSeeded": ["지금은 <b>아찌·아로·솔이·꼬멩이</b> 기본 예시예요. 눌러서 실제 정보로 수정할 수 있어요. 켜둔 아이만 판독해요.", "These are sample profiles for <b>Ajji, Aro, Soli and Kkomengi</b>. Tap one to make it yours. Only dogs you switch on are checked.", "今は<b>アッチ・アロ・ソリ・コメンギ</b>のサンプルです。押して実際の情報に変えられます。オンの犬だけを判定します。"],
   "t1.hintEmpty": ["아이를 등록하면 그 아이 기준으로 성분을 대조해 드려요.", "Add a dog and ingredients are checked against that dog.", "犬を登録すると、その子を基準に原材料を照合します。"],
   "t1.noDogs": ["아직 등록된 아이가 없어요. 오른쪽 위 <b>+</b> 버튼으로 첫 아이를 추가해 주세요.", "No dogs yet. Use the <b>+</b> button at the top right to add your first one.", "まだ犬が登録されていません。右上の<b>＋</b>ボタンから追加してください。"],
   "t1.select": ["선택", "Select", "選択"],
@@ -1631,11 +1731,35 @@ var STR = {
 
   /* ---- 예시 데이터 문구 ---- */
   "seed.maltese": ["말티즈 · 4살", "Maltese · 4 yrs", "マルチーズ・4歳"],
+  "seed.maltese5": ["말티즈 · 5살", "Maltese · 5 yrs", "マルチーズ・5歳"],
+  "seed.golden3": ["골든리트리버 · 3살", "Golden Retriever · 3 yrs", "ゴールデンレトリバー・3歳"],
+  "seed.pome2": ["포메라니안 · 2살", "Pomeranian · 2 yrs", "ポメラニアン・2歳"],
+  "seed.poodle6": ["푸들 · 6살", "Poodle · 6 yrs", "プードル・6歳"],
   "seed.golden": ["골든리트리버 · 6살", "Golden Retriever · 6 yrs", "ゴールデンレトリバー・6歳"],
   "seed.pomeranian": ["포메라니안 · 2살", "Pomeranian · 2 yrs", "ポメラニアン・2歳"],
   "seed.mix": ["믹스견 · 9살", "Mixed breed · 9 yrs", "ミックス犬・9歳"],
   "seed.memoMandoo": ["신장 수치 경계 — 단백질·나트륨 확인", "Kidney values borderline — watch protein and sodium", "腎臓の数値が境界 ー たんぱく質・ナトリウムを確認"],
-  "seed.duck": ["오리", "Duck", "鴨肉"]
+  "seed.duck": ["오리", "Duck", "鴨肉"],
+
+  /* ---- 사진 탭 곧 오픈 안내 ---- */
+  "t1.soon": ["곧 오픈", "Soon", "近日公開"],
+  "t1.photoSoon": ["사진 자동 인식(OCR)은 준비 중이에요", "Photo scanning (OCR) is on the way", "写真の自動読み取り（OCR）は準備中です"],
+  "t1.photoTip": ["스마트폰 카메라로 성분표를 찍어 <b>글자를 복사</b>한 뒤 <b>[글자 붙여넣기]</b>에 넣으면 바로 판독됩니다.", "Photograph the label with your phone camera, <b>copy the text</b>, then paste it into <b>[Paste text]</b> to check right away.", "スマホのカメラで原材料を撮って<b>文字をコピー</b>し、<b>［テキスト貼り付け］</b>に入れるとすぐ判定できます。"],
+  "t1.photoTipBtn": ["글자 붙여넣기로 이동", "Go to paste text", "テキスト貼り付けへ"],
+
+  /* ---- 사용법 영상 ---- */
+  "howto.btn": ["사용법 (20초)", "How to use (20s)", "使い方（20秒）"],
+  "howto.btnAria": ["사용법 영상 열기 (약 20초)", "Open the how-to video (about 20 seconds)", "使い方動画を開く（約20秒）"],
+  "howto.title": ["아로꼬 사용법 — 20초", "How to use AROKKO — 20s", "アロッコの使い方 — 20秒"],
+  "howto.cap": ["소리는 영상 오른쪽 아래 스피커를 눌러 켤 수 있어요. 자막만 봐도 바로 이해돼요.", "Tap the speaker icon on the video to turn on sound. The subtitles explain everything on their own.", "右下のスピーカーで音が出せます。字幕だけでも分かります。"],
+  "howto.close": ["사용법 영상 닫기", "Close the how-to video", "使い方動画を閉じる"],
+
+  /* ---- 검사지 가상 체험 ---- */
+  "lab.virtualTitle": ["가상 검사지로 바로 체험", "Try a sample lab report", "サンプル検査結果ですぐ体験"],
+  "lab.virtualTag": ["가상 예시", "Sample", "サンプル"],
+  "lab.virtualHint": ["수치를 하나씩 치지 않아도 돼요. 아이 이름을 누르면 <b>1차·2차 가상 검사지</b>가 채워지고, 쉬운 말 풀이와 수의사에게 물어볼 것까지 바로 나와요. 실제 검사 결과가 아닌 예시예요.", "No need to type each value. Tap a dog's name and <b>two sample lab reports</b> are filled in, with plain-language notes and questions for the vet. These are examples, not real test results.", "数値を一つずつ入力しなくても大丈夫です。犬の名前を押すと<b>1回目・2回目のサンプル検査結果</b>が入り、やさしい解説と動物病院で聞くことまで出ます。実際の検査結果ではない例です。"],
+  "lab.virtualBtn": ["{name} 가상 검사지", "{name}'s sample", "{name}のサンプル"],
+  "lab.virtualLoaded": ["{name}의 가상 검사지 2회분을 불러왔어요", "Loaded two sample reports for {name}", "{name}のサンプル検査結果2回分を読み込みました"],
 };
 
 var LANGS = ["ko", "en", "ja"];
@@ -1822,9 +1946,17 @@ var SAMPLE_SNACKS = [
   {
     name:["혼합 육류 간식","Mixed meat treats","ミックスミートのおやつ"],
     text:[
-      "육류부산물(닭, 소), 옥수수, 밀가루, 동물성유지, 대두박, 조미료(양파분말, 마늘분말), 자일리톨, 착색료, 정제염",
-      "Meat by-products (chicken, beef), corn, wheat flour, animal fat, soybean meal, seasoning (onion powder, garlic powder), xylitol, coloring, salt",
-      "肉副産物（鶏、牛）、とうもろこし、小麦粉、動物性油脂、大豆粕、調味料（オニオンパウダー、ガーリックパウダー）、キシリトール、着色料、食塩"
+      "육류부산물(닭, 소, 양고기), 옥수수, 밀가루, 동물성유지, 대두박, 조미료(양파분말, 마늘분말), 자일리톨, 착색료, 정제염",
+      "Meat by-products (chicken, beef, lamb), corn, wheat flour, animal fat, soybean meal, seasoning (onion powder, garlic powder), xylitol, coloring, salt",
+      "肉副産物（鶏、牛、羊肉）、とうもろこし、小麦粉、動物性油脂、大豆粕、調味料（オニオンパウダー、ガーリックパウダー）、キシリトール、着色料、食塩"
+    ]
+  },
+  {
+    name:["훈제 오리 껍질","Smoked duck skin","燻製鴨の皮"],
+    text:[
+      "오리, 훈제향, 정제염, 비타민E, 로즈마리 추출물",
+      "Duck, smoked flavour, salt, vitamin E, rosemary extract",
+      "鴨肉、燻製香料、食塩、ビタミンE、ローズマリー抽出物"
     ]
   }
 ];
@@ -2018,11 +2150,32 @@ function uid(){
 
 /* ---------- 아이 데이터 ---------- */
 var SEED_DOGS = [
-  {name:"콩이", breed:"말티즈 · 4살", avatar:2, groups:["chicken","dairy"], extra:[], memo:""},
-  {name:"보리", breed:"골든리트리버 · 6살", avatar:1, groups:["beef","wheat","egg"], extra:[], memo:""},
-  {name:"두부", breed:"포메라니안 · 2살", avatar:4, groups:["fish","soy"], extra:["오리"], memo:""},
-  {name:"만두", breed:"믹스견 · 9살", avatar:3, groups:["dairy","corn"], extra:[], memo:"신장 수치 경계 — 단백질·나트륨 확인"}
+  {name:"아찌", breed:"말티즈 · 5살", avatar:2, groups:["chicken","dairy"], extra:[], memo:""},
+  {name:"아로", breed:"골든리트리버 · 3살", avatar:1, groups:["beef","wheat","egg"], extra:[], memo:""},
+  {name:"솔이", breed:"포메라니안 · 2살", avatar:4, groups:["fish","soy","corn"], extra:[], memo:""},
+  {name:"꼬멩이", breed:"푸들 · 6살", avatar:3, groups:["dairy","corn","lamb"], extra:[], memo:""}
 ];
+
+/* 예전 예시(콩이·보리·두부·만두)를 그대로 쓰던 기기만 새 예시로 한 번 바꿔 준다.
+   이름·견종이 모두 예전 예시와 똑같을 때만 건드려서, 손댄 프로필은 지우지 않는다. */
+var OLD_SEED = [
+  {name:"콩이", breed:"말티즈 · 4살"},
+  {name:"보리", breed:"골든리트리버 · 6살"},
+  {name:"두부", breed:"포메라니안 · 2살"},
+  {name:"만두", breed:"믹스견 · 9살"}
+];
+function isOldSeedSet(list){
+  var i, j, hit;
+  if(!list || list.length !== OLD_SEED.length) return false;
+  for(i = 0; i < OLD_SEED.length; i++){
+    hit = false;
+    for(j = 0; j < list.length; j++){
+      if(list[j].name === OLD_SEED[i].name && list[j].breed === OLD_SEED[i].breed){ hit = true; break; }
+    }
+    if(!hit) return false;
+  }
+  return true;
+}
 
 function loadDogs(){
   var ids = readLS(KEY.dogsIndex, null), dogs = [], i, d;
@@ -2032,6 +2185,11 @@ function loadDogs(){
       if(d && d.id === ids[i]) dogs.push(normalizeDog(d));
     }
     if(ids.length === 0) return [];
+    /* 예전 예시 그대로면 새 예시(아찌·아로·솔이·꼬멩이)로 교체 */
+    if(isOldSeedSet(dogs)){
+      for(i = 0; i < dogs.length; i++) removeDogStorage(dogs[i].id);
+      dogs = [];
+    }
     if(dogs.length) return dogs;
   }
   /* 처음 열었을 때만 예시 4마리를 채운다 */
@@ -2136,9 +2294,12 @@ function dogSub(dog){
 
 /* 예시 프로필의 견종·메모는 화면에서만 현재 언어로 바꿔 보인다(저장된 값은 그대로) */
 var SEED_MAP = {
+  "말티즈 · 5살": "seed.maltese5",
+  "골든리트리버 · 3살": "seed.golden3",
+  "포메라니안 · 2살": "seed.pome2",
+  "푸들 · 6살": "seed.poodle6",
   "말티즈 · 4살": "seed.maltese",
   "골든리트리버 · 6살": "seed.golden",
-  "포메라니안 · 2살": "seed.pomeranian",
   "믹스견 · 9살": "seed.mix",
   "신장 수치 경계 — 단백질·나트륨 확인": "seed.memoMandoo",
   "오리": "seed.duck",
@@ -2821,6 +2982,7 @@ function lastFilledRound(){
 function renderLabAll(){
   ensureLabDog();
   renderLabDogs();
+  renderLabVirtual();
   if(LAB.dirty) saveLabRound(true);
   LAB.rounds = LAB.dogId ? loadLabRounds(LAB.dogId) : [];
   var keep = LAB.cur && LAB.cur.dogId === LAB.dogId && labRoundById(LAB.cur.id);
@@ -3120,6 +3282,84 @@ function loadSampleLab(){
   renderLabResults();
   updateLabDirty();
   $("#labSavedAt").textContent = t("lab.sampleLoaded");
+}
+
+/* ===== 가상 검사지 (아이별 원클릭 체험) =====
+   실제 검사 결과가 아닌 화면 체험용 예시다. 1차는 대체로 정상, 2차는 몇 가지가 경계·높음으로 움직인다. */
+var LAB_VIRTUAL = [
+  [
+    {date:"2026-06-10", values:{bun:"21", crea:"1.1", alt:"74", alp:"152", glu:"98", sdma:"10"}},
+    {date:"2026-12-05", values:{bun:"29", crea:"1.6", alt:"92", alp:"165", glu:"101", sdma:"13"}}
+  ],
+  [
+    {date:"2026-06-10", values:{bun:"25", crea:"1.4", alt:"86", alp:"175", glu:"106", sdma:"12"}},
+    {date:"2026-12-05", values:{bun:"31", crea:"1.9", alt:"118", alp:"190", glu:"108", sdma:"13"}}
+  ],
+  [
+    {date:"2026-06-10", values:{bun:"23", crea:"1.2", alt:"66", alp:"140", glu:"104", sdma:"11"}},
+    {date:"2026-12-05", values:{bun:"26", crea:"1.3", alt:"126", alp:"160", glu:"158", sdma:"12"}}
+  ],
+  [
+    {date:"2026-06-10", values:{bun:"24", crea:"1.3", alt:"88", alp:"168", glu:"99", sdma:"11"}},
+    {date:"2026-12-05", values:{bun:"28", crea:"1.6", alt:"94", alp:"172", glu:"102", sdma:"16"}}
+  ]
+];
+var LAB_VIRTUAL_BY_NAME = {"아찌":0, "아로":1, "솔이":2, "꼬멩이":3};
+
+function virtualRoundsFor(dog, idx){
+  var k = LAB_VIRTUAL_BY_NAME[String(dog.name || "")];
+  var set = LAB_VIRTUAL[k === undefined ? (idx % LAB_VIRTUAL.length) : k];
+  return set.map(function(r){ return {date:r.date, values:JSON.parse(JSON.stringify(r.values))}; });
+}
+
+function renderLabVirtual(){
+  var box = $("#labVirtual"), html = "", i, d;
+  if(!box) return;
+  if(!dogs.length){
+    box.innerHTML = '<span class="pick" style="cursor:default;color:var(--ink-soft)">' + esc(t("lab.noDogs")) + '</span>';
+    return;
+  }
+  for(i = 0; i < dogs.length; i++){
+    d = dogs[i];
+    html += '<button type="button" class="pick' + (d.id === LAB.dogId ? " on" : "") + '" data-vlab="' + esc(d.id) + '">' +
+      '<span class="av">' + dogAV(AVATARS[d.avatar % AVATARS.length], 20) + "</span>" +
+      '<span class="tx">' + esc(t("lab.virtualBtn", {name:d.name})) + "</span></button>";
+  }
+  box.innerHTML = html;
+}
+
+function loadVirtualLab(dogId){
+  var dog = null, idx = 0, i, rounds, r, existing, nr;
+  for(i = 0; i < dogs.length; i++){ if(dogs[i].id === dogId){ dog = dogs[i]; idx = i; break; } }
+  if(!dog) return;
+  if(LAB.dirty) saveLabRound(true);
+  LAB.dogId = dog.id;
+  writeSS(KEY.labDog, dog.id);
+  LAB.rounds = loadLabRounds(dog.id);
+  rounds = virtualRoundsFor(dog, idx);
+  for(i = 0; i < rounds.length; i++){
+    r = rounds[i];
+    existing = labRoundByDate(r.date);
+    if(existing){
+      existing.values = r.values;
+      persistRound(existing);
+    } else {
+      nr = {id:uid(), dogId:dog.id, date:r.date, values:r.values};
+      persistRound(nr);
+    }
+  }
+  LAB.rounds = loadLabRounds(dog.id);
+  LAB.cur = LAB.rounds.length ? cloneRound(LAB.rounds[LAB.rounds.length - 1]) : null;
+  LAB.dirty = false;
+  renderLabVirtual();
+  renderLabDogs();
+  renderLabInputs();
+  renderLabRounds();
+  renderLabResults();
+  updateLabDirty();
+  $("#labSavedAt").textContent = t("lab.virtualLoaded", {name:dog.name});
+  try{ document.getElementById("labResultCard").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+  arokkoTrack("lab_virtual_sample", {dog_name:dog.name, rounds:rounds.length});
 }
 
 function copyQuestions(){
@@ -3996,12 +4236,43 @@ function init(){
     rd.readAsDataURL(f);
   });
   $("#useSample").addEventListener("click", function(){
-    var s = SAMPLE_SNACKS[2];
+    var s = SAMPLE_SNACKS[1];
     setTab("text");
     ta.value = tri(s.text);
     writeSS(KEY.draft, ta.value);
     updateCount();
     runCheck(tri(s.name));
+  });
+  $("#goTextTab").addEventListener("click", function(){
+    setTab("text");
+    try{ ta.focus(); }catch(e){}
+    try{ ta.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
+  });
+
+  /* ---- 사용법 영상 모달 ---- */
+  function openHowto(){
+    var sh = $("#howtoSheet"), v = $("#howtoVideo");
+    if(!sh) return;
+    sh.hidden = false;
+    if(v){
+      try{ v.currentTime = 0; }catch(e){}
+      try{ var p = v.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
+    }
+    arokkoTrack("howto_open", {placement: "header"});
+  }
+  function closeHowto(){
+    var sh = $("#howtoSheet"), v = $("#howtoVideo");
+    if(!sh || sh.hidden) return;
+    sh.hidden = true;
+    if(v){ try{ v.pause(); }catch(e){} }
+  }
+  $("#howtoOpen").addEventListener("click", openHowto);
+  $("#howtoClose").addEventListener("click", closeHowto);
+  $("#howtoSheet").addEventListener("click", function(e){
+    if(e.target.closest("[data-howtoclose]")) closeHowto();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") closeHowto();
   });
 
   /* 이벤트: 기록 */
@@ -4097,6 +4368,11 @@ function init(){
     var b = e.target.closest("[data-labdog]");
     if(!b) return;
     setLabDog(b.getAttribute("data-labdog"));
+  });
+  $("#labVirtual").addEventListener("click", function(e){
+    var b = e.target.closest("[data-vlab]");
+    if(!b) return;
+    loadVirtualLab(b.getAttribute("data-vlab"));
   });
   $("#labRounds").addEventListener("click", function(e){
     var b = e.target.closest("[data-round]");
