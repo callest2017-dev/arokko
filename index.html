@@ -220,7 +220,7 @@
     text-align:left;cursor:pointer;border-radius:10px;
   }
   .dog-av{grid-area:av;flex:0 0 auto;display:block;width:38px;height:38px;transition:filter .15s,opacity .15s}
-  .dog-av svg{display:block}
+  .dog-av img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
   .dog-card:not(.on) .dog-av{filter:grayscale(.85);opacity:.55}
   .dog-card:not(.on) .dog-name{color:var(--ink-soft)}
   .dog-id{grid-area:id;display:block;min-width:0;padding-right:18px}
@@ -487,7 +487,7 @@
     background:var(--paper2);cursor:pointer;padding:2px;display:grid;place-items:center;
   }
   .av-pick.on{border-color:var(--accent);background:var(--accent-soft)}
-  .av-pick svg{display:block;width:36px;height:36px}
+  .av-pick img{display:block;width:36px;height:36px;border-radius:50%}
   fieldset{border:0;padding:0;margin:0 0 10px}
   legend{font-size:11px;color:var(--ink-soft);margin-bottom:6px;padding:0}
   .allergy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px}
@@ -648,7 +648,7 @@
     border-radius:999px;padding:5px 11px;font-size:12px;line-height:1.4;cursor:pointer;
   }
   .pick .av{flex:0 0 auto;display:block;width:20px;height:20px}
-  .pick .av svg{width:20px;height:20px;display:block}
+  .pick .av img{width:20px;height:20px;display:block;border-radius:50%}
   .pick .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pick.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
   .pick.small{font-size:11px;padding:4px 9px}
@@ -2090,33 +2090,20 @@ function fmtTime(ts){
   return (d.getMonth() + 1) + "/" + d.getDate() + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
 }
 
-/* ---------- 강아지 얼굴 ---------- */
+/* ---------- 강아지 얼굴 (카툰 캐릭터 이미지 6종) ---------- */
+/* 순서 = 저장된 avatar 번호(id). 기존 번호의 견종 느낌을 유지한다:
+   2 말티즈(콩이) · 1 골든리트리버(보리) · 4 포메라니안(두부) · 3 믹스견(만두) */
 var AVATARS = [
-  {fur:"#E8C79A", ear:"#C79A6B", dark:"#8A6642", belly:"#F8EBD6", type:"floppy"},
-  {fur:"#D9A65B", ear:"#B98338", dark:"#7A5522", belly:"#F4E1BE", type:"floppy"},
-  {fur:"#F4EADB", ear:"#E9C89C", dark:"#A2825E", belly:"#FFFAF2", type:"pointy"},
-  {fur:"#7A5F4C", ear:"#584337", dark:"#33241C", belly:"#B79C86", type:"floppy"},
-  {fur:"#C9BEAF", ear:"#ADA091", dark:"#6B6257", belly:"#E9E1D5", type:"pointy"},
-  {fur:"#C97B4A", ear:"#A75F34", dark:"#68391E", belly:"#EFC7A8", type:"floppy"}
+  {src:"avatars/corgi.png"},
+  {src:"avatars/golden.png"},
+  {src:"avatars/maltese.png"},
+  {src:"avatars/poodle.png"},
+  {src:"avatars/pomeranian.png"},
+  {src:"avatars/border.png"}
 ];
-function dogSVG(a, size){
+function dogAV(a, size){
   var w = size || 40;
-  var ear = a.type === "floppy"
-    ? '<ellipse cx="15" cy="35" rx="7.6" ry="14.5" fill="' + a.ear + '" transform="rotate(12 15 35)"/>' +
-      '<ellipse cx="49" cy="35" rx="7.6" ry="14.5" fill="' + a.ear + '" transform="rotate(-12 49 35)"/>'
-    : '<path d="M19 24 L13.5 8 L31 17 Z" fill="' + a.ear + '"/>' +
-      '<path d="M45 24 L50.5 8 L33 17 Z" fill="' + a.ear + '"/>';
-  return '<svg viewBox="0 0 64 64" width="' + w + '" height="' + w + '" aria-hidden="true" focusable="false">' +
-    ear +
-    '<circle cx="32" cy="34.5" r="16.8" fill="' + a.fur + '"/>' +
-    '<ellipse cx="32" cy="43.5" rx="11.4" ry="8.4" fill="' + a.belly + '"/>' +
-    '<circle cx="26.4" cy="32.2" r="2.35" fill="' + a.dark + '"/>' +
-    '<circle cx="37.6" cy="32.2" r="2.35" fill="' + a.dark + '"/>' +
-    '<circle cx="27.2" cy="31.4" r="0.8" fill="#fff" opacity=".8"/>' +
-    '<circle cx="38.4" cy="31.4" r="0.8" fill="#fff" opacity=".8"/>' +
-    '<ellipse cx="32" cy="40.4" rx="3.5" ry="2.7" fill="' + a.dark + '"/>' +
-    '<path d="M32 43.1 v2.1 M32 45.2 q-2.6 0.4 -4.1 -1.5 M32 45.2 q2.6 0.4 4.1 -1.5" stroke="' + a.dark + '" stroke-width="1.35" fill="none" stroke-linecap="round"/>' +
-    '</svg>';
+  return '<img class="dog-pic" src="' + a.src + '" width="' + w + '" height="' + w + '" alt="" aria-hidden="true" decoding="async" draggable="false">';
 }
 
 /* ---------- 아이 목록 그리기 ---------- */
@@ -2182,7 +2169,7 @@ function renderDogs(){
       on = !!selected[d.id];
       html += '<div class="dog-card' + (on ? " on" : "") + '">' +
         '<button type="button" class="dog-toggle" data-toggle="' + esc(d.id) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(d.name) + " " + esc(t(on ? "t1.deselect" : "t1.select")) + '">' +
-          '<span class="dog-av">' + dogSVG(AVATARS[d.avatar % AVATARS.length], 38) + "</span>" +
+          '<span class="dog-av">' + dogAV(AVATARS[d.avatar % AVATARS.length], 38) + "</span>" +
           '<span class="dog-id">' +
             '<span class="dog-name">' + esc(d.name) + "</span>" +
             '<span class="dog-breed">' + esc(seedText(d.breed) || t("t1.breedNone")) + "</span>" +
@@ -2396,7 +2383,7 @@ function resultCard(pd, idx){
 
   return '<article class="rc ' + V.cls + '" style="animation-delay:' + (idx * 45) + 'ms">' +
     '<div class="rc-top">' +
-      '<span class="dog-av">' + dogSVG(AVATARS[pd.dog.avatar % AVATARS.length], 40) + "</span>" +
+      '<span class="dog-av">' + dogAV(AVATARS[pd.dog.avatar % AVATARS.length], 40) + "</span>" +
       '<span class="rc-who"><span class="rc-name">' + esc(pd.dog.name) + "</span>" +
         '<span class="rc-sub">' + esc(dogSub(pd.dog)) + "</span></span>" +
       '<span class="stamp">' + V.icon + " " + esc(verdictLabel(pd.verdict)) + "</span>" +
@@ -2524,7 +2511,7 @@ function closeSheet(){ $("#sheet").hidden = true; editing = null; }
 function renderAvatarRow(){
   var html = "", i;
   for(i = 0; i < AVATARS.length; i++){
-    html += '<button type="button" class="av-pick' + (editing.avatar === i ? " on" : "") + '" data-av="' + i + '" aria-label="' + esc(t("sheet.avatarAria", {n:i + 1})) + '" aria-pressed="' + (editing.avatar === i ? "true" : "false") + '">' + dogSVG(AVATARS[i], 36) + "</button>";
+    html += '<button type="button" class="av-pick' + (editing.avatar === i ? " on" : "") + '" data-av="' + i + '" aria-label="' + esc(t("sheet.avatarAria", {n:i + 1})) + '" aria-pressed="' + (editing.avatar === i ? "true" : "false") + '">' + dogAV(AVATARS[i], 36) + "</button>";
   }
   $("#avatarRow").innerHTML = html;
 }
@@ -2859,7 +2846,7 @@ function renderLabDogs(){
   for(i = 0; i < dogs.length; i++){
     d = dogs[i];
     html += '<button type="button" class="pick' + (d.id === LAB.dogId ? " on" : "") + '" data-labdog="' + esc(d.id) + '" aria-pressed="' + (d.id === LAB.dogId ? "true" : "false") + '">' +
-      '<span class="av">' + dogSVG(AVATARS[d.avatar % AVATARS.length], 20) + "</span>" +
+      '<span class="av">' + dogAV(AVATARS[d.avatar % AVATARS.length], 20) + "</span>" +
       '<span class="tx">' + esc(d.name) + "</span></button>";
   }
   box.innerHTML = html;
@@ -3404,7 +3391,7 @@ function renderShareDogs(){
   for(i = 0; i < dogs.length; i++){
     d = dogs[i];
     html += '<button type="button" class="pick' + (d.id === SHARE.dogId ? " on" : "") + '" data-sharedog="' + esc(d.id) + '" aria-pressed="' + (d.id === SHARE.dogId ? "true" : "false") + '">' +
-      '<span class="av">' + dogSVG(AVATARS[d.avatar % AVATARS.length], 20) + "</span>" +
+      '<span class="av">' + dogAV(AVATARS[d.avatar % AVATARS.length], 20) + "</span>" +
       '<span class="tx">' + esc(d.name) + "</span></button>";
   }
   box.innerHTML = html;
@@ -3460,7 +3447,7 @@ function renderPreview(){
   if(!SHARE.preview || !dog){ card.hidden = true; return; }
   card.hidden = false;
   var al = allergyParts(dog);
-  $("#roHead").innerHTML = '<span class="dog-av">' + dogSVG(AVATARS[dog.avatar % AVATARS.length], 42) + "</span>" +
+  $("#roHead").innerHTML = '<span class="dog-av">' + dogAV(AVATARS[dog.avatar % AVATARS.length], 42) + "</span>" +
     '<div><div class="nm">' + esc(dog.name) + '</div><div class="sub">' + esc(seedText(dog.breed) || t("t1.breedNone")) + " · " + esc(t("share.expSoon", {label:expiryLabel(), time:fmtExpiry()})) + "</div></div>";
 
   var body = "";
