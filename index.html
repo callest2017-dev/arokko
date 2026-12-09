@@ -1635,7 +1635,8 @@ var STR = {
   "seed.golden": ["골든리트리버 · 6살", "Golden Retriever · 6 yrs", "ゴールデンレトリバー・6歳"],
   "seed.pomeranian": ["포메라니안 · 2살", "Pomeranian · 2 yrs", "ポメラニアン・2歳"],
   "seed.mix": ["믹스견 · 9살", "Mixed breed · 9 yrs", "ミックス犬・9歳"],
-  "seed.memoMandoo": ["신장 수치 경계 — 단백질·나트륨 확인", "Kidney values borderline — watch protein and sodium", "腎臓の数値が境界 ー たんぱく質・ナトリウムを確認"]
+  "seed.memoMandoo": ["신장 수치 경계 — 단백질·나트륨 확인", "Kidney values borderline — watch protein and sodium", "腎臓の数値が境界 ー たんぱく質・ナトリウムを確認"],
+  "seed.duck": ["오리", "Duck", "鴨肉"]
 };
 
 var LANGS = ["ko", "en", "ja"];
@@ -1915,7 +1916,8 @@ function allergenHits(text, dog){
         try{ if(new RegExp(g.re[j]).test(text)){ hit = true; break; } }catch(e){}
       }
     }
-    if(hit && out.indexOf(g.label) === -1) out.push(g.label);
+    var gl = gLabel(g);
+    if(hit && out.indexOf(gl) === -1) out.push(gl);
   }
   /* 직접 입력한 말 자체도 대조 */
   var extras = (dog && dog.extra) ? dog.extra : [];
@@ -2115,7 +2117,7 @@ function allergyParts(dog){
     }
   }
   for(i = 0; i < dog.extra.length; i++){
-    if(String(dog.extra[i]).trim()) parts.push(String(dog.extra[i]).trim());
+    if(String(dog.extra[i]).trim()) parts.push(seedText(String(dog.extra[i]).trim()));
   }
   return parts;
 }
@@ -2140,7 +2142,9 @@ var SEED_MAP = {
   "골든리트리버 · 6살": "seed.golden",
   "포메라니안 · 2살": "seed.pomeranian",
   "믹스견 · 9살": "seed.mix",
-  "신장 수치 경계 — 단백질·나트륨 확인": "seed.memoMandoo"
+  "신장 수치 경계 — 단백질·나트륨 확인": "seed.memoMandoo",
+  "오리": "seed.duck",
+  "Duck": "seed.duck"
 };
 function seedText(s){
   var v = String(s == null ? "" : s).trim();
