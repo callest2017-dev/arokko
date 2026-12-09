@@ -3359,7 +3359,7 @@ function loadVirtualLab(dogId){
   updateLabDirty();
   $("#labSavedAt").textContent = t("lab.virtualLoaded", {name:dog.name});
   try{ document.getElementById("labResultCard").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
-  arokkoTrack("lab_virtual_sample", {dog_name:dog.name, rounds:rounds.length});
+  arokkoTrack("lab_virtual_sample", {slot:idx, rounds:rounds.length});
 }
 
 function copyQuestions(){
