@@ -4139,18 +4139,20 @@ function init(){
   dogs = loadDogs();
 
   var savedSel = readSS(KEY.sel, null);
+  var savedArr = null;
   selected = {};
   if(savedSel){
     try{
-      var arr = JSON.parse(savedSel);
-      for(var i = 0; i < arr.length; i++) selected[arr[i]] = true;
-    }catch(e){}
+      savedArr = JSON.parse(savedSel);
+      for(var i = 0; i < savedArr.length; i++) selected[savedArr[i]] = true;
+    }catch(e){ savedArr = null; }
   } else {
     for(var j = 0; j < dogs.length; j++) selected[dogs[j].id] = true;
   }
-  /* 저장된 선택이 모두 사라진 아이면 전체로 되돌린다 */
+  /* 저장된 선택이 모두 사라진 아이면(예: 예시 교체) 전체로 되돌린다.
+     사용자가 일부러 모두 꺼둔 빈 목록([])은 그대로 둔다. */
   var any = dogs.some(function(d){ return !!selected[d.id]; });
-  if(!any && dogs.length && savedSel === null){
+  if(!any && dogs.length && !(savedArr && savedArr.length === 0)){
     for(var k = 0; k < dogs.length; k++) selected[dogs[k].id] = true;
   }
   saveSelection();
