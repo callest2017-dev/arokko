@@ -894,6 +894,14 @@
   }
   .vid-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
   .vid-cap{margin:8px 4px 0;font-size:10.5px;line-height:1.55;color:var(--ink-soft);text-align:center}
+  .vid-foot{display:flex;justify-content:center;margin:8px 4px 0}
+  .vid-dismiss{
+    border:1px solid var(--line-2);border-radius:999px;background:var(--paper);color:var(--ink-soft);
+    font-family:var(--read);font-weight:600;font-size:11.5px;line-height:1.3;
+    padding:6px 13px;cursor:pointer;transition:background .15s,color .15s;
+  }
+  .vid-dismiss:hover{background:var(--paper2);color:var(--ink)}
+  .vid-dismiss:active{transform:translateY(1px)}
 
   /* ---------- 검사지 가상 체험 ---------- */
   .lab-virtual{display:grid;gap:8px}
@@ -1388,6 +1396,9 @@
       <video id="howtoVideo" src="howto.mp4" poster="howto-poster.jpg" playsinline preload="metadata" controls muted loop></video>
     </div>
     <p class="vid-cap" data-i18n="howto.cap">소리는 영상 오른쪽 아래 스피커를 눌러 켤 수 있어요. 자막만 봐도 바로 이해돼요.</p>
+    <div class="vid-foot">
+      <button type="button" class="vid-dismiss" id="howtoDismiss" data-i18n="howto.dismiss">다시 보지 않기</button>
+    </div>
   </div>
 </div>
 
@@ -1756,6 +1767,7 @@ var STR = {
   "howto.title": ["아로꼬 사용법 — 20초", "How to use AROKKO — 20s", "アロッコの使い方 — 20秒"],
   "howto.cap": ["소리는 영상 오른쪽 아래 스피커를 눌러 켤 수 있어요. 자막만 봐도 바로 이해돼요.", "Tap the speaker icon on the video to turn on sound. The subtitles explain everything on their own.", "右下のスピーカーで音が出せます。字幕だけでも分かります。"],
   "howto.close": ["사용법 영상 닫기", "Close the how-to video", "使い方動画を閉じる"],
+  "howto.dismiss": ["다시 보지 않기", "Don't show again", "今後表示しない"],
 
   /* ---- 검사지 가상 체험 ---- */
   "lab.virtualTitle": ["가상 검사지로 바로 체험", "Try a sample lab report", "サンプル検査結果ですぐ体験"],
@@ -4255,15 +4267,20 @@ function init(){
   });
 
   /* ---- 사용법 영상 모달 ---- */
-  function openHowto(){
+  var HOWTO_KEY = "arokko:howtoDismissed";
+  function howtoDismissed(){
+    try{ return window.localStorage.getItem(HOWTO_KEY) === "1"; }catch(e){ return false; }
+  }
+  function openHowto(placement){
     var sh = $("#howtoSheet"), v = $("#howtoVideo");
     if(!sh) return;
     sh.hidden = false;
     if(v){
+      try{ v.muted = true; v.setAttribute("muted", ""); v.setAttribute("autoplay", ""); }catch(e){}
       try{ v.currentTime = 0; }catch(e){}
       try{ var p = v.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
     }
-    arokkoTrack("howto_open", {placement: "header"});
+    arokkoTrack("howto_open", {placement: placement || "header"});
   }
   function closeHowto(){
     var sh = $("#howtoSheet"), v = $("#howtoVideo");
@@ -4271,14 +4288,24 @@ function init(){
     sh.hidden = true;
     if(v){ try{ v.pause(); }catch(e){} }
   }
-  $("#howtoOpen").addEventListener("click", openHowto);
+  function dismissHowtoForever(){
+    try{ window.localStorage.setItem(HOWTO_KEY, "1"); }catch(e){}
+    closeHowto();
+    arokkoTrack("howto_dismiss_forever", {});
+  }
+  $("#howtoOpen").addEventListener("click", function(){ openHowto("header"); });
   $("#howtoClose").addEventListener("click", closeHowto);
+  if($("#howtoDismiss")) $("#howtoDismiss").addEventListener("click", dismissHowtoForever);
   $("#howtoSheet").addEventListener("click", function(e){
     if(e.target.closest("[data-howtoclose]")) closeHowto();
   });
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape") closeHowto();
   });
+  /* 첫 방문이면 사용법 영상을 소리 없이 자동으로 띄운다 (한 번 띄운 뒤 '다시 보지 않기'를 누른 사람에게는 다시 띄우지 않음) */
+  if(!howtoDismissed()){
+    window.setTimeout(function(){ openHowto("auto_first_visit"); }, 350);
+  }
 
   /* 이벤트: 기록 */
   $("#histList").addEventListener("click", function(e){
