@@ -49,7 +49,7 @@ for src, dst in JOBS:
     if box:
         im = im.crop(box)
     w, h = im.size
-    scale = 150.0 / max(w, h)
+    scale = 176.0 / max(w, h)
     # 내접원 안에 다 들어오게 반복 축소
     for _ in range(12):
         nw, nh = max(1, round(w * scale)), max(1, round(h * scale))
@@ -62,7 +62,7 @@ for src, dst in JOBS:
         scale *= (R_MAX - 1.5) / r
 
     best = None
-    for colors in (256, 224, 192, 160, 128, 96):
+    for colors in (256, 224, 192, 160, 128, 112, 96, 80, 64, 48, 32):
         q = canvas.quantize(colors=colors, method=Image.MEDIANCUT, dither=Image.FLOYDSTEINBERG)
         buf = io.BytesIO()
         q.save(buf, "PNG", optimize=True)
