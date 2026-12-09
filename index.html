@@ -12,10 +12,14 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFFFFF">
-<!-- 큐트 폰트: Jua(포인트) + Gowun Dodum·Nunito(본문) — 일본어는 JA를 고를 때만 Zen Maru Gothic을 더 받는다 -->
+<!-- 한글 폰트: NanumSquareRound(제목) + Pretendard(본문) — 영문은 Nunito, 일본어는 JA를 고를 때만 Zen Maru Gothic을 더 받는다 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Gowun+Dodum&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundR.woff2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="아로꼬 (AROKKO)">
 <meta property="og:title" content="아로꼬 (AROKKO)">
@@ -42,6 +46,10 @@
   }
 </script>
 <style>
+  /* NanumSquareRound: 네이버 공식 웹폰트 CDN의 woff2를 굵기별(400/700/800)로 직접 매핑 — 합성 볼드(자글거림) 없이 실제 굵기로 그린다 */
+  @font-face{font-family:'NanumSquareRound';font-style:normal;font-weight:400;font-display:swap;src:local('NanumSquareRound'),url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundR.woff2) format('woff2')}
+  @font-face{font-family:'NanumSquareRound';font-style:normal;font-weight:700;font-display:swap;src:local('NanumSquareRoundB'),url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundB.woff2) format('woff2')}
+  @font-face{font-family:'NanumSquareRound';font-style:normal;font-weight:800;font-display:swap;src:local('NanumSquareRoundEB'),url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundEB.woff2) format('woff2')}
   /* 시안 3 · 화이트 & 블랙 모던 (화이트 베이스 + 블랙 포인트, 3번 아이콘 통일) */
   :root{
     color-scheme: only light;
@@ -69,8 +77,8 @@
     --r-card:14px;
     --r-mid:12px;
     --r-sm:9px;
-    --read:"Nunito","Gowun Dodum","Zen Maru Gothic",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-    --display:"Jua","Zen Maru Gothic","Gowun Dodum",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --read:"Nunito","Pretendard Variable","Pretendard","Zen Maru Gothic",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    --display:"NanumSquareRound","Zen Maru Gothic",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
   }
 
   *{box-sizing:border-box}
