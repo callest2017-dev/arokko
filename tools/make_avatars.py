@@ -23,6 +23,16 @@ JOBS = [
     ("4-poodle.png", "poodle.png"),
     ("3-pomeranian.png", "pomeranian.png"),
     ("6-border.png", "border.png"),
+    ("8-bichon.png", "bichon.png"),
+    ("7-shiba.png", "shiba.png"),
+    ("9-chihuahua.png", "chihuahua.png"),
+    ("10-shihtzu.png", "shihtzu.png"),
+    ("11-dachshund.png", "dachshund.png"),
+    ("12-yorkshire.png", "yorkshire.png"),
+    ("13-jindo.png", "jindo.png"),
+    ("14-frenchie.png", "frenchie.png"),
+    ("15-spitz.png", "spitz.png"),
+    ("16-mix.png", "mix.png"),
 ]
 
 
@@ -69,7 +79,14 @@ for src, dst in JOBS:
         if len(buf.getvalue()) <= LIMIT:
             best = (colors, buf.getvalue())
             break
-    colors, data = best
+    if best is None:
+        q = canvas.quantize(colors=32, method=Image.MEDIANCUT, dither=Image.FLOYDSTEINBERG)
+        buf = io.BytesIO()
+        q.save(buf, "PNG", optimize=True)
+        colors, data = 32, buf.getvalue()
+        print(f"  ! {dst} over limit at 32 colors: {len(data)} bytes")
+    else:
+        colors, data = best
     with open(os.path.join(OUT, dst), "wb") as f:
         f.write(data)
     print(f"{dst}: content {nw}x{nh}, radius {r:.1f}, {colors} colors, {len(data)} bytes")

@@ -491,6 +491,18 @@
   }
   .av-pick.on{border-color:var(--accent);background:var(--accent-soft)}
   .av-pick img{display:block;width:36px;height:36px;border-radius:50%}
+  .sheet-prev{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--paper2);margin:0 0 12px}
+  .sheet-prev .sp-av{flex:0 0 52px;width:52px;height:52px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#fff;border:1px solid var(--line)}
+  .sheet-prev .sp-av img{display:block;width:52px;height:52px}
+  .sheet-prev .sp-info{min-width:0;flex:1 1 auto}
+  .sheet-prev .sp-name{display:block;font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sheet-prev .sp-breed{display:block;font-size:11px;line-height:1.5;color:var(--ink-soft);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sheet-prev .sp-auto{flex:0 0 auto;font-size:10px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 8px;white-space:nowrap}
+  .sheet-prev .sp-auto[hidden]{display:none}
+  .breed-chips{display:flex;gap:5px;flex-wrap:wrap;margin:-6px 0 5px}
+  .breed-chips button{border:1px solid var(--line);background:var(--paper2);color:var(--ink-soft);border-radius:999px;padding:4px 9px;font-size:11px;line-height:1.4;cursor:pointer;font-family:var(--read)}
+  .breed-chips button:hover,.breed-chips button:focus-visible{border-color:var(--accent);color:var(--ink)}
+  .breed-hint{font-size:10.5px;line-height:1.5;color:var(--ink-soft);margin:-4px 0 12px}
   fieldset{border:0;padding:0;margin:0 0 10px}
   legend{font-size:11px;color:var(--ink-soft);margin-bottom:6px;padding:0}
   .allergy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px}
@@ -1317,8 +1329,20 @@
     <div class="sheet-grip" aria-hidden="true"></div>
     <h3 id="sheetTitle">아이 프로필</h3>
 
+    <div class="sheet-prev">
+      <span class="sp-av" id="spAv" aria-hidden="true"></span>
+      <span class="sp-info">
+        <span class="sp-name" id="spName"></span>
+        <span class="sp-breed" id="spBreed"></span>
+      </span>
+      <span class="sp-auto" id="spAuto" hidden data-i18n="sheet.autoBreed">견종 자동 반영</span>
+    </div>
+
     <label class="field"><span data-i18n="sheet.name">이름</span><input id="fName" type="text" maxlength="12" placeholder="예: 콩이" autocomplete="off" data-i18n-ph="sheet.namePh"></label>
-    <label class="field"><span data-i18n="sheet.breed">견종 · 나이</span><input id="fBreed" type="text" maxlength="24" placeholder="예: 말티즈 · 4살" autocomplete="off" data-i18n-ph="sheet.breedPh"></label>
+    <label class="field"><span data-i18n="sheet.breed">견종 · 나이</span><input id="fBreed" type="text" maxlength="24" list="breedList" placeholder="예: 말티즈 · 4살" autocomplete="off" data-i18n-ph="sheet.breedPh"></label>
+    <div class="breed-chips" id="breedChips" role="group" aria-label="인기 견종" data-i18n-aria="sheet.chipsLabel"></div>
+    <p class="breed-hint" data-i18n="sheet.breedHint">견종을 입력하면 어울리는 얼굴로 자동으로 바뀌어요. 다른 얼굴을 직접 고르려면 아래에서 눌러 주세요.</p>
+    <datalist id="breedList"></datalist>
 
     <div class="field"><span data-i18n="sheet.face">얼굴</span></div>
     <div class="avatar-row" id="avatarRow"></div>
@@ -1732,6 +1756,11 @@ var STR = {
   "sheet.breedPh": ["예: 말티즈 · 4살", "e.g. Maltese · 4 yrs", "例）マルチーズ・4歳"],
   "sheet.face": ["얼굴", "Face", "顔"],
   "sheet.avatarAria": ["얼굴 {n}", "Face {n}", "顔{n}"],
+  "sheet.avAria": ["{name} 얼굴", "{name} face", "{name}の顔"],
+  "sheet.autoBreed": ["견종 자동 반영", "By breed", "犬種で自動"],
+  "sheet.noName": ["이름 없음", "No name", "名前なし"],
+  "sheet.breedHint": ["견종을 입력하면 어울리는 얼굴로 자동으로 바뀌어요. 다른 얼굴을 직접 고르려면 아래에서 눌러 주세요.", "Type a breed and the face switches to match. Tap a face below to pick one yourself.", "犬種を入力すると合った顔に自動で変わります。別の顔は下から選べます。"],
+  "sheet.chipsLabel": ["인기 견종 빠른 입력", "Popular breeds", "人気犬種から選ぶ"],
   "sheet.allergyLegend": ["피해야 하는 원료 (알러지·못 먹는 것)", "Ingredients to avoid (allergies · off-limits)", "避けるべき原材料（アレルギー・食べられないもの）"],
   "sheet.extra": ["직접 입력 (쉼표로 구분, 위 목록에 없는 것)", "Add your own (comma-separated, not in the list)", "直接入力（カンマ区切り、上の一覧にないもの）"],
   "sheet.extraPh": ["예: 오리, 완두콩", "e.g. duck, peas", "例）鴨肉、えんどう豆"],
@@ -1742,6 +1771,24 @@ var STR = {
   "sheet.cancel": ["취소", "Cancel", "キャンセル"],
   "sheet.save": ["저장", "Save", "保存"],
   "sheet.note": ["여기 적은 내용은 이 미니앱에만 저장돼요. 판독은 원재료명 글자 대조라 제조사 표기가 바뀌면 결과도 달라질 수 있어요.", "What you write here is saved in this mini-app only. Checking compares ingredient text, so results can change if the maker changes the label.", "ここに書いた内容はこのミニアプリにだけ保存されます。判定は原材料名の文字照合なので、メーカーの表示が変わると結果も変わることがあります。"],
+
+  /* ---- 견종 얼굴 이름 (아바타 선택·칩·자동 매칭) ---- */
+  "av.corgi": ["코기", "Corgi", "コーギー"],
+  "av.golden": ["골든리트리버", "Golden Retriever", "ゴールデンレトリバー"],
+  "av.maltese": ["말티즈", "Maltese", "マルチーズ"],
+  "av.poodle": ["푸들", "Poodle", "プードル"],
+  "av.pomeranian": ["포메라니안", "Pomeranian", "ポメラニアン"],
+  "av.border": ["보더콜리", "Border Collie", "ボーダーコリー"],
+  "av.bichon": ["비숑 프리제", "Bichon Frise", "ビションフリーゼ"],
+  "av.shiba": ["시바견", "Shiba Inu", "柴犬"],
+  "av.chihuahua": ["치와와", "Chihuahua", "チワワ"],
+  "av.shihtzu": ["시츄", "Shih Tzu", "シーズー"],
+  "av.dachshund": ["닥스훈트", "Dachshund", "ダックスフント"],
+  "av.yorkshire": ["요크셔테리어", "Yorkshire Terrier", "ヨークシャーテリア"],
+  "av.jindo": ["진돗개", "Jindo", "珍島犬"],
+  "av.frenchie": ["프렌치불독", "French Bulldog", "フレンチブルドッグ"],
+  "av.spitz": ["스피츠", "Japanese Spitz", "スピッツ"],
+  "av.mix": ["믹스견", "Mixed breed", "ミックス犬"],
 
   /* ---- 예시 데이터 문구 ---- */
   "seed.maltese": ["말티즈 · 4살", "Maltese · 4 yrs", "マルチーズ・4歳"],
@@ -1883,7 +1930,7 @@ function setLang(lang){
   renderLocAll();
   renderShareAll();
   updateCount();
-  if(editing){ renderAvatarRow(); renderAllergyGrid(); }
+  if(editing){ renderAvatarRow(); renderBreedChips(); renderSheetPreview(); renderAllergyGrid(); }
   if(typeof arokkoTrack === "function") arokkoTrack("lang_change", {lang:lang});
 }
 
@@ -2263,17 +2310,75 @@ function fmtTime(ts){
   return (d.getMonth() + 1) + "/" + d.getDate() + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
 }
 
-/* ---------- 강아지 얼굴 (카툰 캐릭터 이미지 6종) ---------- */
-/* 순서 = 저장된 avatar 번호(id). 기존 번호의 견종 느낌을 유지한다:
-   2 말티즈(콩이) · 1 골든리트리버(보리) · 4 포메라니안(두부) · 3 믹스견(만두) */
+/* ---------- 강아지 얼굴 (카툰 캐릭터 이미지 16종) ---------- */
+/* 순서 = 저장된 avatar 번호(id). 기존 0~5번은 저장된 값이 그대로 이어지도록 유지한다:
+   2 말티즈 · 1 골든리트리버 · 4 포메라니안 · 3 푸들
+   key = 견종 이름(i18n "av.<key>") · aliases = 견종 입력칸 자동 매칭에 쓰는 표기(한·영·일) */
 var AVATARS = [
-  {src:"avatars/corgi.png"},
-  {src:"avatars/golden.png"},
-  {src:"avatars/maltese.png"},
-  {src:"avatars/poodle.png"},
-  {src:"avatars/pomeranian.png"},
-  {src:"avatars/border.png"}
+  {src:"avatars/corgi.png", key:"corgi",
+   aliases:["코기","코르기","웰시코기","corgi","welsh corgi","コーギー","ウェルシュコーギー"]},
+  {src:"avatars/golden.png", key:"golden",
+   aliases:["골든리트리버","골든","리트리버","golden retriever","golden","retriever","ゴールデンレトリバー","ゴールデン","レトリバー"]},
+  {src:"avatars/maltese.png", key:"maltese",
+   aliases:["말티즈","말티스","마르티즈","maltese","マルチーズ"]},
+  {src:"avatars/poodle.png", key:"poodle",
+   aliases:["푸들","토이푸들","미니푸들","스탠다드푸들","말티푸","골든두들","poodle","toy poodle","maltipoo","goldendoodle","プードル","トイプードル","マルプー"]},
+  {src:"avatars/pomeranian.png", key:"pomeranian",
+   aliases:["포메라니안","포메","pomeranian","pom","ポメラニアン","ポメ"]},
+  {src:"avatars/border.png", key:"border",
+   aliases:["보더콜리","보더","border collie","border","ボーダーコリー","ボーダー"]},
+  {src:"avatars/bichon.png", key:"bichon",
+   aliases:["비숑","비숑프리제","bichon","bichon frise","ビション","ビションフリーゼ"]},
+  {src:"avatars/shiba.png", key:"shiba",
+   aliases:["시바","시바이누","시바견","shiba","shiba inu","柴犬","シバイヌ","しばいぬ"]},
+  {src:"avatars/chihuahua.png", key:"chihuahua",
+   aliases:["치와와","치와와견","chihuahua","チワワ"]},
+  {src:"avatars/shihtzu.png", key:"shihtzu",
+   aliases:["시츄","시추","시즈","shih tzu","shihtzu","shih-tzu","シーズー","しーずー"]},
+  {src:"avatars/dachshund.png", key:"dachshund",
+   aliases:["닥스훈트","닥스","dachshund","dachsie","ダックスフント","ダックス"]},
+  {src:"avatars/yorkshire.png", key:"yorkshire",
+   aliases:["요크셔","요키","yorkshire","yorkie","yorkshire terrier","ヨークシャー","ヨーキー"]},
+  {src:"avatars/jindo.png", key:"jindo",
+   aliases:["진돗개","진도견","진도","jindo","jindo dog","korean jindo","珍島犬","チンド","ジンド"]},
+  {src:"avatars/frenchie.png", key:"frenchie",
+   aliases:["프렌치불독","프불","프렌치","french bulldog","frenchie","フレンチブルドッグ","フレブル"]},
+  {src:"avatars/spitz.png", key:"spitz",
+   aliases:["스피츠","재패니즈스피츠","japanese spitz","spitz","スピッツ","日本スピッツ"]},
+  {src:"avatars/mix.png", key:"mix",
+   aliases:["믹스견","믹스","잡종","혼혈","mixed breed","mixed","mix","mongrel","ミックス犬","ミックス","雑種","混血"]}
 ];
+function avName(i){
+  var a = AVATARS[i];
+  return a && a.key ? t("av." + a.key) : "";
+}
+
+/* ---------- 견종 입력 → 아바타 자동 매칭 ---------- */
+/* 공백·가운뎃점·구두점·대소문자를 무시하고 부분 문자열로 찾는다.
+   긴 표기를 먼저 보므로 "말티푸"가 "말티즈"보다, "골든두들"이 "골든"보다 먼저 잡힌다. */
+function normBreed(s){
+  return String(s == null ? "" : s).toLowerCase().replace(/[\s\u00b7\u30fb.,\-\/()\[\]]+/g, "");
+}
+var BREED_KEYS = (function(){
+  var out = [], i, j, a;
+  for(i = 0; i < AVATARS.length; i++){
+    if(!AVATARS[i].aliases) continue;
+    for(j = 0; j < AVATARS[i].aliases.length; j++){
+      a = normBreed(AVATARS[i].aliases[j]);
+      if(a) out.push([a, i]);
+    }
+  }
+  out.sort(function(x, y){ return y[0].length - x[0].length; });
+  return out;
+})();
+function breedMatch(text){
+  var s = normBreed(text), i;
+  if(!s) return -1;
+  for(i = 0; i < BREED_KEYS.length; i++){
+    if(s.indexOf(BREED_KEYS[i][0]) !== -1) return BREED_KEYS[i][1];
+  }
+  return -1;
+}
 function dogAV(a, size){
   var w = size || 40;
   return '<img class="dog-pic" src="' + a.src + '" width="' + w + '" height="' + w + '" alt="" aria-hidden="true" decoding="async" draggable="false">';
@@ -2667,6 +2772,9 @@ function openSheet(dogId){
   editing = d
     ? {id:d.id, isNew:false, name:d.name, breed:d.breed, avatar:d.avatar, groups:d.groups.slice(), extra:d.extra.slice(), memo:d.memo}
     : {id:null, isNew:true, name:"", breed:"", avatar:dogs.length % AVATARS.length, groups:[], extra:[], memo:""};
+  /* 지금 저장된 견종과 이미 맞는 얼굴이면 "견종 자동"으로 표시하고,
+     수동으로 골라 둔 얼굴은 그 견종을 그대로 두는 동안 훼손하지 않는다. */
+  editing.autoAv = breedMatch(editing.breed);
 
   $("#sheetTitle").textContent = editing.isNew ? t("sheet.addTitle") : t("sheet.editTitle");
   $("#fName").value = editing.name;
@@ -2678,6 +2786,8 @@ function openSheet(dogId){
   $("#delDog").textContent = t("sheet.del");
   $("#delDog").removeAttribute("data-armed");
   renderAvatarRow();
+  renderBreedChips();
+  renderSheetPreview();
   renderAllergyGrid();
   $("#sheet").hidden = false;
   setTimeout(function(){ try{ $("#fName").focus(); }catch(e){} }, 60);
@@ -2685,11 +2795,48 @@ function openSheet(dogId){
 function closeSheet(){ $("#sheet").hidden = true; editing = null; }
 
 function renderAvatarRow(){
-  var html = "", i;
+  var html = "", i, on, nm;
   for(i = 0; i < AVATARS.length; i++){
-    html += '<button type="button" class="av-pick' + (editing.avatar === i ? " on" : "") + '" data-av="' + i + '" aria-label="' + esc(t("sheet.avatarAria", {n:i + 1})) + '" aria-pressed="' + (editing.avatar === i ? "true" : "false") + '">' + dogAV(AVATARS[i], 36) + "</button>";
+    on = editing.avatar === i;
+    nm = avName(i);
+    html += '<button type="button" class="av-pick' + (on ? " on" : "") + '" data-av="' + i + '" aria-label="' + esc(t("sheet.avAria", {name:nm})) + '" aria-pressed="' + (on ? "true" : "false") + '" title="' + esc(nm) + '">' + dogAV(AVATARS[i], 36) + "</button>";
   }
   $("#avatarRow").innerHTML = html;
+}
+
+/* 빠른 입력용 인기 견종 칩 + 입력칸 추천 목록(datalist) */
+var CHIP_BREEDS = [2, 6, 3, 4, 7, 1, 12, 15];   /* 말티즈 · 비숑 · 푸들 · 포메 · 시바 · 골든 · 진돗개 · 믹스 */
+function renderBreedChips(){
+  var box = $("#breedChips"), list = $("#breedList"), html = "", opts = "", i;
+  if(!box || !list) return;
+  for(i = 0; i < CHIP_BREEDS.length; i++){
+    html += '<button type="button" data-breed="' + CHIP_BREEDS[i] + '">' + esc(avName(CHIP_BREEDS[i])) + "</button>";
+  }
+  box.innerHTML = html;
+  for(i = 0; i < AVATARS.length; i++) opts += '<option value="' + esc(avName(i)) + '"></option>';
+  list.innerHTML = opts;
+}
+
+/* 모달 상단 미리보기: 이름·견종·얼굴을 입력하는 대로 바로 반영 */
+function renderSheetPreview(){
+  if(!editing) return;
+  var i = ((editing.avatar % AVATARS.length) + AVATARS.length) % AVATARS.length;
+  $("#spAv").innerHTML = dogAV(AVATARS[i], 52);
+  $("#spName").textContent = String($("#fName").value || "").trim() || t("sheet.noName");
+  $("#spBreed").textContent = String($("#fBreed").value || "").trim() || t("t1.breedNone");
+  $("#spAuto").hidden = !(editing.autoAv !== -1 && editing.avatar === editing.autoAv);
+}
+
+/* 견종 글자가 바뀔 때만 자동 반영 — 같은 견종을 더 입력해도 수동 선택은 지킨다 */
+function autoAvatarFromBreed(){
+  if(!editing) return;
+  var idx = breedMatch($("#fBreed").value);
+  if(idx !== editing.autoAv){
+    editing.autoAv = idx;
+    if(idx !== -1) editing.avatar = idx;
+    renderAvatarRow();
+  }
+  renderSheetPreview();
 }
 function renderAllergyGrid(){
   var html = "", i, on;
@@ -2702,6 +2849,7 @@ function renderAllergyGrid(){
 
 function saveSheet(){
   if(!editing) return;
+  autoAvatarFromBreed();
   var name = $("#fName").value.trim();
   if(!name){
     $("#fName").classList.add("bad");
@@ -4372,8 +4520,24 @@ function init(){
     var b = e.target.closest("[data-av]");
     if(!b || !editing) return;
     editing.avatar = parseInt(b.getAttribute("data-av"), 10);
+    /* 직접 고른 얼굴은 지금 견종과 묶어 두고, 견종을 새로 바꿔 입력하면 다시 자동 매칭한다 */
+    editing.autoAv = breedMatch($("#fBreed").value);
     renderAvatarRow();
+    renderSheetPreview();
   });
+  $("#breedChips").addEventListener("click", function(e){
+    var b = e.target.closest("[data-breed]");
+    if(!b || !editing) return;
+    var idx = parseInt(b.getAttribute("data-breed"), 10), inp = $("#fBreed");
+    var age = String(inp.value || "").split(/[\u00b7\u30fb]/)[1];
+    inp.value = avName(idx) + (age && age.trim() ? " · " + age.replace(/^[\s\u00b7\u30fb]+/, "") : "");
+    editing.autoAv = idx;
+    editing.avatar = idx;
+    renderAvatarRow();
+    renderSheetPreview();
+  });
+  $("#fBreed").addEventListener("input", autoAvatarFromBreed);
+  $("#fName").addEventListener("input", renderSheetPreview);
   $("#allergyGrid").addEventListener("click", function(e){
     var b = e.target.closest("[data-group]");
     if(!b || !editing) return;
