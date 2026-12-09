@@ -77,9 +77,11 @@
     --r-card:14px;
     --r-mid:12px;
     --r-sm:9px;
-    --read:"Nunito","Pretendard Variable","Pretendard","Zen Maru Gothic",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    --read:"Nunito","Zen Maru Gothic","Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
     --display:"NanumSquareRound","Zen Maru Gothic",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
   }
+  /* JA 화면에서는 제목도 둥근 고딕(Zen Maru Gothic)이 먼저 오게 한다 — KO/EN에는 영향 없음(Zen Maru는 JA에서만 내려받음) */
+  html[lang="ja"]{--display:"Zen Maru Gothic","NanumSquareRound",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
 
   *{box-sizing:border-box}
   [hidden]{display:none !important}
