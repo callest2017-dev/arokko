@@ -931,6 +931,82 @@
   .lab-virtual .pick .av{display:block;width:20px;height:20px;border-radius:50%;overflow:hidden;flex:0 0 auto}
   .lab-virtual .pick .av img{width:100%;height:100%;display:block;border-radius:50%}
   .lab-virtual .minor{margin:0;font-size:10.5px;line-height:1.55;color:var(--ink-soft)}
+
+  /* ---------- 이용권(구독) 상단 띠 ---------- */
+  .plan-strip{max-width:1180px;margin:0 auto;padding:6px 14px 0;position:relative;z-index:1}
+  .plan-strip a{
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+    border:1px solid var(--line-2);border-radius:11px;background:var(--paper);
+    padding:7px 11px;text-decoration:none;color:var(--ink);
+    font-family:var(--read);font-size:11.5px;line-height:1.35;letter-spacing:-.01em;
+  }
+  .plan-strip a:active{background:var(--paper2)}
+  .plan-strip .ico{flex:0 0 auto;width:12px;height:12px;display:block;margin-top:1px;opacity:.8}
+  .plan-strip .ps-t{font-family:var(--display);font-weight:400;font-size:12.5px;white-space:nowrap}
+  .plan-strip .ps-price{color:var(--ink-soft);min-width:0;font-variant-numeric:tabular-nums}
+  .plan-strip .ps-more{margin-left:auto;font-weight:700;white-space:nowrap;border-bottom:1px solid var(--ink);padding-bottom:1px}
+  @media (min-width:900px){ .plan-strip{padding:8px 20px 0} }
+
+  /* ---------- 이용권(구독) 카드 ---------- */
+  .plans{max-width:1180px;margin:0 auto;padding:0 14px 24px;position:relative;z-index:1}
+  .pl-inner{border:1px solid var(--line-2);border-radius:var(--r-card);background:var(--paper);padding:13px;box-shadow:var(--shadow)}
+  .pl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;margin:0 0 10px}
+  .pl-head h2{
+    font-family:var(--display);font-weight:400;font-size:16px;margin:0;
+    display:flex;align-items:center;gap:7px;letter-spacing:.005em;
+  }
+  .pl-sub{margin:0;font-size:10.5px;line-height:1.55;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .pl-grid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+  @media (min-width:560px){ .pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .pl-card{
+    display:flex;flex-direction:column;gap:9px;min-width:0;
+    border:1px solid var(--line);border-radius:var(--r-mid);background:var(--paper);padding:12px;
+  }
+  .pl-card.best{border-color:var(--line-2);box-shadow:0 12px 26px -24px rgba(17,17,19,.55)}
+  .pl-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+  .pl-top b{font-family:var(--display);font-weight:400;font-size:14.5px;letter-spacing:.005em}
+  .pl-money{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+  .pl-price{font-family:var(--read);font-weight:800;font-size:18px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .pl-per{font-size:10px;font-weight:600;color:var(--ink-soft)}
+  .pl-inc{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+  .pl-inc li{position:relative;padding-left:11px;font-size:11px;line-height:1.5;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .pl-inc li::before{content:"";position:absolute;left:0;top:6px;width:3.5px;height:3.5px;border-radius:50%;background:var(--ink);opacity:.75}
+  .pl-btns{display:grid;gap:6px;margin-top:auto;max-width:100%}
+  @media (min-width:560px){ .pl-btns{max-width:330px} }
+  .pl-btns .pl-buy{
+    flex:0 0 auto;width:100%;padding:10px 12px;font-size:13px;border-radius:var(--r-sm);
+    box-shadow:0 8px 18px -14px rgba(17,17,19,.5);white-space:nowrap;
+  }
+  .pl-btns .pl-buy2{
+    flex:0 0 auto;width:100%;padding:9px 12px;font-size:12px;border-radius:var(--r-sm);
+    border:1px solid var(--line-2);background:var(--paper);color:var(--ink);
+    font-family:var(--read);font-weight:700;cursor:pointer;
+  }
+  .pl-btns .pl-buy2:active{background:var(--paper2)}
+  .pl-btns .pl-buy[hidden],.pl-btns .pl-buy2[hidden]{display:none}
+  .pl-soon{
+    margin:0;text-align:center;font-size:10.5px;font-weight:600;color:var(--ink-soft);
+    border:1px dashed var(--line-2);border-radius:var(--r-sm);padding:7px 8px;line-height:1.4;
+  }
+  .pl-soon[hidden]{display:none}
+  /* 결제 채널 카드 — 크몽(한국어·간편결제·국내 문의)과 검로드(가입 없이 카드·이메일)를 나란히, 장점만 */
+  .pl-opt{display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:auto}
+  .pl-opt.one{grid-template-columns:minmax(0,1fr)}
+  @media (max-width:330px){ .pl-opt{grid-template-columns:minmax(0,1fr)} }
+  .pl-ch{display:flex;flex-direction:column;gap:6px;min-width:0;border:1px solid var(--line);
+    border-radius:var(--r-sm);padding:9px 9px 10px;background:var(--paper2)}
+  .pl-ch[hidden]{display:none}
+  .pl-ch>b{font-family:var(--read);font-weight:800;font-size:11.5px;letter-spacing:.02em}
+  .pl-ch ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;flex:1}
+  .pl-ch li{position:relative;padding-left:10px;font-size:10px;line-height:1.45;color:var(--ink-soft);
+    word-break:keep-all;overflow-wrap:anywhere}
+  .pl-ch li::before{content:"\2713";position:absolute;left:0;top:0;font-size:8.5px;color:var(--ink);opacity:.55}
+  .pl-ch .pl-buy,.pl-ch .pl-buy2{width:100%;flex:0 0 auto;margin-top:auto;padding:8px 4px;font-size:11px;white-space:nowrap}
+  .pl-note{margin:11px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+  .pl-note b{display:block;font-family:var(--display);font-weight:400;font-size:12px;margin-bottom:4px}
+  .pl-note ul{margin:0;padding:0 0 0 13px;display:grid;gap:2px}
+  .pl-note li{font-size:10.5px;line-height:1.55;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .pl-note li.q{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -996,6 +1072,16 @@
     <span data-i18n="tab.share">맡김용 공유</span>
   </button>
 </nav>
+
+<!-- ===== 이용권(구독) 상단 띠 · 누르면 아래 결제 안내로 이동 ===== -->
+<section class="plan-strip" aria-labelledby="planStripT">
+  <a href="#plans">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5V7a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V17a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-2.5a2.5 2.5 0 0 0 0-5Z"/><path d="M12 7.6v8.8"/></svg>
+    <span class="ps-t" id="planStripT" data-i18n="plan.strip">이용권</span>
+    <span class="ps-price" data-i18n="plan.stripPrices">6개월 5,000원 · 12개월 8,000원</span>
+    <span class="ps-more" data-i18n="plan.stripMore">결제 안내</span>
+  </a>
+</section>
 
 <main>
 
@@ -1294,6 +1380,68 @@
     </div>
   </section>
 
+  <!-- ===================== 이용권(구독) ===================== -->
+  <section class="plans" id="plans" aria-labelledby="h-plans">
+    <div class="pl-inner">
+      <div class="pl-head">
+        <h2 id="h-plans"><span class="dot"></span><span data-i18n="plan.title">아로꼬 이용권</span></h2>
+        <p class="pl-sub" data-i18n="plan.sub">설치 없이 쓰는 아로꼬를 기간 이용권으로 이어 쓰실 수 있어요. 결제는 크몽(국내)과 검로드(해외)에서 이뤄집니다.</p>
+      </div>
+
+      <div class="pl-grid">
+        <article class="pl-card">
+          <div class="pl-top">
+            <b data-i18n="plan.p6">6개월 이용권</b>
+            <span class="pl-money"><span class="pl-price">5,000원</span><span class="pl-per" data-i18n="plan.per6">한 달 833원꼴</span></span>
+          </div>
+          <ul class="pl-inc">
+            <li data-i18n="plan.inc6">아로꼬 전 기능 6개월 이용</li>
+            <li data-i18n="plan.incUp">업데이트되는 기능 그대로 이용</li>
+            <li data-i18n="plan.incSup">구매한 판매처 메시지로 문의·지원</li>
+          </ul>
+          <div class="pl-opt" id="planOpt6">
+            <div class="pl-ch" id="chKmong6">
+              <b data-i18n="opt.kr">크몽</b>
+              <ul>
+                <li data-i18n="opt.kr1">한국어 결제 화면</li>
+                <li data-i18n="opt.kr2">카카오페이·네이버페이 등 간편결제</li>
+                <li data-i18n="opt.kr3">국내 문의·빠른 답변</li>
+              </ul>
+              <button type="button" class="btn-primary pl-buy" data-plan="kmong6" data-i18n="plan.buyKmong6">5,000원 결제</button>
+            </div>
+            <div class="pl-ch" id="chGumroad6">
+              <b data-i18n="opt.gd">검로드</b>
+              <ul>
+                <li data-i18n="opt.gd1">회원가입 없이 이메일·카드로</li>
+                <li data-i18n="opt.gd2">해외 카드로 바로 결제</li>
+                <li data-i18n="opt.gd3">결제 후 바로 안내 파일 받기</li>
+              </ul>
+              <button type="button" class="pl-buy2" data-plan="gumroad6" data-i18n="plan.buyGumroad">$9 결제</button>
+            </div>
+            <p class="pl-soon" data-plan-soon="six" data-i18n="plan.soon">판매 준비 중</p>
+          </div>
+        </article>
+
+        <article class="pl-card best">
+          <div class="pl-top">
+            <b data-i18n="plan.p12">12개월 이용권</b>
+            <span class="pl-money"><span class="pl-price">8,000원</span><span class="pl-per" data-i18n="plan.per12">한 달 667원꼴</span></span>
+          </div>
+          <ul class="pl-inc">
+            <li data-i18n="plan.inc12">아로꼬 전 기능 12개월 이용</li>
+            <li data-i18n="plan.incUp">업데이트되는 기능 그대로 이용</li>
+            <li data-i18n="plan.incSup">구매한 판매처 메시지로 문의·지원</li>
+          </ul>
+          <div class="pl-btns">
+            <button type="button" class="btn-primary pl-buy" data-plan="kmong12" data-i18n="plan.buyKmong12">크몽에서 구매 (8,000원)</button>
+            <p class="pl-soon" data-plan-soon="12m" data-i18n="plan.soon">판매 준비 중</p>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
   <div class="page-note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
     <span data-i18n-html="dock.note"><b>참고용 정보이며, 알러지·질병 판단은 수의사 상담이 우선입니다.</b></span>
@@ -1431,6 +1579,17 @@
 <script>
 (function(){
 "use strict";
+
+/* =====================================================================
+   아로꼬 이용권(구독) 판매 링크 — 이 세 줄만 채우면 버튼이 바로 살아납니다.
+   값이 비어 있으면 그 버튼은 화면에 나오지 않습니다(깨진 링크 방지).
+   · 크몽 6개월(#902615, 5,000원): 승인 뒤 "https://kmong.com/gig/902615"
+   · 크몽 12개월(8,000원): 신규 등록 뒤 그 gig 주소
+   · 검로드 6개월($9): 계정·상품 등록 뒤 상품 주소
+   ===================================================================== */
+var KMONG_AROKKO_6M_URL  = "";
+var KMONG_AROKKO_12M_URL = "";
+var GUMROAD_AROKKO_URL   = "https://callest.gumroad.com/l/arokko6month";  /* 검로드 공개 2026-12-09 · 6개월 $9 */
 
 /* =====================================================================
    다국어 (KO / EN / JA) — 화면 전체 문구를 언어별로 바꿔 준다
@@ -1822,6 +1981,39 @@ var STR = {
   "lab.virtualHint": ["수치를 하나씩 치지 않아도 돼요. 아이 이름을 누르면 <b>1차·2차 가상 검사지</b>가 채워지고, 쉬운 말 풀이와 수의사에게 물어볼 것까지 바로 나와요. 실제 검사 결과가 아닌 예시예요.", "No need to type each value. Tap a dog's name and <b>two sample lab reports</b> are filled in, with plain-language notes and questions for the vet. These are examples, not real test results.", "数値を一つずつ入力しなくても大丈夫です。犬の名前を押すと<b>1回目・2回目のサンプル検査結果</b>が入り、やさしい解説と動物病院で聞くことまで出ます。実際の検査結果ではない例です。"],
   "lab.virtualBtn": ["{name} 가상 검사지", "{name}'s sample", "{name}のサンプル"],
   "lab.virtualLoaded": ["{name}의 가상 검사지 2회분을 불러왔어요", "Loaded two sample reports for {name}", "{name}のサンプル検査結果2回分を読み込みました"],
+
+  /* ---- 이용권(구독) ---- */
+  "plan.strip": ["이용권", "Pass", "利用券"],
+  "plan.stripPrices": ["6개월 5,000원 · 12개월 8,000원", "6 mo ₩5,000 · 12 mo ₩8,000", "6か月5,000・12か月8,000ウォン"],
+  "plan.stripMore": ["결제 안내", "How to pay", "お支払い案内"],
+  "plan.title": ["아로꼬 이용권", "AROKKO pass", "アロッコ利用券"],
+  "plan.sub": ["설치 없이 쓰는 아로꼬를 기간 이용권으로 이어 쓰실 수 있어요. 결제는 크몽(국내)과 검로드(해외)에서 이뤄집니다.", "Keep using AROKKO with a time pass. Payment goes through Kmong (Korea) or Gumroad (international).", "インストール不要のアロッコを期間利用券で続けて使えます。お支払いはKmong（韓国）またはGumroad（海外）で行います。"],
+  "plan.p6": ["6개월 이용권", "6-month pass", "6か月利用券"],
+  "plan.per6": ["한 달 833원꼴", "about ₩833 a month", "月あたり約833ウォン"],
+  "plan.p12": ["12개월 이용권", "12-month pass", "12か月利用券"],
+  "plan.per12": ["한 달 667원꼴", "about ₩667 a month", "月あたり約667ウォン"],
+  "plan.inc6": ["아로꼬 전 기능 6개월 이용", "All AROKKO features for 6 months", "アロッコの全機能を6か月"],
+  "plan.inc12": ["아로꼬 전 기능 12개월 이용", "All AROKKO features for 12 months", "アロッコの全機能を12か月"],
+  "plan.incUp": ["업데이트되는 기능 그대로 이용", "Every update included", "更新される機能もそのまま利用"],
+  "plan.incSup": ["구매한 판매처 메시지로 문의·지원", "Questions and support through the marketplace you bought from", "購入先のメッセージでお問い合わせ・サポート"],
+  "plan.buyKmong6": ["5,000원 결제", "Pay ₩5,000", "5,000ウォンで決済"],
+  "plan.buyKmong12": ["크몽에서 구매 (8,000원)", "Buy on Kmong (₩8,000)", "Kmongで購入（8,000ウォン）"],
+  "plan.buyGumroad": ["$9 결제", "Pay $9", "$9で決済"],
+  "opt.kr": ["크몽", "Kmong", "Kmong"],
+  "opt.gd": ["검로드", "Gumroad", "Gumroad"],
+  "opt.kr1": ["한국어 결제 화면", "Checkout in Korean", "韓国語の決済画面"],
+  "opt.kr2": ["카카오페이·네이버페이 등 간편결제", "KakaoPay, NaverPay and more", "カカオペイ・ネイバーペイなど"],
+  "opt.kr3": ["국내 문의·빠른 답변", "Korean support", "国内サポート"],
+  "opt.gd1": ["회원가입 없이 이메일·카드로", "No sign-up — email and card", "会員登録なしでメールとカードだけ"],
+  "opt.gd2": ["해외 카드로 바로 결제", "International cards", "海外カードでそのまま決済"],
+  "opt.gd3": ["결제 후 바로 안내 파일 받기", "Guide file right after payment", "購入後すぐ案内ファイルを受け取る"],
+  "plan.soon": ["판매 준비 중", "Not on sale yet", "販売準備中"],
+  "plan.noteT": ["결제 전에 확인해 주세요", "Before you pay", "お支払い前にご確認ください"],
+  "plan.n1": ["검로드 결제 화면은 영어일 수 있습니다.", "The Gumroad checkout may be in English.", "Gumroadのお支払い画面は英語の場合があります。"],
+  "plan.n2": ["검로드는 회원가입 없이 카드와 이메일만으로 결제됩니다.", "Gumroad needs no account — just a card and an email.", "Gumroadは会員登録なしで、カードとメールだけで決済できます。"],
+  "plan.n3": ["달러로 결제하면 카드사 환율이 적용됩니다.", "Dollar charges use your card issuer's exchange rate.", "ドル決済にはカード会社の為替レートが適用されます。"],
+  "plan.n4": ["크몽은 크몽 메시지로, 검로드는 결제하신 이메일로 이용 안내를 보내드립니다.", "We send the usage guide by Kmong message, or to the email you paid with on Gumroad.", "KmongはKmongメッセージで、Gumroadはお支払いのメールアドレスに利用案内をお送りします。"],
+  "plan.n5": ["문의: 구매하신 판매처의 메시지로 남겨 주세요.", "Questions: leave a message where you bought it.", "お問い合わせ：購入先のメッセージからご連絡ください。"],
 };
 
 var LANGS = ["ko", "en", "ja"];
@@ -1931,7 +2123,53 @@ function setLang(lang){
   renderShareAll();
   updateCount();
   if(editing){ renderAvatarRow(); renderBreedChips(); renderSheetPreview(); renderAllergyGrid(); }
+  renderPlans();
   if(typeof arokkoTrack === "function") arokkoTrack("lang_change", {lang:lang});
+}
+
+/* ---- 이용권(구독) 버튼 ----
+   주소 상수에 값이 있는 버튼만 보이고, 비어 있으면 그 자리에 '판매 준비 중'을 보인다.
+   깨진 링크(404)를 배포본에 남기지 않기 위한 장치다. */
+function planUrl(key){
+  if(key === "kmong6") return KMONG_AROKKO_6M_URL;
+  if(key === "kmong12") return KMONG_AROKKO_12M_URL;
+  if(key === "gumroad6") return GUMROAD_AROKKO_URL;
+  return "";
+}
+function renderPlans(){
+  var els = document.querySelectorAll("[data-plan]"), i, el, url;
+  for(i = 0; i < els.length; i++){
+    el = els[i]; url = planUrl(el.getAttribute("data-plan"));
+    el.hidden = !url;
+    /* 채널 카드(크몽·검로드)는 주소가 없으면 카드째 숨긴다 */
+    var card = el.parentNode;
+    while(card && card.nodeType === 1 && !/pl-ch/.test(card.className)) card = card.parentNode;
+    if(card && card.nodeType === 1) card.hidden = !url;
+    el.onclick = function(){
+      var key = this.getAttribute("data-plan"), u = planUrl(key);
+      if(!u) return;   /* 주소가 없어 숨긴 버튼은 이벤트도 보내지 않는다 */
+      if(typeof arokkoTrack === "function"){
+        /* 채널 구분: 기존 pass_buy_click 은 그대로(누적 비교용), 채널별 이벤트를 함께 보낸다.
+           주소가 비어 숨겨진 버튼은 위에서 return 되어 이벤트가 나가지 않는다. */
+        var ch = (key === "gumroad6") ? "gumroad" : "kmong";
+        var base = {plan:key, product:"pass", channel:ch};
+        arokkoTrack("pass_buy_click", base);
+        if(ch === "gumroad") arokkoTrack("pass_buy_click_gumroad", {plan:key, product:"pass", channel:ch, price:"USD 9"});
+        else arokkoTrack("pass_buy_click_kmong", base);
+      }
+      window.open(u, "_blank", "noopener");
+    };
+  }
+  var s6 = document.querySelector('[data-plan-soon="six"]');
+  if(s6) s6.hidden = !!(planUrl("kmong6") || planUrl("gumroad6"));
+  /* 보이는 채널 카드가 하나뿐이면 한 열로 넓게 */
+  var opt6 = document.getElementById("planOpt6");
+  if(opt6){
+    var vis = opt6.querySelectorAll(".pl-ch:not([hidden])").length;
+    opt6.classList.toggle("one", vis < 2);
+  }
+  var s12 = document.querySelector('[data-plan-soon="12m"]');
+  if(s12) s12.hidden = !!planUrl("kmong12");
 }
 
 /* ==== LOGIC START ==== */
@@ -4290,6 +4528,7 @@ function init(){
   AROKKO_LANG = readLang();
   applyI18n();
   ensureJaFont();
+  renderPlans();
   syncMapLinks();
   var langSw = $("#langSw");
   if(langSw) langSw.addEventListener("click", function(e){
