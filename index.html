@@ -2151,6 +2151,15 @@ function seedText(s){
   var k = SEED_MAP[v];
   return k ? t(k) : v;
 }
+/* 편집 칸에 보이는 예시 문구를 저장할 때는 원래 값으로 돌려 둔다 */
+function seedRaw(s){
+  var v = String(s == null ? "" : s).trim(), k;
+  for(k in SEED_MAP){
+    if(!Object.prototype.hasOwnProperty.call(SEED_MAP, k)) continue;
+    if(k === v || t(SEED_MAP[k]) === v) return k;
+  }
+  return v;
+}
 
 function renderDogs(){
   var bar = $("#dogBar"), html = "", i, on, d;
@@ -2488,9 +2497,9 @@ function openSheet(dogId){
   $("#sheetTitle").textContent = editing.isNew ? t("sheet.addTitle") : t("sheet.editTitle");
   $("#fName").value = editing.name;
   $("#fName").classList.remove("bad");
-  $("#fBreed").value = editing.breed;
+  $("#fBreed").value = seedText(editing.breed);
   $("#fExtra").value = editing.extra.join(", ");
-  $("#fMemo").value = editing.memo;
+  $("#fMemo").value = seedText(editing.memo);
   $("#delDog").hidden = editing.isNew;
   $("#delDog").textContent = t("sheet.del");
   $("#delDog").removeAttribute("data-armed");
@@ -2529,11 +2538,11 @@ function saveSheet(){
   var dog = normalizeDog({
     id: editing.id || uid(),
     name: name,
-    breed: $("#fBreed").value.trim(),
+    breed: seedRaw($("#fBreed").value),
     avatar: editing.avatar,
     groups: editing.groups.slice(),
     extra: extra,
-    memo: $("#fMemo").value.trim()
+    memo: seedRaw($("#fMemo").value)
   });
   saveDog(dog);
 
