@@ -90,7 +90,7 @@
   /* ---------- header ---------- */
   .head{padding:calc(18px + env(safe-area-inset-top)) 16px 8px;position:relative;z-index:1}
   .head-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px}
-  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0;flex:1 1 auto}
   .brand-mark{
     flex:0 0 auto;width:42px;height:42px;border-radius:15px;
     background:var(--accent);color:var(--btn-ink);
@@ -112,15 +112,28 @@
     padding:4px 10px;border-radius:8px;
     white-space:nowrap;
   }
+  .head-acts{display:flex;align-items:center;gap:5px;flex:0 0 auto}
   .head-bk{
     display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;
     border:1px solid var(--line);background:var(--paper);color:var(--accent);
     border-radius:8px;padding:5px 9px;font-family:var(--read);font-weight:600;
     font-size:10.5px;letter-spacing:.01em;cursor:pointer;white-space:nowrap;
+    transition:background .15s,border-color .15s;
   }
-  .head-bk svg{width:13px;height:13px;display:block}
+  .head-bk svg{width:13px;height:13px;display:block;flex:0 0 auto}
+  .head-bk:hover{background:var(--paper2);border-color:#D9CEC3}
   .head-bk:active{background:var(--accent-soft);border-color:var(--accent)}
-  @media (max-width:349px){ .tape{display:none} }
+  @media (max-width:479px){ .tape{display:none} }
+  @media (max-width:419px){
+    .head{padding-left:13px;padding-right:13px}
+    .head-in{gap:8px}
+    .brand{gap:9px}
+    .brand-mark{width:36px;height:36px;border-radius:13px}
+    .brand-mark svg{width:21px;height:21px}
+    .head-acts{gap:4px}
+    .head-bk{padding:5px 7px;font-size:10px;gap:3px}
+    .head-bk svg{width:12px;height:12px}
+  }
 
   /* ---------- layout ---------- */
   .wrap{
@@ -170,6 +183,18 @@
     border-color:var(--accent);
     background:var(--accent-soft);
   }
+  .dog-card.fresh{animation:dogfresh 1.5s ease-out 1}
+  @keyframes dogfresh{
+    0%{box-shadow:0 0 0 0 rgba(110,75,58,.42)}
+    100%{box-shadow:0 0 0 9px rgba(110,75,58,0)}
+  }
+  @media (prefers-reduced-motion: reduce){.dog-card.fresh{animation:none;border-color:var(--accent)}}
+  @media (prefers-color-scheme: dark){
+    @keyframes dogfresh{
+      0%{box-shadow:0 0 0 0 rgba(199,154,124,.5)}
+      100%{box-shadow:0 0 0 9px rgba(199,154,124,0)}
+    }
+  }
   .dog-toggle{
     width:100%;
     display:grid;
@@ -208,6 +233,32 @@
     cursor:pointer;color:var(--ink-soft);white-space:nowrap;
   }
   .chip-all.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+
+  /* 강아지 수 조절 (− 4마리 +) */
+  .dog-count{
+    display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;
+    border:1px solid var(--line);background:var(--paper2);
+    border-radius:9px;padding:2px;
+  }
+  .dc-btn{
+    width:24px;height:24px;padding:0;display:grid;place-items:center;
+    border:0;border-radius:7px;background:var(--paper);color:var(--accent);
+    font-family:var(--read);font-size:15px;font-weight:700;line-height:1;
+    cursor:pointer;box-shadow:0 1px 1px rgba(80,60,45,.07);
+    transition:background .15s,color .15s;
+  }
+  .dc-btn:hover{background:var(--accent-soft)}
+  .dc-btn:active{background:var(--accent);color:var(--btn-ink)}
+  .dc-btn[aria-disabled="true"]{opacity:.32;cursor:not-allowed;background:var(--paper)}
+  .dc-n{
+    min-width:32px;text-align:center;white-space:nowrap;
+    font-family:var(--read);font-size:10.5px;font-weight:700;color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+  }
+  @media (max-width:419px){
+    .dc-btn{width:23px;height:23px;font-size:14px}
+    .dc-n{min-width:29px;font-size:10px}
+  }
   .btn-ghost{
     border:1px solid var(--line);background:transparent;
     border-radius:8px;padding:5px 10px;font-size:11.5px;
@@ -445,8 +496,10 @@
   /* ---------- 데이터 백업 ---------- */
   .bk-lead{margin:0 0 13px;font-size:11.5px;line-height:1.7;color:var(--ink-soft);word-break:keep-all}
   .bk-lead b{color:var(--ink);font-weight:600}
-  .bk-sec{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+  .bk-sec{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;border-radius:2px}
   .bk-sec:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .bk-sec:focus{outline:none}
+  .bk-sec.is-target{background:var(--accent-soft);box-shadow:0 0 0 11px var(--accent-soft);transition:background .35s,box-shadow .35s}
   .bk-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
   .bk-t{font-family:var(--display);font-weight:400;font-size:13.5px;color:var(--ink)}
   .bk-count{font-size:10.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums;text-align:right;line-height:1.45}
@@ -479,13 +532,19 @@
   .bk-paste .btn-ghost{width:100%;margin-top:6px;padding:8px;font-size:12px}
   .toast{
     position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);
-    z-index:70;max-width:calc(100% - 32px);
+    z-index:70;max-width:calc(100% - 32px);width:max-content;
+    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
     background:var(--accent);color:var(--btn-ink);border-radius:10px;
     padding:9px 14px;font-family:var(--read);font-size:12px;font-weight:600;line-height:1.45;
     box-shadow:0 10px 26px -12px rgba(60,40,20,.7);text-align:center;
     animation:toastin .2s ease-out both;
   }
   .toast[hidden]{display:none}
+  .toast-act{
+    margin-left:0;border:1px solid rgba(255,255,255,.55);background:transparent;color:inherit;
+    border-radius:7px;padding:3px 8px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;
+  }
+  .toast-act:active{background:rgba(255,255,255,.18)}
   @keyframes toastin{from{transform:translate(-50%,8px);opacity:.5}to{transform:translate(-50%,0);opacity:1}}
   @media (prefers-reduced-motion: reduce){.toast{animation:none}}
 
@@ -778,10 +837,16 @@
       </div>
     </div>
     <span class="tape">프로토타입</span>
-    <button type="button" class="head-bk" id="backupOpen" aria-label="데이터 저장·불러오기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5h9.6L19 8.4v11.1H5.5V4.5Z"/><path d="M8.6 4.5v4.4h6.4V4.5"/><path d="M8.6 19.5v-5.4h6.8v5.4"/></svg>
-      <span>백업</span>
-    </button>
+    <div class="head-acts">
+      <button type="button" class="head-bk" id="backupOpen" aria-label="내 데이터 저장(백업) 열기" title="내 데이터 저장(백업)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5h9.6L19 8.4v11.1H5.5V4.5Z"/><path d="M8.6 4.5v4.4h6.4V4.5"/><path d="M8.6 19.5v-5.4h6.8v5.4"/></svg>
+        <span>백업</span>
+      </button>
+      <button type="button" class="head-bk" id="importOpen" aria-label="백업 파일 불러오기 열기" title="백업 파일 불러오기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8v9.4"/><path d="M8.2 9.6 12 13.4l3.8-3.8"/><path d="M4.8 15.6v3.3a1.3 1.3 0 0 0 1.3 1.3h11.8a1.3 1.3 0 0 0 1.3-1.3v-3.3"/></svg>
+        <span>불러오기</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -819,7 +884,11 @@
           <h2 id="h-prof"><span class="dot"></span>우리 아이들</h2>
           <div class="sec-tools">
             <button type="button" class="chip-all" id="selectAll">전체 선택</button>
-            <button type="button" class="btn-ghost" id="addDog">+ 아이 추가</button>
+            <div class="dog-count" role="group" aria-label="아이 수 조절">
+              <button type="button" class="dc-btn" id="dogMinus" aria-label="마지막 아이 지우기" title="마지막 아이 지우기">−</button>
+              <span class="dc-n" id="dogCount" aria-live="polite">4마리</span>
+              <button type="button" class="dc-btn" id="dogPlus" aria-label="아이 추가" title="아이 추가">+</button>
+            </div>
           </div>
         </div>
         <div class="dog-bar" id="dogBar"></div>
@@ -1152,7 +1221,7 @@
     <h3 id="bkTitle">데이터 저장 · 불러오기</h3>
     <p class="bk-lead">서버도 로그인도 없어요. 아이 프로필·판독 기록·검사 기록·맡김 정보는 <b>이 기기 브라우저에만</b> 저장돼요. 폰을 바꾸거나 브라우저 기록을 지우기 전에 파일로 저장해 두세요.</p>
 
-    <section class="bk-sec">
+    <section class="bk-sec" id="bkSecSave" tabindex="-1">
       <div class="bk-head">
         <span class="bk-t">① 내 데이터 저장</span>
         <span class="bk-count" id="bkNow">확인 중…</span>
@@ -1162,7 +1231,7 @@
       <button type="button" class="bk-link" id="bkRawBtn">파일 저장이 안 되면 텍스트로 펼쳐서 복사</button>
     </section>
 
-    <section class="bk-sec">
+    <section class="bk-sec" id="bkSecLoad" tabindex="-1">
       <div class="bk-head">
         <span class="bk-t">② 백업 파일 불러오기</span>
       </div>
@@ -1583,7 +1652,7 @@ function dogSub(dog){
 function renderDogs(){
   var bar = $("#dogBar"), html = "", i, on, d;
   if(!dogs.length){
-    bar.innerHTML = '<div class="dog-empty">아직 등록된 아이가 없어요. <b>+ 아이 추가</b>로 첫 아이를 등록해 주세요.</div>';
+    bar.innerHTML = '<div class="dog-empty">아직 등록된 아이가 없어요. 오른쪽 위 <b>+</b> 버튼으로 첫 아이를 추가해 주세요.</div>';
   } else {
     for(i = 0; i < dogs.length; i++){
       d = dogs[i];
@@ -1609,9 +1678,74 @@ function renderDogs(){
   btn.textContent = dogs.length ? "전체 " + dogs.length + "마리" : "전체 선택";
   btn.classList.toggle("on", allOn);
   btn.setAttribute("aria-pressed", allOn ? "true" : "false");
+  var cnt = $("#dogCount"), minus = $("#dogMinus"), plus = $("#dogPlus");
+  if(cnt) cnt.textContent = dogs.length + "마리";
+  if(minus) minus.setAttribute("aria-disabled", dogs.length <= 1 ? "true" : "false");
+  if(plus) plus.setAttribute("aria-disabled", dogs.length >= DOG_MAX ? "true" : "false");
   $("#dogHint").innerHTML = dogs.length
     ? "지금은 <b>예시 프로필</b>이에요. 이름·알러지를 눌러 우리 아이 것으로 바꿔주세요. 켜둔 아이만 판독해요."
     : "아이를 등록하면 그 아이 기준으로 성분을 대조해 드려요.";
+}
+
+/* ---------- 아이 수 조절 (마리수 스테퍼) ---------- */
+var DOG_MAX = 10;
+function nextDogName(){
+  var max = 0, i, m, n;
+  for(i = 0; i < dogs.length; i++){
+    m = /^우리 아이 (\d+)$/.exec(dogs[i].name || "");
+    if(m){ n = parseInt(m[1], 10); if(n > max) max = n; }
+  }
+  return "우리 아이 " + (Math.max(dogs.length, max) + 1);
+}
+function flashDogCard(){
+  var bar = $("#dogBar");
+  var card = bar ? bar.lastElementChild : null;
+  if(!card) return;
+  card.classList.add("fresh");
+  try{ card.scrollIntoView({block:"nearest", behavior:"smooth"}); }catch(e){}
+  setTimeout(function(){ card.classList.remove("fresh"); }, 1600);
+}
+function dogAddQuick(){
+  if(dogs.length >= DOG_MAX){
+    bkToast("아이는 최대 " + DOG_MAX + "마리까지 등록할 수 있어요.");
+    return;
+  }
+  var dog = normalizeDog({
+    name: nextDogName(), breed: "", avatar: dogs.length % AVATARS.length,
+    groups: [], extra: [], memo: ""
+  });
+  saveDog(dog);
+  dogs.push(dog);
+  selected[dog.id] = true;
+  saveSelection();
+  renderDogs();
+  if(current) renderResults();
+  flashDogCard();
+  arokkoTrack("dog_count_change", {count: dogs.length, action: "add"});
+  bkToast(dog.name + " 추가했어요", {label:"이름 짓기", fn: function(){ openSheet(dog.id); }});
+}
+function dogRemoveLast(){
+  if(dogs.length <= 1){
+    bkToast("아이는 최소 한 마리는 남겨 둬야 해요.");
+    return;
+  }
+  var d = dogs[dogs.length - 1], wasOn = !!selected[d.id];
+  removeDogStorage(d.id);
+  delete selected[d.id];
+  saveSelection();
+  dogs.pop();
+  renderDogs();
+  if(current) renderResults();
+  arokkoTrack("dog_count_change", {count: dogs.length, action: "remove"});
+  bkToast(d.name + " 프로필을 지웠어요", {label:"되돌리기", fn: function(){
+    saveDog(d);
+    dogs.push(normalizeDog(d));
+    if(wasOn){ selected[d.id] = true; saveSelection(); }
+    renderDogs();
+    if(current) renderResults();
+    flashDogCard();
+    bkToast(d.name + " 프로필을 되살렸어요");
+  }});
 }
 
 function saveSelection(){
@@ -1641,7 +1775,7 @@ function renderResults(){
     $("#stampTime").textContent = "";
     list.innerHTML = '<div class="card" style="text-align:center;padding:18px 14px;font-size:12.5px;color:var(--ink-soft)">' +
       (dogs.length ? "위에서 아이를 한 명 이상 켜주세요. 켜둔 아이 기준으로 판독해요."
-                   : "위에서 <b>+ 아이 추가</b>로 아이를 먼저 등록해 주세요.") + "</div>";
+                   : "위 오른쪽 <b>+</b> 버튼으로 아이를 먼저 추가해 주세요.") + "</div>";
     return;
   }
   empty.hidden = true;
@@ -2906,10 +3040,22 @@ function bkPayload(){
 function bkTrack(name, c){
   arokkoTrack(name, {dogs:c.dogs, history:c.history, lab:c.lab, care:c.care});
 }
-function bkToast(text){
+function bkToast(text, action){
   var el = $("#toast");
   if(!el) return;
   el.textContent = text;
+  if(action && action.label && typeof action.fn === "function"){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "toast-act";
+    b.textContent = action.label;
+    b.addEventListener("click", function(){
+      el.hidden = true;
+      if(bkToast.timer) clearTimeout(bkToast.timer);
+      try{ action.fn(); }catch(e){}
+    });
+    el.appendChild(b);
+  }
   el.hidden = false;
   if(bkToast.timer) clearTimeout(bkToast.timer);
   bkToast.timer = setTimeout(function(){ el.hidden = true; }, 6500);
@@ -3159,9 +3305,10 @@ function bkRefresh(){
   if(el) el.textContent = bkSummary(c);
   return c;
 }
-function bkOpen(){
+function bkOpen(mode){
   var sheet = $("#bkSheet");
   if(!sheet) return;
+  var which = (mode === "load") ? "load" : "save";
   sheet.hidden = false;
   bkRefresh();
   var msg = $("#bkMsg"), fmsg = $("#bkFileMsg");
@@ -3169,8 +3316,30 @@ function bkOpen(){
   if(fmsg) fmsg.textContent = "";
   var box = $("#bkPreviewBox");
   if(box && !BK.pending) box.hidden = true;
-  try{ $("#bkSave").focus({preventScroll:true}); }catch(e){}
-  arokkoTrack("data_backup_open", {});
+
+  var sec = $(which === "load" ? "#bkSecLoad" : "#bkSecSave");
+  var body = sheet.querySelector(".sheet-body");
+  var prev = sheet.querySelector(".bk-sec.is-target");
+  if(prev) prev.classList.remove("is-target");
+  if(body) body.scrollTop = 0;
+
+  if(which === "load" && sec){
+    /* 불러오기: ② 백업 파일 불러오기 섹션을 위쪽으로 맞춰 열고 파일 선택으로 이동 */
+    if(body){
+      var top = sec.offsetTop - 8;
+      body.scrollTop = top > 0 ? top : 0;
+    }
+    sec.classList.add("is-target");
+    setTimeout(function(){ sec.classList.remove("is-target"); }, 1200);
+    try{ $("#bkPick").focus({preventScroll:true}); }catch(e){ try{ $("#bkPick").focus(); }catch(e2){} }
+  } else {
+    if(sec){
+      sec.classList.add("is-target");
+      setTimeout(function(){ sec.classList.remove("is-target"); }, 1200);
+    }
+    try{ $("#bkSave").focus({preventScroll:true}); }catch(e){}
+  }
+  arokkoTrack("data_backup_open", {which: which});
 }
 function bkClose(){
   var sheet = $("#bkSheet");
@@ -3243,7 +3412,8 @@ function init(){
     var ed = e.target.closest("[data-edit]");
     if(ed){ openSheet(ed.getAttribute("data-edit")); }
   });
-  $("#addDog").addEventListener("click", function(){ openSheet(null); });
+  $("#dogPlus").addEventListener("click", dogAddQuick);
+  $("#dogMinus").addEventListener("click", dogRemoveLast);
   $("#selectAll").addEventListener("click", function(){
     var allOn = dogs.length > 0 && dogs.every(function(d){ return !!selected[d.id]; });
     selected = {};
@@ -3488,7 +3658,8 @@ function init(){
   $("#copyGuide").addEventListener("click", copyGuide);
 
   /* ---- 데이터 저장·불러오기 ---- */
-  $("#backupOpen").addEventListener("click", bkOpen);
+  $("#backupOpen").addEventListener("click", function(){ bkOpen("save"); });
+  $("#importOpen").addEventListener("click", function(){ bkOpen("load"); });
   $("#bkSheet").addEventListener("click", function(e){
     if(e.target.closest("[data-bkclose]")) bkClose();
   });
