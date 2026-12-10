@@ -452,11 +452,15 @@
   .rc-sub{display:block;font-size:10.5px;line-height:1.45;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
   .stamp{
     flex:0 0 auto;
+    display:inline-flex;align-items:center;gap:5px;
     font-family:var(--read);font-weight:700;font-size:11px;line-height:1.2;
     padding:5px 10px;border-radius:8px;
     letter-spacing:-.01em;
     white-space:nowrap;
   }
+  .vico{flex:0 0 auto;display:block}
+  .stamp .vico{margin-top:-.5px}
+  .stamp-tx{display:block}
   .rc.ok .stamp{color:var(--green);background:var(--green-soft)}
   .rc.warn .stamp{color:var(--amber);background:var(--amber-soft)}
   .rc.no .stamp{color:var(--red);background:var(--red-soft)}
@@ -464,6 +468,7 @@
     margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--green);
     display:flex;gap:6px;align-items:flex-start;font-weight:600;
   }
+  .rc-ok .vico{margin-top:2px}
   .rc-note{margin:8px 0 0;font-size:11px;line-height:1.6;color:var(--ink-soft)}
   .hits{margin-top:9px}
   .hit{display:flex;gap:7px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.5}
@@ -2881,10 +2886,21 @@ function saveSelection(){
 
 /* ---------- 결과 ---------- */
 var VERDICT = {
-  ok:{icon:"⭕", cls:"ok"},
-  warn:{icon:"⚠️", cls:"warn"},
-  no:{icon:"❌", cls:"no"}
+  ok:{cls:"ok"},
+  warn:{cls:"warn"},
+  no:{cls:"no"}
 };
+/* 상태 배지 아이콘: ⭕ 같은 이모지는 안드로이드·크롬에서 빨간 원으로 보여 헷갈리므로 인라인 SVG로 통일한다. */
+var VICON_PATH = {
+  ok:'<circle cx="6" cy="6" r="6" fill="currentColor"/><path d="M3.35 6.2 5.25 8.1 8.7 4.55" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  warn:'<path d="M6 1 11.2 10.4H.8z" fill="currentColor"/><path d="M6 4.1v2.75" stroke="#fff" stroke-width="1.35" stroke-linecap="round"/><circle cx="6" cy="8.95" r=".74" fill="#fff"/>',
+  no:'<circle cx="6" cy="6" r="6" fill="currentColor"/><path d="M4.15 4.15 7.85 7.85M7.85 4.15 4.15 7.85" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>'
+};
+function vIcon(k, size){
+  k = VICON_PATH[k] ? k : "ok";
+  var px = size || 12;
+  return '<svg class="vico" width="' + px + '" height="' + px + '" viewBox="0 0 12 12" aria-hidden="true" focusable="false">' + VICON_PATH[k] + "</svg>";
+}
 function verdictLabel(k){ return t("verdict." + (VERDICT[k] ? k : "ok")); }
 
 function renderEmpty(){
@@ -2994,7 +3010,7 @@ function resultCard(pd, idx){
 
   var okLine = "";
   if(pd.verdict === "ok"){
-    okLine = '<p class="rc-ok"><span aria-hidden="true">✔</span><span>' + esc(t("res.okLine")) + "</span></p>";
+    okLine = '<p class="rc-ok">' + vIcon("ok", 13) + "<span>" + esc(t("res.okLine")) + "</span></p>";
   }
 
   var memo = pd.dog.memo ? '<p class="rc-note">📌 ' + esc(seedText(pd.dog.memo)) + "</p>" : "";
@@ -3004,7 +3020,7 @@ function resultCard(pd, idx){
       '<span class="dog-av">' + dogAV(AVATARS[pd.dog.avatar % AVATARS.length], 40) + "</span>" +
       '<span class="rc-who"><span class="rc-name">' + esc(pd.dog.name) + "</span>" +
         '<span class="rc-sub">' + esc(dogSub(pd.dog)) + "</span></span>" +
-      '<span class="stamp">' + V.icon + " " + esc(verdictLabel(pd.verdict)) + "</span>" +
+      '<span class="stamp">' + vIcon(pd.verdict, 12) + "<span class=\"stamp-tx\">" + esc(verdictLabel(pd.verdict)) + "</span></span>" +
     "</div>" +
     okLine +
     memo +
