@@ -1943,6 +1943,7 @@ var STR = {
   "sc.made": ["아로꼬 AROKKO", "AROKKO", "アロッコ AROKKO"],
   "sc.footer": ["원재료명 글자 대조 결과예요. 이상 증상이 있으면 수의사와 먼저 상담하세요.", "Based on matching the ingredient list text. If anything seems wrong, see a vet first.", "原材料名の文字照合の結果です。異常があればまず獣医師に相談してください。"],
   "sc.saved": ["이미지를 저장했어요. 사진첩·다운로드에서 확인해 보세요.", "Image saved — check your photos or downloads.", "画像を保存しました。写真・ダウンロードをご確認ください。"],
+  "sc.working": ["이미지를 만드는 중이에요…", "Making the image…", "画像を作成中です…"],
   "sc.fail": ["이 브라우저가 이미지 저장을 막았어요. 위 카드를 길게 눌러 캡처해 주세요.", "This browser blocked the image save. Long-press the card above to capture it.", "このブラウザが画像保存を止めました。上のカードを長押ししてキャプチャしてください。"],
   "sc.shareFail": ["이 브라우저는 이미지 공유를 지원하지 않아요. '이미지로 저장'을 써 주세요.", "This browser can't share images. Please use 'Save as image'.", "このブラウザは画像共有に対応していません。「画像で保存」をお使いください。"],
   "sc.blocked": ["팝업이 막혀 있으면 주소창 옆 차단 표시를 풀어 주세요.", "If a popup was blocked, allow it in the address bar.", "ポップアップがブロックされた場合はアドレスバーの許可をオンにしてください。"],
@@ -3160,7 +3161,7 @@ function resultCard(pd, idx){
 }
 
 /* ---------- 공유 카드 (판독 결과 한눈에 캡처) ---------- */
-var SC = {lastD:null, blob:null, busy:false};
+var SC = {lastD:null, blob:null, busy:0};
 var SC_HOST = "callest2017-dev.github.io/arokko";
 var SC_FONT = "'NanumSquareRound','Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif";
 
@@ -3254,7 +3255,8 @@ function scOpen(){
   var d = scCollect();
   if(!d) return;
   SC.lastD = d;
-  $("#scCard").innerHTML = scCardHtml(d);
+  SC.busy = 0;
+  if($("#scCard")) $("#scCard").innerHTML = scCardHtml(d);
   $("#scMsg").textContent = "";
   $("#scSheet").hidden = false;
   var body = $("#scSheet").querySelector(".sheet-body");
@@ -3562,15 +3564,17 @@ function scBlobFor(noImgs){
     return scToBlob(r.canvas).then(function(b){ return b ? {blob:b, r:r} : null; });
   });
 }
+/* 만들기가 끝나지 않은 채로 눌린 두 번째 탭은 12초 뒤엔 다시 받아 준다 */
+function scIsBusy(){ return !!SC.busy && (Date.now() - SC.busy < 12000); }
 function scFileName(){
   var n = new Date();
   return "arokko-" + n.getFullYear() + pad2(n.getMonth() + 1) + pad2(n.getDate()) + "-" + pad2(n.getHours()) + pad2(n.getMinutes()) + ".png";
 }
 function scSave(){
-  if(SC.busy) return;
-  SC.busy = true;
+  if(scIsBusy()) return;
+  SC.busy = Date.now();
   var msg = $("#scMsg");
-  if(msg) msg.textContent = "";
+  if(msg) msg.textContent = t("sc.working");
   scBlobFor(false).catch(function(){ return null; }).then(function(got){
     if(got) return got;
     return scBlobFor(true).catch(function(){ return null; });   /* 얼굴 이미지를 못 올리면 글자 타일로 다시 */
@@ -3587,17 +3591,17 @@ function scSave(){
     }catch(e){
       if(msg) msg.textContent = t("sc.fail");
     }
-  }).catch(function(){ if(msg) msg.textContent = t("sc.fail"); }).then(function(){ SC.busy = false; });
+  }).catch(function(){ if(msg) msg.textContent = t("sc.fail"); }).then(function(){ SC.busy = 0; });
 }
 function scShare(){
-  if(SC.busy) return;
+  if(scIsBusy()) return;
   var msg = $("#scMsg");
-  if(msg) msg.textContent = "";
   if(!navigator.canShare || typeof window.File !== "function"){
     if(msg) msg.textContent = t("sc.shareFail");
     return;
   }
-  SC.busy = true;
+  SC.busy = Date.now();
+  if(msg) msg.textContent = t("sc.working");
   scBlobFor(false).catch(function(){ return null; }).then(function(got){
     if(got) return got;
     return scBlobFor(true).catch(function(){ return null; });
@@ -3606,12 +3610,13 @@ function scShare(){
     var file = new File([got.blob], scFileName(), {type:"image/png"});
     if(!navigator.canShare({files:[file]})){ if(msg) msg.textContent = t("sc.shareFail"); return; }
     return navigator.share({files:[file], title:t("sc.cardTitle"), text:t("sc.cardTitle") + " · " + SC_HOST}).then(function(){
+      if(msg) msg.textContent = "";
       arokkoTrack("share_card_share", {method:"native_share", dog_count:got.r.d.dogs.length, item_count:got.r.d.items});
     }).catch(function(err){
       if(err && err.name === "AbortError") return;
       if(msg) msg.textContent = t("sc.shareFail");
     });
-  }).catch(function(){ if(msg) msg.textContent = t("sc.shareFail"); }).then(function(){ SC.busy = false; });
+  }).catch(function(){ if(msg) msg.textContent = t("sc.shareFail"); }).then(function(){ SC.busy = 0; });
 }
 
 /* ---------- 기록 ---------- */
