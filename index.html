@@ -3440,14 +3440,20 @@ function scLayout(ctx, d){
         var h = shown[j], col = h.kind === "danger" ? SC_COLOR.red : (h.kind === "warn" ? SC_COLOR.amber : SC_COLOR.soft);
         ops.push({t:"dot", x:PAD + 6, y:y + 9, r:2.8, c:col});
         scSetFont(ctx, 700, 12.5);
-        var nm = scFit(ctx, h.text, CW * 0.52);
+        var nm = scFit(ctx, h.text, CW * 0.66);
         var nw = ctx.measureText(nm).width;
         ops.push({t:"text", x:PAD + 16, y:y + 13, text:nm, font:ctx.font, c:col});
         var labelTx = h.labels.join(" / "), sep = " — ";
         scSetFont(ctx, 400, 12);
         var room = CW - 16 - nw - 4 - ctx.measureText(sep).width;
-        if(room > 16) ops.push({t:"text", x:PAD + 16 + nw, y:y + 13, text:sep + scFit(ctx, labelTx, room), font:ctx.font, c:SC_COLOR.soft});
-        y += 17;
+        if(room >= 90){
+          ops.push({t:"text", x:PAD + 16 + nw, y:y + 13, text:sep + scFit(ctx, labelTx, room), font:ctx.font, c:SC_COLOR.soft});
+          y += 17;
+        } else {
+          /* 라벨이 길면 다음 줄로 내려 읽기 좋게 */
+          ops.push({t:"text", x:PAD + 16, y:y + 28, text:scFit(ctx, labelTx, CW - 20), font:ctx.font, c:SC_COLOR.soft});
+          y += 31;
+        }
       }
       if(g.hits.length > shown.length){
         scSetFont(ctx, 400, 10.5);
