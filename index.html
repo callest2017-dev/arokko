@@ -1935,6 +1935,9 @@ var STR = {
   "sc.common": ["모든 아이 공통 위험 성분", "Risky for every dog", "すべての犬に共通の危険成分"],
   "sc.none": ["겹치는 금지·주의 성분이 없어요", "No matching forbidden or unclear ingredients", "NG・注意成分の重なりはありません"],
   "sc.more": ["외 {n}개 더", "and {n} more", "ほか{n}個"],
+  "sc.whyDanger": ["급여 금지 성분", "Do not give", "与えない成分"],
+  "sc.whyWarn": ["주의해서 확인", "Check before giving", "注意して確認"],
+  "sc.whyNote": ["함량 확인", "Check the amount", "含有量を確認"],
   "sc.src": ["{name} · 원료 {n}개 판독", "{name} · {n} ingredients checked", "{name} · 原料{n}個を判定"],
   "sc.srcManual": ["직접 적은 성분표", "Pasted ingredient list", "手入力の原材料"],
   "sc.made": ["아로꼬 AROKKO · 간식 성분 판독", "AROKKO · treat ingredient check", "アロッコ · おやつ成分チェック"],
@@ -3178,10 +3181,13 @@ function scCollect(){
   for(i = 0; i < data.perDog.length; i++){
     var pd = data.perDog[i], hits = [], order = {danger:0, warn:1, note:2};
     for(j = 0; j < pd.marks.length; j++){
-      var m = pd.marks[j], labels = [];
+      var m = pd.marks[j], labels = [], k;
       if(m.allergen && m.allergen.length) labels.push(t("res.allergySuffix", {list:m.allergen.join(" · ")}));
-      if(m.haz) for(var k = 0; k < m.haz.length; k++) labels.push(hLabel(m.haz[k]));
-      if(!labels.length) continue;
+      if(m.haz) for(k = 0; k < m.haz.length; k++) labels.push(hLabel(m.haz[k]));
+      labels = labels.filter(function(l){ return String(l).trim().toLowerCase() !== String(m.text).trim().toLowerCase(); });
+      if(!labels.length){
+        labels.push(t(m.level === "danger" ? "sc.whyDanger" : (m.level === "warn" ? "sc.whyWarn" : "sc.whyNote")));
+      }
       hits.push({text:m.text, kind:(m.level === "danger" ? "danger" : (m.level === "warn" ? "warn" : "note")), labels:labels});
     }
     hits.sort(function(a, b){ return order[a.kind] - order[b.kind]; });
@@ -3281,6 +3287,7 @@ function scEnsureFonts(){
 function scLoadImg(src){
   return new Promise(function(res){
     var im = new Image();
+    im.crossOrigin = "anonymous";   /* 같은 출처·CORS 허용 이미지만 캔버스에 올린다(안 되면 글자 타일로 대체) */
     im.onload = function(){ res(im); };
     im.onerror = function(){ res(null); };
     im.src = src;
@@ -3505,12 +3512,14 @@ function scPaint(ctx, lay, imgs){
 }
 
 /* 카드 PNG 만들기 (2배 해상도 = 1080px 폭) */
-function scBuildCanvas(){
+function scBuildCanvas(noImgs){
   var d = scCollect();
   if(!d) return Promise.resolve(null);
   var srcs = {}, list = [], i;
-  for(i = 0; i < d.dogs.length; i++){
-    if(!srcs[d.dogs[i].avatar]){ srcs[d.dogs[i].avatar] = null; list.push(d.dogs[i].avatar); }
+  if(!noImgs){
+    for(i = 0; i < d.dogs.length; i++){
+      if(!srcs[d.dogs[i].avatar]){ srcs[d.dogs[i].avatar] = null; list.push(d.dogs[i].avatar); }
+    }
   }
   return scEnsureFonts().then(function(){
     return Promise.all(list.map(function(s){ return scLoadImg(s); }));
@@ -3535,6 +3544,12 @@ function scToBlob(canvas){
     try{ canvas.toBlob(function(b){ res(b); }, "image/png"); }catch(e){ res(null); }
   });
 }
+function scBlobFor(noImgs){
+  return scBuildCanvas(noImgs).then(function(r){
+    if(!r) return null;
+    return scToBlob(r.canvas).then(function(b){ return b ? {blob:b, r:r} : null; });
+  });
+}
 function scFileName(){
   var n = new Date();
   return "arokko-" + n.getFullYear() + pad2(n.getMonth() + 1) + pad2(n.getDate()) + "-" + pad2(n.getHours()) + pad2(n.getMinutes()) + ".png";
@@ -3544,22 +3559,22 @@ function scSave(){
   SC.busy = true;
   var msg = $("#scMsg");
   if(msg) msg.textContent = "";
-  scBuildCanvas().then(function(r){
-    if(!r) return null;
-    return scToBlob(r.canvas).then(function(blob){
-      if(!blob){ if(msg) msg.textContent = t("sc.fail"); return; }
-      SC.blob = blob;
-      try{
-        var url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = scFileName(); a.rel = "noopener"; a.style.display = "none";
-        document.body.appendChild(a); a.click();
-        setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} if(a.parentNode) a.parentNode.removeChild(a); }, 5000);
-        if(msg) msg.textContent = t("sc.saved");
-        arokkoTrack("share_card_save", {method:"download", dog_count:r.d.dogs.length, item_count:r.d.items, w:r.w, h:r.h});
-      }catch(e){
-        if(msg) msg.textContent = t("sc.fail");
-      }
-    });
+  scBlobFor(false).catch(function(){ return null; }).then(function(got){
+    if(got) return got;
+    return scBlobFor(true).catch(function(){ return null; });   /* 얼굴 이미지를 못 올리면 글자 타일로 다시 */
+  }).then(function(got){
+    if(!got){ if(msg) msg.textContent = t("sc.fail"); return; }
+    SC.blob = got.blob;
+    try{
+      var url = URL.createObjectURL(got.blob), a = document.createElement("a");
+      a.href = url; a.download = scFileName(); a.rel = "noopener"; a.style.display = "none";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} if(a.parentNode) a.parentNode.removeChild(a); }, 5000);
+      if(msg) msg.textContent = t("sc.saved");
+      arokkoTrack("share_card_save", {method:"download", dog_count:got.r.d.dogs.length, item_count:got.r.d.items, w:got.r.w, h:got.r.h});
+    }catch(e){
+      if(msg) msg.textContent = t("sc.fail");
+    }
   }).catch(function(){ if(msg) msg.textContent = t("sc.fail"); }).then(function(){ SC.busy = false; });
 }
 function scShare(){
@@ -3571,18 +3586,18 @@ function scShare(){
     return;
   }
   SC.busy = true;
-  scBuildCanvas().then(function(r){
-    if(!r) return null;
-    return scToBlob(r.canvas).then(function(blob){
-      if(!blob){ if(msg) msg.textContent = t("sc.shareFail"); return; }
-      var file = new File([blob], scFileName(), {type:"image/png"});
-      if(!navigator.canShare({files:[file]})){ if(msg) msg.textContent = t("sc.shareFail"); return; }
-      return navigator.share({files:[file], title:t("sc.cardTitle"), text:t("sc.cardTitle") + " · " + SC_HOST}).then(function(){
-        arokkoTrack("share_card_share", {method:"native_share", dog_count:r.d.dogs.length, item_count:r.d.items});
-      }).catch(function(err){
-        if(err && err.name === "AbortError") return;
-        if(msg) msg.textContent = t("sc.shareFail");
-      });
+  scBlobFor(false).catch(function(){ return null; }).then(function(got){
+    if(got) return got;
+    return scBlobFor(true).catch(function(){ return null; });
+  }).then(function(got){
+    if(!got){ if(msg) msg.textContent = t("sc.shareFail"); return; }
+    var file = new File([got.blob], scFileName(), {type:"image/png"});
+    if(!navigator.canShare({files:[file]})){ if(msg) msg.textContent = t("sc.shareFail"); return; }
+    return navigator.share({files:[file], title:t("sc.cardTitle"), text:t("sc.cardTitle") + " · " + SC_HOST}).then(function(){
+      arokkoTrack("share_card_share", {method:"native_share", dog_count:got.r.d.dogs.length, item_count:got.r.d.items});
+    }).catch(function(err){
+      if(err && err.name === "AbortError") return;
+      if(msg) msg.textContent = t("sc.shareFail");
     });
   }).catch(function(){ if(msg) msg.textContent = t("sc.shareFail"); }).then(function(){ SC.busy = false; });
 }
