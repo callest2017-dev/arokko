@@ -489,6 +489,71 @@
   .chip.d{border-color:var(--red);background:var(--red-soft);color:var(--red);font-weight:600}
   .chip.w{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
 
+  /* ---------- 공유 카드 (판독 결과 한눈에 캡처) ---------- */
+  .sc-bar{margin:11px 0 3px}
+  .sc-open{
+    width:100%;display:flex;align-items:center;gap:10px;text-align:left;
+    padding:11px 14px;border-radius:var(--r-mid);border:1px solid var(--accent);
+    background:var(--accent);color:var(--btn-ink);cursor:pointer;
+    box-shadow:var(--shadow);transition:transform .12s ease
+  }
+  .sc-open:active{transform:translateY(1px)}
+  .sc-open>svg{flex:0 0 auto;width:20px;height:20px;display:block;opacity:.95}
+  .sc-open-tx{display:block;min-width:0;flex:1 1 auto}
+  .sc-open-tx b{display:block;font-family:var(--display);font-weight:400;font-size:13.5px;line-height:1.35;letter-spacing:-.01em}
+  .sc-open-tx span{display:block;font-size:10.5px;line-height:1.4;opacity:.7;margin-top:1px}
+  .sc-open .sc-open-ar{flex:0 0 auto;font-size:15px;opacity:.65}
+
+  .sc-sheet-hd{display:flex;align-items:center;gap:8px}
+  .sc-sheet-hd h3{flex:1 1 auto}
+  .sc-x{
+    flex:0 0 auto;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);
+    background:var(--paper2);font-size:12px;line-height:1;cursor:pointer;color:var(--ink-soft)
+  }
+  .sc-lead{font-size:11.5px;line-height:1.6;color:var(--ink-soft);margin:-4px 0 10px}
+  .sc-stage{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:9px;margin:0 0 4px}
+  .sc-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .sc-card-hd{display:flex;align-items:center;gap:7px;padding:11px 14px 9px}
+  .sc-paw{flex:0 0 auto;width:17px;height:17px;display:block;color:var(--accent)}
+  .sc-word{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.16em;color:var(--ink)}
+  .sc-date{margin-left:auto;font-size:10px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .sc-card-bd{padding:0 14px 12px}
+  .sc-h{font-family:var(--display);font-weight:400;font-size:16.5px;line-height:1.35;margin:0;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+  .sc-src{font-size:10px;line-height:1.45;color:var(--ink-soft);margin:3px 0 0;word-break:break-all}
+  .sc-common{background:var(--red-soft);border-radius:9px;padding:8px 10px;margin:10px 0 0}
+  .sc-common b{display:block;font-size:10px;font-weight:700;color:var(--red);margin-bottom:3px}
+  .sc-common span{display:block;font-size:10.5px;line-height:1.5;color:var(--ink)}
+  .sc-dog{display:flex;gap:9px;padding:10px 0 0;margin-top:10px;border-top:1px solid var(--line)}
+  .sc-av{flex:0 0 34px;width:34px;height:34px;border-radius:10px;overflow:hidden;background:var(--paper2);border:1px solid var(--line)}
+  .sc-av img{display:block;width:32px;height:32px;object-fit:cover}
+  .sc-dog-body{min-width:0;flex:1 1 auto}
+  .sc-dog-top{display:flex;align-items:center;gap:6px}
+  .sc-name{font-family:var(--display);font-size:13px;line-height:1.4;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .sc-badge{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;line-height:1;padding:4px 7px;border-radius:999px;white-space:nowrap}
+  .sc-badge i{display:block;width:5px;height:5px;border-radius:50%;background:currentColor}
+  .sc-badge.ok{color:var(--green);background:var(--green-soft)}
+  .sc-badge.warn{color:var(--amber);background:var(--amber-soft)}
+  .sc-badge.no{color:var(--red);background:var(--red-soft)}
+  .sc-dog-sub{font-size:9.5px;line-height:1.45;color:var(--ink-soft);margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sc-hit{display:flex;align-items:flex-start;gap:5px;font-size:10.5px;line-height:1.5;margin-top:4px}
+  .sc-hit i{flex:0 0 5px;width:5px;height:5px;border-radius:50%;margin-top:5px;background:var(--ink-soft)}
+  .sc-hit.danger i{background:var(--red)}
+  .sc-hit.warn i{background:var(--amber)}
+  .sc-hit.danger b{color:var(--red)}
+  .sc-hit.warn b{color:var(--amber)}
+  .sc-hit b{font-weight:700;word-break:break-word}
+  .sc-hit span{color:var(--ink-soft);word-break:break-word}
+  .sc-none{font-size:10.5px;line-height:1.5;color:var(--green);margin-top:5px}
+  .sc-more{font-size:10px;line-height:1.5;color:var(--ink-soft);margin-top:4px}
+  .sc-ft{display:flex;align-items:center;gap:6px;padding:9px 14px;margin-top:11px;border-top:1px solid var(--line);background:var(--paper2)}
+  .sc-ft .sc-paw{width:13px;height:13px;color:var(--ink-soft)}
+  .sc-made{font-family:var(--display);font-size:10px;font-weight:700;color:var(--ink)}
+  .sc-url{margin-left:auto;font-size:9px;color:var(--ink-soft);letter-spacing:-.01em}
+  .sc-disc{font-size:9px;line-height:1.5;color:var(--ink-soft);margin:7px 14px 10px}
+  .sc-acts{flex-wrap:wrap}
+  .sc-acts .btn-primary{flex:1 1 170px}
+  .sc-acts .btn-ghost{flex:0 0 auto}
+
   /* ---------- history ---------- */
   .hist-item{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:2px 0}
   .hist-item:first-of-type{border-top:0}
@@ -1256,6 +1321,14 @@
 
           <div id="resList"></div>
 
+          <div class="sc-bar" id="scBar" hidden>
+            <button type="button" class="sc-open" id="scOpen" aria-label="판독 결과 공유 카드 열기" data-i18n-aria="sc.aria">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.6A2.6 2.6 0 0 1 5.6 6h1.2c.5 0 .9-.3 1.1-.7l.6-1.1c.2-.4.6-.6 1.1-.6h4.8c.5 0 .9.2 1.1.6l.6 1.1c.2.4.6.7 1.1.7h1.2A2.6 2.6 0 0 1 21 8.6v7.8A2.6 2.6 0 0 1 18.4 19H5.6A2.6 2.6 0 0 1 3 16.4z"/><circle cx="12" cy="12.6" r="3.3"/></svg>
+              <span class="sc-open-tx"><b data-i18n="sc.btn">우리 애들 금지 성분 한눈에 캡처하기</b><span data-i18n="sc.btnSub">카톡·반려견 카페에 붙이기 좋은 한 장</span></span>
+              <span class="sc-open-ar" aria-hidden="true">›</span>
+            </button>
+          </div>
+
           <section class="card history" id="historyCard" hidden aria-labelledby="h-hist">
             <div class="sec-head">
               <h2 id="h-hist"><span class="dot"></span><span data-i18n="hist.title">최근 판독 기록</span></h2>
@@ -1673,6 +1746,26 @@
   </div>
 </div>
 
+<!-- ===== 판독 결과 공유 카드 시트 ===== -->
+<div class="sheet" id="scSheet" hidden>
+  <div class="sheet-bg" data-scclose="1"></div>
+  <div class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="scTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sc-sheet-hd">
+      <h3 id="scTitle" data-i18n="sc.title">공유 카드 미리보기</h3>
+      <button type="button" class="sc-x" id="scClose" aria-label="닫기" data-i18n-aria="sc.close">✕</button>
+    </div>
+    <p class="sc-lead" data-i18n="sc.lead">지금 판독 결과를 한 장으로 담았어요. 이미지로 저장해 카톡·카페에 그대로 붙여넣을 수 있어요.</p>
+    <div class="sc-stage"><div class="sc-card" id="scCard"></div></div>
+    <div class="sheet-actions sc-acts">
+      <button type="button" class="btn-primary" id="scSave" data-i18n="sc.save">이미지로 저장 (PNG)</button>
+      <button type="button" class="btn-ghost" id="scShare" data-i18n="sc.share">공유하기</button>
+    </div>
+    <p class="saved-note" id="scMsg"></p>
+    <p class="sheet-note" data-i18n="sc.note">저장한 이미지는 이 기기에만 남고 어디에도 올라가지 않아요.</p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -1826,6 +1919,30 @@ var STR = {
   "verdict.ok": ["급여 가능", "OK to give", "与えてOK"],
   "verdict.warn": ["불확실", "Unclear", "要注意"],
   "verdict.no": ["급여 주의·금지", "Avoid", "与えないで"],
+
+  /* ---- 공유 카드 ---- */
+  "sc.btn": ["우리 애들 금지 성분 한눈에 캡처하기", "Save my dogs' avoid-list card", "うちの子のNG成分を1枚に"],
+  "sc.btnSub": ["카톡·반려견 카페에 붙이기 좋은 한 장", "One image to paste in chats and dog groups", "チャットや犬のグループに貼れる1枚"],
+  "sc.aria": ["판독 결과 공유 카드 열기", "Open the result share card", "判定結果の共有カードを開く"],
+  "sc.title": ["공유 카드 미리보기", "Share card preview", "共有カードのプレビュー"],
+  "sc.lead": ["지금 판독 결과를 한 장으로 담았어요. 이미지로 저장해 카톡·카페에 그대로 붙여넣을 수 있어요.", "Your current check as one image. Save it and paste it straight into chats or communities.", "いまの判定結果を1枚にまとめました。画像で保存してチャットやコミュニティにそのまま貼れます。"],
+  "sc.save": ["이미지로 저장 (PNG)", "Save as image (PNG)", "画像で保存（PNG）"],
+  "sc.share": ["공유하기", "Share", "共有する"],
+  "sc.close": ["닫기", "Close", "閉じる"],
+  "sc.note": ["저장한 이미지는 이 기기에만 남고 어디에도 올라가지 않아요.", "The saved image stays on this device and is uploaded nowhere.", "保存した画像はこの端末に残るだけで、どこにも送信されません。"],
+  "sc.cardTitle": ["우리 애들 금지 성분 한눈에", "What my dogs must avoid", "うちの子のNG成分まとめ"],
+  "sc.cardTitleEn": ["What my dogs must avoid", "What my dogs must avoid", "うちの子のNG成分まとめ"],
+  "sc.common": ["모든 아이 공통 위험 성분", "Risky for every dog", "すべての犬に共通の危険成分"],
+  "sc.none": ["겹치는 금지·주의 성분이 없어요", "No matching forbidden or unclear ingredients", "NG・注意成分の重なりはありません"],
+  "sc.more": ["외 {n}개 더", "and {n} more", "ほか{n}個"],
+  "sc.src": ["{name} · 원료 {n}개 판독", "{name} · {n} ingredients checked", "{name} · 原料{n}個を判定"],
+  "sc.srcManual": ["직접 적은 성분표", "Pasted ingredient list", "手入力の原材料"],
+  "sc.made": ["아로꼬 AROKKO · 간식 성분 판독", "AROKKO · treat ingredient check", "アロッコ · おやつ成分チェック"],
+  "sc.footer": ["원재료명 글자 대조 결과예요. 이상 증상이 있으면 수의사와 먼저 상담하세요.", "Based on matching the ingredient list text. If anything seems wrong, see a vet first.", "原材料名の文字照合の結果です。異常があればまず獣医師に相談してください。"],
+  "sc.saved": ["이미지를 저장했어요. 사진첩·다운로드에서 확인해 보세요.", "Image saved — check your photos or downloads.", "画像を保存しました。写真・ダウンロードをご確認ください。"],
+  "sc.fail": ["이 브라우저가 이미지 저장을 막았어요. 위 카드를 길게 눌러 캡처해 주세요.", "This browser blocked the image save. Long-press the card above to capture it.", "このブラウザが画像保存を止めました。上のカードを長押ししてキャプチャしてください。"],
+  "sc.shareFail": ["이 브라우저는 이미지 공유를 지원하지 않아요. '이미지로 저장'을 써 주세요.", "This browser can't share images. Please use 'Save as image'.", "このブラウザは画像共有に対応していません。「画像で保存」をお使いください。"],
+  "sc.blocked": ["팝업이 막혀 있으면 주소창 옆 차단 표시를 풀어 주세요.", "If a popup was blocked, allow it in the address bar.", "ポップアップがブロックされた場合はアドレスバーの許可をオンにしてください。"],
 
   /* ---- 기록 ---- */
   "hist.title": ["최근 판독 기록", "Recent checks", "最近の判定"],
@@ -2226,6 +2343,11 @@ function setLang(lang){
   renderLocAll();
   renderShareAll();
   updateCount();
+  if(!$("#scSheet").hidden){
+    var scD = scCollect();
+    if(scD) $("#scCard").innerHTML = scCardHtml(scD);
+    else scClose();
+  }
   if(editing){ renderAvatarRow(); renderBreedChips(); renderSheetPreview(); renderAllergyGrid(); }
   renderPlans();
   if(typeof arokkoTrack === "function") arokkoTrack("lang_change", {lang:lang});
@@ -2907,6 +3029,7 @@ function renderEmpty(){
   $("#resEmpty").hidden = false;
   $("#resList").innerHTML = "";
   $("#stampTime").textContent = "";
+  scSyncBar();
 }
 
 function renderResults(){
@@ -2916,8 +3039,10 @@ function renderResults(){
   if(!sel.length){
     empty.hidden = true;
     $("#stampTime").textContent = "";
+    current.data = null;
     list.innerHTML = '<div class="card" style="text-align:center;padding:18px 14px;font-size:12.5px;color:var(--ink-soft)">' +
       (dogs.length ? esc(t("t1.selectPrompt")) : t("t1.addFirst")) + "</div>";
+    scSyncBar();
     return;
   }
   empty.hidden = true;
@@ -2952,6 +3077,7 @@ function renderResults(){
       this.setAttribute("aria-expanded", open ? "true" : "false");
     });
   }
+  scSyncBar();
 }
 
 function resultCard(pd, idx){
@@ -3028,6 +3154,437 @@ function resultCard(pd, idx){
     '<button type="button" class="rc-more" aria-expanded="false">' + esc(t("res.more", {n:n})) + "</button>" +
     '<div class="chips" data-n="' + n + '" hidden>' + chipsHtml + "</div>" +
   "</article>";
+}
+
+/* ---------- 공유 카드 (판독 결과 한눈에 캡처) ---------- */
+var SC = {lastD:null, blob:null, busy:false};
+var SC_HOST = "callest2017-dev.github.io/arokko";
+var SC_FONT = "'NanumSquareRound','Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif";
+
+function scSyncBar(){
+  var bar = $("#scBar");
+  if(!bar) return;
+  bar.hidden = !(current && current.data && current.data.perDog && current.data.perDog.length);
+}
+
+/* 현재 판독 결과 → 카드용 데이터 */
+function scCollect(){
+  if(!current || !current.data || !current.data.perDog || !current.data.perDog.length) return null;
+  var data = current.data, out = {ts:current.ts, items:current.items.length, source:current.sourceName || "", dogs:[], common:[], counts:{ok:0, warn:0, no:0}}, i, j;
+  for(i = 0; i < data.common.danger.length; i++){
+    var cd = data.common.danger[i];
+    out.common.push(cd.label && cd.label !== cd.text ? cd.text + " — " + cd.label : cd.text);
+  }
+  for(i = 0; i < data.perDog.length; i++){
+    var pd = data.perDog[i], hits = [], order = {danger:0, warn:1, note:2};
+    for(j = 0; j < pd.marks.length; j++){
+      var m = pd.marks[j], labels = [];
+      if(m.allergen && m.allergen.length) labels.push(t("res.allergySuffix", {list:m.allergen.join(" · ")}));
+      if(m.haz) for(var k = 0; k < m.haz.length; k++) labels.push(hLabel(m.haz[k]));
+      if(!labels.length) continue;
+      hits.push({text:m.text, kind:(m.level === "danger" ? "danger" : (m.level === "warn" ? "warn" : "note")), labels:labels});
+    }
+    hits.sort(function(a, b){ return order[a.kind] - order[b.kind]; });
+    out.counts[pd.verdict] = (out.counts[pd.verdict] || 0) + 1;
+    out.dogs.push({
+      name:pd.dog.name,
+      sub:dogSub(pd.dog),
+      avatar:AVATARS[pd.dog.avatar % AVATARS.length].src,
+      verdict:pd.verdict,
+      hits:hits
+    });
+  }
+  return out;
+}
+
+function scPawSvg(cls){
+  return '<svg class="' + cls + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor">' +
+    '<ellipse cx="6.1" cy="9.7" rx="2.05" ry="2.6" transform="rotate(-20 6.1 9.7)"/>' +
+    '<ellipse cx="10.2" cy="6.4" rx="1.9" ry="2.5"/>' +
+    '<ellipse cx="14.4" cy="6.4" rx="1.9" ry="2.5"/>' +
+    '<ellipse cx="18.3" cy="9.9" rx="2.05" ry="2.6" transform="rotate(20 18.3 9.9)"/>' +
+    '<path d="M12.2 11.3c3 0 5.9 2.7 5.9 5.2 0 2.2-1.9 3.5-4.1 3.5-1 0-1.3-.3-1.8-.3s-.8.3-1.8.3c-2.2 0-4.1-1.3-4.1-3.5 0-2.5 2.9-5.2 5.9-5.2Z"/>' +
+  "</g></svg>";
+}
+
+/* 화면용 카드 (미리보기 · 모바일에서 길게 눌러 캡처) */
+function scCardHtml(d){
+  var html = '<div class="sc-card-hd">' + scPawSvg("sc-paw") + '<span class="sc-word">AROKKO</span>' +
+    '<span class="sc-date">' + esc(fmtTime(d.ts)) + "</span></div>";
+  html += '<div class="sc-card-bd">';
+  html += '<p class="sc-h">' + esc(t("sc.cardTitle")) + "</p>";
+  html += '<p class="sc-src">' + esc(t("sc.src", {name:(d.source || t("sc.srcManual")), n:d.items})) + "</p>";
+  if(d.common.length){
+    html += '<div class="sc-common"><b>' + esc(t("sc.common")) + "</b>";
+    for(var c = 0; c < d.common.length; c++) html += "<span>" + esc(d.common[c]) + "</span>";
+    html += "</div>";
+  }
+  for(var i = 0; i < d.dogs.length; i++){
+    var g = d.dogs[i], v = VERDICT[g.verdict] || VERDICT.ok;
+    html += '<div class="sc-dog"><span class="sc-av"><img src="' + esc(g.avatar) + '" alt="" width="32" height="32" loading="lazy" decoding="async"></span>' +
+      '<div class="sc-dog-body"><div class="sc-dog-top"><span class="sc-name">' + esc(g.name) + "</span>" +
+      '<span class="sc-badge ' + v.cls + '"><i></i>' + esc(verdictLabel(g.verdict)) + "</span></div>" +
+      '<p class="sc-dog-sub">' + esc(g.sub) + "</p>";
+    if(!g.hits.length){
+      html += '<div class="sc-none">' + esc(t("sc.none")) + "</div>";
+    } else {
+      var shown = g.hits.slice(0, 3);
+      for(var j = 0; j < shown.length; j++){
+        var h = shown[j];
+        html += '<div class="sc-hit ' + h.kind + '"><i></i><span><b>' + esc(h.text) + "</b> — " + esc(h.labels.join(" / ")) + "</span></div>";
+      }
+      if(g.hits.length > shown.length) html += '<div class="sc-more">' + esc(t("sc.more", {n:g.hits.length - shown.length})) + "</div>";
+    }
+    html += "</div></div>";
+  }
+  html += '<div class="sc-ft">' + scPawSvg("sc-paw") + '<span class="sc-made">' + esc(t("sc.made")) + '</span><span class="sc-url">' + SC_HOST + "</span></div>";
+  html += '<p class="sc-disc">' + esc(t("sc.footer")) + "</p>";
+  html += "</div>";
+  return html;
+}
+
+function scOpen(){
+  var d = scCollect();
+  if(!d) return;
+  SC.lastD = d;
+  $("#scCard").innerHTML = scCardHtml(d);
+  $("#scMsg").textContent = "";
+  $("#scSheet").hidden = false;
+  var body = $("#scSheet").querySelector(".sheet-body");
+  if(body) body.scrollTop = 0;
+  try{ $("#scSave").focus({preventScroll:true}); }catch(e){}
+  arokkoTrack("share_card_open", {
+    dog_count:d.dogs.length,
+    item_count:d.items,
+    danger:d.counts.no || 0,
+    warn:d.counts.warn || 0,
+    ok:d.counts.ok || 0,
+    common_danger:d.common.length
+  });
+}
+function scClose(){
+  var sh = $("#scSheet");
+  if(!sh || sh.hidden) return;
+  sh.hidden = true;
+  try{ $("#scOpen").focus({preventScroll:true}); }catch(e){}
+}
+
+/* ---- PNG 만들기 ---- */
+function scEnsureFonts(){
+  if(!document.fonts || !document.fonts.load) return Promise.resolve();
+  return Promise.all([
+    document.fonts.load('700 24px "NanumSquareRound"'),
+    document.fonts.load('400 12.5px "NanumSquareRound"'),
+    document.fonts.load('800 13px "NanumSquareRound"')
+  ]).then(function(){ return document.fonts.ready; }).catch(function(){});
+}
+function scLoadImg(src){
+  return new Promise(function(res){
+    var im = new Image();
+    im.onload = function(){ res(im); };
+    im.onerror = function(){ res(null); };
+    im.src = src;
+  });
+}
+function scSetFont(ctx, weight, size){
+  ctx.font = weight + " " + size + "px " + SC_FONT;
+}
+function scFit(ctx, text, maxW){
+  var s = String(text == null ? "" : text);
+  if(ctx.measureText(s).width <= maxW) return s;
+  while(s.length > 1 && ctx.measureText(s + "…").width > maxW) s = s.slice(0, -1);
+  return s + "…";
+}
+function scWrap(ctx, text, maxW){
+  var out = [], words = String(text == null ? "" : text).split(/\s+/), line = "", i, j;
+  for(i = 0; i < words.length; i++){
+    if(!words[i]) continue;
+    var test = line ? line + " " + words[i] : words[i];
+    if(ctx.measureText(test).width <= maxW){ line = test; continue; }
+    if(line){ out.push(line); line = ""; }
+    if(ctx.measureText(words[i]).width > maxW){
+      var ch = "";
+      for(j = 0; j < words[i].length; j++){
+        if(ch && ctx.measureText(ch + words[i].charAt(j)).width > maxW){ out.push(ch); ch = ""; }
+        ch += words[i].charAt(j);
+      }
+      line = ch;
+    } else {
+      line = words[i];
+    }
+  }
+  if(line) out.push(line);
+  return out.length ? out : [""];
+}
+function scRoundRect(ctx, x, y, w, h, r){
+  var rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.lineTo(x + w - rr, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+  ctx.lineTo(x + w, y + h - rr);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+  ctx.lineTo(x + rr, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+  ctx.lineTo(x, y + rr);
+  ctx.quadraticCurveTo(x, y, x + rr, y);
+  ctx.closePath();
+}
+function scPawDraw(ctx, x, y, s, color){
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(x + s * 0.25, y + s * 0.40, s * 0.086, s * 0.108, -0.35, 0, Math.PI * 2);
+  ctx.ellipse(x + s * 0.425, y + s * 0.265, s * 0.079, s * 0.104, 0, 0, Math.PI * 2);
+  ctx.ellipse(x + s * 0.60, y + s * 0.265, s * 0.079, s * 0.104, 0, 0, Math.PI * 2);
+  ctx.ellipse(x + s * 0.765, y + s * 0.405, s * 0.086, s * 0.108, 0.35, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(x + s * 0.505, y + s * 0.72, s * 0.225, s * 0.195, 0, 0, Math.PI * 2);
+  ctx.fill();
+}
+var SC_COLOR = {
+  ink:"#111113", soft:"#66666E", line:"rgba(17,17,19,.10)",
+  green:"#15803D", amber:"#B45309", red:"#DC2626",
+  greenBg:"rgba(21,128,61,.10)", amberBg:"rgba(180,83,9,.10)", redBg:"rgba(220,38,38,.09)",
+  dangerBg:"rgba(220,38,38,.07)"
+};
+
+/* 카드 레이아웃 → 그리기 연산 목록 (같은 연산을 화면 크기·PNG에 함께 쓴다) */
+function scLayout(ctx, d){
+  var W = 540, PAD = 28, CW = W - PAD * 2;
+  var ops = [], y = 0, i, j, lines;
+
+  /* 헤더 */
+  ops.push({t:"paw", x:PAD, y:19, s:20, c:SC_COLOR.ink});
+  scSetFont(ctx, 800, 13);
+  ops.push({t:"text", x:PAD + 29, y:34, text:"AROKKO", font:ctx.font, c:SC_COLOR.ink, spacing:2.4});
+  scSetFont(ctx, 400, 11.5);
+  ops.push({t:"text", x:W - PAD, y:34, text:fmtTime(d.ts), font:ctx.font, c:SC_COLOR.soft, align:"right"});
+  ops.push({t:"line", x1:PAD, y1:52, x2:W - PAD, y2:52, c:SC_COLOR.line});
+
+  /* 제목 */
+  scSetFont(ctx, 700, 23);
+  lines = scWrap(ctx, t("sc.cardTitle"), CW);
+  y = 52 + 30;
+  for(i = 0; i < lines.length; i++){
+    ops.push({t:"text", x:PAD, y:y, text:lines[i], font:ctx.font, c:SC_COLOR.ink});
+    y += 29;
+  }
+  y += 1;
+  scSetFont(ctx, 400, 12);
+  lines = scWrap(ctx, t("sc.src", {name:(d.source || t("sc.srcManual")), n:d.items}), CW);
+  for(i = 0; i < lines.length; i++){
+    ops.push({t:"text", x:PAD, y:y, text:lines[i], font:ctx.font, c:SC_COLOR.soft});
+    y += 16;
+  }
+
+  /* 공통 위험 성분 상자 */
+  if(d.common.length){
+    var boxTop = y + 8, innerW = CW - 24, itemLines = [], l;
+    scSetFont(ctx, 400, 12);
+    for(i = 0; i < d.common.length; i++){
+      lines = scWrap(ctx, "· " + d.common[i], innerW);
+      for(l = 0; l < lines.length; l++) itemLines.push(lines[l]);
+    }
+    var boxH = 30 + itemLines.length * 16 + 8;
+    ops.push({t:"rect", x:PAD, y:boxTop, w:CW, h:boxH, r:10, c:SC_COLOR.dangerBg});
+    scSetFont(ctx, 700, 11);
+    ops.push({t:"text", x:PAD + 12, y:boxTop + 19, text:t("sc.common"), font:ctx.font, c:SC_COLOR.red});
+    scSetFont(ctx, 400, 12);
+    for(i = 0; i < itemLines.length; i++){
+      ops.push({t:"text", x:PAD + 12, y:boxTop + 37 + i * 16, text:itemLines[i], font:ctx.font, c:SC_COLOR.ink});
+    }
+    y = boxTop + boxH;
+  }
+
+  /* 아이별 */
+  for(i = 0; i < d.dogs.length; i++){
+    var g = d.dogs[i], v = VERDICT[g.verdict] || VERDICT.ok;
+    var av = 42, rowTop = y + 14, textX = PAD + av + 12;
+    ops.push({t:"line", x1:PAD, y1:rowTop - 1, x2:W - PAD, y2:rowTop - 1, c:SC_COLOR.line});
+    var badgeTx = verdictLabel(g.verdict), badgeBg, badgeFg;
+    if(v.cls === "no"){ badgeBg = SC_COLOR.redBg; badgeFg = SC_COLOR.red; }
+    else if(v.cls === "warn"){ badgeBg = SC_COLOR.amberBg; badgeFg = SC_COLOR.amber; }
+    else { badgeBg = SC_COLOR.greenBg; badgeFg = SC_COLOR.green; }
+    scSetFont(ctx, 700, 10.5);
+    var bw = Math.ceil(ctx.measureText(badgeTx).width) + 26, bh = 20;
+    ops.push({t:"avatar", x:PAD, y:rowTop, s:av, src:g.avatar, letter:g.name});
+    scSetFont(ctx, 700, 16.5);
+    ops.push({t:"text", x:textX, y:rowTop + 17, text:scFit(ctx, g.name, W - PAD - bw - textX - 10), font:ctx.font, c:SC_COLOR.ink});
+    scSetFont(ctx, 400, 11);
+    ops.push({t:"text", x:textX, y:rowTop + 33, text:scFit(ctx, g.sub, W - PAD - textX), font:ctx.font, c:SC_COLOR.soft});
+    scSetFont(ctx, 700, 10.5);
+    ops.push({t:"pill", x:W - PAD - bw, y:rowTop + 1, w:bw, h:bh, bg:badgeBg, fg:badgeFg, text:badgeTx, font:ctx.font});
+
+    y = rowTop + av + 7;
+    if(!g.hits.length){
+      scSetFont(ctx, 400, 12);
+      ops.push({t:"text", x:PAD + 2, y:y + 12, text:scFit(ctx, t("sc.none"), CW - 4), font:ctx.font, c:SC_COLOR.green});
+      y += 18;
+    } else {
+      var shown = g.hits.slice(0, 3);
+      for(j = 0; j < shown.length; j++){
+        var h = shown[j], col = h.kind === "danger" ? SC_COLOR.red : (h.kind === "warn" ? SC_COLOR.amber : SC_COLOR.soft);
+        ops.push({t:"dot", x:PAD + 6, y:y + 9, r:2.8, c:col});
+        scSetFont(ctx, 700, 12.5);
+        var nm = scFit(ctx, h.text, CW * 0.52);
+        var nw = ctx.measureText(nm).width;
+        ops.push({t:"text", x:PAD + 16, y:y + 13, text:nm, font:ctx.font, c:col});
+        var labelTx = h.labels.join(" / "), sep = " — ";
+        scSetFont(ctx, 400, 12);
+        var room = CW - 16 - nw - 4 - ctx.measureText(sep).width;
+        if(room > 16) ops.push({t:"text", x:PAD + 16 + nw, y:y + 13, text:sep + scFit(ctx, labelTx, room), font:ctx.font, c:SC_COLOR.soft});
+        y += 17;
+      }
+      if(g.hits.length > shown.length){
+        scSetFont(ctx, 400, 10.5);
+        ops.push({t:"text", x:PAD + 16, y:y + 12, text:t("sc.more", {n:g.hits.length - shown.length}), font:ctx.font, c:SC_COLOR.soft});
+        y += 16;
+      }
+    }
+    y += 4;
+  }
+
+  /* 푸터 */
+  y += 9;
+  ops.push({t:"line", x1:PAD, y1:y, x2:W - PAD, y2:y, c:SC_COLOR.line});
+  y += 25;
+  ops.push({t:"paw", x:PAD, y:y - 12, s:15, c:SC_COLOR.soft});
+  scSetFont(ctx, 700, 11);
+  ops.push({t:"text", x:PAD + 21, y:y, text:t("sc.made"), font:ctx.font, c:SC_COLOR.ink});
+  scSetFont(ctx, 400, 10);
+  ops.push({t:"text", x:W - PAD, y:y, text:SC_HOST, font:ctx.font, c:SC_COLOR.soft, align:"right"});
+  y += 16;
+  scSetFont(ctx, 400, 10);
+  lines = scWrap(ctx, t("sc.footer"), CW);
+  for(i = 0; i < lines.length; i++){
+    ops.push({t:"text", x:PAD, y:y, text:lines[i], font:ctx.font, c:SC_COLOR.soft});
+    y += 14;
+  }
+  return {w:W, h:Math.ceil(y + 18), ops:ops};
+}
+
+function scPaint(ctx, lay, imgs){
+  var ops = lay.ops, i, op;
+  for(i = 0; i < ops.length; i++){
+    op = ops[i];
+    if(op.t === "line"){
+      ctx.strokeStyle = op.c; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(op.x1, op.y1 + 0.5); ctx.lineTo(op.x2, op.y2 + 0.5); ctx.stroke();
+    } else if(op.t === "rect"){
+      ctx.fillStyle = op.c; scRoundRect(ctx, op.x, op.y, op.w, op.h, op.r); ctx.fill();
+    } else if(op.t === "dot"){
+      ctx.fillStyle = op.c; ctx.beginPath(); ctx.arc(op.x, op.y, op.r, 0, Math.PI * 2); ctx.fill();
+    } else if(op.t === "paw"){
+      scPawDraw(ctx, op.x, op.y, op.s, op.c);
+    } else if(op.t === "pill"){
+      ctx.fillStyle = op.bg; scRoundRect(ctx, op.x, op.y, op.w, op.h, op.h / 2); ctx.fill();
+      ctx.fillStyle = op.fg; ctx.font = op.font; ctx.textAlign = "left";
+      ctx.beginPath(); ctx.arc(op.x + 10, op.y + op.h / 2, 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText(op.text, op.x + 16, op.y + op.h / 2 + 3.6);
+    } else if(op.t === "avatar"){
+      var im = imgs[op.src];
+      ctx.save();
+      scRoundRect(ctx, op.x, op.y, op.s, op.s, 11);
+      ctx.clip();
+      if(im){
+        ctx.drawImage(im, op.x, op.y, op.s, op.s);
+      } else {
+        ctx.fillStyle = "#F4F4F5"; ctx.fillRect(op.x, op.y, op.s, op.s);
+        ctx.fillStyle = SC_COLOR.soft; ctx.font = "700 17px " + SC_FONT; ctx.textAlign = "center";
+        ctx.fillText(String(op.letter || "").slice(0, 1), op.x + op.s / 2, op.y + op.s / 2 + 6);
+      }
+      ctx.restore();
+    } else if(op.t === "text"){
+      ctx.font = op.font; ctx.fillStyle = op.c; ctx.textAlign = op.align || "left";
+      try{ ctx.letterSpacing = (op.spacing || 0) + "px"; }catch(e){}
+      ctx.fillText(op.text, op.x, op.y);
+      try{ ctx.letterSpacing = "0px"; }catch(e){}
+    }
+  }
+}
+
+/* 카드 PNG 만들기 (2배 해상도 = 1080px 폭) */
+function scBuildCanvas(){
+  var d = scCollect();
+  if(!d) return Promise.resolve(null);
+  var srcs = {}, list = [], i;
+  for(i = 0; i < d.dogs.length; i++){
+    if(!srcs[d.dogs[i].avatar]){ srcs[d.dogs[i].avatar] = null; list.push(d.dogs[i].avatar); }
+  }
+  return scEnsureFonts().then(function(){
+    return Promise.all(list.map(function(s){ return scLoadImg(s); }));
+  }).then(function(loaded){
+    var imgs = {}, m = document.createElement("canvas").getContext("2d");
+    for(i = 0; i < list.length; i++) imgs[list[i]] = loaded[i];
+    var lay = scLayout(m, d);
+    var scale = 2, c = document.createElement("canvas");
+    c.width = lay.w * scale; c.height = lay.h * scale;
+    var ctx = c.getContext("2d");
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, lay.w, lay.h);
+    ctx.textBaseline = "alphabetic";
+    scPaint(ctx, lay, imgs);
+    return {canvas:c, d:d, w:lay.w, h:lay.h};
+  });
+}
+
+function scToBlob(canvas){
+  return new Promise(function(res){
+    if(!canvas.toBlob){ res(null); return; }
+    try{ canvas.toBlob(function(b){ res(b); }, "image/png"); }catch(e){ res(null); }
+  });
+}
+function scFileName(){
+  var n = new Date();
+  return "arokko-" + n.getFullYear() + pad2(n.getMonth() + 1) + pad2(n.getDate()) + "-" + pad2(n.getHours()) + pad2(n.getMinutes()) + ".png";
+}
+function scSave(){
+  if(SC.busy) return;
+  SC.busy = true;
+  var msg = $("#scMsg");
+  if(msg) msg.textContent = "";
+  scBuildCanvas().then(function(r){
+    if(!r) return null;
+    return scToBlob(r.canvas).then(function(blob){
+      if(!blob){ if(msg) msg.textContent = t("sc.fail"); return; }
+      SC.blob = blob;
+      try{
+        var url = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = url; a.download = scFileName(); a.rel = "noopener"; a.style.display = "none";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} if(a.parentNode) a.parentNode.removeChild(a); }, 5000);
+        if(msg) msg.textContent = t("sc.saved");
+        arokkoTrack("share_card_save", {method:"download", dog_count:r.d.dogs.length, item_count:r.d.items, w:r.w, h:r.h});
+      }catch(e){
+        if(msg) msg.textContent = t("sc.fail");
+      }
+    });
+  }).catch(function(){ if(msg) msg.textContent = t("sc.fail"); }).then(function(){ SC.busy = false; });
+}
+function scShare(){
+  if(SC.busy) return;
+  var msg = $("#scMsg");
+  if(msg) msg.textContent = "";
+  if(!navigator.canShare || typeof window.File !== "function"){
+    if(msg) msg.textContent = t("sc.shareFail");
+    return;
+  }
+  SC.busy = true;
+  scBuildCanvas().then(function(r){
+    if(!r) return null;
+    return scToBlob(r.canvas).then(function(blob){
+      if(!blob){ if(msg) msg.textContent = t("sc.shareFail"); return; }
+      var file = new File([blob], scFileName(), {type:"image/png"});
+      if(!navigator.canShare({files:[file]})){ if(msg) msg.textContent = t("sc.shareFail"); return; }
+      return navigator.share({files:[file], title:t("sc.cardTitle"), text:t("sc.cardTitle") + " · " + SC_HOST}).then(function(){
+        arokkoTrack("share_card_share", {method:"native_share", dog_count:r.d.dogs.length, item_count:r.d.items});
+      }).catch(function(err){
+        if(err && err.name === "AbortError") return;
+        if(msg) msg.textContent = t("sc.shareFail");
+      });
+    });
+  }).catch(function(){ if(msg) msg.textContent = t("sc.shareFail"); }).then(function(){ SC.busy = false; });
 }
 
 /* ---------- 기록 ---------- */
@@ -5013,6 +5570,18 @@ function init(){
     arokkoTrack("care_share_preview", { enabled: on });
   });
   $("#copyGuide").addEventListener("click", copyGuide);
+
+  /* ---- 판독 결과 공유 카드 ---- */
+  $("#scOpen").addEventListener("click", scOpen);
+  $("#scClose").addEventListener("click", scClose);
+  $("#scSheet").addEventListener("click", function(e){
+    if(e.target.closest("[data-scclose]")) scClose();
+  });
+  $("#scSave").addEventListener("click", scSave);
+  $("#scShare").addEventListener("click", scShare);
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !$("#scSheet").hidden) scClose();
+  });
 
   /* ---- 데이터 저장·불러오기 ---- */
   $("#backupOpen").addEventListener("click", function(){ bkOpen("save"); });
