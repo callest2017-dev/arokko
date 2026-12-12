@@ -3139,7 +3139,10 @@ function renderEmpty(){
   $("#resList").innerHTML = "";
   $("#stampTime").textContent = "";
   var pv = $("#resPreview");
-  var showPv = !pvDismissed && !!(dogs && dogs.length);
+  var ta = $("#ing");
+  /* 이미 입력해 둔 성분이 있으면(=이미 시작한 사람) 예시는 띄우지 않는다 */
+  var hasDraft = !!(ta && ta.value.trim());
+  var showPv = !pvDismissed && !!(dogs && dogs.length) && !hasDraft;
   if(pv) pv.hidden = !showPv;
   $("#resEmpty").hidden = showPv;
   if(showPv) renderResultPreview();
@@ -5458,11 +5461,13 @@ function init(){
 
   renderDogs();
   renderHistory();
-  renderEmpty();
 
+  /* 초안을 먼저 채워 두고 빈 상태를 그린다 — 이미 입력해 둔 사람에게는 예시가 뜨지 않는다 */
   var draft = readSS(KEY.draft, "");
   if(draft) $("#ing").value = draft;
   updateCount();
+
+  renderEmpty();
 
   setTab(readSS(KEY.tab, "text"));
 
