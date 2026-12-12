@@ -15,4 +15,12 @@
 
 웹 주소: https://callest2017-dev.github.io/arokko/
 
+## 안드로이드 앱에서 열 때 (`?app=1`)
+
+구글플레이 앱(TWA)은 `https://callest2017-dev.github.io/arokko/?app=1` 로 엽니다. 주소에 `app=1`이 있거나(`#app=1` 포함), 같은 탭에서 그 주소로 한 번 들어왔거나(sessionStorage), 홈화면 설치(standalone)로 열리면 **앱 모드**가 되어 상단 이용권 띠·이용권 카드 섹션·서비스 소개 안의 가격 안내가 화면에서 감춰집니다(구글플레이 인앱결제 정책 대응). 일반 웹 방문(`…/arokko/`)은 예전처럼 그대로 보입니다. 앱 모드를 풀려면 `…/arokko/?app=0` 을 여세요.
+
+## 개인정보 처리방침
+
+https://callest2017-dev.github.io/arokko/privacy.html (`privacy.html`, 한국어·English, 문의 callest2017@gmail.com)
+
 > 수의학적 진단을 대신하지 않습니다. 결과는 참고용으로 보고, 이상이 있으면 동물병원에 문의하세요.
