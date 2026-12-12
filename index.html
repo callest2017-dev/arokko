@@ -492,6 +492,12 @@
   .pv-badge svg{flex:0 0 auto;display:block}
   .pv-cap{margin:8px 2px 0;font-size:10.5px;line-height:1.5;color:var(--ink-soft);text-align:center}
   @media (max-width:419px){ .pv-blur{max-height:250px} .pv-badge{font-size:10.5px;padding:7px 11px} }
+  /* 모바일 첫 화면 티저: 같은 미리보기 카드를 입력 카드 바로 위로 옮겨 스크롤 없이 보이게 한다.
+     데스크톱(940px 이상)은 지금의 결과 칼럼 배치를 그대로 쓴다. */
+  .pv--inline{padding:8px 8px 7px}
+  .pv--inline .pv-blur{max-height:132px}
+  .pv--inline .pv-badge{font-size:10.5px;padding:7px 11px}
+  .pv--inline .pv-cap{margin-top:5px;font-size:10px;line-height:1.45}
 
   .banner{
     border-radius:13px;padding:11px 12px;margin-bottom:11px;
@@ -3135,6 +3141,22 @@ function vIcon(k, size){
 }
 function verdictLabel(k){ return t("verdict." + (VERDICT[k] ? k : "ok")); }
 
+/* 모바일(940px 미만)에서는 예시 미리보기를 입력 카드 바로 위로 옮긴다.
+   예) 390×844 폰에서 스크롤 없이 첫 화면 안에 들어오게 하려는 것. 데스크톱 2단 배치는 그대로 둔다.
+   판독 결과가 나오면 이 카드는 숨겨지고, 화면 폭이 바뀌면 원래 자리(결과 칼럼)로 돌아간다. */
+function placePreviewCard(){
+  var pv = $("#resPreview");
+  if(!pv) return;
+  var mobile = window.innerWidth < 940;
+  var intake = document.querySelector(".col-l .intake");
+  var list = $("#resList");
+  var parent = null, ref = null;
+  if(mobile && intake){ parent = intake.parentNode; ref = intake; }
+  else if(list){ parent = list.parentNode; ref = list; }
+  if(!parent || !ref) return;
+  if(pv.parentNode !== parent || pv.nextSibling !== ref) parent.insertBefore(pv, ref);
+  pv.classList.toggle("pv--inline", mobile);
+}
 function renderEmpty(){
   $("#resList").innerHTML = "";
   $("#stampTime").textContent = "";
@@ -3179,8 +3201,13 @@ function focusIngredientInput(){
   var ta = $("#ing");
   if(!ta) return;
   setTab("text");
+  /* 입력칸이 이미 화면 안에 보이면 그대로 둔다 — 예시 미리보기를 눌러 사라진 자리에서
+     화면이 갑자기 튀지 않게. 밖에 있을 때만 가운데로 데려온다. */
+  var vh = window.innerHeight || 0;
+  var r = ta.getBoundingClientRect();
+  var inView = r.top >= 0 && r.bottom > 0 && r.bottom <= vh - 68;
   try{ ta.focus({preventScroll:true}); }catch(e){ try{ ta.focus(); }catch(e2){} }
-  if(window.innerWidth < 940 && ta.scrollIntoView){
+  if(window.innerWidth < 940 && !inView && ta.scrollIntoView){
     try{ ta.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
   }
 }
@@ -5461,6 +5488,10 @@ function init(){
 
   renderDogs();
   renderHistory();
+
+  /* 모바일에서는 예시 미리보기를 입력 카드 위로 (첫 화면 안에 들어오게) */
+  placePreviewCard();
+  window.addEventListener("resize", placePreviewCard);
 
   /* 초안을 먼저 채워 두고 빈 상태를 그린다 — 이미 입력해 둔 사람에게는 예시가 뜨지 않는다 */
   var draft = readSS(KEY.draft, "");
