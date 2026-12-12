@@ -93,6 +93,16 @@
   function arokkoTrack(name, params){
     try{ if(typeof gtag === "function"){ gtag("event", name, params || {}); } }catch(e){}
   }
+  /* 3칸 퍼널(방문 → 반려견 준비 → 첫 판독) — 같은 세션에서 같은 칸은 한 번만 보낸다.
+     sessionStorage 가 막힌 화면(사생활 보호 모드 등)에서도 이벤트는 그대로 나가게 한다. */
+  function arokkoFunnel(step, name, params){
+    var key = "ark_funnel_" + step;
+    try{
+      if(window.sessionStorage.getItem(key)) return;
+      window.sessionStorage.setItem(key, "1");
+    }catch(e){}
+    arokkoTrack(name, params || {});
+  }
 </script>
 <style>
   /* NanumSquareRound: 네이버 공식 웹폰트 CDN의 woff2를 굵기별(400/700/800)로 직접 매핑 — 합성 볼드(자글거림) 없이 실제 굵기로 그린다 */
@@ -1946,6 +1956,8 @@ var STR = {
   "sc.working": ["이미지를 만드는 중이에요…", "Making the image…", "画像を作成中です…"],
   "sc.fail": ["이 브라우저가 이미지 저장을 막았어요. 위 카드를 길게 눌러 캡처해 주세요.", "This browser blocked the image save. Long-press the card above to capture it.", "このブラウザが画像保存を止めました。上のカードを長押ししてキャプチャしてください。"],
   "sc.shareFail": ["이 브라우저는 이미지 공유를 지원하지 않아요. '이미지로 저장'을 써 주세요.", "This browser can't share images. Please use 'Save as image'.", "このブラウザは画像共有に対応していません。「画像で保存」をお使いください。"],
+  "sc.shareLinked": ["이 브라우저는 이미지 공유가 안 돼서 링크를 복사했어요. 카카오톡에 붙여넣어 보세요.", "This browser can't share images, so the link was copied — paste it into your chat.", "このブラウザは画像共有に対応していないため、リンクをコピーしました。チャットに貼り付けてください。"],
+  "copy.done": ["복사했어요.", "Copied.", "コピーしました。"],
   "sc.blocked": ["팝업이 막혀 있으면 주소창 옆 차단 표시를 풀어 주세요.", "If a popup was blocked, allow it in the address bar.", "ポップアップがブロックされた場合はアドレスバーの許可をオンにしてください。"],
 
   /* ---- 기록 ---- */
@@ -2979,6 +2991,7 @@ function dogAddQuick(){
   if(current) renderResults();
   flashDogCard();
   arokkoTrack("dog_count_change", {count: dogs.length, action: "add"});
+  arokkoFunnel(2, "arokko_funnel_step2_pet_ready", {via: "quick_add", count: dogs.length});
   bkToast(t("dog.added", {name:dog.name}), {label:t("dog.nameIt"), fn: function(){ openSheet(dog.id); }});
 }
 function dogRemoveLast(){
@@ -3596,8 +3609,12 @@ function scSave(){
 function scShare(){
   if(scIsBusy()) return;
   var msg = $("#scMsg");
-  if(!navigator.canShare || typeof window.File !== "function"){
-    if(msg) msg.textContent = t("sc.shareFail");
+  var canImg = !!(navigator.canShare && typeof window.File === "function");
+  if(!canImg){
+    /* 안드로이드 카톡 인앱처럼 이미지 공유가 막힌 화면 — 링크라도 복사해 둔다 */
+    clipWrite("https://" + SC_HOST + "/").then(function(ok){
+      if(msg) msg.textContent = t(ok ? "sc.shareLinked" : "sc.shareFail");
+    });
     return;
   }
   SC.busy = Date.now();
@@ -3608,7 +3625,10 @@ function scShare(){
   }).then(function(got){
     if(!got){ if(msg) msg.textContent = t("sc.shareFail"); return; }
     var file = new File([got.blob], scFileName(), {type:"image/png"});
-    if(!navigator.canShare({files:[file]})){ if(msg) msg.textContent = t("sc.shareFail"); return; }
+    if(!navigator.canShare({files:[file]})){
+      clipWrite("https://" + SC_HOST + "/").then(function(ok){ if(msg) msg.textContent = t(ok ? "sc.shareLinked" : "sc.shareFail"); });
+      return;
+    }
     return navigator.share({files:[file], title:t("sc.cardTitle"), text:t("sc.cardTitle") + " · " + SC_HOST}).then(function(){
       if(msg) msg.textContent = "";
       arokkoTrack("share_card_share", {method:"native_share", dog_count:got.r.d.dogs.length, item_count:got.r.d.items});
@@ -3690,6 +3710,10 @@ function runCheck(sourceName){
     item_count: items.length,
     source: sourceName ? "sample" : "manual"
   });
+  arokkoFunnel(3, "arokko_funnel_step3_first_scan", {
+    item_count: items.length,
+    source: sourceName ? "sample" : "manual"
+  });
   var box = $("#resList");
   if(window.innerWidth < 940 && box && box.scrollIntoView){
     try{ box.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
@@ -3733,6 +3757,8 @@ function openSheet(dogId){
   renderAllergyGrid();
   $("#sheet").hidden = false;
   setTimeout(function(){ try{ $("#fName").focus(); }catch(e){} }, 60);
+  /* 퍼널 칸 2: 프로필 화면을 열어 이름·알러지를 넣어 보는 순간 */
+  arokkoFunnel(2, "arokko_funnel_step2_pet_ready", {via: "profile_open"});
 }
 function closeSheet(){ $("#sheet").hidden = true; editing = null; }
 
@@ -3809,6 +3835,7 @@ function saveSheet(){
     memo: seedRaw($("#fMemo").value)
   });
   saveDog(dog);
+  arokkoFunnel(2, "arokko_funnel_step2_pet_ready", {via: editing.isNew ? "new" : "edit", count: dogs.length});
 
   var exists = false, i;
   for(i = 0; i < dogs.length; i++){ if(dogs[i].id === dog.id){ dogs[i] = dog; exists = true; break; } }
@@ -4823,10 +4850,40 @@ function revealSelectable(anchor, text, id){
   return el;
 }
 
-/* 복사 버튼: 클립보드가 없는 화면이라, 길게 눌러 복사할 수 있는 글로 펼친다 */
+/* 복사 버튼: 클립보드가 되는 화면이면 진짜로 복사하고, 막힌 화면(인앱·미니앱)에서는
+   길게 눌러 복사할 수 있는 글로 펼친다. 어느 쪽이든 화면은 그대로 동작한다. */
+function legacyClip(text){
+  try{
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:-1000px;left:0;width:1px;height:1px;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    if(ta.setSelectionRange) try{ ta.setSelectionRange(0, text.length); }catch(e){}
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return !!ok;
+  }catch(e){ return false; }
+}
+function clipWrite(text){
+  return new Promise(function(resolve){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ resolve(true); }, function(){ resolve(legacyClip(text)); });
+        return;
+      }
+    }catch(e){}
+    resolve(legacyClip(text));
+  });
+}
 function copyOrReveal(text, anchor, id, msgEl){
   revealSelectable(anchor, text, id);
   if(msgEl) msgEl.textContent = t("lab.copied");
+  clipWrite(text).then(function(ok){
+    if(ok && msgEl) msgEl.textContent = t("copy.done");
+  });
 }
 
 function copyGuide(){
@@ -5319,6 +5376,7 @@ function init(){
     var b = e.target.closest("[data-sample]");
     if(!b) return;
     var s = SAMPLE_SNACKS[parseInt(b.getAttribute("data-sample"), 10)];
+    arokkoFunnel(2, "arokko_funnel_step2_pet_ready", {via: "sample"});
     setTab("text");
     ta.value = tri(s.text);
     writeSS(KEY.draft, ta.value);
@@ -5651,6 +5709,13 @@ function init(){
   renderLabDogs();
   renderShareDogs();
   setMainTab(readSS(KEY.mainTab, "t1"));
+  /* 퍼널 칸 1: 첫 방문 (한 세션 1회) */
+  arokkoFunnel(1, "arokko_funnel_step1_visit", {
+    tab: readSS(KEY.mainTab, "t1"),
+    lang: AROKKO_LANG,
+    width: window.innerWidth,
+    source: document.referrer ? "referral" : "direct"
+  });
 }
 
 function updateCount(){
