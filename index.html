@@ -18,6 +18,9 @@
     }
     if(q.get("app") === "1") app = true;
     if(!app && location.hash.indexOf("app=1") >= 0) app = true;
+    /* 안드로이드 앱이 링크를 받아 열 때는 앱이 남기는 referrer(android-app://패키지)가 있다.
+       공유 링크처럼 ?app=1 이 붙지 않은 주소로 앱이 열려도 앱 모드로 잡는다. */
+    if(!app && document.referrer && document.referrer.indexOf("android-app://") === 0) app = true;
     if(!app){ try{ if(sessionStorage.getItem("ark_app_mode") === "1") app = true; }catch(e){} }
     if(!app && window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) app = true;
     if(!app && window.navigator.standalone === true) app = true;
