@@ -3142,13 +3142,13 @@ function renderEmpty(){
   var showPv = !pvDismissed && !!(dogs && dogs.length);
   if(pv) pv.hidden = !showPv;
   $("#resEmpty").hidden = showPv;
-  if(showPv) renderPreview();
+  if(showPv) renderResultPreview();
   scSyncBar();
 }
 
 /* 아직 판독 전: 예시 간식 결과를 흐릿하게 깔아 "이런 화면이 나온다"를 보여 준다.
    current 를 건드리지 않으므로 기록·공유 카드·snack_check 어디에도 남지 않는다. */
-function renderPreview(){
+function renderResultPreview(){
   var body = $("#pvBody");
   if(!body) return;
   var sel = dogs.filter(function(d){ return !!selected[d.id]; });
