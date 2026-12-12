@@ -3,6 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 앱 모드 감지 — 안드로이드 앱(TWA)은 ?app=1 로 열리고, 홈화면 설치(PWA)는 standalone으로 뜬다.
+     앱 안에서는 이용권 구매 안내·크몽/검로드 결제 링크·가격이 화면에 나오지 않게 감춘다
+     (구글플레이 결제 정책: 앱 안에서 디지털 콘텐츠를 외부 결제로 판매하는 안내 금지).
+     일반 웹 방문(파라미터 없음)은 지금처럼 그대로 노출된다. 화면이 깜빡이지 않게 CSS보다 먼저 돈다. -->
+<script>
+(function(){
+  var app = false;
+  try{
+    var q = new URLSearchParams(location.search);
+    if(q.get("app") === "0"){                     /* ?app=0 이면 앱 모드 해제 */
+      try{ sessionStorage.removeItem("ark_app_mode"); }catch(e){}
+      return;
+    }
+    if(q.get("app") === "1") app = true;
+    if(!app && location.hash.indexOf("app=1") >= 0) app = true;
+    if(!app){ try{ if(sessionStorage.getItem("ark_app_mode") === "1") app = true; }catch(e){} }
+    if(!app && window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) app = true;
+    if(!app && window.navigator.standalone === true) app = true;
+    if(app){ try{ sessionStorage.setItem("ark_app_mode", "1"); }catch(e){} }
+  }catch(e){}
+  if(app) document.documentElement.classList.add("app-mode");
+})();
+</script>
 <!-- 안드로이드·삼성 인터넷·크롬의 강제 다크 모드 자동 반전 방지: 라이트 전용 선언 -->
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light">
@@ -1084,6 +1107,14 @@
   .lab-virtual .pick .av{display:block;width:20px;height:20px;border-radius:50%;overflow:hidden;flex:0 0 auto}
   .lab-virtual .pick .av img{width:100%;height:100%;display:block;border-radius:50%}
   .lab-virtual .minor{margin:0;font-size:10.5px;line-height:1.55;color:var(--ink-soft)}
+
+  /* ---------- 앱 모드(?app=1 · TWA standalone) ----------
+     앱 안에서는 이용권 구매 안내·크몽/검로드 결제 링크·가격을 화면에서 감춘다.
+     서비스 소개(.about)에는 가격 안내와 결제 링크가 들어 있어 함께 감춘다(SEO용 텍스트는 DOM에 그대로 남는다).
+     일반 웹 방문에는 아무 영향이 없다. */
+  html.app-mode .plan-strip,
+  html.app-mode .plans,
+  html.app-mode .about{ display:none !important; }
 
   /* ---------- 이용권(구독) 상단 띠 ---------- */
   .plan-strip{max-width:1180px;margin:0 auto;padding:6px 14px 0;position:relative;z-index:1}
