@@ -461,6 +461,38 @@
   .empty p{margin:0;font-size:12px;line-height:1.65;color:var(--ink-soft)}
   .empty p b{display:block;font-family:var(--display);font-weight:400;font-size:13.5px;color:var(--ink);margin-bottom:3px}
 
+  /* ---------- 예시 미리보기 (첫 판독 전 흐릿한 결과 카드) ----------
+     실제 판독이 아니어서 기록·이벤트에 남기지 않는다. 누르면 즉시 사라지고 입력창으로 간다. */
+  .pv{
+    display:block;position:relative;cursor:pointer;
+    background:var(--bg2);border:1px dashed var(--line-2);
+    border-radius:var(--r-card);padding:10px 10px 9px;
+    -webkit-tap-highlight-color:transparent;
+    transition:border-color .16s ease,background .16s ease;
+  }
+  .pv:hover,.pv:focus-visible{border-color:rgba(17,17,19,.38);background:var(--paper2)}
+  .pv-stage{position:relative;border-radius:var(--r-mid);overflow:hidden}
+  .pv-blur{
+    pointer-events:none;user-select:none;-webkit-user-select:none;
+    filter:blur(1.9px);opacity:.58;transform:scale(.997);transform-origin:top center;
+    max-height:240px;overflow:hidden;
+    -webkit-mask-image:linear-gradient(to bottom,#000 58%,rgba(0,0,0,.18));
+    mask-image:linear-gradient(to bottom,#000 58%,rgba(0,0,0,.18));
+  }
+  .pv-blur .rc{animation:none;box-shadow:none;background:var(--paper)}
+  .pv-badge{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(17,17,19,.9);color:#fff;
+    font-family:var(--read);font-weight:700;font-size:11px;line-height:1.25;letter-spacing:-.01em;
+    padding:8px 13px;border-radius:999px;white-space:nowrap;
+    box-shadow:0 8px 20px -8px rgba(17,17,19,.45);
+    pointer-events:none;
+  }
+  .pv-badge svg{flex:0 0 auto;display:block}
+  .pv-cap{margin:8px 2px 0;font-size:10.5px;line-height:1.5;color:var(--ink-soft);text-align:center}
+  @media (max-width:419px){ .pv-blur{max-height:170px} .pv-badge{font-size:10.5px;padding:7px 11px} }
+
   .banner{
     border-radius:13px;padding:11px 12px;margin-bottom:11px;
     border:1px solid var(--red);background:var(--red-soft);
@@ -1363,6 +1395,17 @@
             <p data-i18n-html="res.empty"><b>원재료를 넣고 판독하기를 눌러주세요</b>선택해 둔 아이별로 결과 카드가 나와요.</p>
           </div>
 
+          <!-- 첫 판독 전 예시 미리보기: 이미 판독된 것처럼 흐릿하게 보여 주고, 누르면 사라진다 -->
+          <div class="pv" id="resPreview" role="button" tabindex="0" hidden
+               aria-label="예시 판독 결과 미리보기 — 누르면 사라지고 성분 입력창으로 이동합니다"
+               data-i18n-aria="pv.aria">
+            <div class="pv-stage">
+              <div class="pv-blur" id="pvBody" aria-hidden="true"></div>
+              <span class="pv-badge"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 1 1 4 0v6"/><path d="M13 11V9.5a2 2 0 1 1 4 0V15a5 5 0 0 1-5 5h-1.2a4 4 0 0 1-3.1-1.5L5 15.2a1.8 1.8 0 0 1 2.6-2.5L9 14"/></svg><span data-i18n="pv.badge">예시 미리보기 · 눌러서 직접 입력하기</span></span>
+            </div>
+            <p class="pv-cap" data-i18n="pv.cap">예) 시중 인기 닭안심·치즈 큐브 간식 (예시) · 예시라 판독 기록에 남지 않아요</p>
+          </div>
+
           <div id="resList"></div>
 
           <div class="sc-bar" id="scBar" hidden>
@@ -1951,6 +1994,9 @@ var STR = {
   /* ---- 결과 ---- */
   "res.title": ["아이별 판독 결과", "Results by dog", "犬ごとの判定結果"],
   "res.empty": ["<b>원재료를 넣고 판독하기를 눌러주세요</b>선택해 둔 아이별로 결과 카드가 나와요.", "<b>Paste the ingredients and press Check</b>A result card appears for each dog you turned on.", "<b>原材料を入れて「判定する」を押してください</b>オンにした犬ごとに結果カードが出ます。"],
+  "pv.badge": ["예시 미리보기 · 눌러서 직접 입력하기", "Example preview · Tap to type your own", "表示例・タップして自分の入力へ"],
+  "pv.aria": ["예시 판독 결과 미리보기 — 누르면 사라지고 성분 입력창으로 이동합니다", "Example result preview — tap and it clears so you can type your own ingredients", "判定結果の表示例 — タップすると消えて原材料の入力欄に移ります"],
+  "pv.cap": ["예) 시중 인기 닭안심·치즈 큐브 간식 (예시) · 예시라 판독 기록에 남지 않아요", "e.g. a popular chicken-tender & cheese-cube treat (example) · a sample, not saved to history", "例）よく売られている鶏ささみ・チーズキューブのおやつ（例）・入力履歴には残りません"],
   "res.stamp": ["{time} 판독 · 원료 {n}개", "Checked {time} · {n} ingredients", "{time} 判定 · 原料{n}個"],
   "res.commonDanger": ["모든 아이 공통 위험 성분", "Risky for every dog", "すべての犬に共通の危険成分"],
   "res.noteTail": ["함량을 확인해 주세요.", "Please check the amount.", "含有量を確認してください。"],
@@ -2537,6 +2583,19 @@ var SAMPLE_SNACKS = [
   }
 ];
 
+/* 첫 화면 예시 미리보기용 간식 — 특정 브랜드 없이 시중에서 흔한 유형·원료만 쓴다.
+   analyze() 결과를 흐릿하게 보여 줄 뿐, 판독 기록·snack_check 이벤트에는 남기지 않는다. */
+var PREVIEW_SNACK = {
+  name: ["닭안심·치즈 큐브 간식 (예시)", "Chicken tender & cheese cube treat (example)", "鶏ささみ・チーズキューブのおやつ（例）"],
+  text: [
+    "닭가슴살, 닭안심, 치즈, 정제수, 글리세린, 야채글리세린, 타피오카 전분, 비타민E",
+    "Chicken breast, chicken tender, cheese, purified water, glycerin, vegetable glycerin, tapioca starch, vitamin E",
+    "鶏むね肉、鶏ささみ、チーズ、精製水、グリセリン、植物性グリセリン、タピオカ澱粉、ビタミンE"
+  ]
+};
+var PREVIEW_MAX_CARDS = 2;   /* 흐릿한 카드가 화면을 다 차지하지 않게 앞의 두 아이만 */
+var pvDismissed = false;     /* 이 화면에서 한 번 치우면 다시 띄우지 않는다 */
+
 function toLower(s){ return String(s == null ? "" : s).toLowerCase(); }
 
 /* 원재료 텍스트 → 원료 배열 */
@@ -3077,14 +3136,56 @@ function vIcon(k, size){
 function verdictLabel(k){ return t("verdict." + (VERDICT[k] ? k : "ok")); }
 
 function renderEmpty(){
-  $("#resEmpty").hidden = false;
   $("#resList").innerHTML = "";
   $("#stampTime").textContent = "";
+  var pv = $("#resPreview");
+  var showPv = !pvDismissed && !!(dogs && dogs.length);
+  if(pv) pv.hidden = !showPv;
+  $("#resEmpty").hidden = showPv;
+  if(showPv) renderPreview();
   scSyncBar();
 }
 
+/* 아직 판독 전: 예시 간식 결과를 흐릿하게 깔아 "이런 화면이 나온다"를 보여 준다.
+   current 를 건드리지 않으므로 기록·공유 카드·snack_check 어디에도 남지 않는다. */
+function renderPreview(){
+  var body = $("#pvBody");
+  if(!body) return;
+  var sel = dogs.filter(function(d){ return !!selected[d.id]; });
+  if(!sel.length) sel = dogs.slice();
+  var data = analyze(splitIngredients(tri(PREVIEW_SNACK.text)), sel.slice(0, PREVIEW_MAX_CARDS));
+  var html = "", i;
+  for(i = 0; i < data.perDog.length; i++) html += resultCard(data.perDog[i], i);
+  body.innerHTML = html;
+}
+function hidePreview(){
+  var pv = $("#resPreview");
+  if(pv) pv.hidden = true;
+  if(!current || !current.items || !current.items.length) $("#resEmpty").hidden = false;
+}
+/* 예시 미리보기 치우기 — 누르면 즉시 사라지고 바로 내 간식 성분을 넣을 수 있게 입력칸으로 간다 */
+function dismissPreview(opts){
+  opts = opts || {};
+  var wasShown = !!( !pvDismissed && $("#resPreview") && !$("#resPreview").hidden );
+  pvDismissed = true;
+  hidePreview();
+  if(wasShown) arokkoTrack("preview_dismiss", {via: opts.via || "tap", dogs: (dogs || []).length});
+  if(opts.focus !== false) focusIngredientInput();
+}
+function focusIngredientInput(){
+  var ta = $("#ing");
+  if(!ta) return;
+  setTab("text");
+  try{ ta.focus({preventScroll:true}); }catch(e){ try{ ta.focus(); }catch(e2){} }
+  if(window.innerWidth < 940 && ta.scrollIntoView){
+    try{ ta.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
+  }
+}
+
 function renderResults(){
-  var list = $("#resList"), empty = $("#resEmpty");
+  var list = $("#resList"), empty = $("#resEmpty"), i;
+  var pv = $("#resPreview");
+  if(pv) pv.hidden = true;
   if(!current || !current.items || !current.items.length){ renderEmpty(); return; }
   var sel = dogs.filter(function(d){ return !!selected[d.id]; });
   if(!sel.length){
@@ -3738,6 +3839,7 @@ function runCheck(sourceName){
     return;
   }
   current = {items:items, text:text, ts:Date.now(), data:null, sourceName:sourceName || null};
+  pvDismissed = true;
   renderResults();
   addHistory(text, items, sourceName);
   arokkoTrack("snack_check", {
@@ -5398,9 +5500,25 @@ function init(){
   /* 이벤트: 입력 */
   var ta = $("#ing");
   ta.addEventListener("input", function(){
+    if(!pvDismissed) dismissPreview({via:"input", focus:false});
     writeSS(KEY.draft, ta.value);
     updateCount();
   });
+  /* 성분 입력칸을 누르기만 해도 예시는 바로 걷힌다 */
+  ta.addEventListener("focus", function(){
+    if(!pvDismissed) dismissPreview({via:"input", focus:false});
+  });
+  /* 예시 미리보기 카드: 누르면(또는 엔터·스페이스) 사라지고 입력칸으로 이동 */
+  var pvEl = $("#resPreview");
+  if(pvEl){
+    pvEl.addEventListener("click", function(){ dismissPreview({via:"tap"}); });
+    pvEl.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " " || e.key === "Spacebar"){
+        e.preventDefault();
+        dismissPreview({via:"tap"});
+      }
+    });
+  }
   ta.addEventListener("keydown", function(e){
     if((e.metaKey || e.ctrlKey) && e.key === "Enter"){ e.preventDefault(); runCheck(); }
   });
