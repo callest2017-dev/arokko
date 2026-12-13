@@ -5688,6 +5688,7 @@ function labParseLines(text){
     if(!nums.length) continue;
     ranges = labFindRanges(line, nums);
     nameRaw = line.slice(0, (ranges.length ? ranges[0].i0 : nums[0].i));
+    if(/\(T\)|\(T,/.test(nameRaw)) continue;
     norm = labNameNorm(nameRaw);
     if(norm.length < 2 && !ranges.length) continue;
     if(/TEL|DATE|PAGE|RECORD|CLIENT|PATIENT|OWNER|PURPOSE|LABORATORY/.test(norm)) continue;
@@ -5766,20 +5767,25 @@ function labParseWords(pages){
     }
     if(!header) continue;
     labParseWords.headerFound = true;
-    cols = {ref: header.ref.x0, res: header.res.x0, unit: header.unit ? header.unit.x0 : header.res.x0 + (header.res.x1 - header.res.x0) * 2};
-    var tol = Math.max(6, (page.w || 1000) * 0.006);
+    /* 열 경계는 머리글의 x 가운데값 사이로 잡는다. 참고치 숫자는 오른쪽 정렬이라
+       시작점(x0)이 ‘Reference’ 머리글보다 왼쪽에 있을 수 있기 때문. */
+    var nameX = header.name ? header.name.x0 : header.ref.x0 * 0.35;
+    var unitX = header.unit ? header.unit.x0 : header.res.x0 + (page.w || 1000) * 0.12;
+    cols = {b1:(nameX + header.ref.x0) / 2, b2:(header.ref.x0 + header.res.x0) / 2, b3:(header.res.x0 + unitX) / 2};
     for(i = 0; i < clusters.length; i++){
       cl = clusters[i];
-      var nameW = [], refW = [], resW = [], unitW = [], cw;
+      var nameW = [], refW = [], resW = [], unitW = [], cw, cx;
       for(j = 0; j < cl.words.length; j++){
         cw = cl.words[j];
-        if(cw.x0 < cols.ref - tol) nameW.push(cw);
-        else if(cw.x0 < cols.res - tol) refW.push(cw);
-        else if(cw.x0 < cols.unit - tol) resW.push(cw);
+        cx = (cw.x0 + cw.x1) / 2;
+        if(cx < cols.b1) nameW.push(cw);
+        else if(cx < cols.b2) refW.push(cw);
+        else if(cx < cols.b3) resW.push(cw);
         else unitW.push(cw);
       }
       if(!nameW.length) continue;
       var nameTxt = nameW.map(function(x){ return x.t; }).join(" ").trim();
+      if(/\(T\)|\(T,/.test(nameTxt)) continue;    /* 체온 보정 중복 항목 */
       var norm = labNameNorm(nameTxt);
       if(/^(NAME|REFERENCE|RESULT|UNIT|DATE|TEL|CLIENT|PATIENT|OWNER|PURPOSE|LABORATORYRESULT)$/.test(norm)) continue;
       if(/DATE|PATIENT|CLIENT|OWNER|PURPOSE|RECORD|LABORATORY|TEL|PAGE/.test(norm)) continue;
@@ -6420,7 +6426,7 @@ function ltStatusClass(s){
 function ltValTxt(r){ return (r.op || "") + labFmtNum(r.v) + (r.u ? " " + r.u : ""); }
 function ltRefTxt(r){
   if(!r.ref) return t("lt.noRef");
-  return labFmtNum(Math.min(r.ref[0], r.ref[1])) + "–" + labFmtNum(Math.max(r.ref[0], r.ref[1]));
+  return labFmtNum(Math.min(r.ref[0], r.ref[1])) + " – " + labFmtNum(Math.max(r.ref[0], r.ref[1]));
 }
 function ltSearchHref(name){
   return "https://search.naver.com/search.naver?query=" + encodeURIComponent(t("lt.searchPrefix") + " " + name);
@@ -6815,6 +6821,8 @@ function handleLabFile(file){
       } else {
         LAB.cur.date = meta.date;
       }
+      var dateEl = $("#labDate");
+      if(dateEl) dateEl.value = meta.date;
     }
     for(k in found){ if(found.hasOwnProperty(k)){ hasSix = true; break; } }
     var filled = hasSix ? labFillValues(found) : null;
