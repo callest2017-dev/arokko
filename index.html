@@ -81,7 +81,7 @@
   "featureList": [
     "간식 성분 판독 — 원재료명을 붙여넣으면 아이별 알러지·주의 성분 대조 (최대 10마리 다견 동시 판독)",
     "검사지 번역 — BUN·CREA·ALT·ALP·GLU·SDMA 수치를 회차별로 저장하고 쉬운 말 풀이·수의사에게 물어볼 질문 제공",
-    "병원·위치 — 현재 위치 기준 동물병원·응급실·산책로를 네이버 지도·카카오맵·구글 지도로 연결",
+    "병원·위치 — 현재 위치 기준 동물병원·응급실·산책로를 네이버 지도(해외는 구글 지도)로 연결",
     "맡김용 공유 — 알러지·식사·특이사항을 한 장 안내서로 정리·미리보기·복사",
     "데이터 백업 — 아이 프로필·판독·검사·맡김 정보를 JSON 파일 하나로 저장·복원",
     "한국어·영어·일본어 인터페이스"
@@ -1017,14 +1017,16 @@
   .state.open i{background:var(--green);box-shadow:0 0 0 2.5px var(--green-soft)}
   .state.shut{color:var(--ink-soft)}
 
-  .map-links{display:flex;gap:8px;flex-wrap:wrap}
+  /* 지도 앱 버튼은 네이버 지도 2개(동물병원·공원)뿐 — 2열 한 줄로 두고, 넓은 화면에서 늘어지지 않게 폭을 묶는다 */
+  .map-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:600px;margin-top:9px}
   .map-links a{
-    flex:1 1 120px;text-align:center;text-decoration:none;
+    display:flex;align-items:center;justify-content:center;min-height:42px;text-align:center;text-decoration:none;
     border:1px solid var(--line);background:var(--paper2);color:var(--ink);
-    border-radius:11px;padding:10px 8px;font-size:12px;font-weight:600;
+    border-radius:11px;padding:10px 8px;font-size:12px;font-weight:600;line-height:1.3;word-break:keep-all;
   }
   .map-links a.primary{background:var(--accent);border-color:var(--accent);color:var(--btn-ink)}
   .map-links a:active{opacity:.85}
+  @media (min-width:720px){ .map-links a{min-height:46px;font-size:12.5px;padding:11px 10px} }
 
   /* ================= 탭4 · 맡김 ================= */
   .auto-al{border:1px solid var(--line);border-radius:var(--r-mid);background:var(--paper2);padding:9px 11px;margin-bottom:11px}
@@ -1783,13 +1785,9 @@
         <h2 id="h-map"><span class="dot"></span><span data-i18n="loc.mapTitle">2. 잡은 위치 기준으로 지도 앱에서 바로 찾기</span></h2>
         <p class="hint tight" data-i18n="loc.mapHint">지도에 표시된 위치를 기준으로 가까운 곳부터 보여줘요. 버튼을 누르면 지도 앱이 바로 열려요.</p>
         <p class="map-step-hint" id="mapLinksHint" data-i18n="loc.stepIdle">① 위에서 내 위치나 동네를 먼저 잡으면 그 주변부터 바로 열려요.</p>
-        <div class="map-links" style="margin-top:9px">
+        <div class="map-links">
           <a class="primary" id="naverMap" href="https://map.naver.com/p/search/%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">네이버 지도 · 주변 동물병원</a>
-          <a id="kakaoMap" href="https://map.kakao.com/?q=%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">카카오맵 · 주변 동물병원</a>
-        </div>
-        <div class="map-links" style="margin-top:8px">
           <a id="naverPark" href="https://map.naver.com/p/search/%EB%B0%98%EB%A0%A4%EA%B2%AC%20%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">네이버 지도 · 반려견 공원</a>
-          <a id="kakaoPark" href="https://map.kakao.com/?q=%EB%B0%98%EB%A0%A4%EA%B2%AC%20%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">카카오맵 · 반려견 공원</a>
         </div>
       </section>
 
@@ -1937,7 +1935,7 @@
     <ul>
       <li><b>간식 판독</b> — 포장지의 원재료명을 붙여넣거나 사진을 올리면 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 줍니다. 아이를 최대 10마리까지 두고 한 번에 판독하는 다견(多犬) 가정도 지원합니다. 포도·건포도·자일리톨·양파·마늘·초콜릿·마카다미아·알코올·카페인 같은 공통 위험 성분과 닭고기·소고기·유제품·밀·계란 등 20가지 알러지 원료 그룹을 한국어·영어·일본어 표기로 함께 잡아냅니다.</li>
       <li><b>검사지 번역</b> — 혈액검사 수치(BUN·CREA·ALT·ALP·GLU·SDMA)를 회차별로 저장하고, 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 줍니다.</li>
-      <li><b>병원·위치</b> — 현재 위치를 기준으로 동물병원·응급실·산책로를 네이버 지도·카카오맵(해외는 구글·애플 지도)으로 바로 연결합니다.</li>
+      <li><b>병원·위치</b> — 현재 위치를 기준으로 동물병원·응급실·산책로를 네이버 지도(해외는 구글 지도)로 바로 연결합니다.</li>
       <li><b>맡김용 공유</b> — 맡길 아이의 알러지·식사·특이사항을 한 장 안내서로 정리해 미리보기·복사할 수 있습니다.</li>
       <li><b>백업</b> — 아이 프로필·판독·검사·맡김 정보를 JSON 파일 하나로 저장하고 그대로 복원합니다.</li>
     </ul>
@@ -2134,9 +2132,9 @@ var STR = {
   "tab.share": ["맡김 공유", "Care handover", "お預け共有"],
   "dock.note": ["<b>참고용 정보이며, 알러지·질병 판단은 수의사 상담이 우선입니다.</b>", "<b>For reference only. For allergies and illness, your vet comes first.</b>", "<b>参考情報です。アレルギー・病気の判断は獣医師の診察が優先です。</b>"],
   "about.body": [
-    "<h2>아로꼬 — 강아지 간식 성분·알러지 판독과 검사지 노트</h2>\n<p class=\"tagline\">반려견 보호자를 위한 브라우저 웹앱입니다. 설치도 로그인도 없이 열리고, 아이 프로필·판독 기록·검사 기록·맡김 정보는 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>\n<h3>무엇을 할 수 있나요</h3>\n<ul>\n  <li><b>간식 판독</b> — 포장지의 원재료명을 붙여넣거나 사진을 올리면 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 줍니다. 아이를 최대 10마리까지 두고 한 번에 판독하는 다견(多犬) 가정도 지원합니다. 포도·건포도·자일리톨·양파·마늘·초콜릿·마카다미아·알코올·카페인 같은 공통 위험 성분과 닭고기·소고기·유제품·밀·계란 등 20가지 알러지 원료 그룹을 한국어·영어·일본어 표기로 함께 잡아냅니다.</li>\n  <li><b>검사지 번역</b> — 혈액검사 수치(BUN·CREA·ALT·ALP·GLU·SDMA)를 회차별로 저장하고, 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 줍니다.</li>\n  <li><b>병원·위치</b> — 현재 위치를 기준으로 동물병원·응급실·산책로를 네이버 지도·카카오맵(해외는 구글·애플 지도)으로 바로 연결합니다.</li>\n  <li><b>맡김용 공유</b> — 맡길 아이의 알러지·식사·특이사항을 한 장 안내서로 정리해 미리보기·복사할 수 있습니다.</li>\n  <li><b>백업</b> — 아이 프로필·판독·검사·맡김 정보를 JSON 파일 하나로 저장하고 그대로 복원합니다.</li>\n</ul>\n<h3>지금 단계에서 알아둘 것</h3>\n<p>사진 속 글자를 읽는 OCR은 이 브라우저 안에서 바로 되고(한국어·영어, 기기 밖으로 보내지 않음), 병원 검사지는 사진은 물론 PDF까지 읽어 수치를 채워 줍니다. 주변 동물병원·공원은 현재 위치나 동네 이름으로 지도에서 찾습니다. 결과는 참고용이며 알러지·질병 판단은 수의사 상담이 우선입니다.</p>\n<h3>가격</h3>\n<p>6개월 이용권은 $9(검로드, 판매 중)이고, 크몽의 6개월 5,000원·12개월 8,000원 상품과 12개월권은 판매 준비 중입니다.</p>\n<p>공식 주소 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6개월 이용권(검로드)</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">드림보트 소개</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p>\n<h3>English</h3>\n<p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first.</p>",
-    "<h2>AROKKO — dog treat ingredient &amp; allergy check, plus lab notes</h2><p class=\"tagline\">A browser web app for dog parents. It opens with no install and no login, and dog profiles, check history, lab records and handover notes stay in this browser — nothing is sent to a server.</p><h3>What it does</h3><ul><li><b>Treat check</b> — paste a treat's ingredient list and every dog gets its own result against its allergies and off-limit foods. Up to 10 dogs in one household can be checked at once. Common hazards (grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol, caffeine) and 20 allergen groups (chicken, beef, dairy, wheat, egg and more) are matched in Korean, English and Japanese spellings.</li><li><b>Lab report notes</b> — store blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) visit by visit with plain-language notes and questions to ask the vet.</li><li><b>Vets &amp; places</b> — open nearby vets, emergency clinics and walking spots in Naver Map or Kakao Map (Google or Apple Maps abroad), based on your current location.</li><li><b>Care handover</b> — turn one dog's allergies, feeding and special notes into a single sheet to preview or copy before you hand the dog over.</li><li><b>Backup</b> — save every profile, check, lab record and handover note to one JSON file and restore it later.</li></ul><h3>What to know at this stage</h3><p>Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. Results are for reference only — for allergies and illness, your vet comes first.</p><h3>Price</h3><p>The 6-month pass is $9 on Gumroad (on sale now); the Kmong 6-month (₩5,000) and 12-month (₩8,000) passes are being prepared.</p><p>Official <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6-month pass on Gumroad</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">Featured on Dreamboat</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>한국어</h3><p class=\"en\">아로꼬는 반려견 보호자를 위한 브라우저 웹앱입니다. 간식 포장지의 원재료명을 붙여넣으면 우리 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 주고(최대 10마리), 혈액검사 수치를 회차별로 저장해 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 주며, 동물병원·응급실·산책로 찾기와 맡김 안내서까지 제공합니다. 설치·로그인이 없고 입력값은 이 기기 브라우저에만 저장됩니다.</p>\n",
-    "<h2>アロッコ — 愛犬のおやつ成分・アレルギー判定と検査結果ノート</h2><p class=\"tagline\">愛犬の保護者のためのブラウザウェブアプリです。インストールもログインも不要で開け、犬のプロフィール・判定履歴・検査記録・お預け情報はこの端末のブラウザにのみ保存され、サーバーには送信されません。</p><h3>できること</h3><ul><li><b>おやつ判定</b> — パッケージの原材料名を貼り付けると、犬ごとのアレルギー・食べられないものと照合して結果を出します。最大10匹までの多頭飼いにも一括で対応します。ぶどう・レーズン・キシリトール・玉ねぎ・にんにく・チョコレート・マカダミア・アルコール・カフェインなどの共通の危険成分と、鶏肉・牛肉・乳製品・小麦・卵など20種類のアレルゲングループを韓国語・英語・日本語の表記で照合します。</li><li><b>検査結果ノート</b> — 血液検査の数値（BUN・CREA・ALT・ALP・GLU・SDMA）を回ごとに保存し、やさしい言葉の解説と獣医師に聞く質問を作ります。</li><li><b>病院・場所</b> — 現在地をもとに動物病院・救急病院・散歩コースをネイバーマップ・カカオマップ（海外はGoogle・Appleマップ）で開きます。</li><li><b>お預け共有</b> — 預ける犬のアレルギー・食事・注意事項を1枚の案内シートにまとめ、プレビュー・コピーできます。</li><li><b>バックアップ</b> — 犬のプロフィール・判定・検査・お預け情報をJSONファイル1つに保存し、そのまま復元します。</li></ul><h3>今の段階で知っておくこと</h3><p>写真の文字を読み取るOCRはこのブラウザ内で動きます（韓国語・英語、端末外に送信しません）。検査結果は写真でもPDFでも読み取って数値を入力し、周辺の動物病院・公園は現在地や町名から地図で探せます。結果は参考情報で、アレルギー・病気の判断は獣医師の診察が優先です。</p><h3>価格</h3><p>6か月利用券は$9（Gumroad・販売中）、Kmongの6か月5,000ウォン・12か月8,000ウォンは販売準備中です。</p><p>公式 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6か月利用券（Gumroad）</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">DreamBoatの紹介</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10), stores blood test values with plain-language notes, links nearby vets to a map app, and turns care notes into one handover sheet. No install, no login, and everything stays in this browser.</p>"
+    "<h2>아로꼬 — 강아지 간식 성분·알러지 판독과 검사지 노트</h2>\n<p class=\"tagline\">반려견 보호자를 위한 브라우저 웹앱입니다. 설치도 로그인도 없이 열리고, 아이 프로필·판독 기록·검사 기록·맡김 정보는 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>\n<h3>무엇을 할 수 있나요</h3>\n<ul>\n  <li><b>간식 판독</b> — 포장지의 원재료명을 붙여넣거나 사진을 올리면 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 줍니다. 아이를 최대 10마리까지 두고 한 번에 판독하는 다견(多犬) 가정도 지원합니다. 포도·건포도·자일리톨·양파·마늘·초콜릿·마카다미아·알코올·카페인 같은 공통 위험 성분과 닭고기·소고기·유제품·밀·계란 등 20가지 알러지 원료 그룹을 한국어·영어·일본어 표기로 함께 잡아냅니다.</li>\n  <li><b>검사지 번역</b> — 혈액검사 수치(BUN·CREA·ALT·ALP·GLU·SDMA)를 회차별로 저장하고, 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 줍니다.</li>\n  <li><b>병원·위치</b> — 현재 위치를 기준으로 동물병원·응급실·산책로를 네이버 지도(해외는 구글 지도)로 바로 연결합니다.</li>\n  <li><b>맡김용 공유</b> — 맡길 아이의 알러지·식사·특이사항을 한 장 안내서로 정리해 미리보기·복사할 수 있습니다.</li>\n  <li><b>백업</b> — 아이 프로필·판독·검사·맡김 정보를 JSON 파일 하나로 저장하고 그대로 복원합니다.</li>\n</ul>\n<h3>지금 단계에서 알아둘 것</h3>\n<p>사진 속 글자를 읽는 OCR은 이 브라우저 안에서 바로 되고(한국어·영어, 기기 밖으로 보내지 않음), 병원 검사지는 사진은 물론 PDF까지 읽어 수치를 채워 줍니다. 주변 동물병원·공원은 현재 위치나 동네 이름으로 지도에서 찾습니다. 결과는 참고용이며 알러지·질병 판단은 수의사 상담이 우선입니다.</p>\n<h3>가격</h3>\n<p>6개월 이용권은 $9(검로드, 판매 중)이고, 크몽의 6개월 5,000원·12개월 8,000원 상품과 12개월권은 판매 준비 중입니다.</p>\n<p>공식 주소 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6개월 이용권(검로드)</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">드림보트 소개</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p>\n<h3>English</h3>\n<p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first.</p>",
+    "<h2>AROKKO — dog treat ingredient &amp; allergy check, plus lab notes</h2><p class=\"tagline\">A browser web app for dog parents. It opens with no install and no login, and dog profiles, check history, lab records and handover notes stay in this browser — nothing is sent to a server.</p><h3>What it does</h3><ul><li><b>Treat check</b> — paste a treat's ingredient list and every dog gets its own result against its allergies and off-limit foods. Up to 10 dogs in one household can be checked at once. Common hazards (grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol, caffeine) and 20 allergen groups (chicken, beef, dairy, wheat, egg and more) are matched in Korean, English and Japanese spellings.</li><li><b>Lab report notes</b> — store blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) visit by visit with plain-language notes and questions to ask the vet.</li><li><b>Vets &amp; places</b> — open nearby vets, emergency clinics and walking spots in Naver Map (Google Maps abroad), based on your current location.</li><li><b>Care handover</b> — turn one dog's allergies, feeding and special notes into a single sheet to preview or copy before you hand the dog over.</li><li><b>Backup</b> — save every profile, check, lab record and handover note to one JSON file and restore it later.</li></ul><h3>What to know at this stage</h3><p>Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. Results are for reference only — for allergies and illness, your vet comes first.</p><h3>Price</h3><p>The 6-month pass is $9 on Gumroad (on sale now); the Kmong 6-month (₩5,000) and 12-month (₩8,000) passes are being prepared.</p><p>Official <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6-month pass on Gumroad</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">Featured on Dreamboat</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>한국어</h3><p class=\"en\">아로꼬는 반려견 보호자를 위한 브라우저 웹앱입니다. 간식 포장지의 원재료명을 붙여넣으면 우리 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 주고(최대 10마리), 혈액검사 수치를 회차별로 저장해 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 주며, 동물병원·응급실·산책로 찾기와 맡김 안내서까지 제공합니다. 설치·로그인이 없고 입력값은 이 기기 브라우저에만 저장됩니다.</p>\n",
+    "<h2>アロッコ — 愛犬のおやつ成分・アレルギー判定と検査結果ノート</h2><p class=\"tagline\">愛犬の保護者のためのブラウザウェブアプリです。インストールもログインも不要で開け、犬のプロフィール・判定履歴・検査記録・お預け情報はこの端末のブラウザにのみ保存され、サーバーには送信されません。</p><h3>できること</h3><ul><li><b>おやつ判定</b> — パッケージの原材料名を貼り付けると、犬ごとのアレルギー・食べられないものと照合して結果を出します。最大10匹までの多頭飼いにも一括で対応します。ぶどう・レーズン・キシリトール・玉ねぎ・にんにく・チョコレート・マカダミア・アルコール・カフェインなどの共通の危険成分と、鶏肉・牛肉・乳製品・小麦・卵など20種類のアレルゲングループを韓国語・英語・日本語の表記で照合します。</li><li><b>検査結果ノート</b> — 血液検査の数値（BUN・CREA・ALT・ALP・GLU・SDMA）を回ごとに保存し、やさしい言葉の解説と獣医師に聞く質問を作ります。</li><li><b>病院・場所</b> — 現在地をもとに動物病院・救急病院・散歩コースをネイバーマップ（海外はGoogleマップ）で開きます。</li><li><b>お預け共有</b> — 預ける犬のアレルギー・食事・注意事項を1枚の案内シートにまとめ、プレビュー・コピーできます。</li><li><b>バックアップ</b> — 犬のプロフィール・判定・検査・お預け情報をJSONファイル1つに保存し、そのまま復元します。</li></ul><h3>今の段階で知っておくこと</h3><p>写真の文字を読み取るOCRはこのブラウザ内で動きます（韓国語・英語、端末外に送信しません）。検査結果は写真でもPDFでも読み取って数値を入力し、周辺の動物病院・公園は現在地や町名から地図で探せます。結果は参考情報で、アレルギー・病気の判断は獣医師の診察が優先です。</p><h3>価格</h3><p>6か月利用券は$9（Gumroad・販売中）、Kmongの6か月5,000ウォン・12か月8,000ウォンは販売準備中です。</p><p>公式 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6か月利用券（Gumroad）</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">DreamBoatの紹介</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10), stores blood test values with plain-language notes, links nearby vets to a map app, and turns care notes into one handover sheet. No install, no login, and everything stays in this browser.</p>"
   ],
   "honest.tag": ["이용 안내", "Usage notice", "ご利用案内"],
 
@@ -2480,13 +2478,10 @@ var STR = {
   "loc.stepIdle": ["① 위에서 내 위치나 동네를 먼저 잡으면 그 주변부터 바로 열려요.", "① Set your location or area above first, and these buttons open around it.", "① 上で現在地か町名を設定すると、その周辺がすぐ開きます。"],
   "loc.mapHint": ["지도에 표시된 위치를 기준으로 가까운 곳부터 보여줘요. 버튼을 누르면 지도 앱이 바로 열려요.", "The map app lists places nearest to the shown location first. A button opens the map app right away.", "地図に表示した位置に近い順に表示します。ボタンを押すと地図アプリがすぐ開きます。"],
   "loc.map1": ["네이버 지도 · 주변 동물병원", "Google Maps · Vet clinics", "Googleマップ・動物病院"],
-  "loc.map2": ["카카오맵 · 주변 동물병원", "Apple Maps · Vet clinics", "Appleマップ・動物病院"],
   "loc.map3": ["네이버 지도 · 반려견 공원", "Google Maps · Dog parks", "Googleマップ・ドッグパーク"],
-  "loc.map4": ["카카오맵 · 반려견 공원", "Apple Maps · Dog parks", "Appleマップ・ドッグパーク"],
   "loc.qVet": ["동물병원", "veterinary clinic", "動物病院"],
   "loc.qPark": ["반려견 공원", "dog park", "ドッグパーク"],
   "loc.nearbyNaver": ["네이버 지도에서 주변 병원", "Vet clinics nearby on Google Maps", "Googleマップで周辺の病院"],
-  "loc.nearbyKakao": ["카카오맵", "Apple Maps", "Appleマップ"],
   "loc.findNaver": ["네이버 지도로 찾기", "Find on Google Maps", "Googleマップで探す"],
   "geo.err1": ["위치 권한이 꺼져 있어요. 브라우저/앱 설정에서 위치를 허용하면 쓸 수 있어요.", "Location permission is off. Allow location in your browser or app settings to use this.", "位置情報の許可がオフです。ブラウザ／アプリの設定で位置情報を許可すると使えます。"],
   "geo.err2": ["위치를 찾지 못했어요. 실내라면 잠시 뒤 다시 눌러 주세요.", "Couldn't find your location. If you're indoors, try again in a moment.", "位置を特定できませんでした。屋内なら少し時間をおいてもう一度押してください。"],
@@ -2734,19 +2729,13 @@ function mapSearchUrl(q){
   if(AROKKO_LANG === "ko") return "https://map.naver.com/p/search/" + encodeURIComponent(q);
   return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 }
-function mapSearchUrl2(q){
-  if(AROKKO_LANG === "ko") return "https://map.kakao.com/?q=" + encodeURIComponent(q);
-  return "https://maps.apple.com/?q=" + encodeURIComponent(q);
-}
 function syncMapLinks(){
-  var a = $("#naverMap"), b = $("#kakaoMap"), c = $("#naverPark"), d = $("#kakaoPark");
+  var a = $("#naverMap"), c = $("#naverPark");
   /* GPS를 못 켜고 동네·역으로 찾은 경우에는 그 이름을 검색어 앞에 붙여, 지도 앱이 그 지역 기준으로 열리게 한다. */
   var area = (typeof MAP_STATE !== "undefined" && MAP_STATE && MAP_STATE.placeName) ? MAP_STATE.placeName + " " : "";
   var qv = area + t("loc.qVet"), qp = area + t("loc.qPark");
   if(a){ a.textContent = t("loc.map1"); a.href = mapSearchUrl(qv); }
-  if(b){ b.textContent = t("loc.map2"); b.href = mapSearchUrl2(qv); }
   if(c){ c.textContent = t("loc.map3"); c.href = mapSearchUrl(qp); }
-  if(d){ d.textContent = t("loc.map4"); d.href = mapSearchUrl2(qp); }
 }
 /* 샘플 간식 버튼은 언어를 바꿀 때마다 다시 그린다 */
 function renderSamplePills(){
@@ -5028,7 +5017,6 @@ function copyQuestions(){
 var geoLast = null;
 
 function naverSearch(q){ return mapSearchUrl(q); }
-function kakaoSearch(q){ return mapSearchUrl2(q); }
 
 function renderLocAll(){
   mapEnsure().then(function(){ mapInvalidate(); });
@@ -6983,7 +6971,8 @@ function handleLabFile(file){
 /* ========================= ⑤ 내 주변 지도 (Leaflet · OSM) =========================
    주변 장소 목록은 쓰지 않는다(서버 응답이 느리거나 비어 목록이 오히려 걸림돌이 된다는 피드백).
    대신 GPS(실패하면 동네·역 검색) 위치를 지도에 핀으로 정확히 찍고,
-   그 위치 기준으로 네이버 지도·카카오맵의 ‘주변 동물병원·반려견 공원’을 바로 연다. */
+   그 위치 기준으로 네이버 지도(해외는 구글 지도)에서 ‘주변 동물병원·반려견 공원’을 바로 연다.
+   카카오맵은 지도 앱에 넘긴 검색어를 엉뚱한 곳으로 잡아 빼 두었다(사용자 지시). */
 var OSM_TILES = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
 var MAP_STATE = {map:null, layer:null, me:null, center:null, placeName:"", seq:0};
 var DEFAULT_VIEW = {lat:36.6, lng:127.8, zoom:7};
@@ -8143,9 +8132,9 @@ function init(){
 
   /* location_check — 지도 앱 링크(정적·동적 링크 모두) */
   document.addEventListener("click", function(e){
-    var a = e.target && e.target.closest ? e.target.closest('a[href*="map.naver.com"], a[href*="map.kakao.com"]') : null;
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="map.naver.com"]') : null;
     if(!a) return;
-    arokkoTrack("location_check", { trigger: "map_link", provider: /naver/.test(a.href) ? "naver" : "kakao" });
+    arokkoTrack("location_check", { trigger: "map_link", provider: "naver" });
   });
   try{
     var g = readSS(KEY.geo, null);
