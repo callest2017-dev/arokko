@@ -1434,7 +1434,7 @@
               <div class="pt-head"><span data-i18n="t1.ocrHead">성분표 사진에서 글자를 읽어요</span></div>
               <p data-i18n-html="t1.ocrTip">사진을 고르면 <b>이 브라우저 안에서만</b> 글자를 읽어(한국어·영어) 아래에 채워 줘요. 사진은 어디로도 보내지 않아요. 처음 한 번은 인식 엔진을 내려받느라 몇 초 걸릴 수 있어요.</p>
             </div>
-            <input type="file" id="photo" class="sr-file" accept="image/*" aria-label="성분표 사진 선택">
+            <input type="file" id="photo" class="sr-file" accept="image/*" data-i18n-aria="t1.photoPickAria" aria-label="성분표 사진 선택">
             <div class="photo-drop">
               <label class="btn-photo" for="photo">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6a2 2 0 0 0 1.7-1l.4-.7a1.6 1.6 0 0 1 1.4-.8h2.8a1.6 1.6 0 0 1 1.4.8l.4.7a2 2 0 0 0 1.7 1h1.6A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-8Z"/><circle cx="12" cy="12.4" r="3.4"/></svg>
@@ -1540,7 +1540,7 @@
           <span class="stamp-time" id="labSavedAt"></span>
         </div>
         <div class="chips-row" id="labDogs" role="group" aria-label="검사지 볼 아이" data-i18n-aria="lab.dogAria"></div>
-        <input type="file" id="labPhoto" class="sr-file" accept="image/*,application/pdf" aria-label="검사지 사진 또는 PDF 선택">
+        <input type="file" id="labPhoto" class="sr-file" accept="image/*,application/pdf" data-i18n-aria="lab.photoPickAria" aria-label="검사지 사진 또는 PDF 선택">
         <div class="photo-drop" style="margin-top:10px">
           <label class="btn-photo" for="labPhoto">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6a2 2 0 0 0 1.7-1l.4-.7a1.6 1.6 0 0 1 1.4-.8h2.8a1.6 1.6 0 0 1 1.4.8l.4.7a2 2 0 0 0 1.7 1h1.6A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-8Z"/><circle cx="12" cy="12.4" r="3.4"/></svg>
@@ -2161,6 +2161,7 @@ var STR = {
   "lab.ocrNoteTitle": ["검사지 인식 안내", "About reading the report", "検査結果の読み取りについて"],
   "lab.ocrStart": ["검사지 준비 중", "Preparing the report", "検査結果を準備中"],
   "lab.ocrAgain": ["다른 사진·PDF로", "Try another photo or PDF", "別の写真・PDFで"],
+  "lab.photoPickAria": ["검사지 사진 또는 PDF 선택", "Choose a lab report photo or PDF", "検査結果の写真またはPDFを選ぶ"],
   "lab.ocrRawOpen": ["읽은 글자 보기", "Show the recognised text", "読み取った文字を見る"],
   "lab.ocrReviewHint": ["노란 테두리 값은 사진·PDF에서 읽은 값이에요. 저장 전에 꼭 확인해 주세요.", "Values with a yellow border were read from the photo or PDF — please check them before saving.", "黄色い枠の値は写真・PDFから読み取った値です。保存前に必ず確認してください。"],
   "lab.ocrPdf": ["PDF 글자 뽑는 중", "Reading PDF text", "PDFの文字を抽出中"],
@@ -2438,6 +2439,7 @@ var STR = {
   "t1.ocrEditLabel": ["읽은 글자 (고칠 수 있어요)", "Recognised text (you can edit)", "読み取った文字（編集できます）"],
   "t1.ocrRun": ["이 글자로 판독하기", "Check these ingredients", "この文字で判定"],
   "t1.ocrAgain": ["다른 사진으로", "Try another photo", "別の写真で"],
+  "t1.photoPickAria": ["성분표 사진 선택", "Choose an ingredient photo", "原材料の写真を選ぶ"],
   "t1.ocrNoteTitle": ["사진 인식 안내", "About photo reading", "写真読み取りについて"],
   "t1.ocrReady": ["{n}개 원료를 찾았어요. 틀린 글자만 다듬고 판독하세요.", "{n} ingredients found. Fix any misread letters, then check.", "{n}件の原材料を見つけました。誤りを直して判定してください。"],
   "t1.ocrEmpty": ["사진에서 글자를 찾지 못했어요. 더 밝게, 더 가까이 찍어 다시 시도해 주세요.", "No text found in the photo. Try again with more light and closer.", "写真から文字が見つかりませんでした。明るく、近づいて撮り直してください。"],
@@ -5529,6 +5531,7 @@ function mapLoad(lat, lng, keepMe){
   MAP_STATE.center = {lat:lat, lng:lng};
   if(!keepMe) MAP_STATE.me = null;
   mapStatus("loc.loading", null, "");
+  renderNearbyList();
   mapEnsure().then(function(){ mapInvalidate(); });
   overpassFetch(lat, lng, NEAR_RADIUS).then(function(els){
     if(seq !== MAP_STATE.seq) return;
