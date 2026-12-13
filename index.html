@@ -6830,7 +6830,9 @@ function handleLabFile(file){
     var meta = extractLabMeta(raw);
     var hadWords = !!(LAB_OCR.pages && LAB_OCR.pages.length);
     var rows = hadWords ? labParseWords(LAB_OCR.pages) : labParseLines(raw);
+    var dbgHf = labParseWords.headerFound, dbgN = rows.length;
     if(hadWords && !rows.length && !labParseWords.headerFound) rows = labParseLines(raw);
+    try{ document.body.setAttribute("data-labdbg", JSON.stringify({had:hadWords, hf:dbgHf, rows:dbgN, after:rows.length, pages:(LAB_OCR.pages||[]).length})); }catch(e){}
     var table = buildLabTable(meta, rows);
     var looksTable = hadWords || rows.length > 0 || /reference|result\s*unit|참고치/i.test(raw);
     /* 6종 수치는 기존 입력칸에도 채워 1·2차 비교가 되게 한다 */
