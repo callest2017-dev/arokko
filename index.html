@@ -818,8 +818,8 @@
 
 
   .tabbar{
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;
-    padding:4px 4px calc(5px + env(safe-area-inset-bottom));
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;
+    padding:4px 3px calc(5px + env(safe-area-inset-bottom));
     min-width:0;
   }
   .tabbar button{
@@ -837,6 +837,12 @@
   .tabbar button[aria-selected="true"]{color:var(--accent);font-weight:700}
   .tabbar button[aria-selected="true"] .ico{background:var(--accent);color:var(--btn-ink)}
   .tabbar button .lbl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* 5탭이 한 줄에 들어가게: 좁은 화면에서는 글자를 조금 줄이고 아이콘 칸을 좁힌다 */
+  @media (max-width:470px){
+    .tabbar button{font-size:10px;gap:1px;padding:5px 0 4px}
+    .tabbar .ico{width:30px;height:23px;border-radius:8px}
+    .tabbar svg{width:16.5px;height:16.5px}
+  }
 
   @media (min-width:900px){
     body{padding-bottom:34px}
@@ -869,8 +875,96 @@
     .wrap.t1{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:16px;padding:14px 20px 30px}
     .wrap.t1 .profiles{grid-column:1 / -1}
     .wrap.t1 .col-r{position:sticky;top:74px;align-self:start}
-    .wrap.t2,.wrap.t3,.wrap.t4{max-width:840px;grid-template-columns:minmax(0,1fr)}
+    .wrap.t2,.wrap.t3,.wrap.t4,.wrap.t5{max-width:840px;grid-template-columns:minmax(0,1fr)}
   }
+
+  /* ================= ⑤ 오늘 루틴 ================= */
+  .rt-hero{display:grid;gap:10px}
+  .rt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .rt-date .wd{display:block;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:1px}
+  .rt-date b{font-family:var(--display);font-weight:400;font-size:19px;letter-spacing:-.01em}
+  .rt-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+  .rt-streak{display:inline-flex;align-items:baseline;gap:2px;border:1px solid var(--line);background:var(--paper2);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800;white-space:nowrap;letter-spacing:-.01em}
+  .rt-streak.zero{font-weight:600;color:var(--ink-soft)}
+  .rt-stamp{
+    flex:0 0 auto;width:74px;height:74px;border-radius:50%;border:1.5px dashed var(--line-2);
+    display:grid;place-items:center;text-align:center;color:var(--line-2);
+    transform:rotate(-7deg);background:var(--bg2);transition:background .2s,color .2s,border-color .2s;
+  }
+  .rt-stamp i{display:block;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.02em;line-height:1.15}
+  .rt-stamp em{display:block;font-style:normal;font-size:8.5px;font-variant-numeric:tabular-nums;margin-top:1px;opacity:.85}
+  .rt-stamp svg{width:16px;height:16px;display:block;margin:0 auto 1px}
+  .rt-stamp.on{color:var(--green);border:1.5px solid var(--green);background:var(--green-soft)}
+  .rt-stamp.pop{animation:rtpop .55s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes rtpop{0%{transform:rotate(-7deg) scale(.6);opacity:.15}100%{transform:rotate(-7deg) scale(1);opacity:1}}
+  @media (prefers-reduced-motion: reduce){.rt-stamp.pop{animation:none}}
+  .rt-next{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink);background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;line-height:1.4}
+  .rt-next.off{color:var(--ink-soft);font-weight:500}
+  .rt-next svg{width:14px;height:14px;flex:0 0 auto}
+  .rt-prog{display:flex;align-items:center;gap:8px;margin:10px 2px 0}
+  .rt-bar{flex:1 1 auto;height:5px;border-radius:99px;background:var(--paper2);overflow:hidden;border:1px solid var(--line)}
+  .rt-bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+  .rt-prog span{font-size:10.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rt-step{border:1px solid var(--line);border-radius:var(--r-mid);background:var(--paper2);padding:10px 11px;margin-top:9px}
+  .rt-step.done{background:var(--green-soft);border-color:rgba(21,128,61,.3)}
+  .rt-step.skipped{background:var(--bg2);border-style:dashed}
+  .rt-step.locked{opacity:.74}
+  .rt-step.now{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .rt-h{display:flex;align-items:center;gap:7px;min-width:0}
+  .rt-n{flex:0 0 auto;width:21px;height:21px;border-radius:50%;background:var(--accent);color:var(--btn-ink);display:grid;place-items:center;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+  .rt-step.done .rt-n{background:var(--green)}
+  .rt-time{flex:0 0 auto;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .rt-name{min-width:0;flex:1 1 auto;font-size:12.5px;font-weight:600;line-height:1.35;word-break:keep-all}
+  .rt-step.done .rt-name{color:var(--green);text-decoration:line-through;text-decoration-color:rgba(21,128,61,.4)}
+  .rt-badge{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 8px;font-size:9.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rt-step.done .rt-badge{color:var(--green);border-color:rgba(21,128,61,.35)}
+  .rt-step.skipped .rt-badge{color:var(--amber);border-color:rgba(180,83,9,.32)}
+  .rt-bell{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;color:var(--line-2);padding:0}
+  .rt-bell.on{background:var(--accent-soft);border-color:var(--line-2);color:var(--ink)}
+  .rt-bell svg{width:14px;height:14px;display:block}
+  .rt-dogs{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px}
+  .rt-dog{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 8px 3px 3px;font-size:11px;color:var(--ink-soft);cursor:pointer;min-width:0}
+  .rt-dog img{width:20px;height:20px;border-radius:50%;display:block;flex:0 0 auto}
+  .rt-dog b{font-weight:600;max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rt-dog .ck{font-size:9.5px;opacity:0;margin-left:1px}
+  .rt-dog.on{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+  .rt-dog.on b{font-weight:800}
+  .rt-dog.on .ck{opacity:1}
+  .rt-dog:disabled{opacity:.55;cursor:not-allowed}
+  .rt-dogcount{font-size:10px;color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-left:1px}
+  .rt-acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .rt-btn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 11px;font-size:11.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;white-space:nowrap}
+  .rt-btn:active{background:var(--paper2)}
+  .rt-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--btn-ink)}
+  .rt-btn.primary:active{background:var(--accent-strong)}
+  .rt-btn:disabled{opacity:.45;cursor:not-allowed}
+  .rt-lock{margin:8px 0 0;font-size:10.5px;color:var(--ink-soft);display:flex;align-items:center;gap:4px;line-height:1.4}
+  .rt-lock svg{width:11px;height:11px;flex:0 0 auto}
+  .rt-nodog{margin:8px 0 0;font-size:10.5px;color:var(--amber);line-height:1.4}
+  .rt-ehead{display:flex;align-items:center;gap:6px;min-width:0}
+  .rt-in{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 9px;font-family:var(--read);font-size:12.5px;color:var(--ink);min-width:0}
+  .rt-in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .rt-e-name{flex:1 1 auto;font-weight:600}
+  .rt-del{flex:0 0 auto;height:26px;min-width:26px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);font-size:11px;cursor:pointer;padding:0 6px}
+  .rt-del[data-armed="1"]{color:var(--red);border-color:rgba(220,38,38,.4);background:var(--red-soft);font-weight:700}
+  .rt-erow{display:flex;align-items:center;gap:9px;margin-top:7px;flex-wrap:wrap}
+  .rt-erow label{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-soft);font-weight:600}
+  .rt-erow input[type="time"]{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 7px;font-family:var(--read);font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .rt-ealarm{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:3px 8px 3px 4px;font-size:11px;font-weight:600;color:var(--ink-soft);cursor:pointer}
+  .rt-ealarm.on{background:var(--accent-soft);border-color:var(--line-2);color:var(--ink)}
+  .rt-ealarm .switch{width:32px;height:18px;border-radius:99px;border:1px solid var(--line-2);background:var(--paper2);position:relative;padding:0;flex:0 0 auto}
+  .rt-ealarm .switch span{position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--ink-soft);transition:transform .16s,background .16s;display:block}
+  .rt-ealarm.on .switch{background:var(--accent);border-color:var(--accent)}
+  .rt-ealarm.on .switch span{transform:translateX(14px);background:var(--btn-ink)}
+  .rt-add{width:100%;margin-top:10px;padding:9px;font-size:12px}
+  .rt-hist{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+  .rt-hd{display:grid;place-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:6px 2px;background:var(--paper2);min-width:0}
+  .rt-hd b{font-size:9.5px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rt-hd i{font-style:normal;font-size:12px;color:var(--line-2);line-height:1}
+  .rt-hd.on{background:var(--green-soft);border-color:rgba(21,128,61,.3)}
+  .rt-hd.on b,.rt-hd.on i{color:var(--green)}
+  .rt-hd.today{border-color:var(--accent)}
+  .rt-empty{padding:14px 4px;text-align:center;font-size:12px;color:var(--ink-soft)}
 
   /* ================= 공통 부품 ================= */
   .chips-row{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
@@ -1488,6 +1582,11 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2v11.3"/><path d="M8 6.6 12 3l4 3.6"/><path d="M5 13.2v5.6A1.6 1.6 0 0 0 6.6 20.4h10.8A1.6 1.6 0 0 0 19 18.8v-5.6"/></svg>
     <span data-i18n="tab.share">맡김용 공유</span>
   </button>
+  <button type="button" role="tab" id="rt5" data-tab="t5" aria-selected="false" aria-controls="panel-t5">
+    <span class="n">⑤</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6h10M9.5 12h10M9.5 18h10"/><path d="M3.6 6l1.3 1.3L7.2 5"/><path d="M3.6 12l1.3 1.3L7.2 11"/><path d="M3.6 18l1.3 1.3L7.2 17"/></svg>
+    <span data-i18n="tab.routine">오늘 루틴</span>
+  </button>
 </nav>
 
 <!-- ===== 이용권(구독) 상단 띠 · 누르면 아래 결제 안내로 이동 ===== -->
@@ -1860,6 +1959,53 @@
     </div>
   </section>
 
+  <!-- ===================== ⑤ 오늘 루틴 ===================== -->
+  <section class="panel" id="panel-t5" role="tabpanel" aria-labelledby="rt5" hidden>
+    <div class="wrap t5">
+
+      <section class="card rt-hero" aria-labelledby="h-rt1">
+        <div class="rt-top">
+          <div class="rt-date">
+            <span class="wd" id="rtWd"></span>
+            <b id="rtDate"></b>
+          </div>
+          <div class="rt-right">
+            <span class="rt-streak zero" id="rtStreak"></span>
+            <span class="rt-stamp" id="rtStamp" aria-hidden="true">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="15.4" rx="4.6" ry="3.7"/><ellipse cx="6.4" cy="10.2" rx="1.9" ry="2.4"/><ellipse cx="17.6" cy="10.2" rx="1.9" ry="2.4"/><ellipse cx="9.4" cy="6.6" rx="1.7" ry="2.2"/><ellipse cx="14.6" cy="6.6" rx="1.7" ry="2.2"/></svg>
+                <i id="rtStampTx"></i>
+                <em id="rtStampTime"></em>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div class="rt-next" id="rtNext"></div>
+        <p class="hint tight" data-i18n="routine.webHint">안드로이드 앱에서는 정한 시각에 폰 알림이 울려요. 브라우저에서는 이 화면을 열어 둔 동안 화면으로 알려드려요.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-rt2">
+        <div class="sec-head">
+          <h2 id="h-rt2"><span class="dot"></span><span data-i18n="routine.title">오늘의 순서</span></h2>
+          <button type="button" class="chip-all" id="rtEditToggle" aria-pressed="false">편집</button>
+        </div>
+        <p class="hint tight" data-i18n="routine.tip">이전 단계를 완료하거나 건너뛰어야 다음 단계가 열려요. ①~④ 탭은 그대로 쓸 수 있어요.</p>
+        <div class="rt-prog"><span class="rt-bar"><i id="rtBar"></i></span><span id="rtProg"></span></div>
+        <div class="rt-steps" id="rtSteps"></div>
+        <button type="button" class="btn-ghost rt-add" id="rtAdd" hidden>+ 항목 추가</button>
+      </section>
+
+      <section class="card" aria-labelledby="h-rt3">
+        <div class="sec-head">
+          <h2 id="h-rt3"><span class="dot amber"></span><span data-i18n="routine.histTitle">지난 7일</span></h2>
+        </div>
+        <div class="rt-hist" id="rtHist"></div>
+        <p class="hint tight" data-i18n="routine.histHint">날짜가 바뀌면 새 날로 자동으로 초기화되고, 지난 기록은 이 기기에 남아요.</p>
+      </section>
+
+    </div>
+  </section>
+
   <!-- ===================== 이용권(구독) ===================== -->
   <section class="plans" id="plans" aria-labelledby="h-plans">
     <div class="pl-inner">
@@ -1967,6 +2113,10 @@
     <button type="button" role="tab" id="tb4" data-tab="t4" aria-selected="false" aria-controls="panel-t4">
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2v11.3"/><path d="M8 6.6 12 3l4 3.6"/><path d="M5 13.2v5.6A1.6 1.6 0 0 0 6.6 20.4h10.8A1.6 1.6 0 0 0 19 18.8v-5.6"/></svg></span>
       <span class="lbl" data-i18n="tab.share">맡김 공유</span>
+    </button>
+    <button type="button" role="tab" id="tb5" data-tab="t5" aria-selected="false" aria-controls="panel-t5">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6h10M9.5 12h10M9.5 18h10"/><path d="M3.6 6l1.3 1.3L7.2 5"/><path d="M3.6 12l1.3 1.3L7.2 11"/><path d="M3.6 18l1.3 1.3L7.2 17"/></svg></span>
+      <span class="lbl" data-i18n="tab.routine">오늘 루틴</span>
     </button>
   </nav>
 </div>
@@ -2130,6 +2280,58 @@ var STR = {
   "tab.lab": ["검사지 번역", "Lab report", "検査結果"],
   "tab.place": ["병원·위치", "Vets & places", "病院・場所"],
   "tab.share": ["맡김 공유", "Care handover", "お預け共有"],
+  "tab.routine": ["오늘 루틴", "Routine", "ルーティン"],
+  /* ---- ⑤ 오늘 루틴 ---- */
+  "routine.title": ["오늘의 순서", "Today's routine", "今日の順番"],
+  "routine.tip": ["이전 단계를 완료하거나 건너뛰어야 다음 단계가 열려요. ①~④ 탭은 그대로 쓸 수 있어요.", "Finish or skip a step to unlock the next one. Tabs ①–④ stay open.", "前の段階を完了するかスキップすると次が開きます。①〜④のタブはそのまま使えます。"],
+  "routine.edit": ["편집", "Edit", "編集"],
+  "routine.editDone": ["편집 끝", "Done", "編集おわり"],
+  "routine.add": ["+ 항목 추가", "+ Add a step", "＋ 項目を追加"],
+  "routine.step.morning": ["아침 급여 · 영양제", "Morning meal · supplements", "朝ごはん・サプリ"],
+  "routine.step.walk": ["산책 · 양치", "Walk · teeth", "散歩・歯みがき"],
+  "routine.step.evening": ["저녁 급여 · 마무리", "Evening meal · wrap-up", "夜ごはん・しめくくり"],
+  "routine.step.custom": ["새 항목", "New step", "新しい項目"],
+  "routine.streakN": ["연속 {n}일", "{n}-day streak", "{n}日連続"],
+  "routine.streakZero": ["오늘부터 시작", "Start today", "今日からスタート"],
+  "routine.stamp": ["오늘 완료", "Today done", "今日完了"],
+  "routine.stampOff": ["아직", "Not yet", "まだ"],
+  "routine.stampAt": ["{time} 도장", "{time}", "{time}"],
+  "routine.next": ["다음 알림 · {time} {name}", "Next alarm · {time} {name}", "次のアラーム・{time} {name}"],
+  "routine.nextTomorrow": ["내일 {time} {name}", "Tomorrow {time} {name}", "明日 {time} {name}"],
+  "routine.nextNone": ["오늘 남은 알림이 없어요", "No alarms left today", "今日の残りのアラームはありません"],
+  "routine.alarmOffAll": ["알림이 모두 꺼져 있어요", "All alarms are off", "アラームはすべてオフです"],
+  "routine.webHint": ["안드로이드 앱에서는 정한 시각에 폰 알림이 울려요. 브라우저에서는 이 화면을 열어 둔 동안 화면으로 알려드려요.", "In the Android app a phone alarm rings at each time. In a browser you'll see an on-screen reminder while this page is open.", "Androidアプリでは設定した時刻にスマホ通知が鳴ります。ブラウザではこの画面を開いている間、画面でお知らせします。"],
+  "routine.notifTitle": ["아로꼬 오늘 루틴", "AROKKO routine", "アロッコ 今日のルーティン"],
+  "routine.notifBody": ["{name} 시간이에요! 눌러서 체크해 주세요", "Time for {name}! Tap to check it off.", "{name}の時間です！タップしてチェックしてください。"],
+  "routine.remind": ["{name} 시간이에요! 눌러서 체크해 주세요", "Time for {name}! Tap to check it off.", "{name}の時間です！タップしてチェックしてください。"],
+  "routine.statusDone": ["완료 {time}", "Done {time}", "完了 {time}"],
+  "routine.statusSkip": ["건너뜀", "Skipped", "スキップ"],
+  "routine.statusWait": ["대기", "Waiting", "待機"],
+  "routine.statusLock": ["잠김", "Locked", "ロック"],
+  "routine.locked": ["{n}단계를 먼저 완료해 주세요", "Finish step {n} first", "先にステップ{n}を完了してください"],
+  "routine.doAll": ["전체 완료", "Complete all", "全部完了"],
+  "routine.skip": ["건너뛰기", "Skip", "スキップ"],
+  "routine.undo": ["되돌리기", "Undo", "元に戻す"],
+  "routine.unskip": ["건너뛰기 취소", "Unskip", "スキップ解除"],
+  "routine.progress2": ["{d}/{n}단계 완료", "{d}/{n} steps done", "{d}/{n}ステップ完了"],
+  "routine.dogCount": ["{d}/{n}", "{d}/{n}", "{d}/{n}"],
+  "routine.noDogs": ["① 탭에서 켜둔 아이가 없어요. '전체 완료'로 단계를 넘길 수 있어요.", "No dog is switched on in tab ①. Use “Complete all” to move on.", "①タブでオンにした犬がいません。「全部完了」で次へ進めます。"],
+  "routine.editName": ["항목 이름", "Step name", "項目名"],
+  "routine.editTime": ["시각", "Time", "時刻"],
+  "routine.alarmOn": ["알림 켜짐", "Alarm on", "アラームON"],
+  "routine.alarmOff": ["알림 꺼짐", "Alarm off", "アラームOFF"],
+  "routine.alarmToggle": ["알림 켜기/끄기", "Turn the alarm on/off", "アラームのオン/オフ"],
+  "routine.del": ["삭제", "Delete", "削除"],
+  "routine.delAria": ["{name} 삭제", "Delete {name}", "{name}を削除"],
+  "routine.delArm": ["한 번 더", "Again", "もう一度"],
+  "routine.histTitle": ["지난 7일", "Last 7 days", "過去7日"],
+  "routine.histHint": ["날짜가 바뀌면 새 날로 자동으로 초기화되고, 지난 기록은 이 기기에 남아요.", "A new day starts empty automatically; past days stay on this device.", "日付が変わると新しい日として自動リセットされ、過去の記録はこの端末に残ります。"],
+  "routine.histNone": ["아직 기록이 없어요", "No record yet", "まだ記録がありません"],
+  "routine.doneToast": ["오늘 루틴 완료! 연속 {n}일이에요 🐾", "Today's routine is done! {n}-day streak 🐾", "今日のルーティン完了！{n}日連続 🐾"],
+  "routine.added": ["항목을 추가했어요", "Step added", "項目を追加しました"],
+  "routine.deleted": ["항목을 지웠어요", "Step deleted", "項目を削除しました"],
+  "routine.oneLeft": ["항목은 최소 1개는 있어야 해요", "Keep at least one step", "項目は最低1つ必要です"],
+  "routine.empty": ["항목이 없어요. 아래에서 추가해 주세요.", "No steps yet — add one below.", "項目がありません。下から追加してください。"],
   "dock.note": ["<b>참고용 정보이며, 알러지·질병 판단은 수의사 상담이 우선입니다.</b>", "<b>For reference only. For allergies and illness, your vet comes first.</b>", "<b>参考情報です。アレルギー・病気の判断は獣医師の診察が優先です。</b>"],
   "about.body": [
     "<h2>아로꼬 — 강아지 간식 성분·알러지 판독과 검사지 노트</h2>\n<p class=\"tagline\">반려견 보호자를 위한 브라우저 웹앱입니다. 설치도 로그인도 없이 열리고, 아이 프로필·판독 기록·검사 기록·맡김 정보는 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>\n<h3>무엇을 할 수 있나요</h3>\n<ul>\n  <li><b>간식 판독</b> — 포장지의 원재료명을 붙여넣거나 사진을 올리면 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 줍니다. 아이를 최대 10마리까지 두고 한 번에 판독하는 다견(多犬) 가정도 지원합니다. 포도·건포도·자일리톨·양파·마늘·초콜릿·마카다미아·알코올·카페인 같은 공통 위험 성분과 닭고기·소고기·유제품·밀·계란 등 20가지 알러지 원료 그룹을 한국어·영어·일본어 표기로 함께 잡아냅니다.</li>\n  <li><b>검사지 번역</b> — 혈액검사 수치(BUN·CREA·ALT·ALP·GLU·SDMA)를 회차별로 저장하고, 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 줍니다.</li>\n  <li><b>병원·위치</b> — 현재 위치를 기준으로 동물병원·응급실·산책로를 네이버 지도(해외는 구글 지도)로 바로 연결합니다.</li>\n  <li><b>맡김용 공유</b> — 맡길 아이의 알러지·식사·특이사항을 한 장 안내서로 정리해 미리보기·복사할 수 있습니다.</li>\n  <li><b>백업</b> — 아이 프로필·판독·검사·맡김 정보를 JSON 파일 하나로 저장하고 그대로 복원합니다.</li>\n</ul>\n<h3>지금 단계에서 알아둘 것</h3>\n<p>사진 속 글자를 읽는 OCR은 이 브라우저 안에서 바로 되고(한국어·영어, 기기 밖으로 보내지 않음), 병원 검사지는 사진은 물론 PDF까지 읽어 수치를 채워 줍니다. 주변 동물병원·공원은 현재 위치나 동네 이름으로 지도에서 찾습니다. 결과는 참고용이며 알러지·질병 판단은 수의사 상담이 우선입니다.</p>\n<h3>가격</h3>\n<p>6개월 이용권은 $9(검로드, 판매 중)이고, 크몽의 6개월 5,000원·12개월 8,000원 상품과 12개월권은 판매 준비 중입니다.</p>\n<p>공식 주소 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6개월 이용권(검로드)</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">드림보트 소개</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p>\n<h3>English</h3>\n<p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first.</p>",
@@ -2184,6 +2386,7 @@ var STR = {
   "bk.restored": ["백업을 불러왔어요 · {line}", "Backup imported · {line}", "バックアップを読み込みました ・{line}"],
   "bk.emptyPaste": ["붙여넣은 내용이 비어 있어요.", "Nothing was pasted.", "貼り付けた内容が空です。"],
   "bk.summary": ["아이 {dogs}마리 · 판독 기록 {history}건 · 검사 기록 {lab}회 · 맡김 정보 {care}건", "{dogs} dogs · {history} checks · {lab} lab rounds · {care} care notes", "犬{dogs}匹 ・判定履歴{history}件 ・検査記録{lab}回 ・お預け情報{care}件"],
+  "bk.summaryRoutine": [" · 루틴 완료일 {routine}일", " · {routine} routine days", " ・ルーティン完了{routine}日"],
 
   /* ---- 아이 수 스테퍼 ---- */
   "t1.countAria": ["아이 수 조절", "Adjust the number of dogs", "犬の数の調整"],
@@ -2771,6 +2974,7 @@ function setLang(lang){
   renderLabAll();
   renderLocAll();
   renderShareAll();
+  if(typeof renderRoutine === "function") renderRoutine();
   updateCount();
   if(!$("#scSheet").hidden){
     var scD = scCollect();
@@ -3391,6 +3595,8 @@ function renderDogs(){
   if(minus) minus.setAttribute("aria-disabled", dogs.length <= 1 ? "true" : "false");
   if(plus) plus.setAttribute("aria-disabled", dogs.length >= DOG_MAX ? "true" : "false");
   $("#dogHint").innerHTML = dogs.length ? t("t1.hintSeeded") : t("t1.hintEmpty");
+  /* 켜둔 아이가 바뀌면 ⑤ 오늘 루틴의 아이 칩도 따라 바뀌게 */
+  if(RT.cfg) renderRoutine();
 }
 
 /* ---------- 아이 수 조절 (마리수 스테퍼) ---------- */
@@ -4428,7 +4634,7 @@ function cloneRound(r){
 }
 
 /* ============================ 4탭 셸 ============================ */
-var MAIN_TABS = ["t1", "t2", "t3", "t4"];
+var MAIN_TABS = ["t1", "t2", "t3", "t4", "t5"];
 var mainTab = "t1";
 
 function setMainTab(id){
@@ -4447,6 +4653,10 @@ function setMainTab(id){
   if(id === "t2") renderLabAll();
   if(id === "t3") renderLocAll();
   if(id === "t4") renderShareAll();
+  if(id === "t5"){
+    renderRoutine();
+    if(typeof arokkoTrack === "function") arokkoTrack("routine_open", {steps:RT.cfg ? RT.cfg.steps.length : 0});
+  }
 }
 
 /* ========================= ② 검사지 번역 ========================= */
@@ -7337,10 +7547,498 @@ function copyGuide(){
   copyOrReveal(guideText(), msg, "guideRaw", msg);
 }
 
+/* ============================ ⑤ 오늘 루틴 ============================
+   순차 체크리스트 + 정시 알림.
+   · 저장: routine:cfg(항목 이름·시각·알림) / routine:log(날짜별 체크 기록, 최근 120일)
+   · 순차 잠금: 앞 단계를 완료하거나 건너뛰어야 다음 단계가 열린다(①~④ 탭은 그대로).
+   · 앱(WebView)에서는 window.ArokkoNative.scheduleRoutineAlarms(json)으로 폰 알림을 예약한다.
+   ==================================================================== */
+var RT_KEY_CFG = "routine:cfg";
+var RT_KEY_LOG = "routine:log";
+var RT_MAX_STEPS = 12;
+var RT_DEFAULT_STEPS = [
+  {id:"rt-morning", key:"morning", time:"08:00"},
+  {id:"rt-walk",    key:"walk",    time:"17:00"},
+  {id:"rt-evening", key:"evening", time:"20:00"}
+];
+var RT = {cfg:null, log:null, day:"", editing:false, reminding:{}, native:false, saveT:null, timer:null, justStamped:false, toasted:""};
+
+function rtTimeOk(v){ return /^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(String(v || "")); }
+function rtDateKey(d){
+  d = d || new Date();
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+}
+function rtDefaultCfg(){
+  var out = {v:1, steps:[]}, i, s;
+  for(i = 0; i < RT_DEFAULT_STEPS.length; i++){
+    s = RT_DEFAULT_STEPS[i];
+    out.steps.push({id:s.id, key:s.key, name:"", time:s.time, alarm:true});
+  }
+  return out;
+}
+function rtNormStep(s){
+  s = s || {};
+  return {
+    id: String(s.id || ("rt" + uid())),
+    key: String(s.key || ""),
+    name: String(s.name || "").slice(0, 24),
+    time: rtTimeOk(s.time) ? s.time : "08:00",
+    alarm: s.alarm !== false
+  };
+}
+function rtNormCfg(c, existed){
+  var out = {v:1, steps:[]}, i;
+  if(!existed) return rtDefaultCfg();
+  if(c && Array.isArray(c.steps)){
+    for(i = 0; i < c.steps.length && out.steps.length < RT_MAX_STEPS; i++){
+      if(c.steps[i] && typeof c.steps[i] === "object") out.steps.push(rtNormStep(c.steps[i]));
+    }
+  }
+  return out;
+}
+function rtNormLog(l){
+  var out = {}, k, d, day, sid, s, days;
+  if(!l || typeof l !== "object" || Array.isArray(l)) return out;
+  for(k in l){
+    if(!Object.prototype.hasOwnProperty.call(l, k)) continue;
+    if(!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(k)) continue;
+    d = l[k];
+    if(!d || typeof d !== "object") continue;
+    day = {steps:{}, stamp:!!d.stamp, stampAt:(typeof d.stampAt === "string" ? d.stampAt : "")};
+    if(d.steps && typeof d.steps === "object" && !Array.isArray(d.steps)){
+      for(sid in d.steps){
+        if(!Object.prototype.hasOwnProperty.call(d.steps, sid)) continue;
+        s = d.steps[sid];
+        if(!s || typeof s !== "object") continue;
+        day.steps[sid] = {
+          done:!!s.done,
+          skip:!!s.skip,
+          at:(typeof s.at === "string" ? s.at : ""),
+          dogs:(s.dogs && typeof s.dogs === "object" && !Array.isArray(s.dogs) ? s.dogs : {})
+        };
+      }
+    }
+    out[k] = day;
+  }
+  days = Object.keys(out).sort();
+  while(days.length > 120) delete out[days.shift()];
+  return out;
+}
+function rtSaveCfg(){ if(RT.cfg) writeLS(RT_KEY_CFG, RT.cfg); }
+function rtSaveLog(){ if(RT.log) writeLS(RT_KEY_LOG, RT.log); }
+function rtMakeDay(date){
+  if(!RT.log) RT.log = {};
+  if(!RT.log[date]) RT.log[date] = {steps:{}, stamp:false, stampAt:""};
+  return RT.log[date];
+}
+function rtSt(day, id){
+  if(!day.steps[id]) day.steps[id] = {done:false, skip:false, at:"", dogs:{}};
+  return day.steps[id];
+}
+function rtOnDogs(){
+  var out = [], i;
+  for(i = 0; i < dogs.length; i++){ if(selected[dogs[i].id]) out.push(dogs[i]); }
+  return out;
+}
+function rtIndexOf(id){
+  for(var i = 0; i < RT.cfg.steps.length; i++){ if(RT.cfg.steps[i].id === id) return i; }
+  return -1;
+}
+function rtFind(id){
+  var i = rtIndexOf(id);
+  return i === -1 ? null : {step:RT.cfg.steps[i], idx:i};
+}
+function rtStepName(s){
+  if(s.name) return s.name;
+  return t("routine.step." + (s.key || "custom"));
+}
+function rtState(day, s){
+  var st = day.steps[s.id], on = rtOnDogs(), need = on.length, got = 0, i, done;
+  if(st && st.skip) return {done:true, skip:true, need:need, got:need};
+  if(!st) return {done:false, skip:false, need:need, got:0};
+  for(i = 0; i < need; i++){ if(st.dogs && st.dogs[on[i].id]) got++; }
+  done = need ? (got === need) : !!st.done;
+  return {done:done, skip:false, need:need, got:got};
+}
+function rtSync(s){
+  var day = rtMakeDay(RT.day), st = rtSt(day, s.id), on = rtOnDogs(), got = 0, i;
+  if(st.skip){
+    st.done = true;
+  } else {
+    for(i = 0; i < on.length; i++){ if(st.dogs[on[i].id]) got++; }
+    if(on.length){ st.done = (got === on.length); }
+    if(st.done && !st.at) st.at = clockNow();
+    if(!st.done) st.at = "";
+  }
+  rtStampCheck();
+}
+function rtStampCheck(){
+  var day = rtMakeDay(RT.day), all = RT.cfg.steps.length > 0, i;
+  for(i = 0; i < RT.cfg.steps.length; i++){
+    if(!rtState(day, RT.cfg.steps[i]).done){ all = false; break; }
+  }
+  if(all && !day.stamp){ day.stamp = true; day.stampAt = clockNow(); RT.justStamped = true; }
+  if(!all && day.stamp){ day.stamp = false; day.stampAt = ""; }
+  rtSaveLog();
+}
+function rtStreak(){
+  var n = 0, d = new Date(), key, day, i;
+  key = rtDateKey(d);
+  if(RT.log[key] && RT.log[key].stamp) n++;
+  for(i = 0; i < 400; i++){
+    d.setDate(d.getDate() - 1);
+    key = rtDateKey(d);
+    day = RT.log[key];
+    if(day && day.stamp) n++;
+    else break;
+  }
+  return n;
+}
+function rtAlarmList(){
+  var out = [], i, s;
+  if(!RT.cfg) return out;
+  for(i = 0; i < RT.cfg.steps.length; i++){
+    s = RT.cfg.steps[i];
+    if(!s.alarm || !rtTimeOk(s.time)) continue;
+    out.push({
+      id: s.id,
+      time: s.time,
+      title: "🐾 " + t("routine.notifTitle"),
+      body: t("routine.notifBody", {name:rtStepName(s)})
+    });
+  }
+  return out;
+}
+function rtScheduleAlarms(){
+  if(!RT.cfg) return;
+  var bridge = window.ArokkoNative;
+  try{
+    if(bridge && typeof bridge.scheduleRoutineAlarms === "function"){
+      bridge.scheduleRoutineAlarms(JSON.stringify({v:1, steps:rtAlarmList()}));
+      RT.native = true;
+    }
+  }catch(e){}
+}
+function rtBellSvg(){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.6a5.5 5.5 0 0 1 11 0c0 3.3 1.2 5 1.9 5.9.3.4 0 1-.5 1H5.1c-.5 0-.8-.6-.5-1 .7-.9 1.9-2.6 1.9-5.9Z"/><path d="M9.8 19.2a2.3 2.3 0 0 0 4.4 0"/></svg>';
+}
+function rtLockSvg(){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5"/></svg>';
+}
+function rtWeekday(d){
+  var i = d.getDay();
+  if(AROKKO_LANG === "en") return ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][i];
+  if(AROKKO_LANG === "ja") return ["日曜日","月曜日","火曜日","水曜日","木曜日","金曜日","土曜日"][i];
+  return ["일요일","월요일","화요일","수요일","목요일","금요일","토요일"][i];
+}
+function rtRenderNext(){
+  var box = $("#rtNext"), now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+  var any = false, best = null, i, s, parts, tmin, diff, day;
+  if(!box || !RT.cfg) return;
+  day = rtMakeDay(RT.day);
+  for(i = 0; i < RT.cfg.steps.length; i++){
+    s = RT.cfg.steps[i];
+    if(!s.alarm || !rtTimeOk(s.time)) continue;
+    any = true;
+    if(rtState(day, s).done) continue;
+    parts = s.time.split(":");
+    tmin = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+    diff = tmin - nowMin;
+    if(diff < 0) diff += 1440;
+    if(!best || diff < best.diff) best = {s:s, diff:diff, tomorrow:(tmin < nowMin)};
+  }
+  if(!any){
+    box.className = "rt-next off";
+    box.innerHTML = rtBellSvg() + "<span>" + esc(t("routine.alarmOffAll")) + "</span>";
+    return;
+  }
+  if(!best){
+    box.className = "rt-next off";
+    box.innerHTML = rtBellSvg() + "<span>" + esc(t("routine.nextNone")) + "</span>";
+    return;
+  }
+  box.className = "rt-next";
+  box.innerHTML = rtBellSvg() + "<span>" + esc(best.tomorrow
+    ? t("routine.nextTomorrow", {time:best.s.time, name:rtStepName(best.s)})
+    : t("routine.next", {time:best.s.time, name:rtStepName(best.s)})) + "</span>";
+}
+function rtRenderHero(){
+  var day = rtMakeDay(RT.day), n = rtStreak(), el = $("#rtStreak"), stamp = $("#rtStamp");
+  $("#rtWd").textContent = rtWeekday(new Date());
+  $("#rtDate").textContent = fmtFullDate(RT.day);
+  el.textContent = n ? t("routine.streakN", {n:n}) : t("routine.streakZero");
+  el.className = "rt-streak" + (n ? "" : " zero");
+  stamp.className = "rt-stamp" + (day.stamp ? " on" : "");
+  $("#rtStampTx").textContent = day.stamp ? t("routine.stamp") : t("routine.stampOff");
+  $("#rtStampTime").textContent = day.stamp ? t("routine.stampAt", {time:day.stampAt || ""}) : "";
+  if(RT.justStamped){
+    RT.justStamped = false;
+    stamp.className += " pop";
+    setTimeout(function(){ stamp.className = "rt-stamp" + (rtMakeDay(RT.day).stamp ? " on" : ""); }, 720);
+  }
+  rtRenderNext();
+}
+function rtLockedBy(i){
+  var day = rtMakeDay(RT.day), j;
+  for(j = 0; j < i; j++){ if(!rtState(day, RT.cfg.steps[j]).done) return j; }
+  return i > 0 ? i - 1 : 0;
+}
+function rtStepHtml(s, i, st, state, locked, on, isNow){
+  var cls = "rt-step", badge, j, d, isOn, got = 0, dogs = "", acts = "";
+  if(state.skip) cls += " skipped";
+  else if(state.done) cls += " done";
+  if(locked) cls += " locked";
+  if(isNow && !locked) cls += " now";
+  if(state.skip) badge = t("routine.statusSkip");
+  else if(state.done) badge = t("routine.statusDone", {time:st.at || ""});
+  else if(locked) badge = t("routine.statusLock");
+  else badge = t("routine.statusWait");
+  for(j = 0; j < on.length; j++){
+    d = on[j];
+    isOn = !!st.dogs[d.id];
+    if(isOn) got++;
+    dogs += '<button type="button" class="rt-dog' + (isOn ? " on" : "") + '" data-rtdog="' + esc(s.id) + '" data-dog="' + esc(d.id) + '" aria-pressed="' + (isOn ? "true" : "false") + '"' + (locked ? " disabled" : "") + ">" +
+      dogAV(AVATARS[d.avatar % AVATARS.length], 20) + "<b>" + esc(d.name) + '</b><span class="ck" aria-hidden="true">✓</span></button>';
+  }
+  if(on.length) dogs += '<span class="rt-dogcount">' + esc(t("routine.dogCount", {d:got, n:on.length})) + "</span>";
+  if(!locked){
+    if(state.done && !state.skip){
+      acts = '<button type="button" class="rt-btn" data-rtundo="' + esc(s.id) + '">' + esc(t("routine.undo")) + "</button>";
+    } else if(state.skip){
+      acts = '<button type="button" class="rt-btn" data-rtskip="' + esc(s.id) + '">' + esc(t("routine.unskip")) + "</button>";
+    } else {
+      acts = '<button type="button" class="rt-btn primary" data-rtall="' + esc(s.id) + '">' + esc(t("routine.doAll")) + "</button>" +
+        '<button type="button" class="rt-btn" data-rtskip="' + esc(s.id) + '">' + esc(t("routine.skip")) + "</button>";
+    }
+  }
+  return '<article class="' + cls + '" data-step="' + esc(s.id) + '">' +
+    '<div class="rt-h">' +
+      '<span class="rt-n" aria-hidden="true">' + (state.done && !state.skip ? "✓" : (i + 1)) + "</span>" +
+      '<span class="rt-time">' + esc(s.time) + "</span>" +
+      '<span class="rt-name">' + esc(rtStepName(s)) + "</span>" +
+      '<button type="button" class="rt-bell' + (s.alarm ? " on" : "") + '" data-rtalarm="' + esc(s.id) + '" aria-pressed="' + (s.alarm ? "true" : "false") + '" aria-label="' + esc(t("routine.alarmToggle")) + '" title="' + esc(s.alarm ? t("routine.alarmOn") : t("routine.alarmOff")) + '">' + rtBellSvg() + "</button>" +
+      '<span class="rt-badge">' + esc(badge) + "</span>" +
+    "</div>" +
+    (on.length ? '<div class="rt-dogs">' + dogs + "</div>" : "") +
+    (acts ? '<div class="rt-acts">' + acts + "</div>" : "") +
+    (locked ? '<p class="rt-lock">' + rtLockSvg() + "<span>" + esc(t("routine.locked", {n:(rtLockedBy(i) + 1)})) + "</span></p>" : "") +
+    (!on.length && !locked && !state.done ? '<p class="rt-nodog">' + esc(t("routine.noDogs")) + "</p>" : "") +
+    "</article>";
+}
+function rtEditRowHtml(s, i){
+  return '<div class="rt-step" data-step="' + esc(s.id) + '">' +
+    '<div class="rt-ehead">' +
+      '<span class="rt-n" aria-hidden="true">' + (i + 1) + "</span>" +
+      '<input class="rt-in rt-e-name" type="text" maxlength="24" autocomplete="off" data-rtname="' + esc(s.id) + '" value="' + esc(s.name || rtStepName(s)) + '" placeholder="' + esc(t("routine.editName")) + '">' +
+      '<button type="button" class="rt-del" data-rtdel="' + esc(s.id) + '" aria-label="' + esc(t("routine.delAria", {name:rtStepName(s)})) + '">✕</button>' +
+    "</div>" +
+    '<div class="rt-erow">' +
+      '<label>' + esc(t("routine.editTime")) + '<input type="time" data-rttime="' + esc(s.id) + '" value="' + esc(s.time) + '"></label>' +
+      '<button type="button" class="rt-ealarm' + (s.alarm ? " on" : "") + '" data-rtalarm="' + esc(s.id) + '" aria-pressed="' + (s.alarm ? "true" : "false") + '"><span class="switch"><span></span></span><b>' + esc(s.alarm ? t("routine.alarmOn") : t("routine.alarmOff")) + "</b></button>" +
+    "</div>" +
+    "</div>";
+}
+function rtStepsHtml(){
+  var day = rtMakeDay(RT.day), on = rtOnDogs(), html = "", i, s, st, state, prevDone = true, locked, firstOpen = -1;
+  if(!RT.cfg.steps.length) return '<p class="rt-empty">' + esc(t("routine.empty")) + "</p>";
+  for(i = 0; i < RT.cfg.steps.length; i++){
+    if(!rtState(day, RT.cfg.steps[i]).done){ firstOpen = i; break; }
+  }
+  for(i = 0; i < RT.cfg.steps.length; i++){
+    s = RT.cfg.steps[i];
+    if(RT.editing){ html += rtEditRowHtml(s, i); continue; }
+    st = rtSt(day, s.id);
+    state = rtState(day, s);
+    /* 앞 단계가 끝나지 않으면 잠김 — 이미 끝낸 단계는 잠금 표시 없이 완료로 보여 준다 */
+    locked = i > 0 && !prevDone && !state.done;
+    prevDone = state.done;
+    html += rtStepHtml(s, i, st, state, locked, on, i === firstOpen);
+  }
+  return html;
+}
+function rtHistHtml(){
+  var html = "", i, d, key, day, cls, lbl;
+  for(i = 6; i >= 0; i--){
+    d = new Date(); d.setDate(d.getDate() - i);
+    key = rtDateKey(d);
+    day = RT.log[key];
+    cls = "rt-hd" + (day && day.stamp ? " on" : "") + (key === RT.day ? " today" : "");
+    lbl = (d.getMonth() + 1) + "/" + d.getDate();
+    html += '<span class="' + cls + '" title="' + esc(key) + '"><b>' + esc(lbl) + '</b><i aria-hidden="true">' + (day && day.stamp ? "✓" : "·") + "</i></span>";
+  }
+  return html;
+}
+function renderRoutine(){
+  if(!RT.cfg || !$("#rtSteps")) return;
+  if(RT.day !== todayStr()){ RT.day = todayStr(); RT.editing = false; rtMakeDay(RT.day); }
+  var day = rtMakeDay(RT.day), doneN = 0, i;
+  for(i = 0; i < RT.cfg.steps.length; i++){ if(rtState(day, RT.cfg.steps[i]).done) doneN++; }
+  rtRenderHero();
+  $("#rtProg").textContent = t("routine.progress2", {d:doneN, n:RT.cfg.steps.length});
+  $("#rtBar").style.width = (RT.cfg.steps.length ? Math.round(doneN * 100 / RT.cfg.steps.length) : 0) + "%";
+  $("#rtSteps").innerHTML = rtStepsHtml();
+  $("#rtHist").innerHTML = rtHistHtml();
+  var eb = $("#rtEditToggle");
+  eb.textContent = RT.editing ? t("routine.editDone") : t("routine.edit");
+  eb.className = "chip-all" + (RT.editing ? " on" : "");
+  eb.setAttribute("aria-pressed", RT.editing ? "true" : "false");
+  $("#rtAdd").hidden = !RT.editing;
+  $("#rtAdd").textContent = t("routine.add");
+}
+function rtAfterChange(){
+  var day = rtMakeDay(RT.day);
+  renderRoutine();
+  if(day.stamp && day.stampAt && RT.toasted !== (RT.day + "|" + day.stampAt)){
+    RT.toasted = RT.day + "|" + day.stampAt;
+    bkToast(t("routine.doneToast", {n:rtStreak()}));
+    arokkoTrack("routine_done", {streak:rtStreak(), steps:RT.cfg.steps.length});
+  }
+}
+function rtDoAll(id){
+  var o = rtFind(id); if(!o) return;
+  var day = rtMakeDay(RT.day), st = rtSt(day, id), on = rtOnDogs(), i;
+  st.skip = false; st.done = false;
+  for(i = 0; i < on.length; i++){ if(!st.dogs[on[i].id]) st.dogs[on[i].id] = clockNow(); }
+  if(!on.length) st.done = true;
+  rtSync(o.step);
+  rtAfterChange();
+}
+function rtToggleDog(sid, dogId){
+  var o = rtFind(sid); if(!o) return;
+  var day = rtMakeDay(RT.day), st = rtSt(day, sid), on = rtOnDogs(), i, hit = false;
+  if(st.skip) return;
+  for(i = 0; i < on.length; i++){ if(on[i].id === dogId) hit = true; }
+  if(!hit) return;
+  if(st.dogs[dogId]) delete st.dogs[dogId];
+  else st.dogs[dogId] = clockNow();
+  st.done = false; st.at = "";
+  rtSync(o.step);
+  rtAfterChange();
+}
+function rtToggleSkip(id){
+  var o = rtFind(id); if(!o) return;
+  var day = rtMakeDay(RT.day), st = rtSt(day, id);
+  if(st.skip){ st.skip = false; st.done = false; st.at = ""; }
+  else { st.skip = true; st.done = true; st.at = clockNow(); }
+  rtStampCheck();
+  rtAfterChange();
+}
+function rtUndoStep(id){
+  var o = rtFind(id); if(!o) return;
+  var day = rtMakeDay(RT.day), st = rtSt(day, id);
+  st.done = false; st.skip = false; st.at = ""; st.dogs = {};
+  rtStampCheck();
+  rtAfterChange();
+}
+function rtToggleAlarm(id){
+  var o = rtFind(id); if(!o) return;
+  o.step.alarm = !o.step.alarm;
+  rtSaveCfg();
+  rtScheduleAlarms();
+  renderRoutine();
+  arokkoTrack("routine_alarm", {on:o.step.alarm});
+}
+function rtSaveSoon(){
+  if(RT.saveT) clearTimeout(RT.saveT);
+  RT.saveT = setTimeout(function(){ rtSaveCfg(); rtScheduleAlarms(); rtRenderNext(); }, 420);
+}
+function rtPlusHour(v){
+  if(!rtTimeOk(v)) return "09:00";
+  var p = v.split(":"), h = (parseInt(p[0], 10) + 1) % 24;
+  return (h < 10 ? "0" : "") + h + ":" + p[1];
+}
+function rtAddStep(){
+  if(RT.cfg.steps.length >= RT_MAX_STEPS) return;
+  var last = RT.cfg.steps[RT.cfg.steps.length - 1];
+  RT.cfg.steps.push({id:"rt" + uid(), key:"", name:"", time:rtPlusHour(last ? last.time : "09:00"), alarm:true});
+  rtSaveCfg();
+  rtScheduleAlarms();
+  rtStampCheck();
+  renderRoutine();
+  var inputs = document.querySelectorAll("[data-rtname]"), lastInput = inputs[inputs.length - 1];
+  if(lastInput){ try{ lastInput.focus(); lastInput.select(); }catch(e){} }
+  bkToast(t("routine.added"));
+}
+function rtDeleteStep(btn){
+  var id = btn.getAttribute("data-rtdel"), o = rtFind(id);
+  if(!o) return;
+  if(btn.getAttribute("data-armed") !== "1"){
+    btn.setAttribute("data-armed", "1");
+    btn.textContent = t("routine.delArm");
+    setTimeout(function(){
+      if(btn.getAttribute("data-armed") === "1"){ btn.removeAttribute("data-armed"); btn.textContent = "✕"; }
+    }, 3200);
+    return;
+  }
+  if(RT.cfg.steps.length <= 1){ bkToast(t("routine.oneLeft")); return; }
+  RT.cfg.steps.splice(o.idx, 1);
+  rtSaveCfg();
+  rtScheduleAlarms();
+  rtStampCheck();
+  renderRoutine();
+  bkToast(t("routine.deleted"));
+}
+function rtEditInput(e){
+  var el = e.target, o;
+  if(!el || !el.getAttribute) return;
+  if(el.hasAttribute("data-rtname")){
+    o = rtFind(el.getAttribute("data-rtname"));
+    if(o){ o.step.name = String(el.value || "").slice(0, 24); rtSaveSoon(); }
+    return;
+  }
+  if(el.hasAttribute("data-rttime")){
+    o = rtFind(el.getAttribute("data-rttime"));
+    if(o && rtTimeOk(el.value)){ o.step.time = el.value; rtSaveSoon(); }
+  }
+}
+function rtRemindCheck(){
+  var day = rtMakeDay(RT.day), now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+  var i, s, parts, tmin, key;
+  for(i = 0; i < RT.cfg.steps.length; i++){
+    s = RT.cfg.steps[i];
+    if(!s.alarm || !rtTimeOk(s.time)) continue;
+    parts = s.time.split(":");
+    tmin = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+    if(nowMin < tmin || nowMin - tmin > 30) continue;
+    if(rtState(day, s).done) continue;
+    key = RT.day + "|" + s.id + "|" + s.time;
+    if(RT.reminding[key]) continue;
+    RT.reminding[key] = 1;
+    bkToast(t("routine.remind", {name:rtStepName(s)}));
+  }
+}
+function rtTick(){
+  if(!RT.cfg) return;
+  var today = todayStr();
+  if(today !== RT.day){
+    RT.day = today; RT.editing = false; RT.toasted = "";
+    rtMakeDay(today);
+    rtScheduleAlarms();
+    renderRoutine();
+  } else {
+    rtRenderNext();
+  }
+  rtRemindCheck();
+  rtSaveLog();
+}
+function rtInit(){
+  var raw = readLS(RT_KEY_CFG, null);
+  RT.cfg = rtNormCfg(raw, raw !== null);
+  RT.log = rtNormLog(readLS(RT_KEY_LOG, {}));
+  RT.day = todayStr();
+  var day = rtMakeDay(RT.day);
+  RT.toasted = day.stamp ? (RT.day + "|" + day.stampAt) : "";
+  rtSaveCfg();
+  rtSaveLog();
+  rtScheduleAlarms();
+  renderRoutine();
+  if(!RT.timer) RT.timer = setInterval(rtTick, 30000);
+}
+
 /* ============================ 데이터 백업 ============================ */
 var BK = {pending:null, lastJson:"", lastName:""};
 var BK_INDEX_KEYS = {"dogs:index":1, "hist:index":1};
-var BK_PREFIXES = ["dog:", "hist:", "lab:idx:", "lab:r:", "care:"];
+var BK_PREFIXES = ["dog:", "hist:", "lab:idx:", "lab:r:", "care:", "routine:"];
 
 function bkHas(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
 function bkIsKey(k){
@@ -7357,7 +8055,7 @@ function bkLiveKeys(){
   return out.sort();
 }
 function bkCounts(data){
-  var c = {dogs:0, history:0, lab:0, care:0}, k;
+  var c = {dogs:0, history:0, lab:0, care:0, routine:0, routineCfg:0}, k, dk;
   for(k in data){
     if(!bkHas(data, k)) continue;
     if(k === "dogs:index" || k === "hist:index" || k.indexOf("lab:idx:") === 0) continue;
@@ -7365,11 +8063,21 @@ function bkCounts(data){
     else if(k.indexOf("hist:") === 0) c.history++;
     else if(k.indexOf("lab:r:") === 0) c.lab++;
     else if(k.indexOf("care:") === 0) c.care++;
+    else if(k === "routine:cfg"){
+      if(data[k] && Array.isArray(data[k].steps) && data[k].steps.length) c.routineCfg = 1;
+    }
+    else if(k === "routine:log" && data[k] && typeof data[k] === "object"){
+      for(dk in data[k]){
+        if(bkHas(data[k], dk) && data[k][dk] && data[k][dk].stamp) c.routine++;
+      }
+    }
   }
   return c;
 }
 function bkSummary(c){
-  return t("bk.summary", {dogs:c.dogs, history:c.history, lab:c.lab, care:c.care});
+  var s = t("bk.summary", {dogs:c.dogs, history:c.history, lab:c.lab, care:c.care});
+  if(c.routine) s += t("bk.summaryRoutine", {routine:c.routine});
+  return s;
 }
 function bk2(n){ return (n < 10 ? "0" : "") + n; }
 function bkYmd(d){
@@ -7520,6 +8228,8 @@ function bkCleanValue(k, v){
     exp = (v.expiry === "24h" || v.expiry === "3d" || v.expiry === "7d") ? v.expiry : "3d";
     return {food:String(v.food || ""), meds:String(v.meds || ""), vet:String(v.vet || ""), expiry:exp};
   }
+  if(k === "routine:cfg") return rtNormCfg(v, true);
+  if(k === "routine:log") return rtNormLog(v);
   return undefined;
 }
 /* 색인은 실제 기록에 맞춰 다시 만든다 — 없는 기록을 가리키는 색인은 버리고, 빠진 기록은 넣는다 */
@@ -7584,7 +8294,7 @@ function bkValidate(obj){
   }
   bkFixIndexes(clean);
   var c = bkCounts(clean);
-  if(!c.dogs && !c.history && !c.lab && !c.care){
+  if(!c.dogs && !c.history && !c.lab && !c.care && !c.routine && !c.routineCfg){
     return {ok:false, error:t("bk.empty")};
   }
   var when = "";
@@ -7641,13 +8351,19 @@ function bkApply(){
     if(msg) msg.textContent = t("bk.tooBigStore");
     return;
   }
-  var old = bkLiveKeys(), snapshot = [];
+  var old = bkLiveKeys(), snapshot = [], keepRoutine = [], hasRoutine = false, kk;
+  for(k in data){ if(bkHas(data, k) && k.indexOf("routine:") === 0){ hasRoutine = true; break; } }
   for(i = 0; i < old.length; i++){
+    /* 루틴이 없던 예전 백업을 불러올 때는 지금 기기의 루틴 설정·기록을 그대로 둔다 */
+    if(!hasRoutine && old[i].indexOf("routine:") === 0) keepRoutine.push([old[i], LS.getItem(old[i])]);
     try{ snapshot.push([old[i], LS.getItem(old[i])]); }catch(e){}
   }
   try{
     for(i = 0; i < old.length; i++) LS.removeItem(old[i]);
     for(k in data){ if(bkHas(data, k)) LS.setItem(k, JSON.stringify(data[k])); }
+    for(kk = 0; kk < keepRoutine.length; kk++){
+      if(keepRoutine[kk][1] !== null) LS.setItem(keepRoutine[kk][0], keepRoutine[kk][1]);
+    }
   }catch(e){
     try{
       var now = bkLiveKeys(), j;
@@ -8209,12 +8925,51 @@ function init(){
   });
   bkRestoredNotice();
 
+  /* ---- ⑤ 오늘 루틴 ---- */
+  $("#rtEditToggle").addEventListener("click", function(){
+    RT.editing = !RT.editing;
+    renderRoutine();
+    if(RT.editing){
+      var f = $("#rtSteps [data-rtname]");
+      if(f){ try{ f.focus(); }catch(e){} }
+    }
+  });
+  $("#rtAdd").addEventListener("click", rtAddStep);
+  $("#rtSteps").addEventListener("click", function(e){
+    var b;
+    b = e.target.closest("[data-rtdog]");
+    if(b){ rtToggleDog(b.getAttribute("data-rtdog"), b.getAttribute("data-dog")); return; }
+    b = e.target.closest("[data-rtall]");
+    if(b){ rtDoAll(b.getAttribute("data-rtall")); return; }
+    b = e.target.closest("[data-rtskip]");
+    if(b){ rtToggleSkip(b.getAttribute("data-rtskip")); return; }
+    b = e.target.closest("[data-rtundo]");
+    if(b){ rtUndoStep(b.getAttribute("data-rtundo")); return; }
+    b = e.target.closest("[data-rtalarm]");
+    if(b){ rtToggleAlarm(b.getAttribute("data-rtalarm")); return; }
+    b = e.target.closest("[data-rtdel]");
+    if(b){ rtDeleteStep(b); return; }
+  });
+  $("#rtSteps").addEventListener("input", rtEditInput);
+  $("#rtSteps").addEventListener("change", rtEditInput);
+
   /* ---- 시작 탭 ---- */
+  rtInit();
   ensureLabDog();
   ensureShareDog();
   renderLabDogs();
   renderShareDogs();
-  setMainTab(readSS(KEY.mainTab, "t1"));
+  var startTab = readSS(KEY.mainTab, "t1");
+  try{
+    /* 폰 알림을 눌러 열면 ?app=1#routine 으로 들어온다 */
+    if((location.hash || "").replace("#", "") === "routine") startTab = "t5";
+  }catch(e){}
+  setMainTab(startTab);
+  try{
+    window.addEventListener("hashchange", function(){
+      if((location.hash || "").replace("#", "") === "routine") setMainTab("t5");
+    });
+  }catch(e){}
   /* 퍼널 칸 1: 첫 방문 (한 세션 1회) */
   arokkoFunnel(1, "arokko_funnel_step1_visit", {
     tab: readSS(KEY.mainTab, "t1"),
