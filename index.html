@@ -2659,10 +2659,13 @@ function mapSearchUrl2(q){
 }
 function syncMapLinks(){
   var a = $("#naverMap"), b = $("#kakaoMap"), c = $("#naverPark"), d = $("#kakaoPark");
-  if(a){ a.textContent = t("loc.map1"); a.href = mapSearchUrl(t("loc.qVet")); }
-  if(b){ b.textContent = t("loc.map2"); b.href = mapSearchUrl2(t("loc.qVet")); }
-  if(c){ c.textContent = t("loc.map3"); c.href = mapSearchUrl(t("loc.qPark")); }
-  if(d){ d.textContent = t("loc.map4"); d.href = mapSearchUrl2(t("loc.qPark")); }
+  /* GPS를 못 켜고 동네·역으로 찾은 경우에는 그 이름을 검색어 앞에 붙여, 지도 앱이 그 지역 기준으로 열리게 한다. */
+  var area = (typeof MAP_STATE !== "undefined" && MAP_STATE && MAP_STATE.placeName) ? MAP_STATE.placeName + " " : "";
+  var qv = area + t("loc.qVet"), qp = area + t("loc.qPark");
+  if(a){ a.textContent = t("loc.map1"); a.href = mapSearchUrl(qv); }
+  if(b){ b.textContent = t("loc.map2"); b.href = mapSearchUrl2(qv); }
+  if(c){ c.textContent = t("loc.map3"); c.href = mapSearchUrl(qp); }
+  if(d){ d.textContent = t("loc.map4"); d.href = mapSearchUrl2(qp); }
 }
 /* 샘플 간식 버튼은 언어를 바꿀 때마다 다시 그린다 */
 function renderSamplePills(){
@@ -6129,6 +6132,7 @@ function findNearMe(){
     geoLast = {lat:lat, lng:lng, acc:acc, ts:Date.now()};
     writeSS(KEY.geo, JSON.stringify(geoLast));
     MAP_STATE.placeName = "";
+    syncMapLinks();
     mapPinMe(lat, lng, acc);
     renderGeo(geoLast, false);
     mapEnsure().then(function(m){
@@ -6166,6 +6170,7 @@ function searchNearPlace(q){
     if(!isFinite(lat) || !isFinite(lng)){ mapStatus("loc.searchNone", {q:q}, "warn"); return; }
     MAP_STATE.center = {lat:lat, lng:lng};
     MAP_STATE.placeName = q;
+    syncMapLinks();
     $("#geoBox").hidden = true;
     $("#geoStamp").textContent = "";
     mapStatus("loc.searched", {q:q}, "");
