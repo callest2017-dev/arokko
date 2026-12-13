@@ -5839,6 +5839,56 @@ function labParseWords(pages){
   return out;
 }
 
+/* 표 머리글의 열 경계(결과 칸)만 구한다 — 글자 줄 파서가 고른 값이 결과 칸의 것인지 확인용 */
+function labWordColumns(pages){
+  var out = null, p, page, ws, w, i, header, nameX1, unitX;
+  for(p = 0; p < (pages || []).length && !out; p++){
+    page = pages[p];
+    if(!page || !page.words || !page.words.length) continue;
+    ws = [];
+    for(i = 0; i < page.words.length; i++){
+      w = page.words[i];
+      if(!w || !w.bbox) continue;
+      ws.push({t:String(w.t != null ? w.t : (w.text || "")), x0:w.bbox.x0, x1:w.bbox.x1,
+        y0:w.bbox.y0, y1:w.bbox.y1, c:(typeof w.confidence === "number" ? w.confidence : 100)});
+    }
+    header = {};
+    for(i = 0; i < ws.length; i++){
+      w = ws[i];
+      if(!header.name && /^name$/i.test(w.t) && w.x0 < (page.w || 1000) * 0.25) header.name = w;
+      else if(!header.ref && /^reference/i.test(w.t)) header.ref = w;
+      else if(!header.res && /^result/i.test(w.t)) header.res = w;
+      else if(!header.unit && /^unit$/i.test(w.t)) header.unit = w;
+    }
+    if(!header.ref || !header.res) continue;
+    nameX1 = header.name ? header.name.x1 : header.ref.x0 - 40;
+    unitX = header.unit ? header.unit.x0 : header.res.x1 + 20;
+    out = {b2:(header.ref.x1 + header.res.x0) / 2, b3:(header.res.x1 + unitX) / 2,
+      b1:(nameX1 + header.ref.x0) / 2, words:ws};
+  }
+  return out;
+}
+/* 글자 줄 파서가 고른 값이 표의 ‘결과’ 칸에 실제로 있는 숫자인지 확인한다.
+   스캔 여백·그래프 쪽에 찍힌 티끌 숫자(예: 글로불린 줄 끝의 5)를 걷어내기 위한 것. */
+function labFilterByWords(rows, pages){
+  var cols = labWordColumns(pages), out = [], i, j, r, w, seen, ok, wt, cx;
+  if(!cols) return rows;
+  for(i = 0; i < rows.length; i++){
+    r = rows[i];
+    seen = false; ok = false;
+    for(j = 0; j < cols.words.length && !ok; j++){
+      w = cols.words[j];
+      wt = w.t.replace(/[<>%]/g, "").replace(/,/g, ".");
+      if(wt === "" || isNaN(parseFloat(wt))) continue;
+      if(Math.abs(parseFloat(wt) - r.v) > 1e-9) continue;
+      seen = true;
+      cx = (w.x0 + w.x1) / 2;
+      if(cx >= cols.b2 && cx < cols.b3 && w.c >= 45) ok = true;
+    }
+    if(!seen || ok) out.push(r);
+  }
+  return out;
+}
 /* 보호자·반려견·검사일·목적·병원 이름 */
 function extractLabMeta(text){
   var s = String(text || "").replace(/\u00a0/g, " ");
@@ -6826,8 +6876,14 @@ function handleLabFile(file){
     if(raw) showLabRaw(raw);
     var meta = extractLabMeta(raw);
     var hadWords = !!(LAB_OCR.pages && LAB_OCR.pages.length);
-    var rows = hadWords ? labParseWords(LAB_OCR.pages) : labParseLines(raw);
-    if(hadWords && !rows.length && !labParseWords.headerFound) rows = labParseLines(raw);
+    var wordRows = hadWords ? labParseWords(LAB_OCR.pages) : [];
+    var rows;
+    if(hadWords && labParseWords.headerFound){
+      /* 표로 인식됐고 결과 칸에 읽힌 값이 하나도 없으면 빈 서식 페이지 */
+      rows = wordRows.length ? labFilterByWords(labParseLines(raw), LAB_OCR.pages) : [];
+    } else {
+      rows = labParseLines(raw);
+    }
     var table = buildLabTable(meta, rows);
     var looksTable = hadWords || rows.length > 0 || /reference|result\s*unit|참고치/i.test(raw);
     /* 6종 수치는 기존 입력칸에도 채워 1·2차 비교가 되게 한다 */
