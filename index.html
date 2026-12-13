@@ -5170,12 +5170,12 @@ function ocrCanvasPrep(c){
   }catch(e){ return c; }
 }
 /* Tesseract 실행 (한국어+영어) */
-function ocrRun(source, onProgress, collect, lang){
+function ocrRun(source, onProgress, collect, lang, params){
   return extLoad("js", CDN.tesseract).then(function(){
     if(!window.Tesseract) throw new Error("no-lib");
-    return window.Tesseract.recognize(source, lang || "kor+eng", {
-      logger: function(m){ if(onProgress) onProgress(m || {}); }
-    });
+    var opt = {logger: function(m){ if(onProgress) onProgress(m || {}); }}, pk;
+    if(params){ for(pk in params){ if(params.hasOwnProperty(pk)) opt[pk] = params[pk]; } }
+    return window.Tesseract.recognize(source, lang || "kor+eng", opt);
   }).then(function(res){
     if(collect && res && res.data) collect(res.data);
     return (res && res.data && res.data.text) ? res.data.text : "";
@@ -5275,7 +5275,7 @@ function pdfToText(file, prog){
                 return ocrRun(prep, function(m){
                   var mp = ocrMapProgress(m);
                   if(prog) prog(76 + Math.round(((n - 1) / max) * 4 + (mp.pct / 100) * (14 / max)), "lab.ocrTable");
-                }, function(d){ words2 = labOcrWords(d); }, "eng").then(function(){
+                }, function(d){ words2 = labOcrWords(d); }, "eng", {tessedit_pageseg_mode:"6", preserve_interword_spaces:"1"}).then(function(){
                   LAB_OCR.pages.push({n:n, w:c.width, h:c.height, words:words2.length ? words2 : words});
                   return pageStep();
                 });
@@ -5561,7 +5561,7 @@ function labFixValue(v, ref, factors){
       if(x >= lo && x <= hi) return {v:x, scaled:true};
     }
   }
-  if(v > hi * 5){
+  if(v > hi * 5 || (v > hi && Math.abs(v - Math.round(v)) < 1e-9)){
     for(i = 0; i < 2; i++){
       f = [0.1, 0.01][i];
       x = Math.round(v * f * 1000) / 1000;
