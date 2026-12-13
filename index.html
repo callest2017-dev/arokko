@@ -5266,15 +5266,16 @@ function isNarrativeReport(text){
 
 /* 검사지 섹션: 라벨 줄을 만나면 그 아래를 모은다. 모르는 대문자 제목을 만나면 섹션을 끊는다. */
 var REP_SECTIONS = [
-  {id:"tests",   re:/^\s*(?:tests?\s*(?:run|requested|performed)?|검사\s*항목|검사\s*종류)\s*:?\s*/i, label:["검사항목", "Tests run", "検査項目"]},
-  {id:"history", re:/^\s*(?:clinical\s*)?history\s*:?\s*/i, label:["병력", "History", "病歴"]},
-  {id:"source",  re:/^\s*(?:source|specimen\s*(?:source|site)|site|검체\s*부위)\s*:?\s*/i, label:["검체 부위", "Source", "検体部位"]},
-  {id:"gross",   re:/^\s*gross(?:\s*(?:description|findings?))?\s*:?\s*/i, label:["육안 소견", "Gross findings", "肉眼的所見"]},
-  {id:"findings",re:/^\s*(?:microscopic\s*findings?|diagnosis|morphologic\s*diagnosis|final\s*diagnosis|impression|진단)\s*:?\s*/i, label:["진단·현미경 소견", "Findings / diagnosis", "診断・顕微鏡所見"]},
-  {id:"micro",   re:/^\s*(?:microscopic\s*(?:description|examination|findings?)|histopath(?:ology)?\s*(?:description|findings?)?|현미경\s*소견)\s*:?\s*/i, label:["현미경 소견", "Microscopic description", "顕微鏡所見"]},
-  {id:"comments",re:/^\s*(?:comments?|notes?|comments?\s*:)\s*:?\s*/i, label:["코멘트", "Comments", "コメント"]},
-  {id:"references", re:/^\s*references?\s*:?\s*/i, label:["참고문헌", "References", "参考文献"]},
-  {id:"pathologist", re:/^\s*pathologist\s*:?\s*/i, label:["병리학자", "Pathologist", "病理学者"]}
+  {id:"tests",   re:/^\s*(?:tests?\s*(?:run|requested|performed)?|검사\s*항목|검사\s*종류)\s*(?::|\s*$)\s*/i, label:["검사항목", "Tests run", "検査項目"]},
+  {id:"history", re:/^\s*(?:clinical\s*)?history\s*(?::|\s*$)\s*/i, label:["병력", "History", "病歴"]},
+  {id:"source",  re:/^\s*(?:source|specimen\s*(?:source|site)|site|검체\s*부위)\s*(?::|\s*$)\s*/i, label:["검체 부위", "Source", "検体部位"]},
+  {id:"gross",   re:/^\s*gross(?:\s*(?:description|findings?))?\s*(?::|\s*$)\s*/i, label:["육안 소견", "Gross findings", "肉眼的所見"]},
+  {id:"diagnosis", re:/^\s*(?:diagnosis|morphologic\s*diagnosis|final\s*diagnosis|impression|진단)\s*(?::|\s*$)\s*/i, label:["진단", "Diagnosis", "診断"]},
+  {id:"findings",re:/^\s*(?:microscopic\s*findings?|현미경\s*소견)\s*(?::|\s*$)\s*/i, label:["현미경 소견", "Microscopic findings", "顕微鏡所見"]},
+  {id:"micro",   re:/^\s*(?:microscopic\s*(?:description|examination)|histopath(?:ology)?\s*(?:description|findings?)?|현미경\s*소견)\s*(?::|\s*$)\s*/i, label:["현미경 소견", "Microscopic description", "顕微鏡所見"]},
+  {id:"comments",re:/^\s*(?:comments?|notes?)\s*(?::|\s*$)\s*/i, label:["코멘트", "Comments", "コメント"]},
+  {id:"references", re:/^\s*references?\s*(?::|\s*$)\s*/i, label:["참고문헌", "References", "参考文献"]},
+  {id:"pathologist", re:/^\s*pathologist\s*(?::|\s*$)\s*/i, label:["병리학자", "Pathologist", "病理学者"]}
 ];
 function repSectionHead(line){
   var i, s;
@@ -5597,13 +5598,16 @@ function analyzeReport(text){
     dx = "Auricular tympanokeratoma (Cholesteatoma)";
     dxKo = "귀 고막각질종(진주종)";
   } else {
+    var dl = (s.diagnosis || "").split("\n").filter(function(x){ return x.length > 2; })[0] || "";
     var fl = (s.findings || "").split("\n").filter(function(x){ return x.length > 4; })[0] || "";
-    var cm = fl.match(/(?:most\s+)?consistent\s+with\s+(.+)/i);
+    var cm = (fl || dl).match(/(?:most\s+)?consistent\s+with\s+(.+)/i);
     if(cm){
       dx = cm[1].replace(/[.\s]+$/, "");
       dxKo = repTermKo(dx) || dx;
-    } else if(fl){
-      dx = fl; dxKo = repTermKo(fl) || "";
+    } else if(dl){
+      dx = dl; dxKo = repTermKo(dl) || dl;
+    } else if(fl && repTermKo(fl)){
+      dx = fl; dxKo = repTermKo(fl);
     }
   }
   facts.tests = tests;
