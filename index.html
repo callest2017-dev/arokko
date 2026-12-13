@@ -6445,7 +6445,7 @@ function ltChipHtml(r){
     (r.ko && r.ko !== r.name ? "<i>" + esc(r.ko) + "</i>" : "") +
     '<span class="lt-cval">' + esc(ltValTxt(r)) + "</span>" +
     '<em class="' + cls + '">' + esc(ltStatusLabel(r.status)) + "</em></div>" +
-    '<div class="lt-cmeta">' + esc(t("lt.ref")) + " " + esc(ltRefTxt(r)) + "</div>";
+    '<div class="lt-cmeta">' + (r.ref ? esc(t("lt.ref")) + " " + esc(ltRefTxt(r)) : esc(t("lt.noRef"))) + "</div>";
   if(r.status === "check") html += '<p class="lt-cd">' + esc(t("lt.checkNote")) + "</p>";
   else if(r.d) html += '<p class="lt-cd">' + esc(ltDesc(r.d)) + "</p>";
   return html + "</div>";
@@ -6454,7 +6454,7 @@ function ltRowHtml(r){
   var html = '<div class="lt-row ' + ltStatusClass(r.status) + '"><div class="lt-rowtop">' +
     '<span class="lt-nm"><b>' + esc(r.name) + "</b>" + (r.ko && r.ko !== r.name ? "<i>" + esc(r.ko) + "</i>" : "") + "</span>" +
     '<span class="lt-v">' + esc(ltValTxt(r)) + "</span>" + ltBadge(r.status) + "</div>" +
-    '<div class="lt-sub">' + esc(t("lt.ref")) + " " + esc(ltRefTxt(r));
+    '<div class="lt-sub">' + (r.ref ? esc(t("lt.ref")) + " " + esc(ltRefTxt(r)) : esc(t("lt.noRef")));
   if(!r.k) html += ' · <a class="lt-search" href="' + esc(ltSearchHref(r.name)) + '" target="_blank" rel="noopener">' + esc(t("lt.search")) + "</a>";
   html += "</div>";
   if(r.status === "check") html += '<p class="lt-d warn">' + esc(t("lt.checkNote")) + "</p>";
@@ -6558,6 +6558,16 @@ function renderLabReport(){
   }
   card.hidden = false;
   body.innerHTML = isTable ? ltBodyHtml(LAB_REPORT.data) : repBodyHtml(LAB_REPORT.data);
+  /* 언어 전환 등으로 다시 그려도, 아직 값이 없는 회차라면 검사지의 검사일을 유지한다 */
+  if(isTable && LAB.cur && LAB_REPORT.data.meta && LAB_REPORT.data.meta.date){
+    var hasVals = false, vk;
+    for(vk in (LAB.cur.values || {})){ if(LAB.cur.values[vk] !== "" && LAB.cur.values[vk] != null){ hasVals = true; break; } }
+    if(!hasVals){
+      LAB.cur.date = LAB_REPORT.data.meta.date;
+      var de2 = $("#labDate");
+      if(de2) de2.value = LAB.cur.date;
+    }
+  }
   var meta = $("#labRepMeta");
   if(meta) meta.textContent = LAB_REPORT.ts ? t("lab.repMeta", {time:fmtTime(LAB_REPORT.ts)}) : "";
   /* 서술형 검사지에 혈액 수치가 없으면, 빈 ‘수치 입력’ 결과·질문 카드는 접어 둔다(풀이 카드가 그 역할을 한다). */
