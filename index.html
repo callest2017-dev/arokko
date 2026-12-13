@@ -5475,7 +5475,7 @@ function labNums(line){
   var re = /([<>]=?)?(-?\d+(?:[.,]\d+)?)/g, out = [], m, prev;
   while((m = re.exec(line))){
     prev = m.index > 0 ? line.charAt(m.index - 1) : " ";
-    if(/[A-Za-z0-9]/.test(prev)) continue;          /* NH3, pCO2, ABL80F의 숫자는 값이 아니다 */
+    if(/[A-Za-z0-9\[]/.test(prev)) continue;        /* NH3, pCO2, ABL80F, [7]의 숫자는 값이 아니다 */
     if(m[2] === "-" ) continue;
     out.push({
       op: m[1] || "",
@@ -5714,9 +5714,12 @@ function labParseLines(text){
       valTok = nums[0];
     }
     if(!valTok) continue;
-    /* 값 뒤 단위 */
-    m = line.slice(valTok.end).match(/\b(mg\s*\/?\s*d[lL]|U\s*\/?\s*L|IU\s*\/?\s*L|mmol\s*\/?\s*L|mmol|K\s*\/?\s*uL|M\s*\/?\s*uL|fL|pg|g\s*\/?\s*dL|G\s*\/\s*DL|%|Vol%|mmHg|ug\s*\/?\s*d[lL]|MG\s*\/?|mEq\s*\/?\s*L)/i);
+    /* 값 뒤 단위. 단위가 값보다 앞에 있으면(줄 끝 티끌 숫자) 값으로 보지 않는다. */
+    var unitRe = /\b(mg\s*\/?\s*d[lL]|U\s*\/?\s*L|IU\s*\/?\s*L|mmol\s*\/?\s*L|mmol|K\s*\/?\s*uL|M\s*\/?\s*uL|fL|pg|g\s*\/?\s*dL|G\s*\/\s*DL|%|Vol%|mmHg|ug\s*\/?\s*d[lL]|MG\s*\/?|mEq\s*\/?\s*L)/i;
+    m = line.slice(valTok.end).match(unitRe);
     if(m) unit = m[0].replace(/\s+/g, "");
+    var uAny = line.match(unitRe);
+    if(uAny && uAny.index < valTok.i) continue;
     var row = labMakeRow(nameRaw, ref, valTok.v, valTok.op, unit);
     if(row) row.rawVal = valTok.raw;
     if(row && !/[A-Za-z]/.test(labCleanName(nameRaw))){
