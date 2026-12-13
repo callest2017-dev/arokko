@@ -6889,7 +6889,7 @@ function handleLabFile(file){
     var rows;
     if(hadWords && labParseWords.headerFound){
       /* 표로 인식됐고 결과 칸에 읽힌 값이 하나도 없으면 빈 서식 페이지 */
-      rows = wordRows.length ? labFilterByWords(labParseLines(raw), LAB_OCR.pages) : [];
+      rows = wordRows.length ? labParseLines(raw) : [];   /* 값은 글자 줄에서, 빈 서식 여부는 단어 칸에서 */
     } else {
       rows = labParseLines(raw);
     }
