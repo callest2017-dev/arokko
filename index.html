@@ -8333,9 +8333,17 @@ function rtLogStepName(st, s){
   return s ? rtStepName(s) : t("routine.step.custom");
 }
 /* 그날 기록에 남은 단계들 — 지금 목록에서 지운 단계도 기록에 남아 있으면 함께 보여 준다 */
+function rtDayTouched(st){
+  return !!(st && (st.done || st.skip || Object.keys(st.dogs || {}).length));
+}
 function rtDayRows(key){
-  var day = RT.log[key], out = [], seen = {}, i, s, st, sid;
+  var day = RT.log[key], out = [], seen = {}, any = false, i, s, st, sid;
   if(!day) return out;
+  /* 그날 실제로 손댄 기록이 하나도 없으면 빈 날로 본다(단계를 그리다 만 빈 칸은 기록이 아니다) */
+  for(sid in day.steps){
+    if(Object.prototype.hasOwnProperty.call(day.steps, sid) && rtDayTouched(day.steps[sid])){ any = true; break; }
+  }
+  if(!any) return out;
   for(i = 0; i < RT.cfg.steps.length; i++){
     s = RT.cfg.steps[i];
     st = day.steps[s.id];
@@ -8346,7 +8354,7 @@ function rtDayRows(key){
   for(sid in day.steps){
     if(!Object.prototype.hasOwnProperty.call(day.steps, sid) || seen[sid]) continue;
     st = day.steps[sid];
-    if(!st || (!st.done && !st.skip && !Object.keys(st.dogs || {}).length)) continue;
+    if(!rtDayTouched(st)) continue;
     out.push({id:sid, name:rtLogStepName(st, null), time:st.time || "", st:st, cur:null});
   }
   return out;
