@@ -1146,6 +1146,11 @@
   .map-canvas.leaflet-container{font-family:var(--read);background:var(--paper2)}
   .map-canvas .leaflet-popup-content{font-family:var(--read);font-size:12px;line-height:1.5;margin:9px 11px}
   .map-canvas .leaflet-popup-content a{color:var(--accent);font-weight:700}
+  .map-area-label span{
+    position:absolute;left:0;top:-16px;transform:translateX(-50%);
+    background:rgba(17,17,19,.88);color:#fff;border-radius:999px;padding:2px 8px;
+    font-size:10px;line-height:1.4;white-space:nowrap;pointer-events:none;
+  }
   .map-status{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink-soft)}
   .map-status.warn{color:var(--amber)}
   .near{display:grid;gap:9px;margin-top:10px}
@@ -1308,6 +1313,60 @@
   .pl-note ul{margin:0;padding:0 0 0 13px;display:grid;gap:2px}
   .pl-note li{font-size:10.5px;line-height:1.55;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
   .pl-note li.q{color:var(--ink);font-weight:600}
+  /* ---------- 검사지 원문 편집 · 서술형 검사지 풀이 ---------- */
+  .ocr-raw-edit{margin-top:9px}
+  .ocr-raw-edit label{display:block;margin:0 0 5px;font-size:10.5px;font-weight:700;color:var(--ink-soft)}
+  .ocr-raw-edit textarea{
+    width:100%;padding:9px 11px;border-radius:11px;resize:vertical;min-height:132px;
+    border:1px solid var(--line-2);background:var(--paper);color:var(--ink);
+    font-family:var(--read);font-size:12px;line-height:1.6;white-space:pre-wrap;
+  }
+  .ocr-raw-edit textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .ocr-raw-edit .row{margin-top:7px}
+  .copy-note{font-size:10px;color:var(--ink-soft);margin:4px 0 0;min-height:12px;line-height:1.4}
+  .lab-pv{margin:12px 0}
+  .lab-pv .pv-blur{max-height:212px}
+  .rep-verdict{
+    border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;
+    background:var(--paper2);padding:11px 12px;margin-bottom:9px;
+  }
+  .rep-verdict.warn{border-left-color:var(--amber)}
+  .rep-verdict.no{border-left-color:var(--red)}
+  .rep-badge{
+    display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 8px;
+    font-size:9.5px;font-weight:800;letter-spacing:.02em;background:var(--green-soft);color:var(--green);
+  }
+  .rep-verdict.warn .rep-badge{background:var(--amber-soft);color:var(--amber)}
+  .rep-verdict.no .rep-badge{background:var(--red-soft);color:var(--red)}
+  .rep-verdict h3{margin:6px 0 2px;font-family:var(--display);font-weight:400;font-size:16px;line-height:1.35;word-break:keep-all}
+  .rep-verdict p{margin:3px 0 0;font-size:11.5px;line-height:1.6;color:var(--ink-soft)}
+  .rep-facts{display:grid;gap:5px;margin:0 0 10px}
+  .rep-fact{display:grid;grid-template-columns:74px minmax(0,1fr);gap:7px;font-size:11.5px;line-height:1.55;border-bottom:1px dashed var(--line);padding-bottom:5px}
+  .rep-fact:last-child{border-bottom:0;padding-bottom:0}
+  .rep-fact .k{color:var(--ink-soft);font-size:10.5px;font-weight:600}
+  .rep-fact .v{color:var(--ink);word-break:keep-all}
+  .rep-fact .v b{font-weight:700}
+  .rep-fact .v .ok{color:var(--green);font-weight:700}
+  .rep-fact .v .no{color:var(--red);font-weight:700}
+  .rep-sub{font-family:var(--display);font-weight:400;font-size:13px;margin:12px 0 6px;display:flex;align-items:center;gap:6px}
+  .rep-sub .dot{width:6px;height:6px;border-radius:50%;background:var(--ink-soft);display:block}
+  .rep-list{margin:0;padding-left:16px;font-size:11.5px;line-height:1.7}
+  .rep-list li{margin:2px 0;word-break:keep-all}
+  .rep-sent{border:1px solid var(--line);border-radius:11px;padding:9px 10px;margin-bottom:6px;background:var(--paper)}
+  .rep-sent .en{font-size:11px;line-height:1.55;color:var(--ink-soft);word-break:break-word}
+  .rep-sent .ko{margin-top:4px;font-size:12px;line-height:1.65;color:var(--ink);word-break:keep-all}
+  .rep-sent .ko b{font-weight:700}
+  .rep-sec{border:1px solid var(--line);border-radius:11px;margin-bottom:6px;background:var(--paper);overflow:hidden}
+  .rep-sec summary{cursor:pointer;padding:8px 10px;font-size:11.5px;font-weight:700;line-height:1.5}
+  .rep-sec summary span{font-weight:600;color:var(--ink-soft);font-size:10px;margin-left:5px}
+  .rep-sec .body{padding:0 10px 9px;font-size:11px;line-height:1.6;color:var(--ink-soft);white-space:pre-wrap;word-break:break-word}
+  .rep-terms{display:grid;gap:5px}
+  .rep-term{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px;font-size:11px;line-height:1.5;border-bottom:1px dashed var(--line);padding-bottom:5px}
+  .rep-term:last-child{border-bottom:0}
+  .rep-term .en{font-weight:700;word-break:break-word}
+  .rep-term .ko{color:var(--ink);word-break:keep-all}
+  .rep-more{font-size:10.5px;color:var(--ink-soft);margin:5px 0 0}
+
 </style>
 </head>
 <body>
@@ -1556,10 +1615,15 @@
           <div class="ocr-head"><span id="labOcrStatus">—</span><b id="labOcrPct">0%</b></div>
           <div class="ocr-bar"><i id="labOcrBar"></i></div>
           <p class="ocr-msg" id="labOcrMsg"></p>
-          <details class="ocr-raw" id="labRawWrap" hidden>
-            <summary data-i18n="lab.ocrRawOpen">읽은 글자 보기</summary>
-            <pre id="labRawText"></pre>
-          </details>
+          <div class="ocr-raw-edit" id="labRawWrap" hidden>
+            <label for="labRawText" data-i18n="lab.rawEdit">읽은 글자 — 고쳐서 다시 해석할 수 있어요</label>
+            <textarea id="labRawText" rows="8" spellcheck="false" autocapitalize="off" data-i18n-aria="lab.rawAria" aria-label="검사지에서 읽은 원문 글자"></textarea>
+            <div class="row">
+              <button type="button" class="btn-primary" id="labReparse" data-i18n="lab.reparse">이 글자로 다시 해석</button>
+              <button type="button" class="btn-ghost" id="labCopyRaw" data-i18n="lab.copyRaw">원문 복사</button>
+            </div>
+          </div>
+          <p class="copy-note" id="labRawMsg" aria-live="polite"></p>
           <div class="row">
             <button type="button" class="btn-ghost" id="labOcrAgain" data-i18n="lab.ocrAgain">다른 파일로</button>
           </div>
@@ -1569,6 +1633,32 @@
           <p data-i18n-html="lab.honestBody">PDF는 글자를 바로 뽑고, 스캔한 PDF는 앞 2쪽까지 그림으로 읽어요. 사진·PDF 모두 <b>기기 밖으로 보내지 않고</b> 브라우저 안에서만 처리해요. 읽은 수치는 <b>저장 전에</b> 화면에서 직접 확인해 주세요.</p>
           <button type="button" class="btn-ghost" id="loadSampleLab" data-i18n="lab.loadSample">샘플 검사지 불러오기 (1차·2차 비교)</button>
         </div>
+      </section>
+
+      <!-- 첫 업로드 전 예시 미리보기: 실제 외부 병리 검사결과지의 한글 풀이 화면을 흐릿하게 보여 준다.
+           개인정보(반려견·보호자 이름, 차트·접수번호)는 빼고 일반화한 예시이며, 기록·이벤트에 남기지 않는다. -->
+      <div class="pv lab-pv" id="labPreview" role="button" tabindex="0" hidden
+           aria-label="예시 검사지 한글 풀이 미리보기 — 누르면 사라지고 검사지 올리기로 이동합니다"
+           data-i18n-aria="lab.pvAria">
+        <div class="pv-stage">
+          <div class="pv-blur" id="labPvBody" aria-hidden="true"></div>
+          <span class="pv-badge"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-i18n="lab.pvBadge">예시 미리보기 · 눌러서 내 검사지 올리기</span></span>
+        </div>
+        <p class="pv-cap" data-i18n="lab.pvCap">예) 외부 병리 검사결과지 (예시) · 실제 기록에 남지 않아요</p>
+      </div>
+
+      <section class="card lab-report" id="labReportCard" hidden aria-labelledby="h-labrep">
+        <div class="sec-head">
+          <h2 id="h-labrep"><span class="dot red"></span><span data-i18n="lab.repTitle">외부·서술형 검사지 한글 풀이</span></h2>
+          <span class="stamp-time" id="labRepMeta"></span>
+        </div>
+        <div id="labRepBody"></div>
+        <div class="row" style="margin-top:9px">
+          <button type="button" class="btn-ghost" id="labCopyKorean" data-i18n="lab.copyKorean">한글 풀이 복사</button>
+          <button type="button" class="btn-ghost" id="labCopyOrig" data-i18n="lab.copyOrig">원문 복사</button>
+        </div>
+        <p class="copy-note" id="labRepCopyMsg" aria-live="polite"></p>
+        <p class="disclaimer" data-i18n-html="lab.repDisclaimer"><b>참고용 풀이예요.</b> 번역·풀이는 기기 안에서 사전 규칙으로 만들며, 진단·치료를 대신하지 않아요. 최종 판단은 <b>수의사 설명이 우선</b>입니다.</p>
       </section>
 
       <section class="card" aria-labelledby="h-lab2">
@@ -1628,31 +1718,22 @@
             <button type="submit" data-i18n="loc.searchGo">이 지역에서 찾기</button>
           </form>
         </div>
-        <p class="minor" data-i18n="loc.privacy">‘내 위치로 찾기’를 눌렀을 때만 위치 권한을 요청해요. 좌표는 이 화면 안에서만 쓰고 저장하거나 보내지 않아요. 지도와 주변 정보는 OpenStreetMap에서 받아요.</p>
+        <p class="minor" data-i18n="loc.privacy">‘내 위치로 찾기’를 눌렀을 때만 위치 권한을 요청해요. 좌표는 이 화면 안에서만 쓰고 저장하거나 보내지 않아요. 지도 그림은 OpenStreetMap에서 받아요.</p>
         <div class="map-wrap"><div id="nearbyMap" class="map-canvas" role="application" data-i18n-aria="loc.mapAria" aria-label="주변 지도"></div></div>
-        <p class="map-status" id="mapStatus" aria-live="polite" data-i18n="loc.mapIdle">‘내 위치로 찾기’를 누르면 반경 3km의 동물병원·공원을 지도에 표시해요.</p>
+        <p class="map-status" id="mapStatus" aria-live="polite" data-i18n="loc.mapIdle">‘내 위치로 찾기’를 누르면 내 위치를 지도에 핀으로 표시해요. 위치를 못 받으면 동네·역 이름으로 찾을 수 있어요.</p>
         <div class="geo-box" id="geoBox" hidden></div>
-      </section>
-
-      <section class="card" aria-labelledby="h-find">
-        <div class="sec-head">
-          <h2 id="h-find"><span class="dot amber"></span><span data-i18n="loc.nearby">주변 목록</span></h2>
-          <span class="stamp-time" id="locCount"></span>
-        </div>
-        <div class="chips-row" id="locFilters" role="group" aria-label="장소 필터" data-i18n-aria="loc.filterAria"></div>
-        <div id="locList"></div>
       </section>
 
       <section class="card" aria-labelledby="h-map">
         <h2 id="h-map"><span class="dot"></span><span data-i18n="loc.mapTitle">지도 앱에서 바로 찾기</span></h2>
-        <div class="map-links">
-          <a class="primary" id="naverMap" href="https://map.naver.com/p/search/%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">네이버 지도 · 동물병원</a>
-          <a id="kakaoMap" href="https://map.kakao.com/?q=%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">카카오맵 · 동물병원</a>
+        <p class="hint tight" data-i18n="loc.mapHint">지도에 표시된 위치를 기준으로 가까운 곳부터 보여줘요. 버튼을 누르면 지도 앱이 바로 열려요.</p>
+        <div class="map-links" style="margin-top:9px">
+          <a class="primary" id="naverMap" href="https://map.naver.com/p/search/%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">네이버 지도 · 주변 동물병원</a>
+          <a id="kakaoMap" href="https://map.kakao.com/?q=%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">카카오맵 · 주변 동물병원</a>
         </div>
-        <p class="hint tight" data-i18n="loc.mapHint">지도 앱이 내 위치를 기준으로 가까운 곳부터 보여줘요. 카드를 누르면 그 장소 이름으로 검색합니다.</p>
         <div class="map-links" style="margin-top:8px">
-          <a id="naverEr" href="https://map.naver.com/p/search/24%EC%8B%9C%20%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">24시 응급 검색</a>
-          <a id="kakaoWalk" href="https://map.kakao.com/?q=%EC%82%B0%EC%B1%85%EB%A1%9C" target="_blank" rel="noopener">산책로 검색</a>
+          <a id="naverPark" href="https://map.naver.com/p/search/%EB%B0%98%EB%A0%A4%EA%B2%AC%20%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">네이버 지도 · 반려견 공원</a>
+          <a id="kakaoPark" href="https://map.kakao.com/?q=%EB%B0%98%EB%A0%A4%EA%B2%AC%20%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">카카오맵 · 반려견 공원</a>
         </div>
       </section>
 
@@ -2239,87 +2320,93 @@ var STR = {
   "adv.weight": ["한 달에 한 번 체중을 재서 적어 두면 변화가 눈에 보여요.", "Weigh your dog once a month and write it down — changes become visible.", "月に1回体重を測って記録すると、変化が見えてきます。"],
   "adv.next": ["다음 정기 검진 때 같은 항목을 다시 확인해 보세요. 검진 주기는 수의사가 정한 일정이 우선이에요.", "Check the same values at the next regular visit. The schedule your vet sets comes first.", "次の定期健診で同じ項目を確認してください。健診の間隔は獣医師が決めた予定が優先です。"],
   "lab.copied": ["아래에 펼쳤어요 · 길게 눌러 전체 선택한 뒤 복사해 주세요.", "Opened below · long-press to select all, then copy.", "下に開きました ・長押しで全選択してコピーしてください。"],
+  "lab.rawEdit": ["읽은 글자 — 고쳐서 다시 해석할 수 있어요", "Text read from the report — edit it and read again", "読み取った文字 — 直して再解析できます"],
+  "lab.rawAria": ["검사지에서 읽은 원문 글자", "Text read from the report", "検査結果から読み取った原文"],
+  "lab.reparse": ["이 글자로 다시 해석", "Read again from this text", "この文字で再解析"],
+  "lab.copyRaw": ["원문 복사", "Copy original", "原文をコピー"],
+  "lab.copyOrig": ["원문 복사", "Copy original", "原文をコピー"],
+  "lab.copyKorean": ["한글 풀이 복사", "Copy Korean summary", "韓国語の解説をコピー"],
+  "lab.ocrReport": ["서술형·영문 검사지로 읽었어요. 아래 한글 풀이를 확인해 주세요. 읽은 글자는 위에서 고칠 수 있어요.", "Read as a descriptive or English report. Check the Korean summary below; the text above can be edited.", "記述式・英語の検査結果として読み取りました。下の韓国語解説を確認してください。上の文字は修正できます。"],
+  "lab.ocrReportValues": ["수치 {n}개를 채웠고, 서술형 검사지 풀이도 함께 만들었어요. 아래 한글 풀이를 확인해 주세요.", "Filled {n} values and also built a summary of the descriptive report. Check the Korean summary below.", "数値{n}件を入力し、記述式の解説も作りました。下の韓国語解説を確認してください。"],
+  "lab.ocrPlainOnly": ["수치도 서술형 소견도 찾지 못했어요. 위 글자를 고쳐서 다시 해석해 보세요.", "Found neither values nor descriptive findings. Edit the text above and read again.", "数値も記述所見も見つかりませんでした。上の文字を直して再解析してください。"],
+  "lab.pvAria": ["예시 검사지 한글 풀이 미리보기 — 누르면 사라지고 검사지 올리기로 이동합니다", "Preview of an example report summary — tap to dismiss and add your own report", "例の検査結果解説のプレビュー — 押すと消えて検査結果の追加に移ります"],
+  "lab.pvBadge": ["예시 미리보기 · 눌러서 내 검사지 올리기", "Example preview · tap to add your report", "例のプレビュー・押して検査結果を追加"],
+  "lab.pvCap": ["예) 외부 병리 검사결과지 (예시) · 실제 기록에 남지 않아요", "e.g. an external pathology report (example) · not saved to your records", "例）外部病理検査結果（例）・実際の記録には残りません"],
+  "lab.repTitle": ["외부·서술형 검사지 한글 풀이", "Korean summary of the report", "外部・記述式検査結果の韓国語解説"],
+  "lab.repTitleShort": ["검사지 소견", "Report findings", "検査結果の所見"],
+  "lab.repMeta": ["{time}에 읽음", "Read at {time}", "{time}に読み取り"],
+  "lab.repBadgeNoTumor": ["종양·암 소견 없음", "No tumor seen", "腫瘍・がん所見なし"],
+  "lab.repBadgeMalignant": ["악성 종양 소견", "Malignant finding", "悪性腫瘍の所見"],
+  "lab.repBadgeTumor": ["종양 관련 소견", "Tumor-related finding", "腫瘍関連の所見"],
+  "lab.repBadgeInflam": ["염증 소견", "Inflammation", "炎症所見"],
+  "lab.repBadgeReport": ["조직검사 결과", "Biopsy report", "組織検査の結果"],
+  "lab.repTests": ["검사", "Test", "検査"],
+  "lab.repSite": ["부위", "Site", "部位"],
+  "lab.repDx": ["진단", "Diagnosis", "診断"],
+  "lab.repNeo": ["종양·암", "Tumor / cancer", "腫瘍・がん"],
+  "lab.repNeoNone": ["소견 없음 (no evidence of neoplasia)", "None seen", "所見なし"],
+  "lab.repNeoFound": ["종양 관련 소견 있음 — 수의사 확인 필요", "Tumor-related finding — ask your vet", "腫瘍関連の所見あり — 獣医師に確認"],
+  "lab.repNeoMalignant": ["악성(암) 소견 — 빠른 상담 필요", "Malignant — talk to your vet soon", "悪性（がん）の所見 — 早めに相談"],
+  "lab.repInflam": ["염증", "Inflammation", "炎症"],
+  "lab.repInflamYes": ["염증 세포가 보여요 (호중구 등)", "Inflammatory cells are present", "炎症細胞が見られます"],
+  "lab.repTx": ["치료", "Treatment", "治療"],
+  "lab.repTxSurgery": ["수술이 가장 흔한 치료 (검사지 설명)", "Surgery is the most common treatment (per report)", "手術が最も一般的な治療（結果の説明）"],
+  "lab.repRecur": ["재발", "Recurrence", "再発"],
+  "lab.repRecurNote": ["한 연구에서 2~13개월 안에 50%가 재발", "In one study 50% recurred within 2–13 months", "ある研究では2〜13か月以内に50%が再発"],
+  "lab.repImage": ["영상 검사", "Imaging", "画像検査"],
+  "lab.repCtNote": ["CT로 침범 범위 확인 (고실·고실벽·턱관절)", "CT can show how far it reaches", "CTで進展範囲を確認"],
+  "lab.repFindings": ["문장별 쉬운 풀이", "Sentence by sentence", "文ごとのやさしい解説"],
+  "lab.repTerms": ["영문 용어 풀이", "English terms", "英語用語の解説"],
+  "lab.repSections": ["원문 섹션", "Original sections", "原文セクション"],
+  "lab.repOrigOpen": ["원문 보기", "show original", "原文を見る"],
+  "lab.repMoreTerms": ["외 {n}개 용어", "+{n} more terms", "他{n}語"],
+  "lab.repDisclaimer": ["<b>참고용 풀이예요.</b> 번역·풀이는 기기 안에서 사전 규칙으로 만들며, 진단·치료를 대신하지 않아요. 최종 판단은 <b>수의사 설명이 우선</b>입니다.", "<b>For reference only.</b> The summary is generated on this device from dictionary rules; it doesn't replace diagnosis or treatment. <b>Your vet's explanation comes first.</b>", "<b>参考のための解説です。</b>翻訳・解説は端末内の辞書ルールで作り、診断・治療の代わりにはなりません。<b>獣医師の説明が優先</b>です。"],
+  "lab.repDisclaimerPlain": ["※ 참고용 풀이입니다. 진단·치료는 수의사 설명이 우선입니다.", "For reference only. Your vet's advice comes first.", "※参考のための解説です。診断・治療は獣医師の説明が優先です。"],
 
   /* ---- 탭3 · 병원·위치 ---- */
   "loc.me": ["내 위치", "My location", "現在地"],
   "loc.check": ["내 위치 확인", "Check my location", "現在地を確認"],
   "loc.checking": ["위치 확인 중…", "Checking location…", "現在地を確認中…"],
   "loc.recheck": ["내 위치 다시 확인", "Check again", "現在地を再確認"],
-  "loc.privacy": ["‘내 위치로 찾기’를 눌렀을 때만 위치 권한을 요청해요. 좌표는 이 화면 안에서만 쓰고 저장하거나 보내지 않아요. 지도와 주변 정보는 OpenStreetMap에서 받아요.", "Location permission is requested only when you press ‘Find near me’. The coordinates are used on this screen only and are never stored or sent. Map and places come from OpenStreetMap.", "「現在地で探す」を押したときだけ位置情報の許可を求めます。座標はこの画面内だけで使い、保存も送信もしません。地図と周辺情報はOpenStreetMapから取得します。"],
-  "loc.nearby": ["주변 목록", "Nearby list", "周辺リスト"],
+  "loc.privacy": ["‘내 위치로 찾기’를 눌렀을 때만 위치 권한을 요청해요. 좌표는 이 화면 안에서만 쓰고 저장하거나 보내지 않아요. 지도 그림은 OpenStreetMap에서 받아요.", "Location permission is asked only when you press ‘Find near me’. The coordinates stay on this screen and are never stored or sent. Map tiles come from OpenStreetMap.", "「現在地で探す」を押したときだけ位置情報の許可を求めます。座標はこの画面内だけで使い、保存も送信もしません。地図画像はOpenStreetMapから取得します。"],
   "loc.mapNow": ["내 주변 지도", "Nearby map", "近くの地図"],
   "loc.findMe": ["내 위치로 찾기", "Find near me", "現在地で探す"],
   "loc.locating": ["위치 확인 중…", "Getting your location…", "現在地を確認中…"],
   "loc.searchPh": ["동네·역 이름 (예: 평택역)", "Area or station (e.g. Pyeongtaek Stn.)", "町名・駅名（例：平沢駅）"],
   "loc.searchGo": ["이 지역에서 찾기", "Search here", "この地域で探す"],
-  "loc.mapIdle": ["‘내 위치로 찾기’를 누르면 반경 3km의 동물병원·공원을 지도에 표시해요.", "Press ‘Find near me’ to show vets and parks within 3 km on the map.", "「現在地で探す」を押すと半径3kmの動物病院・公園を地図に表示します。"],
+  "loc.mapIdle": ["‘내 위치로 찾기’를 누르면 내 위치를 지도에 핀으로 표시해요. 위치를 못 받으면 동네·역 이름으로 찾을 수 있어요.", "Press ‘Find near me’ to drop a pin on your location. If location isn't available, search by area or station name.", "「現在地で探す」を押すと現在地を地図にピンで表示します。位置を取得できないときは町名・駅名で探せます。"],
   "loc.mapAria": ["주변 지도", "Nearby map", "周辺の地図"],
-  "loc.loading": ["주변 정보를 불러오는 중…", "Loading nearby places…", "周辺情報を読み込み中…"],
-  "loc.loaded": ["{n}곳 · {time} 기준", "{n} places · as of {time}", "{n}件 ・{time}時点"],
+  "loc.pinned": ["지도에 내 위치를 표시했어요 {acc}. 아래 버튼으로 주변 동물병원·반려견 공원을 바로 열어 보세요.", "Your location is pinned on the map {acc}. Use the buttons below to open nearby vets and dog parks.", "現在地を地図に表示しました {acc}。下のボタンで周辺の動物病院・ドッグパークを開けます。"],
+  "loc.searched": ["‘{q}’을(를) 지도에 표시했어요. 아래 버튼으로 주변 동물병원·반려견 공원을 바로 열어 보세요.", "Showing ‘{q}’ on the map. Use the buttons below to open nearby vets and dog parks.", "「{q}」を地図に表示しました。下のボタンで周辺の動物病院・ドッグパークを開けます。"],
+  "loc.searchedPin": ["찾은 지역", "Searched area", "検索した地域"],
   "loc.searching": ["‘{q}’ 주변을 찾는 중…", "Looking around ‘{q}’…", "「{q}」周辺を検索中…"],
   "loc.searchNone": ["‘{q}’ 위치를 찾지 못했어요. 다른 이름으로 시도해 주세요.", "Couldn't find ‘{q}’. Try another name.", "「{q}」が見つかりませんでした。別の名前でお試しください。"],
   "loc.searchFail": ["위치 검색이 응답하지 않아요. 잠시 뒤 다시 시도해 주세요.", "The place search didn't answer. Please try again shortly.", "場所の検索が応答しません。しばらくして再度お試しください。"],
-  "loc.noGeo": ["위치를 받지 못했어요. 위치 권한을 허용하거나 아래에 동네·역 이름을 넣어 찾아보세요.", "Couldn't get your location. Allow location access, or type an area or station name below.", "位置を取得できませんでした。位置情報を許可するか、下に町名・駅名を入れて探してください。"],
+  "loc.noGeo": ["위치를 받지 못했어요. 위치 권한을 허용하거나 위에 동네·역 이름을 넣어 찾아보세요.", "Couldn't get your location. Allow location access, or type an area or station name above.", "位置を取得できませんでした。位置情報を許可するか、上に町名・駅名を入れて探してください。"],
   "loc.noGeoLib": ["이 브라우저에서는 위치를 쓸 수 없어요. 동네·역 이름으로 찾아보세요.", "This browser can't use location. Search by area or station instead.", "このブラウザでは位置情報を使えません。町名・駅名で探してください。"],
-  "loc.noResults": ["반경 3km 안에서 동물병원·공원을 찾지 못했어요. 동네 이름을 바꿔 다시 찾아보세요.", "No vets or parks within 3 km. Try another area name.", "半径3km以内に動物病院・公園が見つかりませんでした。町名を変えて探してみてください。"],
-  "loc.noResultsTitle": ["주변이 조용하네요", "Nothing nearby", "周辺には見つかりません"],
-  "loc.overpassFail": ["지도 서버(Overpass)가 응답하지 않아요. 잠시 뒤 다시 시도하거나, 아래 지도 앱에서 검색해 주세요.", "The map server (Overpass) didn't answer. Try again shortly, or search in a map app below.", "地図サーバー（Overpass）が応答しません。しばらくして再度試すか、下の地図アプリで検索してください。"],
-  "loc.overpassFailTitle": ["주변 정보를 못 불러왔어요", "Couldn't load nearby places", "周辺情報を取得できませんでした"],
-  "loc.notYet": ["아직 주변을 찾지 않았어요. ‘내 위치로 찾기’를 누르거나 동네·역 이름을 넣어 보세요.", "You haven't searched yet. Press ‘Find near me’ or type an area or station name.", "まだ検索していません。「現在地で探す」を押すか、町名・駅名を入れてください。"],
-  "loc.vet": ["동물병원", "Vet clinic", "動物病院"],
-  "loc.dogPark": ["반려견 공원", "Dog park", "ドッグパーク"],
-  "loc.park": ["공원", "Park", "公園"],
   "loc.myLoc": ["내 위치", "My location", "現在地"],
-  "loc.kakaoDir": ["카카오 길찾기", "Directions", "道案内"],
-  "loc.unnamedVet": ["이름 없는 동물병원", "Unnamed vet clinic", "名前のない動物病院"],
-  "loc.samplesOpen": ["예시 목록 보기 (실제 장소 아님)", "See sample places (not real)", "サンプル一覧を見る（実在しません）"],
-  "loc.samplesBody": ["지도 서버를 쓸 수 없을 때 화면을 이해하기 위한 예시예요. 실제 병원 이름·영업시간이 아니에요.", "Layout examples for when the map server is unavailable — not real clinic names or hours.", "地図サーバーが使えないときの画面例です。実際の病院名・営業時間ではありません。"],
-  "loc.sampleTag": ["예시", "sample", "例"],
-  "loc.filterAria": ["장소 필터", "Filter places", "場所のフィルター"],
-  "loc.sampleTitle": ["지금은 샘플 목록이에요", "These are sample places for now", "今はサンプル一覧です"],
-  "loc.sampleBody": ["아래 카드는 <b>화면 구성용 예시</b>라 실제 병원 이름·영업시간·전화번호가 아니에요. 오늘 문을 연 곳은 <b>지도 앱에서 실제로 검색</b>해 확인해 주세요. 정식 버전에서는 지도 API로 주변 정보를 받아옵니다.", "The cards below are <b>layout samples</b>, not real clinic names, hours or phone numbers. For somewhere open today, <b>search the map app</b>. The full version will pull nearby places from a maps API.", "下のカードは<b>画面構成用のサンプル</b>で、実際の病院名・営業時間・電話番号ではありません。今日開いている場所は<b>地図アプリで実際に検索</b>して確認してください。正式版では地図APIから周辺情報を取得します。"],
-  "loc.mapTitle": ["지도 앱에서 바로 찾기", "Open in a map app", "地図アプリで探す"],
-  "loc.mapHint": ["지도 앱이 내 위치를 기준으로 가까운 곳부터 보여줘요. 카드를 누르면 그 장소 이름으로 검색합니다.", "The map app lists places nearest to you first. A card opens a search for that place name.", "地図アプリが現在地に近い順に表示します。カードを押すとその場所名で検索します。"],
-  "loc.map1": ["네이버 지도 · 동물병원", "Google Maps · Vet clinics", "Googleマップ・動物病院"],
-  "loc.map2": ["카카오맵 · 동물병원", "Apple Maps · Vet clinics", "Appleマップ・動物病院"],
-  "loc.map3": ["24시 응급 검색", "24h emergency vet", "24時間の救急病院"],
-  "loc.map4": ["산책로 검색", "Walking spots", "散歩コース"],
-  "loc.qVet": ["동물병원", "veterinary clinic", "動物病院"],
-  "loc.qEmergency": ["24시 동물병원", "24 hour emergency vet", "24時間 救急動物病院"],
-  "loc.qWalk": ["산책로", "dog park", "ドッグパーク"],
-  "loc.qNearby": ["동물병원", "vet near me", "近くの動物病院"],
-  "loc.count": ["{n}곳 · {time} 기준", "{n} places · as of {time}", "{n}件 ・{time}時点"],
-  "loc.noMatch": ["<b>조건에 맞는 샘플이 없어요</b>필터를 바꾸거나 지도 앱 검색으로 실제 장소를 확인해 주세요.", "<b>No sample places match</b>Change the filter, or search the map app for real places.", "<b>条件に合うサンプルがありません</b>フィルターを変えるか、地図アプリで実際の場所を確認してください。"],
-  "loc.state24": ["24시간", "24 hours", "24時間"],
-  "loc.openVet": ["진료 중", "Open now", "診療中"],
-  "loc.shutVet": ["진료 종료", "Closed", "診療終了"],
-  "loc.openWalk": ["이용 가능", "Open", "利用可"],
-  "loc.shutWalk": ["이용 시간 아님", "Outside hours", "利用時間外"],
-  "loc.openPet": ["영업 중", "Open", "営業中"],
-  "loc.shutPet": ["영업 종료", "Closed", "営業終了"],
-  "loc.tagSample": ["샘플", "Sample", "サンプル"],
-  "loc.tagNight": ["야간 응급", "24h emergency", "夜間救急"],
-  "loc.tagWalk": ["산책로", "Walking path", "散歩コース"],
-  "loc.tagPet": ["애견 동반", "Dog-friendly", "犬同伴"],
-  "loc.tagVet": ["동물병원", "Vet clinic", "動物病院"],
-  "loc.call": ["전화", "Call", "電話"],
-  "loc.callAria": ["{name} 전화 (샘플 번호)", "Call {name} (sample number)", "{name}に電話（サンプル番号）"],
-  "loc.naver": ["네이버 지도", "Google Maps", "Googleマップ"],
-  "loc.kakao": ["카카오맵", "Apple Maps", "Appleマップ"],
   "loc.lat": ["위도", "Latitude", "緯度"],
   "loc.lng": ["경도", "Longitude", "経度"],
   "loc.acc": ["정확도", "Accuracy", "精度"],
   "loc.geoNote": ["{time}에 확인한 위치예요. 이 좌표는 화면에만 쓰고 서버로 보내지 않아요.", "Location checked at {time}. These coordinates are used on this screen only and never sent to a server.", "{time}に確認した位置です。この座標は画面内だけで使い、サーバーには送りません。"],
   "loc.stampNew": ["확인 {time}", "Checked {time}", "{time}に確認"],
   "loc.stampOld": ["마지막 확인 {time}", "Last checked {time}", "最終確認 {time}"],
+  "loc.mapTitle": ["지도 앱에서 바로 찾기", "Open in a map app", "地図アプリで探す"],
+  "loc.mapHint": ["지도에 표시된 위치를 기준으로 가까운 곳부터 보여줘요. 버튼을 누르면 지도 앱이 바로 열려요.", "The map app lists places nearest to the shown location first. A button opens the map app right away.", "地図に表示した位置に近い順に表示します。ボタンを押すと地図アプリがすぐ開きます。"],
+  "loc.map1": ["네이버 지도 · 주변 동물병원", "Google Maps · Vet clinics", "Googleマップ・動物病院"],
+  "loc.map2": ["카카오맵 · 주변 동물병원", "Apple Maps · Vet clinics", "Appleマップ・動物病院"],
+  "loc.map3": ["네이버 지도 · 반려견 공원", "Google Maps · Dog parks", "Googleマップ・ドッグパーク"],
+  "loc.map4": ["카카오맵 · 반려견 공원", "Apple Maps · Dog parks", "Appleマップ・ドッグパーク"],
+  "loc.qVet": ["동물병원", "veterinary clinic", "動物病院"],
+  "loc.qPark": ["반려견 공원", "dog park", "ドッグパーク"],
   "loc.nearbyNaver": ["네이버 지도에서 주변 병원", "Vet clinics nearby on Google Maps", "Googleマップで周辺の病院"],
   "loc.nearbyKakao": ["카카오맵", "Apple Maps", "Appleマップ"],
   "loc.findNaver": ["네이버 지도로 찾기", "Find on Google Maps", "Googleマップで探す"],
   "geo.err1": ["위치 권한이 꺼져 있어요. 브라우저/앱 설정에서 위치를 허용하면 쓸 수 있어요.", "Location permission is off. Allow location in your browser or app settings to use this.", "位置情報の許可がオフです。ブラウザ／アプリの設定で位置情報を許可すると使えます。"],
   "geo.err2": ["위치를 찾지 못했어요. 실내라면 잠시 뒤 다시 눌러 주세요.", "Couldn't find your location. If you're indoors, try again in a moment.", "位置を特定できませんでした。屋内なら少し時間をおいてもう一度押してください。"],
   "geo.err3": ["위치 확인이 시간을 넘겼어요. 다시 눌러 주세요.", "Location timed out. Please press again.", "位置の確認が時間切れになりました。もう一度押してください。"],
-  "geo.errOther": ["위치를 가져오지 못했어요. 지도 앱 검색으로 확인해 주세요.", "Couldn't get your location. Please check with a map app search.", "位置を取得できませんでした。地図アプリの検索で確認してください。"],
-  "geo.unsupported": ["이 기기에서는 위치 기능을 쓸 수 없어요. 지도 앱 검색으로 확인해 주세요.", "Location isn't available on this device. Please check with a map app search.", "この端末では位置情報を使えません。地図アプリの検索で確認してください。"],
+  "geo.errOther": ["위치를 가져오지 못했어요. 동네·역 이름으로 찾아보세요.", "Couldn't get your location. Search by area or station name.", "位置を取得できませんでした。町名・駅名で探してください。"],
+  "geo.unsupported": ["이 기기에서는 위치 기능을 쓸 수 없어요. 동네·역 이름으로 찾아보세요.", "Location isn't available on this device. Search by area or station name.", "この端末では位置情報を使えません。町名・駅名で探してください。"],
 
   /* ---- 탭4 · 맡김 ---- */
   "share.dogTitle": ["맡길 아이", "Dog being handed over", "預ける犬"],
@@ -2566,11 +2653,11 @@ function mapSearchUrl2(q){
   return "https://maps.apple.com/?q=" + encodeURIComponent(q);
 }
 function syncMapLinks(){
-  var a = $("#naverMap"), b = $("#kakaoMap"), c = $("#naverEr"), d = $("#kakaoWalk");
+  var a = $("#naverMap"), b = $("#kakaoMap"), c = $("#naverPark"), d = $("#kakaoPark");
   if(a){ a.textContent = t("loc.map1"); a.href = mapSearchUrl(t("loc.qVet")); }
   if(b){ b.textContent = t("loc.map2"); b.href = mapSearchUrl2(t("loc.qVet")); }
-  if(c){ c.textContent = t("loc.map3"); c.href = mapSearchUrl(t("loc.qEmergency")); }
-  if(d){ d.textContent = t("loc.map4"); d.href = mapSearchUrl2(t("loc.qWalk")); }
+  if(c){ c.textContent = t("loc.map3"); c.href = mapSearchUrl(t("loc.qPark")); }
+  if(d){ d.textContent = t("loc.map4"); d.href = mapSearchUrl2(t("loc.qPark")); }
 }
 /* 샘플 간식 버튼은 언어를 바꿀 때마다 다시 그린다 */
 function renderSamplePills(){
@@ -4454,6 +4541,8 @@ function renderLabAll(){
   renderLabInputs();
   renderLabRounds();
   renderLabResults();
+  renderLabReport();
+  renderLabPreview();
   updateLabDirty();
   $("#labSavedAt").textContent = LAB.rounds.length ? t("lab.savedRounds", {n:LAB.rounds.length}) : t("lab.noSaved");
 }
@@ -4697,6 +4786,7 @@ function openRound(id){
 
 function newLabRound(){
   if(!LAB.dogId) return;
+  dismissLabPreview("newround");
   if(LAB.dirty) saveLabRound(true);
   var r = newRoundObj(LAB.dogId);
   persistRound(r);
@@ -4718,6 +4808,7 @@ var LAB_SAMPLES = [
 
 function loadSampleLab(){
   if(!LAB.dogId) return;
+  dismissLabPreview("sample");
   if(LAB.dirty) saveLabRound(true);
   LAB.rounds = loadLabRounds(LAB.dogId);
   var i, s, existing, target = null;
@@ -4792,6 +4883,7 @@ function loadVirtualLab(dogId){
   var dog = null, idx = 0, i, rounds, r, existing, nr;
   for(i = 0; i < dogs.length; i++){ if(dogs[i].id === dogId){ dog = dogs[i]; idx = i; break; } }
   if(!dog) return;
+  dismissLabPreview("virtual");
   if(LAB.dirty) saveLabRound(true);
   LAB.dogId = dog.id;
   writeSS(KEY.labDog, dog.id);
@@ -4830,71 +4922,18 @@ function copyQuestions(){
 }
 
 /* ========================= ③ 병원 · 위치 ========================= */
-var LOC_FILTERS = [
-  {id:"all",      label:["전체","All","すべて"]},
-  {id:"vet",      label:["동물병원","Vets","動物病院"]},
-  {id:"dog_park", label:["반려견 공원","Dog parks","ドッグパーク"]},
-  {id:"park",     label:["공원","Parks","公園"]}
-];
-
-var PLACES = [
-  {id:"p1", kind:"vet",  name:["24시 야간 동물의료센터","24h Emergency Animal Medical Center","24時間救急動物医療センター"], addr:["경기 평택시 비전동 · 샘플 위치","Bijeon-dong, Pyeongtaek, Gyeonggi · sample location","京畿道平沢市 ビジョン洞 · サンプル位置"], from:"00:00", to:"24:00", always:true, night:true, phone:"031-000-0000", note:["야간·응급 진료","Night & emergency care","夜間・救急診療"]},
-  {id:"p2", kind:"vet",  name:["우리 동물병원","Woori Animal Clinic","ウリ動物病院"], addr:["경기 평택시 평택동 · 샘플 위치","Pyeongtaek-dong, Pyeongtaek, Gyeonggi · sample location","京畿道平沢市 平沢洞 · サンプル位置"], from:"09:30", to:"19:00", night:false, phone:"031-000-0001", note:["일반 진료 · 예방접종","General care · vaccines","一般診療・予防接種"]},
-  {id:"p3", kind:"vet",  name:["송탄 동물의료센터","Songtan Animal Medical Center","松炭動物医療センター"], addr:["경기 평택시 서정동 · 샘플 위치","Seojeong-dong, Pyeongtaek, Gyeonggi · sample location","京畿道平沢市 西井洞 · サンプル位置"], from:"10:00", to:"20:00", night:false, phone:"031-000-0002", note:["영상 검사","Imaging","画像検査"]},
-  {id:"p4", kind:"vet",  name:["포승 야간 동물병원","Poseung Night Animal Clinic","浦升夜間動物病院"], addr:["경기 평택시 포승읍 · 샘플 위치","Poseung-eup, Pyeongtaek, Gyeonggi · sample location","京畿道平沢市 浦升邑 · サンプル位置"], from:"18:00", to:"09:00", night:true, phone:"031-000-0003", note:["저녁 6시 ~ 아침 9시","6 pm – 9 am","18時〜9時"]},
-  {id:"p5", kind:"walk", name:["통복천 산책로","Tongbokcheon walking path","通伏川の散歩道"], addr:["경기 평택시 통복동 · 샘플 위치","Tongbok-dong, Pyeongtaek, Gyeonggi · sample location","京畿道平沢市 通伏洞 · サンプル位置"], from:"05:00", to:"23:00", night:false, phone:"", note:["평지 · 야간 조명","Flat · lit at night","平坦・夜間照明あり"]},
-  {id:"p6", kind:"walk", name:["평택호 산책길","Pyeongtaek Lake trail","平沢湖の散歩道"], addr:["경기 평택시 현덕면 · 샘플 위치","Hyeondeok-myeon, Pyeongtaek, Gyeonggi · sample location","京畿道平沢市 玄徳面 · サンプル位置"], from:"05:00", to:"21:00", night:false, phone:"", note:["한적함 · 주차 가능","Quiet · parking available","静か・駐車可"]},
-  {id:"p7", kind:"pet",  name:["애견동반 카페","Dog-friendly café","犬同伴カフェ"], addr:["경기 평택시 동삭동 · 샘플 위치","Dongsak-dong, Pyeongtaek, Gyeonggi · sample location","京畿道平沢市 東朔洞 · サンプル位置"], from:"11:00", to:"21:00", night:false, phone:"031-000-0004", note:["목줄 착용 · 실내 동반","Leash required · indoors OK","リード着用・室内OK"]},
-  {id:"p8", kind:"pet",  name:["애견동반 식당","Dog-friendly restaurant","犬同伴レストラン"], addr:["경기 평택시 고덕동 · 샘플 위치","Godeok-dong, Pyeongtaek, Gyeonggi · sample location","京畿道平沢市 高徳洞 · サンプル位置"], from:"11:30", to:"22:00", night:false, phone:"031-000-0005", note:["야외 테이블 동반","Outdoor tables","屋外テーブルOK"]}
-];
-
-var locFilter = "all";
 var geoLast = null;
 
-function hm2min(s){
-  var p = String(s || "0:0").split(":");
-  return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
-}
-function placeState(p){
-  if(p.always) return {open:true, text:t("loc.state24")};
-  var now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
-  var a = hm2min(p.from), b = hm2min(p.to);
-  var open = (a <= b) ? (mins >= a && mins < b) : (mins >= a || mins < b);
-  var label;
-  if(p.kind === "walk") label = t(open ? "loc.openWalk" : "loc.shutWalk");
-  else if(p.kind === "pet") label = t(open ? "loc.openPet" : "loc.shutPet");
-  else label = t(open ? "loc.openVet" : "loc.shutVet");
-  return {open:open, text:label};
-}
-function placeQueryText(p){
-  var q = tri(p.name);
-  if(AROKKO_LANG === "ko") q += " " + String(tri(p.addr)).split("·")[0].trim();
-  else q += " Pyeongtaek";
-  return q;
-}
-function placeQuery(p){ return encodeURIComponent(placeQueryText(p)); }
 function naverSearch(q){ return mapSearchUrl(q); }
 function kakaoSearch(q){ return mapSearchUrl2(q); }
 
 function renderLocAll(){
   mapEnsure().then(function(){ mapInvalidate(); });
-  renderLocFilters();
-  renderNearbyList();
   if(geoLast) renderGeo(geoLast, true);
+  else if(MAP_STATE.center) mapDraw();
 }
-function renderLocFilters(){
-  var box = $("#locFilters"), html = "", i, ok = false;
-  if(!box) return;
-  locFilter = readSS(KEY.locFilter, "all") || "all";
-  for(i = 0; i < LOC_FILTERS.length; i++){ if(LOC_FILTERS[i].id === locFilter) ok = true; }
-  if(!ok) locFilter = "all";
-  for(i = 0; i < LOC_FILTERS.length; i++){
-    html += '<button type="button" class="pick small' + (LOC_FILTERS[i].id === locFilter ? " on" : "") + '" data-locf="' + LOC_FILTERS[i].id + '" aria-pressed="' + (LOC_FILTERS[i].id === locFilter ? "true" : "false") + '">' + esc(tri(LOC_FILTERS[i].label)) + "</button>";
-  }
-  box.innerHTML = html;
-}
-/* 옛 샘플 목록 렌더는 ⑤의 renderNearbyList()가 대신한다(실제 OSM 데이터). */
 
+/* 위치 좌표는 화면에만 보여 준다. 주변 병원·공원은 지도 앱 버튼으로 바로 연다. */
 function renderGeo(g, isOld){
   var box = $("#geoBox"), stamp = $("#geoStamp");
   if(!box || !g) return;
@@ -4904,22 +4943,14 @@ function renderGeo(g, isOld){
     '<div class="geo-line"><span class="k">' + esc(t("loc.lat")) + '</span><span class="v">' + Number(g.lat).toFixed(5) + '</span>' +
       '<span class="k" style="margin-left:8px">' + esc(t("loc.lng")) + '</span><span class="v">' + Number(g.lng).toFixed(5) + "</span></div>" +
     '<div class="geo-line"><span class="k">' + esc(t("loc.acc")) + '</span><span class="v">±' + (g.acc || 0) + 'm</span></div>' +
-    '<p class="sub">' + esc(t("loc.geoNote", {time:when})) + "</p>" +
-    '<div class="map-links" style="margin-top:9px">' +
-      '<a class="primary" href="' + esc(naverSearch(t("loc.qNearby"))) + '" target="_blank" rel="noopener">' + esc(t("loc.nearbyNaver")) + '</a>' +
-      '<a href="' + esc(kakaoSearch(t("loc.qNearby"))) + '" target="_blank" rel="noopener">' + esc(t("loc.nearbyKakao")) + '</a>' +
-    "</div>";
+    '<p class="sub">' + esc(t("loc.geoNote", {time:when})) + "</p>";
   if(stamp) stamp.textContent = isOld ? t("loc.stampOld", {time:when}) : t("loc.stampNew", {time:when});
 }
 function renderGeoError(msg){
   var box = $("#geoBox"), stamp = $("#geoStamp");
   if(!box) return;
   box.hidden = false;
-  box.innerHTML = '<div class="geo-line"><span class="v" style="font-weight:500;color:var(--ink-soft)">' + esc(msg) + "</span></div>" +
-    '<div class="map-links" style="margin-top:9px">' +
-      '<a class="primary" href="' + esc(naverSearch(t("loc.qNearby"))) + '" target="_blank" rel="noopener">' + esc(t("loc.findNaver")) + '</a>' +
-      '<a href="' + esc(kakaoSearch(t("loc.qNearby"))) + '" target="_blank" rel="noopener">' + esc(t("loc.nearbyKakao")) + '</a>' +
-    "</div>";
+  box.innerHTML = '<div class="geo-line"><span class="v" style="font-weight:500;color:var(--ink-soft)">' + esc(msg) + "</span></div>";
   if(stamp) stamp.textContent = "";
 }
 function geoErrMsg(err){
@@ -4929,8 +4960,6 @@ function geoErrMsg(err){
   if(c === 3) return t("geo.err3");
   return t("geo.errOther");
 }
-/* 위치 요청은 ⑤의 findNearMe()가 맡는다(지도 이동 + 주변 검색까지). */
-
 /* ========================= ⑤ 사진 인식(OCR) · PDF =========================
    · 간식 성분표 사진 → Tesseract.js v5(kor+eng)로 글자 추출 → 성분표 입력창에 채움
    · 검사지 사진·PDF → PDF.js 텍스트 추출(스캔본이면 앞 2쪽 캔버스 렌더 → OCR)
@@ -5021,6 +5050,21 @@ function ocrPrep(file, maxSide){
     img.src = url;
   });
 }
+/* 캔버스(스캔 PDF 페이지)도 사진과 같은 전처리를 거친다 — 회색조 + 대비 보정.
+   스캔본은 배경이 누렇거나 회색이라 그대로 OCR하면 글자가 뭉개진다. */
+function ocrCanvasPrep(c){
+  try{
+    var ctx = c.getContext("2d"), w = c.width, h = c.height;
+    var d = ctx.getImageData(0, 0, w, h), a = d.data, i, g;
+    for(i = 0; i < a.length; i += 4){
+      g = 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2];
+      g = (g - 128) * 1.35 + 128;
+      a[i] = a[i + 1] = a[i + 2] = g < 0 ? 0 : (g > 255 ? 255 : g);
+    }
+    ctx.putImageData(d, 0, 0);
+    return c;
+  }catch(e){ return c; }
+}
 /* Tesseract 실행 (한국어+영어) */
 function ocrRun(source, onProgress){
   return extLoad("js", CDN.tesseract).then(function(){
@@ -5074,7 +5118,7 @@ function pdfToText(file, prog){
           var c = document.createElement("canvas");
           c.width = Math.round(vp.width); c.height = Math.round(vp.height);
           return page.render({canvasContext:c.getContext("2d"), viewport:vp}).promise.then(function(){
-            return ocrRun(c, function(m){
+            return ocrRun(ocrCanvasPrep(c), function(m){
               var mp = ocrMapProgress(m);
               if(prog) prog(46 + Math.round(((n - 1) / max) * 20 + (mp.pct / 100) * (54 / max)), mp.key);
             });
@@ -5180,6 +5224,590 @@ function labFillValues(found){
   return {n:ids.length, names:names};
 }
 
+/* ===================== 서술형·영문 외부 검사지 풀이 =====================
+   혈액 6항목만 잡던 파서로는 병리·세포검사 서술지를 넣으면 아무것도 나오지 않았다.
+   → 검사 종류/검체 부위/현미경 소견/진단/코멘트 섹션을 나누고,
+     수의학 영문 용어·문장 사전으로 보호자가 읽을 수 있는 한글 요약을 만든다.
+   모든 처리는 브라우저 안에서만 한다(사전은 코드에 들어 있어 네트워크를 쓰지 않는다). */
+
+var LAB_REPORT = {text:"", src:"", ts:0, data:null};
+var labPvDismissed = false;
+
+var REP_STRONG = /histopath|histolog|biops|cytolog|patholog|microscopic\s+(?:description|findings?)|neoplas/i;
+var REP_HINT = /biops|cytolog|histopath|microscopic|neoplas|cholesteatoma|tympanokeratoma|otitis|carcinoma|sarcoma|tumou?r|inflammat|hyperplas|dysplas|metasta|specimen|diagnosis|impression|culture|pcr|pathologist|keratin|neutrophil/i;
+
+function repNorm(s){
+  return String(s || "").toLowerCase()
+    .replace(/[’‘]/g, "'").replace(/[“”]/g, '"')
+    .replace(/[–—−]/g, "-")
+    .replace(/\s+/g, " ").trim()
+    .replace(/[.;:]+$/, "");
+}
+function repCleanLines(text){
+  return String(text || "").replace(/\r/g, "").replace(/\u00a0/g, " ")
+    .split(/\n/).map(function(l){ return l.replace(/[ \t]+/g, " ").trim(); })
+    .filter(function(l){ return l.length > 0; });
+}
+function isNarrativeReport(text){
+  var s = String(text || "");
+  if(!s.trim()) return false;
+  if(REP_STRONG.test(s)) return true;
+  var m = s.match(new RegExp(REP_HINT.source, "gi"));
+  return !!(m && m.length >= 3);
+}
+
+/* 검사지 섹션: 라벨 줄을 만나면 그 아래를 모은다. 모르는 대문자 제목을 만나면 섹션을 끊는다. */
+var REP_SECTIONS = [
+  {id:"tests",   re:/^\s*(?:tests?\s*(?:run|requested|performed)?|검사\s*항목|검사\s*종류)\s*:?\s*/i, label:["검사항목", "Tests run", "検査項目"]},
+  {id:"history", re:/^\s*(?:clinical\s*)?history\s*:?\s*/i, label:["병력", "History", "病歴"]},
+  {id:"source",  re:/^\s*(?:source|specimen\s*(?:source|site)|site|검체\s*부위)\s*:?\s*/i, label:["검체 부위", "Source", "検体部位"]},
+  {id:"gross",   re:/^\s*gross(?:\s*(?:description|findings?))?\s*:?\s*/i, label:["육안 소견", "Gross findings", "肉眼的所見"]},
+  {id:"findings",re:/^\s*(?:microscopic\s*findings?|diagnosis|morphologic\s*diagnosis|final\s*diagnosis|impression|진단)\s*:?\s*/i, label:["진단·현미경 소견", "Findings / diagnosis", "診断・顕微鏡所見"]},
+  {id:"micro",   re:/^\s*(?:microscopic\s*(?:description|examination|findings?)|histopath(?:ology)?\s*(?:description|findings?)?|현미경\s*소견)\s*:?\s*/i, label:["현미경 소견", "Microscopic description", "顕微鏡所見"]},
+  {id:"comments",re:/^\s*(?:comments?|notes?|comments?\s*:)\s*:?\s*/i, label:["코멘트", "Comments", "コメント"]},
+  {id:"references", re:/^\s*references?\s*:?\s*/i, label:["참고문헌", "References", "参考文献"]},
+  {id:"pathologist", re:/^\s*pathologist\s*:?\s*/i, label:["병리학자", "Pathologist", "病理学者"]}
+];
+function repSectionHead(line){
+  var i, s;
+  for(i = 0; i < REP_SECTIONS.length; i++){
+    s = REP_SECTIONS[i];
+    if(s.re.test(line)) return {sec:s, rest:line.replace(s.re, "").replace(/^\s*:?\s*/, "").trim()};
+  }
+  /* 라벨이 아닌 대문자 제목(HISTOPATH REPORT: 등)이면 섹션을 끊는다 */
+  if(/^[A-Z][A-Z0-9 \/&().,'’\-]{2,}\s*:\s*$/.test(line)) return {sec:null, rest:""};
+  return null;
+}
+function splitReportSections(text){
+  var lines = repCleanLines(text), out = {}, order = [], cur = null, i, line, hit, id;
+  for(i = 0; i < lines.length; i++){
+    line = lines[i];
+    hit = repSectionHead(line);
+    if(hit){
+      cur = hit.sec ? hit.sec.id : null;
+      if(cur){
+        if(!out[cur]){ out[cur] = []; order.push(cur); }
+        if(hit.rest) out[cur].push(hit.rest);
+      }
+      continue;
+    }
+    if(!cur) continue;
+    if(out[cur].length < 80) out[cur].push(line);
+  }
+  for(id in out){ if(out.hasOwnProperty(id)) out[id] = out[id].join("\n").trim(); }
+  return {sections:out, order:order};
+}
+
+/* ---- 수의학 영문 용어 사전 (보호자용 쉬운 말) ---- */
+var LAB_TERMS = [
+  {re:/\bno evidence of neoplasia\b/i, ko:"종양(신생물) 소견 없음"},
+  {re:/\bneoplasia\b|\bneoplasm\b/i, ko:"종양(신생물) — 세포가 비정상으로 자란 것"},
+  {re:/\bneoplastic\b/i, ko:"종양성의"},
+  {re:/\bbenign\b/i, ko:"양성 — 암이 아닌"},
+  {re:/\bmalignant\b/i, ko:"악성 — 암에 해당하는"},
+  {re:/\bcarcinoma\b/i, ko:"암종(상피에서 생긴 악성 종양)"},
+  {re:/\bsarcoma\b/i, ko:"육종(결합조직에서 생긴 악성 종양)"},
+  {re:/\btumou?r\b/i, ko:"종양·혹"},
+  {re:/\bmass\b/i, ko:"종괴(만져지는 덩어리)"},
+  {re:/\bmetasta(?:sis|ses|tic)\b/i, ko:"전이"},
+  {re:/\bhyperplas(?:ia|tic)\b/i, ko:"과형성 — 세포 수가 늘어난 상태(대개 양성)"},
+  {re:/\bdysplas(?:ia|tic)\b/i, ko:"이형성 — 세포 모양이 비정상으로 변한 상태"},
+  {re:/\bmetaplas(?:ia|tic)\b/i, ko:"화생 — 다른 종류의 세포로 바뀐 상태"},
+  {re:/\binflammat(?:ion|ory)\b/i, ko:"염증"},
+  {re:/\bacute\b/i, ko:"급성(갑자기 생긴)"},
+  {re:/\bchronic\b/i, ko:"만성(오래된)"},
+  {re:/\bgranulomatous\b/i, ko:"육아종성 — 만성 염증의 한 형태"},
+  {re:/\bpyogranulomatous\b/i, ko:"화농육아종성 — 고름을 동반한 만성 염증"},
+  {re:/\bsuppurative\b|\bpurulent\b/i, ko:"화농성 — 고름이 있는"},
+  {re:/\bneutrophils?\b/i, ko:"호중구 — 급성 염증 때 늘어나는 백혈구"},
+  {re:/\blymphocytes?\b/i, ko:"림프구 — 만성 염증·면역에 관여하는 백혈구"},
+  {re:/\bplasma cells?\b/i, ko:"형질세포 — 항체를 만드는 세포"},
+  {re:/\bmacrophages?\b/i, ko:"대식세포 — 이물·세균을 먹는 세포"},
+  {re:/\beosinophils?\b/i, ko:"호산구 — 알레르기·기생충 때 늘어나는 백혈구"},
+  {re:/\bhistiocytes?\b/i, ko:"조직구(대식세포의 한 종류)"},
+  {re:/\bkeratin(?:ized|izing)?\b/i, ko:"케라틴(각질) — 피부·귀의 단백질"},
+  {re:/\bkeratin debris\b|\bkeratinaceous debris\b/i, ko:"각질 부스러기"},
+  {re:/\blamellar\b/i, ko:"판판한(층층이 쌓인)"},
+  {re:/\bepitheli(?:um|al)\b/i, ko:"상피 — 피부·점막을 덮는 세포층"},
+  {re:/\bepiderm(?:is|al|oid)\b/i, ko:"표피(피부의 가장 바깥층)"},
+  {re:/\bepidermoid cyst\b/i, ko:"표피낭종 — 표피로 둘러싸인 주머니"},
+  {re:/\bcyst(?:ic)?\b/i, ko:"낭종(주머니 모양 병변)"},
+  {re:/\btympanokeratoma\b/i, ko:"귀 고막각질종 — 고막·중이에 각질이 쌓여 생긴 종괴"},
+  {re:/\bcholesteatoma\b/i, ko:"진주종(콜레스테아토마) — 만성 귀 염증으로 생기는 각질 낭종"},
+  {re:/\botitis\s*(?:media|externa)?\b/i, ko:"중이염·외이도염(귀 염증)"},
+  {re:/\b(?:left|right)\s*ear canal\b|\bear canal\b/i, ko:"외이도(귓구멍에서 고막까지의 길)"},
+  {re:/\bauricular\b/i, ko:"귀(외이)의"},
+  {re:/\btympanic (?:cavity|membrane|bulla)\b/i, ko:"중이강·고막·고실"},
+  {re:/\bbulla(?:r)?\b/i, ko:"고실(중이의 뼈 공간)"},
+  {re:/\bhead tilt\b/i, ko:"머리 기울임"},
+  {re:/\bfacial nerve (?:paralysis|palsy)\b/i, ko:"안면신경 마비(얼굴 한쪽이 처짐)"},
+  {re:/\bneurologic(?:al)? signs?\b/i, ko:"신경학적 증상"},
+  {re:/\bnecros(?:is|tic)\b/i, ko:"괴사 — 조직이 죽은 상태"},
+  {re:/\bdegenerat(?:e|ed|ion|ive)\b/i, ko:"변성·퇴행(세포가 상한 상태)"},
+  {re:/\bfibros(?:is|tic)\b/i, ko:"섬유화 — 상처가 굳은 상태"},
+  {re:/\bhemorrhage\b|\bhaemorrhage\b|\bhemorrhagic\b/i, ko:"출혈"},
+  {re:/\bedema\b/i, ko:"부종(붓기)"},
+  {re:/\bhyperemi(?:a|a)\b/i, ko:"충혈"},
+  {re:/\bulcer(?:ation|ated)?\b/i, ko:"궤양"},
+  {re:/\berosion\b/i, ko:"미란(표면이 벗겨진 것)"},
+  {re:/\bexudate\b/i, ko:"삼출물(염증으로 나온 진물)"},
+  {re:/\bbacteri(?:a|al)\b/i, ko:"세균"},
+  {re:/\bcocc(?:i|us|oid)\b/i, ko:"알균(둥근 세균)"},
+  {re:/\bbacill(?:i|us)\b/i, ko:"간균(막대 모양 세균)"},
+  {re:/\bfung(?:us|al|i)\b/i, ko:"곰팡이"},
+  {re:/\byeast\b/i, ko:"효모(곰팡이의 한 종류)"},
+  {re:/\bculture\b/i, ko:"배양검사(세균·곰팡이를 키워 확인)"},
+  {re:/\bPCR\b/i, ko:"PCR 검사(유전자 증폭 검사)"},
+  {re:/\bcytolog(?:y|ic)\b/i, ko:"세포검사"},
+  {re:/\bhistopatholog(?:y|ic)\b|\bhistopath\b/i, ko:"조직병리검사"},
+  {re:/\bbiopsy\b/i, ko:"생검(조직 일부를 떼어 검사)"},
+  {re:/\bspecimen\b/i, ko:"검체(검사에 쓰는 조직·세포)"},
+  {re:/\bsections?\b/i, ko:"조직 절편(얇게 잘라 염색한 표본)"},
+  {re:/\btissue\b/i, ko:"조직"},
+  {re:/\bsubcutaneous\b/i, ko:"피하(피부 아래)"},
+  {re:/\bderm(?:is|al)\b/i, ko:"진피(피부 속층)"},
+  {re:/\blymph node\b/i, ko:"림프절"},
+  {re:/\bliver\b|\bhepatic\b/i, ko:"간"},
+  {re:/\bkidney\b|\brenal\b/i, ko:"신장(콩팥)"},
+  {re:/\bspleen\b|\bsplenic\b/i, ko:"비장"},
+  {re:/\bpancreas\b|\bpancreatic\b/i, ko:"췌장"},
+  {re:/\bintestin(?:e|al)\b/i, ko:"장"},
+  {re:/\bstomach\b|\bgastric\b/i, ko:"위"},
+  {re:/\bbladder\b|\burinary\b/i, ko:"방광·요로"},
+  {re:/\bbone\b|\bosseous\b/i, ko:"뼈"},
+  {re:/\bcartilage\b|\bchondral\b/i, ko:"연골"},
+  {re:/\bmuscle\b|\bmuscular\b/i, ko:"근육"},
+  {re:/\bvascular\b|\bunvascularized\b|\bavascular\b/i, ko:"혈관(혈관이 없는)"},
+  {re:/\binvasive\b/i, ko:"침윤성(주변으로 파고드는)"},
+  {re:/\bexpansive\b/i, ko:"팽창성(부피가 커지는)"},
+  {re:/\blytic\b/i, ko:"용해성(뼈가 녹는)"},
+  {re:/\bsclerotic\b|\bsclerosis\b/i, ko:"경화(딱딱해진)"},
+  {re:/\bcontrast enhancement\b/i, ko:"조영 증강(CT·MRI에서 염색약이 보이는 정도)"},
+  {re:/\bCT scan\b|\bCT imaging\b|\bcomputed tomography\b/i, ko:"CT 촬영"},
+  {re:/\bMRI\b|\bmagnetic resonance\b/i, ko:"MRI 촬영"},
+  {re:/\bultrasound\b|\bsonograph(?:y|ic)\b/i, ko:"초음파"},
+  {re:/\bradiograph(?:y|ic)?\b|\bX-?ray\b/i, ko:"방사선(X-ray) 촬영"},
+  {re:/\bprognosis\b/i, ko:"예후(앞으로의 경과)"},
+  {re:/\brecurrence\b|\brecur(?:rent|red|ring)?\b/i, ko:"재발"},
+  {re:/\bsurg(?:ery|ical|ically)\b/i, ko:"수술"},
+  {re:/\bexcision\b|\bresection\b/i, ko:"절제(잘라 냄)"},
+  {re:/\btreatment\b|\btherapy\b/i, ko:"치료"},
+  {re:/\bantibiotic(?:s)?\b/i, ko:"항생제"},
+  {re:/\bantifungal(?:s)?\b/i, ko:"항곰팡이제"},
+  {re:/\bsteroid(?:s)?\b|\bcorticosteroid(?:s)?\b/i, ko:"스테로이드"},
+  {re:/\bNSAIDs?\b/i, ko:"소염진통제(비스테로이드성)"},
+  {re:/\bfollow-?up\b|\brecheck\b/i, ko:"재검사·경과 확인"},
+  {re:/\baspirat(?:e|ion)\b/i, ko:"흡인검사(바늘로 세포를 뽑는 것)"},
+  {re:/\bimpression\b/i, ko:"소견·진단적 인상"},
+  {re:/\bdiagnosis\b/i, ko:"진단"},
+  {re:/\bwithin normal limits\b|\bunremarkable\b/i, ko:"정상 범위(특이 소견 없음)"},
+  {re:/\bnot detected\b/i, ko:"확인되지 않음"},
+  {re:/\bscattered\b/i, ko:"드문드문 흩어진"},
+  {re:/\babundant\b|\blarge amounts?\b/i, ko:"다량의"},
+  {re:/\bmoderate\b/i, ko:"중등도의"},
+  {re:/\bmarked\b/i, ko:"뚜렷한"},
+  {re:/\bmild\b/i, ko:"경미한"},
+  {re:/\bsevere\b/i, ko:"심한"},
+  {re:/\bfocal\b/i, ko:"국소적인"},
+  {re:/\bmultifocal\b/i, ko:"여러 곳에 생긴"},
+  {re:/\bdiffuse\b/i, ko:"광범위한"},
+  {re:/\bbilateral\b/i, ko:"양쪽의"},
+  {re:/\bunilateral\b/i, ko:"한쪽의"},
+  {re:/\bviable\b/i, ko:"살아 있는"},
+  {re:/\badmixed with\b/i, ko:"~와 섞인"},
+  {re:/\bcomposed of\b/i, ko:"~로 이루어진"},
+  {re:/\bsuggestive of\b/i, ko:"~를 시사하는"},
+  {re:/\bconsistent with\b/i, ko:"~와 일치하는"},
+  {re:/\bcomplication\b/i, ko:"합병증"},
+  {re:/\bruptured\b/i, ko:"터진·파열된"},
+  {re:/\bretraction\b/i, ko:"함몰·끌어당겨짐"},
+  {re:/\bnegative pressure\b/i, ko:"음압(안쪽으로 당기는 압력)"}
+];
+
+function repFindTerms(text){
+  var out = [], seen = {}, i, m, term;
+  for(i = 0; i < LAB_TERMS.length; i++){
+    term = LAB_TERMS[i];
+    m = String(text || "").match(term.re);
+    if(!m) continue;
+    var key = repNorm(m[0]);
+    if(seen[key]) continue;
+    seen[key] = 1;
+    out.push({en:m[0], ko:term.ko, at:(m.index || 0)});
+  }
+  out.sort(function(a, b){ return a.at - b.at; });
+  return out;
+}
+function repTermKo(phrase){
+  /* 가장 길게 일치하는 용어를 고른다 — 'auricular tympanokeratoma'에서 'auricular'만 잡히지 않게. */
+  var s = String(phrase || "").replace(/[.\s]+$/, ""), i, m, best = "", bestLen = 0;
+  for(i = 0; i < LAB_TERMS.length; i++){
+    m = s.match(LAB_TERMS[i].re);
+    if(!m) continue;
+    if(m[0].length > bestLen){ bestLen = m[0].length; best = LAB_TERMS[i].ko; }
+  }
+  return best;
+}
+function repSiteKo(site){
+  var s = repNorm(site), map = [
+    [/left ear canal/, "왼쪽 외이도"], [/right ear canal/, "오른쪽 외이도"],
+    [/ear canal/, "외이도"], [/left ear/, "왼쪽 귀"], [/right ear/, "오른쪽 귀"],
+    [/skin/, "피부"], [/subcutaneous/, "피하"], [/lymph node/, "림프절"],
+    [/liver/, "간"], [/kidney/, "신장"], [/spleen/, "비장"], [/bladder/, "방광"],
+    [/mammary/, "유선"], [/oral cavity|mouth/, "구강"], [/nasal cavity|nose/, "비강"],
+    [/stomach/, "위"], [/intestine/, "장"], [/bone/, "뼈"], [/muscle/, "근육"], [/eye/, "눈"]
+  ];
+  for(var i = 0; i < map.length; i++){ if(map[i][0].test(s)) return map[i][1]; }
+  return String(site || "").trim();
+}
+
+/* ---- 문장 단위 한글 풀이: 자주 나오는 병리 문장은 통째로, 아니면 패턴·용어로 ---- */
+var LAB_SENT_KO = [
+  {re:/^the submitted specimen is bisected and examined$/, ko:"제출된 검체를 반으로 갈라 검사했습니다."},
+  {re:/^the specimen was bisected into cassette 1$/, ko:"검체를 반으로 갈라 카세트 1번에 넣었습니다."},
+  {re:/^sections composed of large amounts? of lamellar keratin debris admixed with scattered viable and degenerate neutrophils$/, ko:"조직 절편에는 판판한 각질 부스러기가 다량 있었고, 살아 있는 호중구와 상한 호중구가 드문드문 섞여 있었습니다."},
+  {re:/^the epithelial lining is not detected in the sections examined$/, ko:"검사한 절편에서는 상피(표면을 덮는 세포층)가 확인되지 않았습니다."},
+  {re:/^there is no evidence of neoplasia$/, ko:"종양(신생물) 소견은 없습니다."},
+  {re:/^left ear canal: most consistent with auricular tympanokeratoma \(cholesteatoma\)$/, ko:"왼쪽 외이도: 귀 고막각질종(진주종)과 가장 일치합니다."},
+  {re:/^the presence of large amount of lamellar keratin debris admixed with scattered neutrophils is suggestive of cholesteatoma$/, ko:"판판한 각질 부스러기가 많고 호중구가 드문드문 섞인 소견은 진주종(콜레스테아토마)을 시사합니다."},
+  {re:/^auricular tympanokeratoma is a rare complication of otitis media in dogs,? and can result in neurologic signs of a head tilt or facial nerve paralysis$/, ko:"귀 고막각질종은 개의 중이염에서 드물게 생기는 합병증으로, 머리 기울임이나 안면신경 마비 같은 신경학적 증상이 나타날 수 있습니다."},
+  {re:/^it is an epidermoid cyst lined by very thick keratinizing epithelium and filled with abundant keratin debris,? and this cyst can undergo expansive growth to cause destruction of the surrounding soft tissue and bone$/, ko:"이 병변은 두꺼운 각질화 상피로 둘러싸이고 각질 부스러기가 가득 찬 표피낭종으로, 커지면서 주변 연부조직과 뼈를 파괴할 수 있습니다."},
+  {re:/^it is thought to arise from an attempt at regrowth of a ruptured ear drum or by retraction of the ear drum into the middle ear due to inflammation or negative pressure$/, ko:"고막이 터진 뒤 다시 자라려는 과정, 또는 염증이나 음압 때문에 고막이 중이 쪽으로 함몰되면서 생기는 것으로 생각됩니다."},
+  {re:/^on ct scan,? tympanokeratomas caused distinctive features: the presence of an expansive and invasive unvascularized lesion involving the tympanic cavity,? lytic and\/or sclerotic changes of the bulla wall,? absent or minimal contrast enhancement,? and tmj sclerosis$/, ko:"CT에서는 중이강을 침범한 팽창성·침윤성 병변, 고실벽의 용해성·경화성 변화, 조영 증강이 거의 없는 점, 턱관절 경화가 특징으로 나타났습니다."},
+  {re:/^surgery is the most common treatment,? but 50% of the dogs in one study had recurrence within 2-13 months$/, ko:"수술이 가장 흔한 치료이지만, 한 연구에서는 수술한 개의 50%가 2~13개월 안에 재발했습니다."},
+  {re:/^please contact me directly at the email above or contact the laboratory if this interpretation is inconsistent with your clinical impression or if you would like to discuss this case$/, ko:"이 판독이 진료 소견과 다르거나 이 증례를 상의하고 싶으면 위 이메일이나 검사실로 연락하라고 합니다."},
+  {re:/^left ear canal$/, ko:"왼쪽 외이도."},
+  {re:/^standard biopsy - 1 specimen$/, ko:"표준 생검 — 검체 1개."}
+];
+function repTranslateSentence(s){
+  var norm = repNorm(s), i, m;
+  if(norm.length < 3) return "";
+  for(i = 0; i < LAB_SENT_KO.length; i++){
+    if(LAB_SENT_KO[i].re.test(norm)) return LAB_SENT_KO[i].ko;
+  }
+  /* 라벨: 내용 형태 (예: "LEFT EAR CANAL: MOST CONSISTENT WITH ...") */
+  m = norm.match(/^(.{2,48}):\s*(.+)$/);
+  if(m){
+    var head = repSiteKo(m[1]) || repTermKo(m[1]);
+    var tail = repTranslateSentence(m[2]);
+    if(tail) return (head ? head + " — " : "") + tail;
+  }
+  m = norm.match(/^(?:there is |there was )?no (?:evidence|signs?) of (.+)$/);
+  if(m){
+    var x = repTermKo(m[1]);
+    if(x) return x.replace(/ —.*/, "") + " 소견은 없습니다.";
+  }
+  m = norm.match(/(?:is|are) most consistent with (.+)$/);
+  if(m){
+    var d = repTermKo(m[1]);
+    if(d) return d.replace(/ —.*/, "") + "와 가장 일치합니다(가장 의심되는 소견).";
+  }
+  m = norm.match(/(?:is|are) consistent with (.+)$/);
+  if(m){
+    var d2 = repTermKo(m[1]);
+    if(d2) return d2.replace(/ —.*/, "") + "와 일치합니다.";
+  }
+  m = norm.match(/(?:is|are) suggestive of (.+)$/);
+  if(m){
+    var d3 = repTermKo(m[1]);
+    if(d3) return d3.replace(/ —.*/, "") + "을(를) 시사합니다.";
+  }
+  m = norm.match(/^(.+) (?:is|are|could be|can be) not detected/);
+  if(m){
+    var d4 = repTermKo(m[1]);
+    if(d4) return d4.replace(/ —.*/, "") + "는 확인되지 않았습니다.";
+  }
+  return "";
+}
+/* 문장 나누기: 줄 단위로 먼저 나누고, 한 줄 안의 마침표 뒤 대문자에서 자른다. */
+function repSentences(text, max){
+  var lines = repCleanLines(text), out = [], i, j, parts, s, buf;
+  for(i = 0; i < lines.length; i++){
+    s = lines[i];
+    if(/^(?:page|accession|status|chart|received|reported|tests? run|patient|owner|species|breed|sex|age)\b/i.test(s)) continue;
+    if(/^[A-Z][A-Z0-9 \/&().,'’\-]{2,}\s*:?$/.test(s)) continue;
+    parts = s.replace(/([.!?])\s+(?=[A-Z(])/g, "$1\n").split("\n");
+    for(j = 0; j < parts.length; j++){
+      buf = parts[j].trim();
+      if(buf.length < 6) continue;
+      if(out.length >= (max || 40)) return out;
+      out.push(buf);
+    }
+  }
+  return out;
+}
+
+/* ---- 검사지 전체 분석: 사실 + 문장 + 용어 + 질문 ---- */
+function analyzeReport(text){
+  var sec = splitReportSections(text), s = sec.sections, joined = Object.keys(s).map(function(k){ return s[k]; }).join("\n");
+  var all = String(text || ""), facts = {}, i;
+  var tests = (s.tests || "").split("\n")[0] || (all.match(/standard\s+biopsy[^\n]*/i) || [""])[0] || "";
+  var site = (s.source || "").split("\n")[0] || "";
+  if(!site){ var sm = all.match(/source\s*:?\s*\n?\s*([^\n]{2,60})/i); if(sm) site = sm[1]; }
+
+  var negNeo = /no\s+(?:evidence|signs?)\s+of\s+(?:neoplasia|malignancy|neoplastic)|negative\s+for\s+neoplasia|no\s+neoplastic\s+(?:cells|changes)/i.test(all);
+  var posNeo = /neoplasia|neoplastic|carcinoma|sarcoma|malignant|metasta/i.test(all);
+  var malig = /\bmalignant\b|\bcarcinoma\b|\bsarcoma\b|\bmetasta/i.test(all);
+  var chol = /cholesteatoma|tympanokeratoma/i.test(all);
+  var otitis = /otitis/i.test(all);
+  var inflam = /inflammat|neutrophil|cellulitis|dermatitis/i.test(all);
+  var surg = /surg(?:ery|ical)|excision|resection/i.test(all);
+  var recur = /recurrence|recur(?:rent|red|ring)/i.test(all);
+  var ct = /\bCT\s*(?:scan|imaging)?\b|computed tomography/i.test(all);
+  var dx = "", dxKo = "";
+  if(chol){
+    dx = "Auricular tympanokeratoma (Cholesteatoma)";
+    dxKo = "귀 고막각질종(진주종)";
+  } else {
+    var fl = (s.findings || "").split("\n").filter(function(x){ return x.length > 4; })[0] || "";
+    var cm = fl.match(/(?:most\s+)?consistent\s+with\s+(.+)/i);
+    if(cm){
+      dx = cm[1].replace(/[.\s]+$/, "");
+      dxKo = repTermKo(dx) || dx;
+    } else if(fl){
+      dx = fl; dxKo = repTermKo(fl) || "";
+    }
+  }
+  facts.tests = tests;
+  facts.site = site;
+  facts.siteKo = site ? repSiteKo(site) : "";
+  facts.dx = dx;
+  facts.dxKo = dxKo;
+  facts.neo = negNeo ? "none" : (posNeo ? (malig ? "malignant" : "other") : "");
+  facts.chol = chol; facts.otitis = otitis; facts.inflam = inflam;
+  facts.surg = surg; facts.recur = recur; facts.ct = ct;
+
+  var sents = repSentences([s.findings, s.micro, s.comments, s.history].filter(Boolean).join("\n"), 18);
+  var seen = {}, sentOut = [];
+  for(i = 0; i < sents.length; i++){
+    var en = sents[i], ko = repTranslateSentence(en), key = repNorm(en).slice(0, 80);
+    if(seen[key]) continue;
+    seen[key] = 1;
+    sentOut.push({en:en, ko:ko});
+  }
+  var terms = repFindTerms(joined || all).slice(0, 40);
+  return {text:all, sections:sec.sections, order:sec.order, facts:facts, sentences:sentOut, terms:terms, questions:repQuestions(facts)};
+}
+
+function repQuestions(f){
+  var q = [];
+  if(f.chol){
+    q.push("진주종(귀 고막각질종)이 맞나요? 어느 범위까지 진행됐는지 확인하려면 CT를 찍어야 하나요?");
+    q.push("수술이 필요하다면 어떤 수술이고, 언제 하는 게 좋을까요? 수술 전에 준비할 것은요?");
+    q.push("수술 뒤 2~13개월 안에 재발할 수 있다고 들었어요. 몇 개월마다 어떤 검사로 재발을 확인하면 되나요?");
+    q.push("머리 기울임이나 안면신경 마비 같은 증상이 생기면 바로 와야 하나요? 지금 집에서 관찰할 신호가 있을까요?");
+    q.push("귀 세척과 약은 계속 어떻게 해야 하나요? 수술 전까지 통증·염증 관리는 어떻게 하면 좋을까요?");
+  } else if(f.neo === "malignant"){
+    q.push("악성 종양으로 보이나요? 완전히 잘라 냈는지(절제 경계) 결과에 나와 있나요?");
+    q.push("추가로 전이 검사(림프절·흉부 방사선·초음파)가 필요한가요?");
+    q.push("수술·항암·방사선 중 어떤 치료가 적합하고, 예후는 어느 정도인가요?");
+    q.push("재발·전이를 어떻게, 얼마마다 확인하면 되나요?");
+  } else if(f.neo === "none"){
+    q.push("종양은 아니라고 나왔는데, 이 염증·병변의 원인은 무엇으로 보나요?");
+    q.push("지금 필요한 치료는 무엇이고, 집에서 관리할 것은 무엇인가요?");
+    q.push("증상이 다시 생기거나 심해지면 어떤 경우에 바로 와야 하나요?");
+    q.push("다음 검사나 경과 확인은 언제 하면 좋을까요?");
+  } else {
+    q.push("이 검사 결과를 어떻게 이해하면 되나요? 증상과 관련이 있나요?");
+    q.push("치료가 필요하다면 무엇부터 시작하나요?");
+    q.push("재검사나 추가 검사가 필요한가요? 언제 하면 좋을까요?");
+  }
+  q.push("결과지를 집에 보관할 때, 다음 검사와 비교하려면 어떤 항목을 기억하면 되나요?");
+  return q.slice(0, 6);
+}
+
+/* ---- 렌더 ---- */
+function repBadge(f){
+  if(f.neo === "none") return {cls:"", label:t("lab.repBadgeNoTumor")};
+  if(f.neo === "malignant") return {cls:"no", label:t("lab.repBadgeMalignant")};
+  if(f.neo) return {cls:"warn", label:t("lab.repBadgeTumor")};
+  if(f.inflam) return {cls:"warn", label:t("lab.repBadgeInflam")};
+  return {cls:"", label:t("lab.repBadgeReport")};
+}
+function repVerdictTitle(d){
+  var f = d.facts;
+  if(f.dxKo) return f.dxKo + " — 가장 의심되는 소견";
+  if(f.chol) return "진주종(귀 고막각질종) 의심";
+  if(f.neo === "none") return "종양(신생물) 소견 없음";
+  return t("lab.repTitleShort");
+}
+function repOneLiner(f){
+  if(f.chol) return "귀 안쪽에 각질과 염증 찌꺼기가 쌓여 생기는 낭종이에요. 개의 중이염에서 드물게 생기고, 커지면 주변 조직·뼈를 파괴할 수 있어요.";
+  if(f.neo === "none") return "세포를 현미경으로 본 결과 악성(암) 세포는 보이지 않았어요.";
+  if(f.neo === "malignant") return "악성 종양으로 보이는 소견이 있어 추가 검사와 치료 계획을 빨리 상의하는 게 좋아요.";
+  if(f.inflam) return "염증 세포가 보이는 소견이에요. 원인과 치료는 수의사 설명이 우선이에요.";
+  return "검사지에서 확인된 소견을 쉬운 말로 정리했어요.";
+}
+function repFactsHtml(f){
+  var rows = [], push = function(k, v){ if(v) rows.push('<div class="rep-fact"><span class="k">' + esc(k) + '</span><span class="v">' + v + "</span></div>"); };
+  push(t("lab.repTests"), esc(f.tests || "—"));
+  push(t("lab.repSite"), esc(f.siteKo || f.site || "—"));
+  if(f.dxKo) push(t("lab.repDx"), "<b>" + esc(f.dxKo) + "</b>" + (f.dx ? ' <span style="color:var(--ink-soft)">(' + esc(f.dx) + ")</span>" : ""));
+  if(f.neo === "none") push(t("lab.repNeo"), '<span class="ok">' + esc(t("lab.repNeoNone")) + "</span>");
+  else if(f.neo === "malignant") push(t("lab.repNeo"), '<span class="no">' + esc(t("lab.repNeoMalignant")) + "</span>");
+  else if(f.neo) push(t("lab.repNeo"), '<span class="no">' + esc(t("lab.repNeoFound")) + "</span>");
+  if(f.inflam) push(t("lab.repInflam"), esc(t("lab.repInflamYes")));
+  if(f.surg) push(t("lab.repTx"), esc(t("lab.repTxSurgery")));
+  if(f.recur) push(t("lab.repRecur"), esc(t("lab.repRecurNote")));
+  if(f.ct) push(t("lab.repImage"), esc(t("lab.repCtNote")));
+  return '<div class="rep-facts">' + rows.join("") + "</div>";
+}
+function repSentHtml(list, limit){
+  var html = "", i, x;
+  for(i = 0; i < list.length && i < (limit || 14); i++){
+    x = list[i];
+    if(!x.ko) continue;
+    html += '<div class="rep-sent"><div class="en">' + esc(x.en) + '</div><div class="ko">' + esc(x.ko) + "</div></div>";
+  }
+  return html;
+}
+function repSectionsHtml(d){
+  var html = "", i, id, sec, label, body;
+  for(i = 0; i < d.order.length; i++){
+    id = d.order[i];
+    if(id === "references" || id === "pathologist") continue;
+    sec = d.sections[id];
+    if(!sec) continue;
+    label = "";
+    for(var j = 0; j < REP_SECTIONS.length; j++){ if(REP_SECTIONS[j].id === id) label = tri(REP_SECTIONS[j].label); }
+    body = sec.length > 1400 ? sec.slice(0, 1400) + "…" : sec;
+    html += '<details class="rep-sec"><summary>' + esc(label || id) + "<span>" + esc(t("lab.repOrigOpen")) + '</span></summary><div class="body">' + esc(body) + "</div></details>";
+  }
+  return html;
+}
+function repTermsHtml(terms){
+  var html = "", i;
+  for(i = 0; i < terms.length && i < 30; i++){
+    html += '<div class="rep-term"><span class="en">' + esc(terms[i].en) + '</span><span class="ko">' + esc(terms[i].ko) + "</span></div>";
+  }
+  if(terms.length > 30) html += '<p class="rep-more">' + esc(t("lab.repMoreTerms", {n:terms.length - 30})) + "</p>";
+  return '<div class="rep-terms">' + html + "</div>";
+}
+function repBodyHtml(d){
+  var f = d.facts, b = repBadge(f);
+  var html = '<div class="rep-verdict ' + b.cls + '">' +
+    '<span class="rep-badge">' + esc(b.label) + "</span>" +
+    "<h3>" + esc(repVerdictTitle(d)) + "</h3>" +
+    "<p>" + esc(repOneLiner(f)) + "</p></div>" + repFactsHtml(f);
+  var sHtml = repSentHtml(d.sentences, 12);
+  if(sHtml) html += '<h4 class="rep-sub"><span class="dot"></span>' + esc(t("lab.repFindings")) + "</h4>" + sHtml;
+  if(d.terms.length) html += '<h4 class="rep-sub"><span class="dot"></span>' + esc(t("lab.repTerms")) + "</h4>" + repTermsHtml(d.terms);
+  var secHtml = repSectionsHtml(d);
+  if(secHtml) html += '<h4 class="rep-sub"><span class="dot"></span>' + esc(t("lab.repSections")) + "</h4>" + secHtml;
+  if(d.questions.length){
+    html += '<h4 class="rep-sub"><span class="dot"></span>' + esc(t("lab.ask")) + "</h4><ol class=\"rep-list\">";
+    for(var i = 0; i < d.questions.length; i++) html += "<li>" + esc(d.questions[i]) + "</li>";
+    html += "</ol>";
+  }
+  return html;
+}
+function renderLabReport(){
+  var card = $("#labReportCard"), body = $("#labRepBody");
+  if(!card || !body) return;
+  if(!LAB_REPORT.data){ card.hidden = true; body.innerHTML = ""; return; }
+  card.hidden = false;
+  body.innerHTML = repBodyHtml(LAB_REPORT.data);
+  var meta = $("#labRepMeta");
+  if(meta) meta.textContent = LAB_REPORT.ts ? t("lab.repMeta", {time:fmtTime(LAB_REPORT.ts)}) : "";
+}
+function labReportPlain(){
+  var d = LAB_REPORT.data;
+  if(!d) return "";
+  var f = d.facts, out = [];
+  out.push(t("lab.repTitle") + " — " + repVerdictTitle(d));
+  out.push(repOneLiner(f));
+  out.push("");
+  if(f.tests) out.push(t("lab.repTests") + ": " + f.tests);
+  if(f.site || f.siteKo) out.push(t("lab.repSite") + ": " + (f.siteKo || f.site) + (f.site ? " (" + f.site + ")" : ""));
+  if(f.dxKo) out.push(t("lab.repDx") + ": " + f.dxKo + (f.dx ? " (" + f.dx + ")" : ""));
+  if(f.neo === "none") out.push(t("lab.repNeo") + ": " + t("lab.repNeoNone"));
+  else if(f.neo) out.push(t("lab.repNeo") + ": " + t("lab.repNeoFound"));
+  if(f.inflam) out.push(t("lab.repInflam") + ": " + t("lab.repInflamYes"));
+  if(f.surg) out.push(t("lab.repTx") + ": " + t("lab.repTxSurgery"));
+  if(f.recur) out.push(t("lab.repRecur") + ": " + t("lab.repRecurNote"));
+  if(f.ct) out.push(t("lab.repImage") + ": " + t("lab.repCtNote"));
+  if(d.sentences.length){
+    out.push("");
+    out.push("[" + t("lab.repFindings") + "]");
+    for(var i = 0; i < d.sentences.length && i < 12; i++){
+      if(!d.sentences[i].ko) continue;
+      out.push("• " + d.sentences[i].ko);
+    }
+  }
+  if(d.questions.length){
+    out.push("");
+    out.push("[" + t("lab.ask") + "]");
+    for(var j = 0; j < d.questions.length; j++) out.push((j + 1) + ". " + d.questions[j]);
+  }
+  out.push("");
+  out.push(t("lab.repDisclaimerPlain"));
+  return out.join("\n");
+}
+/* 예시 미리보기: 실제 파일과 같은 형식이지만 이름·보호자·차트번호는 뺀 일반 예시. */
+var LAB_PV_TEXT = [
+  "외부 병리 검사결과지 (예시)",
+  "Tests Run",
+  "Standard Biopsy - 1 Specimen",
+  "SOURCE:",
+  "Left ear canal.",
+  "MICROSCOPIC DESCRIPTION:",
+  "Sections composed of large amounts of lamellar keratin debris admixed with scattered viable and degenerate neutrophils. The epithelial lining is not detected in the sections examined. There is no evidence of neoplasia.",
+  "MICROSCOPIC FINDINGS:",
+  "LEFT EAR CANAL: MOST CONSISTENT WITH AURICULAR TYMPANOKERATOMA (CHOLESTEATOMA)",
+  "COMMENTS:",
+  "The presence of large amount of lamellar keratin debris admixed with scattered neutrophils is suggestive of cholesteatoma. Auricular tympanokeratoma is a rare complication of otitis media in dogs, and can result in neurologic signs of a head tilt or facial nerve paralysis. Surgery is the most common treatment, but 50% of the dogs in one study had recurrence within 2-13 months."
+].join("\n");
+function labHasValues(){
+  for(var i = 0; i < LAB.rounds.length; i++){
+    var v = LAB.rounds[i].values || {};
+    for(var k in v){ if(v[k] !== "" && v[k] != null) return true; }
+  }
+  return false;
+}
+function renderLabPreview(){
+  var pv = $("#labPreview");
+  if(!pv) return;
+  var show = !labPvDismissed && !LAB_REPORT.data && !labHasValues() && !!($("#labInputs") && LAB.cur);
+  pv.hidden = !show;
+  if(!show) return;
+  var body = $("#labPvBody");
+  if(body && !body.innerHTML) body.innerHTML = repBodyHtml(analyzeReport(LAB_PV_TEXT));
+}
+function dismissLabPreview(via){
+  var pv = $("#labPreview");
+  var was = !!(pv && !pv.hidden);
+  labPvDismissed = true;
+  if(pv) pv.hidden = true;
+  if(was) arokkoTrack("lab_preview_dismiss", {via:via || "tap"});
+}
+function showLabRaw(text){
+  var wrap = $("#labRawWrap"), ta = $("#labRawText");
+  if(!wrap || !ta) return;
+  wrap.hidden = false;
+  ta.value = text.length > 12000 ? text.slice(0, 12000) : text;
+}
+function labReparse(){
+  var ta = $("#labRawText");
+  var raw = ta ? String(ta.value || "") : "";
+  if(!raw.trim()) return;
+  LAB_REPORT.text = raw;
+  LAB_REPORT.ts = Date.now();
+  var found = parseLabText(raw);
+  var ids = [], id;
+  for(id in found){ if(found.hasOwnProperty(id)) ids.push(id); }
+  var filled = ids.length ? labFillValues(found) : null;
+  if(isNarrativeReport(raw)) LAB_REPORT.data = analyzeReport(raw);
+  else {
+    LAB_REPORT.data = null;
+    var m = $("#labOcrMsg");
+    if(m){ m.textContent = t("lab.ocrPlainOnly"); m.className = "ocr-msg warn"; }
+  }
+  renderLabReport();
+  renderLabPreview();
+  if(LAB_REPORT.data) try{ $("#labReportCard").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+  arokkoTrack("lab_ocr", {type:"reparse", result:(LAB_REPORT.data ? "report" : "values"), markers:(filled && filled.n) || 0});
+}
+
 /* 사진·PDF에서 읽은 칸에 노란 테두리를 두른다 — 저장 전에 눈으로 확인하도록. */
 function markLabOcrInputs(found){
   var ins = document.querySelectorAll("#labInputs input[data-mk]"), i, id;
@@ -5236,11 +5864,12 @@ function handleIngPhoto(file){
   });
 }
 
-/* 검사지 사진·PDF → 글자 → 수치 자동 입력 */
+/* 검사지 사진·PDF → 글자 → 수치 자동 입력 + 서술형·영문 검사지 한글 풀이 */
 function handleLabFile(file){
   if(!file) return;
   var isPdf = /pdf/i.test(file.type || "") || /\.pdf$/i.test(file.name || "");
   if(!isPdf && !/^image\//.test(file.type || "") && !/\.(jpe?g|png|webp|bmp|gif|heic|heif)$/i.test(file.name || "")) return;
+  dismissLabPreview("upload");
   var box = $("#labOcrBox"), msg = $("#labOcrMsg");
   var prevImg = $("#labPrev"), prevName = $("#labPrevName"), prevWrap = $("#labPrevWrap");
   if(prevWrap && prevImg && prevName){
@@ -5258,6 +5887,12 @@ function handleLabFile(file){
       }catch(e){}
     }
   }
+  /* 새 파일을 고르면 지난 서술형 풀이와 원문은 지운다 */
+  LAB_REPORT = {text:"", src:file.name, ts:0, data:null};
+  renderLabReport();
+  $("#labRawWrap").hidden = true;
+  $("#labRawText").value = "";
+  $("#labRawMsg").textContent = "";
   function prog(pct, key, note){
     setOcrState(box, $("#labOcrStatus"), $("#labOcrBar"), $("#labOcrPct"), msg, pct, key, note || "");
   }
@@ -5265,32 +5900,46 @@ function handleLabFile(file){
   arokkoTrack("lab_ocr", {type: isPdf ? "pdf" : "image", result:"start"});
   var job;
   if(isPdf) job = pdfToText(file, prog);
-  else job = ocrPrep(file, 2200).then(function(canvas){
+  else job = ocrPrep(file, 2400).then(function(canvas){
     return ocrRun(canvas, function(m){
       var mp = ocrMapProgress(m);
       prog(mp.pct, mp.key);
     });
   });
   job.then(function(text){
-    var found = parseLabText(text);
-    var ids = [], id;
+    var raw = ocrClean(text);
+    LAB_REPORT.text = raw;
+    LAB_REPORT.ts = Date.now();
+    if(raw) showLabRaw(raw);
+    var found = parseLabText(raw), ids = [], id;
     for(id in found){ if(found.hasOwnProperty(id)) ids.push(id); }
-    if(!ids.length){
+    var filled = ids.length ? labFillValues(found) : null;
+    var n = (filled && filled.n) || 0;
+    var narrative = isNarrativeReport(raw);
+    if(narrative) LAB_REPORT.data = analyzeReport(raw);
+    renderLabReport();
+    renderLabPreview();
+    if(narrative){
+      prog(100, "lab.ocrDone", t(n ? "lab.ocrReportValues" : "lab.ocrReport", {n:n}));
+      if(msg) msg.className = "ocr-msg ok";
+      try{ $("#labReportCard").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+      arokkoTrack("lab_ocr", {type: isPdf ? "pdf" : "image", result:"report", markers:n});
+      return;
+    }
+    if(!raw){
       prog(100, "lab.ocrDone", t("lab.ocrNone"));
       if(msg) msg.className = "ocr-msg warn";
       arokkoTrack("lab_ocr", {type: isPdf ? "pdf" : "image", result:"empty"});
       return;
     }
-    var rawWrap = $("#labRawWrap"), rawText = $("#labRawText");
-    var raw = ocrClean(text);
-    if(rawWrap && rawText && raw.length){
-      rawText.textContent = raw.length > 4000 ? raw.slice(0, 4000) + "…" : raw;
-      rawWrap.hidden = false;
+    if(!n){
+      prog(100, "lab.ocrDone", t("lab.ocrNone"));
+      if(msg) msg.className = "ocr-msg warn";
+      arokkoTrack("lab_ocr", {type: isPdf ? "pdf" : "image", result:"empty"});
+      return;
     }
-    var res = labFillValues(found);
-    var n = (res && res.n) || 0;
-    prog(100, "lab.ocrDone", t("lab.ocrFound", {n:n, names:(res && res.names ? res.names.join("·") : "")}));
-    msg.className = "ocr-msg ok";
+    prog(100, "lab.ocrDone", t("lab.ocrFound", {n:n, names:(filled && filled.names ? filled.names.join("·") : "")}));
+    if(msg) msg.className = "ocr-msg ok";
     try{ $("#labRows").scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
     arokkoTrack("lab_ocr", {type: isPdf ? "pdf" : "image", result:"ok", markers:n});
   }).catch(function(e){
@@ -5301,18 +5950,13 @@ function handleLabFile(file){
   });
 }
 
-/* ========================= ⑤ 내 주변 지도 (Leaflet · OSM · Overpass) ========================= */
+/* ========================= ⑤ 내 주변 지도 (Leaflet · OSM) =========================
+   주변 장소 목록은 쓰지 않는다(서버 응답이 느리거나 비어 목록이 오히려 걸림돌이 된다는 피드백).
+   대신 GPS(실패하면 동네·역 검색) 위치를 지도에 핀으로 정확히 찍고,
+   그 위치 기준으로 네이버 지도·카카오맵의 ‘주변 동물병원·반려견 공원’을 바로 연다. */
 var OSM_TILES = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
-/* Overpass 공개 서버들. 한 곳이 막혔을 때를 대비해 여러 곳을 동시에 보내고 가장 먼저 온 답을 쓴다. */
-var OVERPASS_EPS = [
-  "https://overpass-api.de/api/interpreter",
-  "https://lz4.overpass-api.de/api/interpreter",
-  "https://overpass.kumi.systems/api/interpreter",
-  "https://overpass.private.coffee/api/interpreter",
-  "https://overpass.monicz.dev/api/interpreter"
-];
-var MAP_STATE = {map:null, layer:null, me:null, center:null, items:[], seq:0, busy:false, failed:false, tried:false};
-var NEAR_RADIUS = 3000;
+var MAP_STATE = {map:null, layer:null, me:null, center:null, placeName:"", seq:0};
+var DEFAULT_VIEW = {lat:36.6, lng:127.8, zoom:7};
 
 function mapStatus(key, vars, cls){
   var el = $("#mapStatus");
@@ -5329,7 +5973,7 @@ function mapEnsure(){
     .then(function(){
       if(typeof L === "undefined") return null;
       if(MAP_STATE.map) return MAP_STATE.map;
-      MAP_STATE.map = L.map(el, {scrollWheelZoom:false, zoomControl:true}).setView([36.6, 127.8], 7);
+      MAP_STATE.map = L.map(el, {scrollWheelZoom:false, zoomControl:true}).setView([DEFAULT_VIEW.lat, DEFAULT_VIEW.lng], DEFAULT_VIEW.zoom);
       L.tileLayer(OSM_TILES, {
         maxZoom:19,
         attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
@@ -5344,225 +5988,46 @@ function mapInvalidate(){
     try{ MAP_STATE.map.invalidateSize(); }catch(e){}
   }
 }
-function haversine(lat1, lng1, lat2, lng2){
-  var R = 6371000, dLat = (lat2 - lat1) * Math.PI / 180, dLng = (lng2 - lng1) * Math.PI / 180;
-  var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-          Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-          Math.sin(dLng / 2) * Math.sin(dLng / 2);
-  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-function nearKind(tags){
-  if(!tags) return null;
-  if(tags.amenity === "veterinary") return "vet";
-  if(tags.leisure === "dog_park") return "dog_park";
-  if(tags.leisure === "park") return "park";
-  return null;
-}
-function overpassQuery(lat, lng, radius){
-  var r = radius || NEAR_RADIUS;
-  return "[out:json][timeout:25];(" +
-    'nwr["amenity"="veterinary"](around:' + r + "," + lat + "," + lng + ");" +
-    'nwr["leisure"="dog_park"](around:' + r + "," + lat + "," + lng + ");" +
-    'nwr["leisure"="park"](around:' + r + "," + lat + "," + lng + ");" +
-    ");out tags center 80;";
-}
-function overpassFetch(lat, lng, radius){
-  var body = "data=" + encodeURIComponent(overpassQuery(lat, lng, radius));
-  var ctls = [], timers = [], done = false, left = OVERPASS_EPS.length;
-  function cleanup(keep){
-    for(var i = 0; i < timers.length; i++){ if(timers[i]){ clearTimeout(timers[i]); timers[i] = null; } }
-    for(var j = 0; j < ctls.length; j++){
-      if(j !== keep && ctls[j]){ try{ ctls[j].abort(); }catch(e){} ctls[j] = null; }
-    }
-  }
-  return new Promise(function(resolve){
-    OVERPASS_EPS.forEach(function(ep, idx){
-      var ctl = null, timer = null;
-      try{ ctl = new AbortController(); }catch(e){ ctl = null; }
-      if(ctl) timer = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 15000);
-      ctls[idx] = ctl; timers[idx] = timer;
-      fetch(ep, {
-        method:"POST",
-        headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8", "Accept":"application/json"},
-        body:body,
-        signal:ctl ? ctl.signal : undefined
-      }).then(function(r){
-        if(!r.ok) throw new Error("http-" + r.status);
-        return r.text();
-      }).then(function(txt){
-        var d = null;
-        try{ d = JSON.parse(txt); }catch(e){ throw new Error("bad-json"); }
-        if(!d || !d.elements) throw new Error("bad-body");
-        if(done) return;
-        done = true;
-        cleanup(idx);
-        resolve(d.elements);
-      }).catch(function(){
-        if(timer){ clearTimeout(timer); timers[idx] = null; }
-        left--;
-        if(left <= 0 && !done){ done = true; resolve(null); }
-      });
-    });
-  });
-}
-function nearNormalize(elements, lat, lng){
-  var out = [], seen = {}, i, e, tags, kind, la, ln, name, id;
-  for(i = 0; i < (elements || []).length; i++){
-    e = elements[i];
-    if(!e) continue;
-    tags = e.tags || {};
-    kind = nearKind(tags);
-    if(!kind) continue;
-    la = (typeof e.lat === "number") ? e.lat : (e.center && e.center.lat);
-    ln = (typeof e.lon === "number") ? e.lon : (e.center && e.center.lon);
-    if(typeof la !== "number" || typeof ln !== "number") continue;
-    id = e.type + "/" + e.id;
-    if(seen[id]) continue;
-    seen[id] = 1;
-    name = tags["name:" + AROKKO_LANG] || tags.name || tags["name:ko"] || tags["name:en"] || "";
-    if(!name && kind !== "vet") continue;   /* 이름없는 공원은 목록에서 제외 */
-    if(!name) name = t("loc.unnamedVet");
-    out.push({
-      id:id, kind:kind, name:name,
-      lat:la, lng:ln, dist:haversine(lat, lng, la, ln),
-      phone:(tags.phone || tags["contact:phone"] || ""),
-      addr:(tags["addr:full"] || [tags["addr:city"], tags["addr:district"], tags["addr:street"]].filter(function(x){ return !!x; }).join(" ") || ""),
-      hours:(tags.opening_hours || "")
-    });
-  }
-  out.sort(function(a, b){ return a.dist - b.dist; });
-  return out.slice(0, 60);
-}
-function nearKindLabel(k){ return t(k === "vet" ? "loc.vet" : (k === "dog_park" ? "loc.dogPark" : "loc.park")); }
-function fmtDist(m){
-  if(!isFinite(m)) return "";
-  return m < 1000 ? Math.round(m / 10) * 10 + "m" : (m / 1000).toFixed(1) + "km";
-}
+/* 내 위치 핀(검정 점 + 정확도 원), 검색한 동네 핀(빨강 점 + 이름)만 그린다. */
 function mapDraw(){
   if(!MAP_STATE.map || !MAP_STATE.layer || typeof L === "undefined") return;
-  var layer = MAP_STATE.layer, bounds = [], i, it, color, marker;
+  var layer = MAP_STATE.layer, me = MAP_STATE.me, c = MAP_STATE.center, bounds = [];
   layer.clearLayers();
-  if(MAP_STATE.me){
-    L.circleMarker([MAP_STATE.me.lat, MAP_STATE.me.lng], {
-      radius:8, color:"#191411", weight:2, fillColor:"#191411", fillOpacity:.9
-    }).bindPopup(esc(t("loc.myLoc"))).addTo(layer);
+  if(me){
+    if(me.acc > 0){
+      L.circle([me.lat, me.lng], {
+        radius:Math.min(me.acc, 400), color:"#191411", weight:1, opacity:.35,
+        fillColor:"#191411", fillOpacity:.06, interactive:false
+      }).addTo(layer);
+    }
+    L.circleMarker([me.lat, me.lng], {
+      radius:9, color:"#fff", weight:3, fillColor:"#111113", fillOpacity:1
+    }).bindPopup("<b>" + esc(t("loc.myLoc")) + "</b>").addTo(layer);
+    bounds.push([me.lat, me.lng]);
+    if(me.acc > 0){ bounds.push([me.lat + me.acc / 111000, me.lng + me.acc / 88000]); }
   }
-  for(i = 0; i < MAP_STATE.items.length; i++){
-    it = MAP_STATE.items[i];
-    color = it.kind === "vet" ? "#C2413B" : (it.kind === "dog_park" ? "#15803D" : "#5C7A3D");
-    marker = L.circleMarker([it.lat, it.lng], {
-      radius:7, color:"#fff", weight:2, fillColor:color, fillOpacity:1
-    }).addTo(layer);
-    marker.bindPopup(
-      "<b>" + esc(it.name) + "</b><br>" + esc(nearKindLabel(it.kind)) + " · " + esc(fmtDist(it.dist)) +
-      '<br><a href="' + esc(nearNaver(it)) + '" target="_blank" rel="noopener">' + esc(t("loc.naver")) + "</a>"
-    );
-    bounds.push([it.lat, it.lng]);
+  if(c && (!me || Math.abs(c.lat - me.lat) > 0.0003 || Math.abs(c.lng - me.lng) > 0.0003)){
+    L.circleMarker([c.lat, c.lng], {
+      radius:8, color:"#fff", weight:3, fillColor:"#C2413B", fillOpacity:1
+    }).bindPopup("<b>" + esc(MAP_STATE.placeName || t("loc.searchedPin")) + "</b>").addTo(layer);
+    if(MAP_STATE.placeName){
+      L.marker([c.lat, c.lng], {
+        icon:L.divIcon({className:"map-area-label", html:'<span>' + esc(MAP_STATE.placeName) + "</span>", iconSize:[0, 0]})
+      }).addTo(layer);
+    }
+    bounds.push([c.lat, c.lng]);
   }
-  if(bounds.length) MAP_STATE.map.fitBounds(bounds, {padding:[28, 28], maxZoom:16});
-  else if(MAP_STATE.center) MAP_STATE.map.setView([MAP_STATE.center.lat, MAP_STATE.center.lng], 14);
+  if(bounds.length === 1){
+    MAP_STATE.map.setView(bounds[0], 15);
+  } else if(bounds.length > 1){
+    MAP_STATE.map.fitBounds(bounds, {padding:[34, 34], maxZoom:16});
+  }
   mapInvalidate();
 }
-function nearNaver(it){ return mapSearchUrl(it.name + (it.addr ? " " + it.addr : "")); }
-function nearKakao(it){ return mapSearchUrl2(it.name + (it.addr ? " " + it.addr : "")); }
-function nearKakaoDir(it){ return AROKKO_LANG === "ko" ? "https://map.kakao.com/link/to/" + encodeURIComponent(it.name) + "," + it.lat + "," + it.lng : "https://maps.apple.com/?daddr=" + it.lat + "," + it.lng; }
-
-function nearFiltered(){
-  var out = [], i, it;
-  for(i = 0; i < MAP_STATE.items.length; i++){
-    it = MAP_STATE.items[i];
-    if(locFilter === "all" || locFilter === it.kind) out.push(it);
-  }
-  return out;
-}
-function renderNearbyList(){
-  var box = $("#locList"), cnt = $("#locCount");
-  if(!box) return;
-  var list = nearFiltered(), html = "", i, it, acts;
-  if(MAP_STATE.busy){
-    box.innerHTML = '<div class="loc-msg">' + t("loc.loading") + "</div>";
-    if(cnt) cnt.textContent = "";
-    return;
-  }
-  if(!MAP_STATE.tried){
-    box.innerHTML = '<div class="loc-msg">' + t("loc.notYet") + "</div>" + locSamplesHtml();
-    if(cnt) cnt.textContent = "";
-    return;
-  }
-  if(MAP_STATE.failed){
-    box.innerHTML = '<div class="loc-msg"><b>' + t("loc.overpassFailTitle") + "</b>" + t("loc.overpassFail") + "</div>" + locSamplesHtml();
-    if(cnt) cnt.textContent = "";
-    return;
-  }
-  if(!list.length){
-    box.innerHTML = '<div class="loc-msg"><b>' + t("loc.noResultsTitle") + "</b>" + t("loc.noResults") + "</div>" + locSamplesHtml();
-    if(cnt) cnt.textContent = t("loc.loaded", {n:0, time:clockNow()});
-    return;
-  }
-  for(i = 0; i < list.length; i++){
-    it = list[i];
-    acts = "<a class=\"primary\" href=\"" + esc(nearNaver(it)) + "\" target=\"_blank\" rel=\"noopener\">" + esc(t("loc.naver")) + "</a>" +
-           "<a href=\"" + esc(nearKakaoDir(it)) + "\" target=\"_blank\" rel=\"noopener\">" + esc(t("loc.kakaoDir")) + "</a>" +
-           "<a href=\"" + esc(nearKakao(it)) + "\" target=\"_blank\" rel=\"noopener\">" + esc(t("loc.kakao")) + "</a>";
-    if(it.phone) acts += '<a class="call" href="tel:' + esc(String(it.phone).replace(/[^0-9+]/g, "")) + '">' + esc(t("loc.call")) + "</a>";
-    html += '<article class="near-item">' +
-      '<div class="near-top"><h3>' + esc(it.name) + '</h3><span class="near-dist">' + esc(fmtDist(it.dist)) + "</span></div>" +
-      '<p class="near-meta">' + esc(nearKindLabel(it.kind)) + (it.addr ? " · " + esc(it.addr) : "") + (it.hours ? " · " + esc(it.hours) : "") + "</p>" +
-      '<div class="near-acts">' + acts + "</div>" +
-    "</article>";
-  }
-  box.innerHTML = '<div class="near">' + html + "</div>";
-  if(cnt) cnt.textContent = t("loc.loaded", {n:list.length, time:clockNow()});
-}
-function locSamplesHtml(){
-  var out = [], i, p;
-  for(i = 0; i < 4 && i < PLACES.length; i++){
-    p = PLACES[i];
-    out.push("<li>" + esc(tri(p.name)) + " <span style=\"opacity:.7\">· " + esc(t("loc.sampleTag")) + "</span></li>");
-  }
-  return '<details class="loc-samples"><summary>' + esc(t("loc.samplesOpen")) + "</summary>" +
-    "<p style=\"margin:6px 0 0\">" + esc(t("loc.samplesBody")) + "</p><ul>" + out.join("") + "</ul></details>";
-}
-function mapLoad(lat, lng, keepMe){
-  var seq = ++MAP_STATE.seq;
-  MAP_STATE.busy = true;
-  MAP_STATE.tried = true;
-  MAP_STATE.failed = false;
-  MAP_STATE.center = {lat:lat, lng:lng};
-  if(!keepMe) MAP_STATE.me = null;
-  mapStatus("loc.loading", null, "");
-  renderNearbyList();
-  mapEnsure().then(function(){ mapInvalidate(); });
-  overpassFetch(lat, lng, NEAR_RADIUS).then(function(els){
-    if(seq !== MAP_STATE.seq) return;
-    MAP_STATE.busy = false;
-    if(!els){
-      MAP_STATE.failed = true;
-      MAP_STATE.items = [];
-      mapDraw();
-      renderNearbyList();
-      mapStatus("loc.overpassFail", null, "warn");
-      arokkoTrack("nearby_map", {result:"fail"});
-      return;
-    }
-    MAP_STATE.items = nearNormalize(els, lat, lng);
-    mapDraw();
-    renderNearbyList();
-    if(!MAP_STATE.items.length){
-      mapStatus("loc.noResults", null, "warn");
-      arokkoTrack("nearby_map", {result:"empty", count:0});
-      return;
-    }
-    mapStatus("loc.loaded", {n:MAP_STATE.items.length, time:clockNow()}, "");
-    arokkoTrack("nearby_map", {result:"ok", count:MAP_STATE.items.length});
-  }).catch(function(){
-    if(seq !== MAP_STATE.seq) return;
-    MAP_STATE.busy = false;
-    MAP_STATE.failed = true;
-    MAP_STATE.items = [];
-    renderNearbyList();
-    mapStatus("loc.overpassFail", null, "warn");
-  });
+/* 위치를 지도에 핀으로 찍고, 그 좌표를 지도 앱 버튼의 기준으로 쓴다. */
+function mapPinMe(lat, lng, acc){
+  MAP_STATE.me = {lat:lat, lng:lng, acc:acc || 0};
+  mapStatus("loc.pinned", {acc:(acc ? "±" + Math.round(acc) + "m" : "")}, "");
 }
 function findNearMe(){
   var btn = $("#geoBtn");
@@ -5571,17 +6036,20 @@ function findNearMe(){
     mapStatus("loc.noGeoLib", null, "warn");
     return;
   }
-  if(MAP_STATE.busy) return;
   if(btn){ btn.disabled = true; btn.textContent = t("loc.locating"); }
   mapStatus("loc.locating", null, "");
   navigator.geolocation.getCurrentPosition(function(pos){
     if(btn){ btn.disabled = false; btn.textContent = t("loc.recheck"); }
-    var lat = pos.coords.latitude, lng = pos.coords.longitude;
-    geoLast = {lat:lat, lng:lng, acc:Math.round(pos.coords.accuracy || 0), ts:Date.now()};
+    var lat = pos.coords.latitude, lng = pos.coords.longitude, acc = Math.round(pos.coords.accuracy || 0);
+    geoLast = {lat:lat, lng:lng, acc:acc, ts:Date.now()};
     writeSS(KEY.geo, JSON.stringify(geoLast));
-    MAP_STATE.me = {lat:lat, lng:lng};
+    MAP_STATE.placeName = "";
+    mapPinMe(lat, lng, acc);
     renderGeo(geoLast, false);
-    mapEnsure().then(function(m){ if(m) m.setView([lat, lng], 14); mapLoad(lat, lng, true); });
+    mapEnsure().then(function(m){
+      if(m){ m.setView([lat, lng], 16); }
+      mapDraw();
+    });
     arokkoTrack("location_check", {trigger:"geo_button", result:"success"});
   }, function(err){
     if(btn){ btn.disabled = false; btn.textContent = t("loc.findMe"); }
@@ -5590,6 +6058,7 @@ function findNearMe(){
     arokkoTrack("location_check", {trigger:"geo_button", result:"fail", error_code:(err && err.code) || 0});
   }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
 }
+/* GPS를 못 켤 때: 동네·역 이름을 Nominatim으로 찾아 지도에 핀으로 찍는다. */
 function searchNearPlace(q){
   q = String(q || "").trim();
   if(!q) return;
@@ -5610,17 +6079,21 @@ function searchNearPlace(q){
     }
     var lat = parseFloat(d[0].lat), lng = parseFloat(d[0].lon);
     if(!isFinite(lat) || !isFinite(lng)){ mapStatus("loc.searchNone", {q:q}, "warn"); return; }
-    MAP_STATE.me = null;
-    mapEnsure().then(function(m){ if(m) m.setView([lat, lng], 14); mapLoad(lat, lng, false); });
-    if($("#geoBox")) $("#geoBox").hidden = true;
-    if($("#geoStamp")) $("#geoStamp").textContent = "";
-    arokkoTrack("nearby_map", {result:"search", query:q});
+    MAP_STATE.center = {lat:lat, lng:lng};
+    MAP_STATE.placeName = q;
+    $("#geoBox").hidden = true;
+    $("#geoStamp").textContent = "";
+    mapStatus("loc.searched", {q:q}, "");
+    mapEnsure().then(function(m){
+      if(m){ m.setView([lat, lng], 15); }
+      mapDraw();
+    });
+    arokkoTrack("location_check", {trigger:"place_search", result:"success"});
   }).catch(function(){
     if(timer) clearTimeout(timer);
     mapStatus("loc.searchFail", {q:q}, "warn");
   });
 }
-
 /* ========================= ④ 맡김용 공유 ========================= */
 var EXPIRY = [
   {id:"24h", label:"share.exp24h"},
@@ -6540,6 +7013,7 @@ function init(){
     openRound(b.getAttribute("data-round"));
   });
   $("#labInputs").addEventListener("input", function(e){
+    dismissLabPreview("input");
     if(e.target && e.target.classList) e.target.classList.remove("from-ocr");
     LAB.dirty = true;
     updateLabDirty();
@@ -6570,16 +7044,52 @@ function init(){
   $("#labOcrAgain").addEventListener("click", function(){
     try{ $("#labPhoto").click(); }catch(e){}
   });
+  /* 검사지 탭 예시 미리보기: 누르면 사라지고 파일 선택으로 이어진다. 기록·판독 이벤트는 남기지 않는다. */
+  var labPvEl = $("#labPreview");
+  if(labPvEl){
+    labPvEl.addEventListener("click", function(){
+      dismissLabPreview("tap");
+      try{ $("#labPhoto").click(); }catch(e){}
+    });
+    labPvEl.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " " || e.key === "Spacebar"){
+        e.preventDefault();
+        dismissLabPreview("tap");
+        try{ $("#labPhoto").click(); }catch(e){}
+      }
+    });
+  }
+  $("#labRawText").addEventListener("input", function(){
+    if(!LAB_REPORT.text) return;
+    LAB_REPORT.text = this.value;
+  });
+  $("#labReparse").addEventListener("click", labReparse);
+  $("#labCopyRaw").addEventListener("click", function(){
+    var v = ($("#labRawText").value || LAB_REPORT.text || "").trim();
+    if(!v) return;
+    clipWrite(v).then(function(ok){
+      var m = $("#labRawMsg");
+      if(m) m.textContent = ok ? t("copy.done") : t("lab.copied");
+    });
+  });
+  $("#labCopyOrig").addEventListener("click", function(){
+    var v = ($("#labRawText").value || LAB_REPORT.text || "").trim();
+    if(!v) return;
+    clipWrite(v).then(function(ok){
+      var m = $("#labRepCopyMsg");
+      if(m) m.textContent = ok ? t("copy.done") : t("lab.copied");
+    });
+  });
+  $("#labCopyKorean").addEventListener("click", function(){
+    var v = labReportPlain();
+    if(!v) return;
+    clipWrite(v).then(function(ok){
+      var m = $("#labRepCopyMsg");
+      if(m) m.textContent = ok ? t("copy.done") : t("lab.copied");
+    });
+  });
 
   /* ---- ③ 위치 이벤트 ---- */
-  $("#locFilters").addEventListener("click", function(e){
-    var b = e.target.closest("[data-locf]");
-    if(!b) return;
-    locFilter = b.getAttribute("data-locf");
-    writeSS(KEY.locFilter, locFilter);
-    renderLocFilters();
-    renderNearbyList();
-  });
   $("#geoBtn").addEventListener("click", function(){
     arokkoTrack("location_check", { trigger: "geo_button", result: "request" });
     findNearMe();
