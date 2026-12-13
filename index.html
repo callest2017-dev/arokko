@@ -932,6 +932,32 @@
   .rt-dog.on .ck{opacity:1}
   .rt-dog:disabled{opacity:.55;cursor:not-allowed}
   .rt-dogcount{font-size:10px;color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-left:1px}
+  /* 단계마다 아이 빼기(−)·더하기(+) */
+  .rt-dwrap{display:inline-flex;align-items:center;min-width:0}
+  .rt-dminus{flex:0 0 auto;width:19px;height:19px;margin-left:1px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);font-family:var(--read);font-size:11.5px;font-weight:700;line-height:1;display:grid;place-items:center;padding:0;cursor:pointer}
+  .rt-dminus:active,.rt-dminus:hover{background:var(--red-soft);border-color:rgba(220,38,38,.4);color:var(--red)}
+  .rt-dog .pm{font-family:var(--read);font-size:11px;font-weight:700;line-height:1;opacity:.9}
+  .rt-dog.rt-dadd{border-style:dashed;color:var(--ink-soft);padding:3px 8px 3px 6px}
+  .rt-dog.rt-dadd .pm{color:var(--accent)}
+  .rt-dadds{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px}
+  .rt-pick{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}
+  /* 새 항목 폼 */
+  .rt-addform{margin-top:10px;border:1px solid var(--line-2);border-radius:var(--r-mid);background:var(--bg2);padding:10px 11px;display:grid;gap:7px}
+  .rt-af-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .rt-af-h b{font-size:12.5px;font-weight:800}
+  .rt-af-x{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);font-size:11px;line-height:1;cursor:pointer;padding:0}
+  .rt-af-label{font-size:11px;font-weight:600;color:var(--ink-soft);margin-bottom:-3px}
+  .rt-af-acts{display:flex;gap:6px;margin-top:2px}
+  .rt-af-acts .rt-btn{flex:1 1 auto;padding:8px;font-size:12px}
+  /* ① 탭의 우리 아이들 — 같은 카드지만 알러지 태그를 빼고 작게 */
+  .rt-dogs-card .dog-bar{gap:6px}
+  .rt-dogs-card .dog-card{padding:6px 6px 6px 8px}
+  .rt-dogs-card .dog-toggle{grid-template-columns:30px minmax(0,1fr);grid-template-areas:"av id";column-gap:7px;row-gap:0}
+  .rt-dogs-card .dog-av{width:30px;height:30px}
+  .rt-dogs-card .dog-tags{display:none}
+  .rt-dogs-card .dog-name{font-size:13px}
+  .rt-dogs-card .dog-breed{font-size:9.5px}
+  .rt-dogs-card .hint{margin-top:6px}
   .rt-acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
   .rt-btn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 11px;font-size:11.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;white-space:nowrap}
   .rt-btn:active{background:var(--paper2)}
@@ -1697,6 +1723,23 @@
         <p class="hint tight" data-i18n="routine.webHint">안드로이드 앱에서는 정한 시각에 폰 알림이 울려요. 브라우저에서는 이 화면을 열어 둔 동안 화면으로 알려드려요.</p>
       </section>
 
+      <!-- 우리 아이들 — ② 간식 판독과 같은 아이 목록·선택 상태를 함께 쓴다 -->
+      <section class="card profiles rt-dogs-card" aria-labelledby="h-dogs-rt">
+        <div class="sec-head">
+          <h2 id="h-dogs-rt"><span class="dot"></span><span data-i18n="t1.title">우리 아이들</span></h2>
+          <div class="sec-tools">
+            <button type="button" class="chip-all" id="selectAllRt" data-i18n="t1.selectAll">전체 선택</button>
+            <div class="dog-count" role="group" aria-label="아이 수 조절" data-i18n-aria="t1.countAria">
+              <button type="button" class="dc-btn" id="dogMinusRt" aria-label="마지막 아이 지우기" title="마지막 아이 지우기" data-i18n-aria="t1.minusAria" data-i18n-title="t1.minusTitle">−</button>
+              <span class="dc-n" id="dogCountRt" aria-live="polite">4마리</span>
+              <button type="button" class="dc-btn" id="dogPlusRt" aria-label="아이 추가" title="아이 추가" data-i18n-aria="t1.plusAria" data-i18n-title="t1.plusTitle">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="dog-bar" id="dogBarRt"></div>
+        <p class="hint" id="dogHintRt" data-i18n="routine.dogsHint">켜둔 아이만 오늘의 순서에 참여해요. 눌러서 켜고 끄고, +로 새 아이를 등록해요.</p>
+      </section>
+
       <section class="card" aria-labelledby="h-rt2">
         <div class="sec-head">
           <h2 id="h-rt2"><span class="dot"></span><span data-i18n="routine.title">오늘의 순서</span></h2>
@@ -1705,6 +1748,29 @@
         <p class="hint tight" data-i18n="routine.tip">이전 단계를 완료하거나 건너뛰어야 다음 단계가 열려요. ②~⑤ 탭은 그대로 쓸 수 있어요.</p>
         <div class="rt-prog"><span class="rt-bar"><i id="rtBar"></i></span><span id="rtProg"></span></div>
         <div class="rt-steps" id="rtSteps"></div>
+
+        <!-- 새 항목: 이름·시각·알림과 참여할 아이를 +/-로 고른 뒤 추가 -->
+        <div class="rt-addform" id="rtAddForm" hidden>
+          <div class="rt-af-h">
+            <b data-i18n="routine.addFormTitle">새 항목</b>
+            <button type="button" class="rt-af-x" id="rtAFClose" aria-label="닫기" data-i18n-aria="routine.cancel">✕</button>
+          </div>
+          <label class="rt-af-label" for="rtAFName" data-i18n="routine.addName">이름</label>
+          <input class="rt-in" id="rtAFName" type="text" maxlength="24" autocomplete="off" placeholder="예) 저녁 산책" data-i18n-ph="routine.addNamePh">
+          <div class="rt-erow">
+            <label><span data-i18n="routine.editTime">시각</span> <input type="time" id="rtAFTime" value="09:00"></label>
+            <button type="button" class="rt-ealarm on" id="rtAFAlarm" aria-pressed="true"><span class="switch"><span></span></span><b data-i18n="routine.alarmOn">알림 켜짐</b></button>
+          </div>
+          <div class="rt-edogs">
+            <span class="rt-edogs-t" data-i18n="routine.editDogs">참여할 아이</span>
+            <span class="rt-pick" id="rtAFDogs"></span>
+          </div>
+          <div class="rt-af-acts">
+            <button type="button" class="rt-btn primary" id="rtAFGo" data-i18n="routine.addGo">추가</button>
+            <button type="button" class="rt-btn" id="rtAFCancel" data-i18n="routine.cancel">취소</button>
+          </div>
+        </div>
+
         <button type="button" class="btn-ghost rt-add" id="rtAdd" hidden>+ 항목 추가</button>
       </section>
 
@@ -2438,6 +2504,16 @@ var STR = {
   "routine.dogFallback": ["아이", "Dog", "犬"],
   "routine.editDogs": ["참여할 아이", "Dogs for this step", "この項目の犬"],
   "routine.editNoDogs": ["등록된 아이가 없어요", "No dogs yet", "犬がいません"],
+  "routine.dogsHint": ["켜둔 아이만 오늘의 순서에 참여해요. 눌러서 켜고 끄고, +로 새 아이를 등록해요.", "Only dogs switched on join today's routine. Tap to switch, + to add.", "オンの犬だけが今日の順番に参加します。押してオン・オフ、＋で新しい犬を登録。"],
+  "routine.addFormTitle": ["새 항목", "New step", "新しい項目"],
+  "routine.addName": ["이름", "Name", "名前"],
+  "routine.addNamePh": ["예) 저녁 산책", "e.g. Evening walk", "例）夜の散歩"],
+  "routine.addGo": ["추가", "Add", "追加"],
+  "routine.cancel": ["취소", "Cancel", "キャンセル"],
+  "routine.dogAdd": ["{name} 이 단계에 더하기", "Add {name} to this step", "{name}をこの項目に追加"],
+  "routine.dogRemove": ["{name} 이 단계에서 빼기", "Remove {name} from this step", "{name}をこの項目から外す"],
+  "routine.allOff": ["우리 아이들에서 켤 아이를 골라 주세요.", "Switch on the dogs for today in My dogs.", "「うちの子たち」で今日の犬をオンにしてください。"],
+  "routine.maxSteps": ["항목은 {n}개까지 만들 수 있어요", "You can have up to {n} steps", "項目は{n}個までです"],
   "routine.histHint": ["날짜를 누르면 그날 어떤 항목을 몇 시에 어떤 아이가 끝냈는지 볼 수 있어요. 기록은 이 기기에 남아요.", "Tap a date to see which step was done, when, and by which dog. Records stay on this device.", "日付を押すと、その日にどの項目を何時にどの犬が終えたか見られます。記録はこの端末に残ります。"],
   "routine.histNone": ["아직 기록이 없어요", "No record yet", "まだ記録がありません"],
   "routine.doneToast": ["오늘 루틴 완료! 연속 {n}일이에요 🐾", "Today's routine is done! {n}-day streak 🐾", "今日のルーティン完了！{n}日連続 🐾"],
@@ -3701,42 +3777,67 @@ function seedRaw(s){
   return v;
 }
 
+/* 아이 목록은 ② 간식 판독과 ① 오늘 루틴 두 곳에 같은 모습으로 그린다 */
+var DOG_VIEWS = [
+  {bar:"#dogBar",   all:"#selectAll",   minus:"#dogMinus",   plus:"#dogPlus",   count:"#dogCount",   hint:"#dogHint",   hintKey:"t1.hintSeeded"},
+  {bar:"#dogBarRt", all:"#selectAllRt", minus:"#dogMinusRt", plus:"#dogPlusRt", count:"#dogCountRt", hint:"#dogHintRt", hintKey:"routine.dogsHint"}
+];
+function dogCardHtml(d, on){
+  return '<div class="dog-card' + (on ? " on" : "") + '">' +
+    '<button type="button" class="dog-toggle" data-toggle="' + esc(d.id) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(d.name) + " " + esc(t(on ? "t1.deselect" : "t1.select")) + '">' +
+      '<span class="dog-av">' + dogAV(AVATARS[d.avatar % AVATARS.length], 38) + "</span>" +
+      '<span class="dog-id">' +
+        '<span class="dog-name">' + esc(d.name) + "</span>" +
+        '<span class="dog-breed">' + esc(seedText(d.breed) || t("t1.breedNone")) + "</span>" +
+      "</span>" +
+      '<span class="dog-tags">' + allergyTags(d) + "</span>" +
+    "</button>" +
+    '<button type="button" class="dog-edit" data-edit="' + esc(d.id) + '" aria-label="' + esc(t("t1.editAria", {name:d.name})) + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="M13.5 6.5l3 3"/></svg>' +
+    "</button>" +
+  "</div>";
+}
+function dogToggle(id){
+  selected[id] = !selected[id];
+  saveSelection();
+  renderDogs();
+  if(current) renderResults();
+}
+function dogSelectAll(){
+  var allOn = dogs.length > 0 && dogs.every(function(d){ return !!selected[d.id]; }), i;
+  selected = {};
+  if(!allOn){ for(i = 0; i < dogs.length; i++) selected[dogs[i].id] = true; }
+  saveSelection();
+  renderDogs();
+  if(current) renderResults();
+}
 function renderDogs(){
-  var bar = $("#dogBar"), html = "", i, on, d;
-  if(!dogs.length){
-    bar.innerHTML = '<div class="dog-empty">' + t("t1.noDogs") + "</div>";
-  } else {
-    for(i = 0; i < dogs.length; i++){
-      d = dogs[i];
-      on = !!selected[d.id];
-      html += '<div class="dog-card' + (on ? " on" : "") + '">' +
-        '<button type="button" class="dog-toggle" data-toggle="' + esc(d.id) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(d.name) + " " + esc(t(on ? "t1.deselect" : "t1.select")) + '">' +
-          '<span class="dog-av">' + dogAV(AVATARS[d.avatar % AVATARS.length], 38) + "</span>" +
-          '<span class="dog-id">' +
-            '<span class="dog-name">' + esc(d.name) + "</span>" +
-            '<span class="dog-breed">' + esc(seedText(d.breed) || t("t1.breedNone")) + "</span>" +
-          "</span>" +
-          '<span class="dog-tags">' + allergyTags(d) + "</span>" +
-        "</button>" +
-        '<button type="button" class="dog-edit" data-edit="' + esc(d.id) + '" aria-label="' + esc(t("t1.editAria", {name:d.name})) + '">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="M13.5 6.5l3 3"/></svg>' +
-        "</button>" +
-      "</div>";
+  var i, j, v, allOn = dogs.length > 0 && dogs.every(function(x){ return !!selected[x.id]; });
+  for(i = 0; i < DOG_VIEWS.length; i++){
+    v = DOG_VIEWS[i];
+    var bar = $(v.bar), html = "";
+    if(!bar) continue;
+    if(!dogs.length){
+      bar.innerHTML = '<div class="dog-empty">' + t("t1.noDogs") + "</div>";
+    } else {
+      for(j = 0; j < dogs.length; j++) html += dogCardHtml(dogs[j], !!selected[dogs[j].id]);
+      bar.innerHTML = html;
     }
-    bar.innerHTML = html;
+    var btn = $(v.all);
+    if(btn){
+      btn.textContent = dogs.length ? t("t1.allDogs", {n:dogs.length}) : t("t1.selectAll");
+      btn.classList.toggle("on", allOn);
+      btn.setAttribute("aria-pressed", allOn ? "true" : "false");
+    }
+    var cnt = $(v.count), minus = $(v.minus), plus = $(v.plus);
+    if(cnt) cnt.textContent = t("t1.dogCount", {n:dogs.length});
+    if(minus) minus.setAttribute("aria-disabled", dogs.length <= 1 ? "true" : "false");
+    if(plus) plus.setAttribute("aria-disabled", dogs.length >= DOG_MAX ? "true" : "false");
+    var hint = $(v.hint);
+    if(hint) hint.innerHTML = dogs.length ? t(v.hintKey) : t("t1.hintEmpty");
   }
-  var allOn = dogs.length > 0 && dogs.every(function(x){ return !!selected[x.id]; });
-  var btn = $("#selectAll");
-  btn.textContent = dogs.length ? t("t1.allDogs", {n:dogs.length}) : t("t1.selectAll");
-  btn.classList.toggle("on", allOn);
-  btn.setAttribute("aria-pressed", allOn ? "true" : "false");
-  var cnt = $("#dogCount"), minus = $("#dogMinus"), plus = $("#dogPlus");
-  if(cnt) cnt.textContent = t("t1.dogCount", {n:dogs.length});
-  if(minus) minus.setAttribute("aria-disabled", dogs.length <= 1 ? "true" : "false");
-  if(plus) plus.setAttribute("aria-disabled", dogs.length >= DOG_MAX ? "true" : "false");
-  $("#dogHint").innerHTML = dogs.length ? t("t1.hintSeeded") : t("t1.hintEmpty");
-  /* 켜둔 아이가 바뀌면 ① 오늘 루틴의 아이 칩도 따라 바뀌게 */
-  if(RT.cfg) renderRoutine();
+  /* 켜둔 아이가 바뀌면 ① 오늘 루틴의 순서·도장도 따라 바뀌게 */
+  if(RT.cfg){ rtStampCheck(); renderRoutine(); }
 }
 
 /* ---------- 아이 수 조절 (마리수 스테퍼) ---------- */
@@ -3750,12 +3851,16 @@ function nextDogName(){
   return t("dog.autoName", {n:(Math.max(dogs.length, max) + 1)});
 }
 function flashDogCard(){
-  var bar = $("#dogBar");
-  var card = bar ? bar.lastElementChild : null;
-  if(!card) return;
-  card.classList.add("fresh");
-  try{ card.scrollIntoView({block:"nearest", behavior:"smooth"}); }catch(e){}
-  setTimeout(function(){ card.classList.remove("fresh"); }, 1600);
+  var bars = [$("#dogBar"), $("#dogBarRt")], n, card;
+  for(n = 0; n < bars.length; n++){
+    card = bars[n] ? bars[n].lastElementChild : null;
+    if(!card) continue;
+    (function(c){
+      c.classList.add("fresh");
+      try{ c.scrollIntoView({block:"nearest", behavior:"smooth"}); }catch(e){}
+      setTimeout(function(){ c.classList.remove("fresh"); }, 1600);
+    })(card);
+  }
 }
 function dogAddQuick(){
   if(dogs.length >= DOG_MAX){
@@ -7907,7 +8012,7 @@ var RT_DEFAULT_STEPS = [
   {id:"rt-evening", key:"evening", time:"20:00"}
 ];
 var RT = {cfg:null, log:null, day:"", editing:false, reminding:{}, native:false, saveT:null, timer:null, justStamped:false, toasted:"",
-          calY:0, calM:0, selDate:""};
+          calY:0, calM:0, selDate:"", nf:null};
 
 function rtTimeOk(v){ return /^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(String(v || "")); }
 function rtDateKey(d){
@@ -7935,7 +8040,9 @@ function rtNormStep(s){
     time: rtTimeOk(s.time) ? s.time : "08:00",
     alarm: s.alarm !== false,
     /* 비어 있으면 '전체 아이' — ② 탭에서 켜둔 아이 모두가 참여한다 */
-    dogs: d
+    dogs: d,
+    /* 단계에서 아이를 모두 빼 '아무 아이도 없음'으로 정한 경우 */
+    none: s.none === true && !d.length
   };
 }
 function rtNormCfg(c, existed){
@@ -8018,9 +8125,86 @@ function rtOnDogs(){
 /* 이 단계에 참여하는 아이 — 단계에 아무도 지정하지 않았으면 켜둔 아이 전부 */
 function rtStepDogs(s){
   var on = rtOnDogs(), out = [], i;
-  if(!s || !s.dogs || !s.dogs.length) return on;
+  if(!s || s.none) return [];
+  if(!s.dogs || !s.dogs.length) return on;
   for(i = 0; i < on.length; i++){ if(s.dogs.indexOf(on[i].id) !== -1) out.push(on[i]); }
   return out;
+}
+/* 지금 참여 중인 아이 id — 켜둔 아이 기준으로만 센다 */
+function rtPickIds(s){
+  var on = rtOnDogs(), cur = rtStepDogs(s), out = [], i, j, hit;
+  for(i = 0; i < on.length; i++){
+    hit = false;
+    for(j = 0; j < cur.length; j++){ if(cur[j].id === on[i].id){ hit = true; break; } }
+    if(hit) out.push(on[i].id);
+  }
+  return out;
+}
+/* 이 단계에서 빠져 있는(켜둔) 아이 — + 버튼으로 다시 더할 수 있다 */
+function rtOffDogs(s){
+  var on = rtOnDogs(), cur = rtPickIds(s), out = [], i;
+  for(i = 0; i < on.length; i++){ if(cur.indexOf(on[i].id) === -1) out.push(on[i]); }
+  return out;
+}
+/* 아이 하나를 넣거나 뺐다. 켜둔 아이를 모두 고르면 '전체'(dogs:[])로 되돌리고,
+   모두 빼면 none으로 남긴다(빈 배열과 '전체'를 구분해야 하기 때문). */
+function rtPickToggle(obj, dogId){
+  if(!obj) return;
+  var on = rtOnDogs(), all = [], cur = rtPickIds(obj), k, i;
+  for(i = 0; i < on.length; i++) all.push(on[i].id);
+  k = cur.indexOf(dogId);
+  if(k === -1) cur.push(dogId); else cur.splice(k, 1);
+  if(all.length && cur.length === all.length){ obj.dogs = []; obj.none = false; }
+  else if(!cur.length){ obj.dogs = []; obj.none = true; }
+  else { obj.dogs = cur.slice(); obj.none = false; }
+  return obj;
+}
+/* 단계 카드·편집·항목 추가에서 쓰는 아이 고르기 — 누르면 넣기/빼기 */
+function rtPickAct(key, dogId){
+  if(!dogId) return;
+  if(key === "new"){
+    if(!RT.nf) return;
+    rtPickToggle(RT.nf, dogId);
+    rtAddFormRender();
+    return;
+  }
+  var o = rtFind(key);
+  if(!o) return;
+  rtPickToggle(o.step, dogId);
+  rtSaveCfg();
+  /* 이 단계에 남은 아이가 없으면, 아이들이 채우던 완료 표시도 닫는다 */
+  var day = rtMakeDay(RT.day), st = rtSt(day, o.step.id);
+  if(!rtStepDogs(o.step).length && !st.skip && st.done){ st.done = false; st.at = ""; }
+  rtStampCheck();
+  renderRoutine();
+  arokkoTrack("routine_step_dogs", {dogs:rtPickIds(o.step).length, all:(!o.step.dogs.length && !o.step.none) ? 1 : 0});
+}
+function rtDogChip(d, opt){
+  opt = opt || {};
+  var av = dogAV(AVATARS[d.avatar % AVATARS.length], 20);
+  return (opt.pm ? '<span class="pm" aria-hidden="true">' + opt.pm + "</span>" : "") + av + "<b>" + esc(d.name) + "</b>" +
+    (opt.ck ? '<span class="ck" aria-hidden="true">✓</span>' : "");
+}
+/* 참여 중인 아이(−)·빠진 아이(+) 칩을 한 묶음으로 그린다 (편집·항목 추가용)
+   참여 중인 아이를 먼저, 빠진 아이를 뒤에 둔다 */
+function rtPickChips(key, obj){
+  var on = rtOnDogs(), cur = rtPickIds(obj), html = "", inc = "", i, d;
+  if(!on.length) return '<span class="rt-edogs-none">' + esc(t("routine.allOff")) + "</span>";
+  for(i = 0; i < on.length; i++){
+    d = on[i];
+    if(cur.indexOf(d.id) !== -1){
+      inc += '<button type="button" class="rt-dog on" data-rtpick="' + esc(key) + '" data-dog="' + esc(d.id) + '" aria-pressed="true" aria-label="' + esc(t("routine.dogRemove", {name:d.name})) + '">' +
+        rtDogChip(d, {pm:"−"}) + "</button>";
+    }
+  }
+  for(i = 0; i < on.length; i++){
+    d = on[i];
+    if(cur.indexOf(d.id) === -1){
+      html += '<button type="button" class="rt-dog rt-dadd" data-rtpick="' + esc(key) + '" data-dog="' + esc(d.id) + '" aria-pressed="false" aria-label="' + esc(t("routine.dogAdd", {name:d.name})) + '">' +
+        rtDogChip(d, {pm:"+"}) + "</button>";
+    }
+  }
+  return inc + html;
 }
 /* 오늘 기록에 그날의 이름·시각·참여 아이를 남겨 둔다 */
 function rtSnapStep(st, s){
@@ -8178,7 +8362,7 @@ function rtLockedBy(i){
   return i > 0 ? i - 1 : 0;
 }
 function rtStepHtml(s, i, st, state, locked, on, isNow){
-  var cls = "rt-step", badge, j, d, isOn, got = 0, dogs = "", acts = "";
+  var cls = "rt-step", badge, j, d, isOn, got = 0, dogs = "", acts = "", add = "", off;
   if(state.skip) cls += " skipped";
   else if(state.done) cls += " done";
   if(locked) cls += " locked";
@@ -8192,10 +8376,20 @@ function rtStepHtml(s, i, st, state, locked, on, isNow){
     d = on[j];
     isOn = !!st.dogs[d.id];
     if(isOn) got++;
-    dogs += '<button type="button" class="rt-dog' + (isOn ? " on" : "") + '" data-rtdog="' + esc(s.id) + '" data-dog="' + esc(d.id) + '" aria-pressed="' + (isOn ? "true" : "false") + '"' + (locked ? " disabled" : "") + ">" +
-      dogAV(AVATARS[d.avatar % AVATARS.length], 20) + "<b>" + esc(d.name) + '</b><span class="ck" aria-hidden="true">✓</span></button>';
+    dogs += '<span class="rt-dwrap">' +
+      '<button type="button" class="rt-dog' + (isOn ? " on" : "") + '" data-rtdog="' + esc(s.id) + '" data-dog="' + esc(d.id) + '" aria-pressed="' + (isOn ? "true" : "false") + '"' + (locked ? " disabled" : "") + ">" +
+        rtDogChip(d, {ck:true}) + "</button>" +
+      '<button type="button" class="rt-dminus" data-rtpick="' + esc(s.id) + '" data-dog="' + esc(d.id) + '" aria-label="' + esc(t("routine.dogRemove", {name:d.name})) + '" title="' + esc(t("routine.dogRemove", {name:d.name})) + '">−</button>' +
+    "</span>";
   }
   if(on.length) dogs += '<span class="rt-dogcount">' + esc(t("routine.dogCount", {d:got, n:on.length})) + "</span>";
+  /* 이 단계에서 빠진 아이 — + 로 바로 다시 더한다 */
+  off = rtOffDogs(s);
+  for(j = 0; j < off.length; j++){
+    d = off[j];
+    add += '<button type="button" class="rt-dog rt-dadd" data-rtpick="' + esc(s.id) + '" data-dog="' + esc(d.id) + '" aria-label="' + esc(t("routine.dogAdd", {name:d.name})) + '" title="' + esc(t("routine.dogAdd", {name:d.name})) + '">' +
+      rtDogChip(d, {pm:"+"}) + "</button>";
+  }
   if(!locked){
     if(state.done && !state.skip){
       acts = '<button type="button" class="rt-btn" data-rtundo="' + esc(s.id) + '">' + esc(t("routine.undo")) + "</button>";
@@ -8215,19 +8409,13 @@ function rtStepHtml(s, i, st, state, locked, on, isNow){
       '<span class="rt-badge">' + esc(badge) + "</span>" +
     "</div>" +
     (on.length ? '<div class="rt-dogs">' + dogs + "</div>" : "") +
+    (add ? '<div class="rt-dadds">' + add + "</div>" : "") +
     (acts ? '<div class="rt-acts">' + acts + "</div>" : "") +
     (locked ? '<p class="rt-lock">' + rtLockSvg() + "<span>" + esc(t("routine.locked", {n:(rtLockedBy(i) + 1)})) + "</span></p>" : "") +
-    (!on.length && !locked && !state.done ? '<p class="rt-nodog">' + esc(t("routine.noDogs")) + "</p>" : "") +
+    (!on.length && !locked && !state.done ? '<p class="rt-nodog">' + esc(rtOnDogs().length ? t("routine.noDogs") : t("routine.allOff")) + "</p>" : "") +
     "</article>";
 }
 function rtEditRowHtml(s, i){
-  var dogHtml = "", j, d, isOn;
-  for(j = 0; j < dogs.length; j++){
-    d = dogs[j];
-    isOn = (!s.dogs || !s.dogs.length) ? true : (s.dogs.indexOf(d.id) !== -1);
-    dogHtml += '<button type="button" class="rt-dog' + (isOn ? " on" : "") + '" data-rtedog="' + esc(s.id) + '" data-dog="' + esc(d.id) + '" aria-pressed="' + (isOn ? "true" : "false") + '">' +
-      dogAV(AVATARS[d.avatar % AVATARS.length], 20) + "<b>" + esc(d.name) + '</b><span class="ck" aria-hidden="true">✓</span></button>';
-  }
   return '<div class="rt-step" data-step="' + esc(s.id) + '">' +
     '<div class="rt-ehead">' +
       '<span class="rt-n" aria-hidden="true">' + (i + 1) + "</span>" +
@@ -8239,7 +8427,7 @@ function rtEditRowHtml(s, i){
       '<button type="button" class="rt-ealarm' + (s.alarm ? " on" : "") + '" data-rtalarm="' + esc(s.id) + '" aria-pressed="' + (s.alarm ? "true" : "false") + '"><span class="switch"><span></span></span><b>' + esc(s.alarm ? t("routine.alarmOn") : t("routine.alarmOff")) + "</b></button>" +
     "</div>" +
     '<div class="rt-edogs"><span class="rt-edogs-t">' + esc(t("routine.editDogs")) + "</span>" +
-      (dogs.length ? dogHtml : '<span class="rt-edogs-none">' + esc(t("routine.editNoDogs")) + "</span>") +
+      '<span class="rt-pick">' + rtPickChips(s.id, s) + "</span>" +
     "</div>" +
     "</div>";
 }
@@ -8437,6 +8625,9 @@ function renderRoutine(){
   eb.setAttribute("aria-pressed", RT.editing ? "true" : "false");
   $("#rtAdd").hidden = !RT.editing;
   $("#rtAdd").textContent = t("routine.add");
+  /* 편집을 끝내면 열려 있던 ‘새 항목’ 폼도 접는다 */
+  if(!RT.editing && RT.nf) RT.nf = null;
+  rtAddFormRender();
 }
 function rtAfterChange(){
   var day = rtMakeDay(RT.day);
@@ -8468,19 +8659,7 @@ function rtToggleDog(sid, dogId){
   rtSync(o.step);
   rtAfterChange();
 }
-/* 편집 화면에서 단계마다 참여할 아이를 켜고 끈다. 전부 켜면 '전체'로 저장한다. */
-function rtToggleStepDog(sid, dogId){
-  var o = rtFind(sid); if(!o || !dogs.length) return;
-  var all = [], i, k, cur;
-  for(i = 0; i < dogs.length; i++) all.push(dogs[i].id);
-  cur = (o.step.dogs && o.step.dogs.length) ? o.step.dogs.slice() : all.slice();
-  k = cur.indexOf(dogId);
-  if(k === -1) cur.push(dogId); else cur.splice(k, 1);
-  o.step.dogs = (cur.length === all.length) ? [] : cur;
-  rtSaveCfg();
-  renderRoutine();
-  arokkoTrack("routine_step_dogs", {dogs:o.step.dogs.length || all.length, all:o.step.dogs.length ? 0 : 1});
-}
+/* 편집·항목 추가에서도 단계마다 참여할 아이를 +/-로 바로 넣고 뺀다 — rtPickAct */
 function rtToggleSkip(id){
   var o = rtFind(id); if(!o) return;
   var day = rtMakeDay(RT.day), st = rtSt(day, id);
@@ -8515,15 +8694,55 @@ function rtPlusHour(v){
   return (h < 10 ? "0" : "") + h + ":" + p[1];
 }
 function rtAddStep(){
-  if(RT.cfg.steps.length >= RT_MAX_STEPS) return;
+  if(RT.cfg.steps.length >= RT_MAX_STEPS){ bkToast(t("routine.maxSteps", {n:RT_MAX_STEPS})); return; }
   var last = RT.cfg.steps[RT.cfg.steps.length - 1];
-  RT.cfg.steps.push({id:"rt" + uid(), key:"", name:"", time:rtPlusHour(last ? last.time : "09:00"), alarm:true});
+  RT.nf = {name:"", time:rtPlusHour(last ? last.time : "09:00"), alarm:true, dogs:[], none:false};
+  rtAddFormRender(true);
+  setTimeout(function(){ try{ $("#rtAFName").focus(); }catch(e){} }, 60);
+}
+/* 새 항목 폼 — 이름·시각·알림·참여할 아이(+/-)를 고르고 [추가] */
+function rtAddFormRender(full){
+  var box = $("#rtAddForm"), al, picks, b;
+  if(!box) return;
+  box.hidden = !RT.nf;
+  if(!RT.nf) return;
+  if(full){
+    if($("#rtAFName")) $("#rtAFName").value = RT.nf.name || "";
+    if($("#rtAFTime")) $("#rtAFTime").value = RT.nf.time;
+  }
+  al = $("#rtAFAlarm");
+  if(al){
+    al.className = "rt-ealarm" + (RT.nf.alarm ? " on" : "");
+    al.setAttribute("aria-pressed", RT.nf.alarm ? "true" : "false");
+    b = al.querySelector("b");
+    if(b) b.textContent = RT.nf.alarm ? t("routine.alarmOn") : t("routine.alarmOff");
+  }
+  picks = $("#rtAFDogs");
+  if(picks) picks.innerHTML = rtPickChips("new", RT.nf);
+}
+function rtAddClose(){
+  RT.nf = null;
+  rtAddFormRender();
+}
+function rtAddSave(){
+  if(!RT.nf || !RT.cfg) return;
+  if(RT.cfg.steps.length >= RT_MAX_STEPS){ bkToast(t("routine.maxSteps", {n:RT_MAX_STEPS})); return; }
+  var nameEl = $("#rtAFName"), timeEl = $("#rtAFTime");
+  var step = rtNormStep({
+    id:"rt" + uid(), key:"",
+    name:String(nameEl ? nameEl.value : "").slice(0, 24),
+    time:rtTimeOk(timeEl ? timeEl.value : "") ? timeEl.value : RT.nf.time,
+    alarm:!!RT.nf.alarm,
+    dogs:(RT.nf.dogs || []).slice(),
+    none:!!RT.nf.none
+  });
+  RT.cfg.steps.push(step);
+  RT.nf = null;
   rtSaveCfg();
   rtScheduleAlarms();
   rtStampCheck();
   renderRoutine();
-  var inputs = document.querySelectorAll("[data-rtname]"), lastInput = inputs[inputs.length - 1];
-  if(lastInput){ try{ lastInput.focus(); lastInput.select(); }catch(e){} }
+  rtAddFormRender();
   bkToast(t("routine.added"));
 }
 function rtDeleteStep(btn){
@@ -9065,32 +9284,25 @@ function init(){
   var pills = "", i;
   renderSamplePills();
 
-  /* 이벤트: 아이 목록 */
-  $("#dogBar").addEventListener("click", function(e){
-    var t = e.target.closest("[data-toggle]");
-    if(t){
-      var id = t.getAttribute("data-toggle");
-      selected[id] = !selected[id];
-      saveSelection();
-      renderDogs();
-      if(current) renderResults();
-      return;
-    }
-    var ed = e.target.closest("[data-edit]");
-    if(ed){ openSheet(ed.getAttribute("data-edit")); }
-  });
+  /* 이벤트: 아이 목록 — ② 간식 판독과 ① 오늘 루틴 두 곳이 같은 목록을 쓴다 */
+  function bindDogBar(sel){
+    var bar = $(sel);
+    if(!bar) return;
+    bar.addEventListener("click", function(e){
+      var tg = e.target.closest("[data-toggle]");
+      if(tg){ dogToggle(tg.getAttribute("data-toggle")); return; }
+      var ed = e.target.closest("[data-edit]");
+      if(ed){ openSheet(ed.getAttribute("data-edit")); }
+    });
+  }
+  bindDogBar("#dogBar");
+  bindDogBar("#dogBarRt");
   $("#dogPlus").addEventListener("click", dogAddQuick);
   $("#dogMinus").addEventListener("click", dogRemoveLast);
-  $("#selectAll").addEventListener("click", function(){
-    var allOn = dogs.length > 0 && dogs.every(function(d){ return !!selected[d.id]; });
-    selected = {};
-    if(!allOn){
-      for(var i2 = 0; i2 < dogs.length; i2++) selected[dogs[i2].id] = true;
-    }
-    saveSelection();
-    renderDogs();
-    if(current) renderResults();
-  });
+  $("#dogPlusRt").addEventListener("click", dogAddQuick);
+  $("#dogMinusRt").addEventListener("click", dogRemoveLast);
+  $("#selectAll").addEventListener("click", dogSelectAll);
+  $("#selectAllRt").addEventListener("click", dogSelectAll);
 
   /* 이벤트: 입력 */
   var ta = $("#ing");
@@ -9523,6 +9735,8 @@ function init(){
   $("#rtAdd").addEventListener("click", rtAddStep);
   $("#rtSteps").addEventListener("click", function(e){
     var b;
+    b = e.target.closest("[data-rtpick]");
+    if(b){ rtPickAct(b.getAttribute("data-rtpick"), b.getAttribute("data-dog")); return; }
     b = e.target.closest("[data-rtdog]");
     if(b){ rtToggleDog(b.getAttribute("data-rtdog"), b.getAttribute("data-dog")); return; }
     b = e.target.closest("[data-rtall]");
@@ -9533,11 +9747,24 @@ function init(){
     if(b){ rtUndoStep(b.getAttribute("data-rtundo")); return; }
     b = e.target.closest("[data-rtalarm]");
     if(b){ rtToggleAlarm(b.getAttribute("data-rtalarm")); return; }
-    b = e.target.closest("[data-rtedog]");
-    if(b){ rtToggleStepDog(b.getAttribute("data-rtedog"), b.getAttribute("data-dog")); return; }
     b = e.target.closest("[data-rtdel]");
     if(b){ rtDeleteStep(b); return; }
   });
+  /* 새 항목 폼 */
+  $("#rtAddForm").addEventListener("click", function(e){
+    var b = e.target.closest("[data-rtpick]");
+    if(b){ rtPickAct(b.getAttribute("data-rtpick"), b.getAttribute("data-dog")); return; }
+    if(e.target.closest("#rtAFAlarm")){
+      if(!RT.nf) return;
+      RT.nf.alarm = !RT.nf.alarm;
+      rtAddFormRender();
+    }
+  });
+  $("#rtAFClose").addEventListener("click", rtAddClose);
+  $("#rtAFCancel").addEventListener("click", rtAddClose);
+  $("#rtAFGo").addEventListener("click", rtAddSave);
+  $("#rtAFTime").addEventListener("change", function(){ if(RT.nf && rtTimeOk(this.value)) RT.nf.time = this.value; });
+  $("#rtAFName").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); rtAddSave(); } });
   $("#rtCalPrev").addEventListener("click", function(){ rtCalShift(-1); });
   $("#rtCalNext").addEventListener("click", function(){ rtCalShift(1); });
   $("#rtCalG").addEventListener("click", function(e){
