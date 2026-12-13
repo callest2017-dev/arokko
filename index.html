@@ -878,7 +878,7 @@
     .wrap.t2,.wrap.t3,.wrap.t4,.wrap.t5{max-width:840px;grid-template-columns:minmax(0,1fr)}
   }
 
-  /* ================= ⑤ 오늘 루틴 ================= */
+  /* ================= ① 오늘 루틴 ================= */
   .rt-hero{display:grid;gap:10px}
   .rt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .rt-date .wd{display:block;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:1px}
@@ -957,13 +957,49 @@
   .rt-ealarm.on .switch{background:var(--accent);border-color:var(--accent)}
   .rt-ealarm.on .switch span{transform:translateX(14px);background:var(--btn-ink)}
   .rt-add{width:100%;margin-top:10px;padding:9px;font-size:12px}
-  .rt-hist{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-  .rt-hd{display:grid;place-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:6px 2px;background:var(--paper2);min-width:0}
-  .rt-hd b{font-size:9.5px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .rt-hd i{font-style:normal;font-size:12px;color:var(--line-2);line-height:1}
-  .rt-hd.on{background:var(--green-soft);border-color:rgba(21,128,61,.3)}
-  .rt-hd.on b,.rt-hd.on i{color:var(--green)}
-  .rt-hd.today{border-color:var(--accent)}
+  .rt-cal{display:grid;gap:6px;margin-top:9px}
+  .rt-cal-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .rt-cal-h b{font-family:var(--display);font-weight:400;font-size:14.5px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .rt-cal-nav{flex:0 0 auto;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:15px;line-height:1;cursor:pointer;padding:0;display:grid;place-items:center}
+  .rt-cal-nav:active{background:var(--paper2)}
+  .rt-cal-wd,.rt-cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .rt-cal-wd span{text-align:center;font-size:9.5px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em}
+  .rt-cal-wd span.sun{color:#c2410c}
+  .rt-cd{position:relative;display:grid;place-items:center;gap:1px;border:1px solid transparent;border-radius:9px;background:var(--paper2);padding:5px 1px 4px;min-width:0;min-height:36px;cursor:pointer;color:var(--ink-soft)}
+  .rt-cd b{font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+  .rt-cd i{font-style:normal;font-size:9px;line-height:1;color:var(--line-2)}
+  .rt-cd.blank{background:transparent;border:0;cursor:default;pointer-events:none}
+  .rt-cd.future{opacity:.45}
+  .rt-cd.part{background:var(--amber-soft);border-color:rgba(180,83,9,.22)}
+  .rt-cd.part b{color:var(--amber)}
+  .rt-cd.part i{color:var(--amber)}
+  .rt-cd.full{background:var(--green-soft);border-color:rgba(21,128,61,.3)}
+  .rt-cd.full b,.rt-cd.full i{color:var(--green)}
+  .rt-cd.today{border-color:var(--accent)}
+  .rt-cd.sel{box-shadow:inset 0 0 0 2px var(--accent);border-color:var(--accent);background:var(--paper)}
+  .rt-day{margin-top:11px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:7px}
+  .rt-day-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .rt-day-h b{font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+  .rt-day-h span{font-size:10.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .rt-day-h .ok{color:var(--green);font-weight:700}
+  .rt-day-h .mid{color:var(--amber);font-weight:700}
+  .rt-dr{border:1px solid var(--line);border-radius:var(--r-mid);background:var(--paper2);padding:7px 9px}
+  .rt-dr.done{background:var(--green-soft);border-color:rgba(21,128,61,.28)}
+  .rt-dr.skip{background:var(--bg2);border-style:dashed}
+  .rt-dr-h{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+  .rt-dr-t{font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+  .rt-dr-n{font-size:12px;font-weight:700;word-break:keep-all;min-width:0;flex:1 1 auto}
+  .rt-dr-b{font-size:9.5px;font-weight:700;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:1px 7px;color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rt-dr.done .rt-dr-b{color:var(--green);border-color:rgba(21,128,61,.35)}
+  .rt-dr.skip .rt-dr-b{color:var(--amber);border-color:rgba(180,83,9,.32)}
+  .rt-dr-dogs{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+  .rt-dchip{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:1px 7px;font-size:10px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .rt-dchip.on{background:var(--green-soft);border-color:rgba(21,128,61,.3);color:var(--green);font-weight:700}
+  .rt-dchip i{font-style:normal;font-size:9px;opacity:.85}
+  .rt-day-none{font-size:11.5px;color:var(--ink-soft);padding:2px 1px 4px}
+  .rt-edogs{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+  .rt-edogs-t{font-size:10.5px;font-weight:700;color:var(--ink-soft);margin-right:1px}
+  .rt-edogs-none{font-size:10.5px;color:var(--ink-soft)}
   .rt-empty{padding:14px 4px;text-align:center;font-size:12px;color:var(--ink-soft)}
 
   /* ================= 공통 부품 ================= */
@@ -1017,9 +1053,44 @@
   .lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   @media (min-width:600px){.lab-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .lab-field{
-    display:block;min-width:0;border:1px solid var(--line);border-radius:var(--r-mid);
+    display:block;min-width:0;position:relative;border:1px solid var(--line);border-radius:var(--r-mid);
     background:var(--paper2);padding:7px 9px 8px;
   }
+  .lab-field .nm{padding-right:20px}
+  .lf-x{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);font-size:9.5px;line-height:1;padding:0;display:grid;place-items:center;cursor:pointer}
+  .lf-x:active{background:var(--paper2)}
+  .lf-x[data-armed="1"]{color:var(--red);border-color:rgba(220,38,38,.45);background:var(--red-soft);font-weight:800}
+  .lab-add{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .lab-add-btn{padding:6px 10px;font-size:11.5px}
+  .lab-add-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px;border:1px dashed var(--line-2);border-radius:var(--r-mid);padding:8px;background:var(--paper2)}
+  .lab-add-form input{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 8px;font-family:var(--read);font-size:12px;color:var(--ink);min-width:0}
+  .lab-add-form input:focus{outline:none;border-color:var(--accent)}
+  .lab-add-acts{grid-column:1/-1;display:flex;gap:6px}
+  .lab-add-acts button{padding:6px 12px;font-size:11.5px}
+  .lab-round{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--paper2);padding:0 1px 0 0;min-width:0;max-width:100%}
+  .lab-round.on{border-color:var(--accent);background:var(--accent-soft)}
+  .lab-round .pick.small{border:0;background:transparent;padding:4px 4px 4px 9px}
+  .lab-round .pick.small.on{background:transparent}
+  .lab-round-x{flex:0 0 auto;border:0;background:transparent;color:var(--ink-soft);font-size:10px;line-height:1;padding:3px 6px;cursor:pointer;border-radius:999px}
+  .lab-round-x:active{background:var(--paper)}
+  .lab-round-x[data-armed="1"]{color:var(--red);font-weight:800;background:var(--red-soft)}
+  .lab-hist{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+  .lab-hist-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .lab-hist-h b{font-size:11.5px;font-weight:800;letter-spacing:-.01em}
+  .lab-hist-h span{font-size:10px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .lab-hist-list{display:grid;gap:5px}
+  .lab-hist-row{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;background:var(--paper2)}
+  .lab-hist-row.on{border-color:var(--accent);background:var(--accent-soft)}
+  .lab-hist-open{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:6px;border:0;background:transparent;padding:6px 8px;font-family:var(--read);font-size:11.5px;color:var(--ink);cursor:pointer;text-align:left}
+  .lab-hist-open b{font-weight:800;font-size:11px}
+  .lab-hist-open span{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .lab-hist-open em{font-style:normal;color:var(--ink-soft);font-size:10px;margin-left:auto;white-space:nowrap}
+  .lab-hist-none{font-size:11px;color:var(--ink-soft);padding:2px 1px}
+
+  .lr{position:relative}
+  .lr-top{padding-right:22px}
+  .lr-x{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);font-size:9.5px;line-height:1;padding:0;display:grid;place-items:center;cursor:pointer}
+  .lr-x:active{background:var(--paper2)}
   .lab-field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
   .lab-field .nm{display:flex;align-items:baseline;gap:4px;font-family:var(--display);font-size:12.5px;line-height:1.3;white-space:nowrap;overflow:hidden}
   .lab-field .nm i{font-style:normal;font-family:var(--read);font-size:9.5px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis}
@@ -1223,7 +1294,7 @@
     box-shadow:0 0 0 2px rgba(180,83,9,.12);
   }
 
-  /* ---------- ③ 내 주변 지도 ---------- */
+  /* ---------- ④ 내 주변 지도 ---------- */
   .map-actions{display:grid;gap:8px;margin-top:10px}
   .map-actions .btn-primary{width:100%}
   .map-search{display:flex;gap:6px}
@@ -1562,30 +1633,30 @@
 </header>
 
 <nav class="tabrail" role="tablist" aria-label="아로꼬 메뉴" data-i18n-aria="nav.menu">
-  <button type="button" role="tab" id="rt1" data-tab="t1" aria-selected="true" aria-controls="panel-t1">
+  <button type="button" role="tab" id="rt5" data-tab="t5" aria-selected="true" aria-controls="panel-t5">
     <span class="n">①</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6h10M9.5 12h10M9.5 18h10"/><path d="M3.6 6l1.3 1.3L7.2 5"/><path d="M3.6 12l1.3 1.3L7.2 11"/><path d="M3.6 18l1.3 1.3L7.2 17"/></svg>
+    <span data-i18n="tab.routine">오늘 루틴</span>
+  </button>
+  <button type="button" role="tab" id="rt1" data-tab="t1" aria-selected="false" aria-controls="panel-t1">
+    <span class="n">②</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.6 9.6 4H19a1 1 0 0 1 1 1v9.4L14.4 20 4 9.6Z"/><circle cx="15.3" cy="8.7" r="1.4"/></svg>
     <span data-i18n="tab.treat">간식 판독</span>
   </button>
   <button type="button" role="tab" id="rt2" data-tab="t2" aria-selected="false" aria-controls="panel-t2">
-    <span class="n">②</span>
+    <span class="n">③</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h7l4 4V20a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M13.2 3.6V8h4"/><path d="M9 13.4h1.6l1.1-2.2 1.5 4 1-1.8H15.6"/></svg>
     <span data-i18n="tab.lab">검사지 번역</span>
   </button>
   <button type="button" role="tab" id="rt3" data-tab="t3" aria-selected="false" aria-controls="panel-t3">
-    <span class="n">③</span>
+    <span class="n">④</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
     <span data-i18n="tab.place">병원·위치</span>
   </button>
   <button type="button" role="tab" id="rt4" data-tab="t4" aria-selected="false" aria-controls="panel-t4">
-    <span class="n">④</span>
+    <span class="n">⑤</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2v11.3"/><path d="M8 6.6 12 3l4 3.6"/><path d="M5 13.2v5.6A1.6 1.6 0 0 0 6.6 20.4h10.8A1.6 1.6 0 0 0 19 18.8v-5.6"/></svg>
     <span data-i18n="tab.share">맡김용 공유</span>
-  </button>
-  <button type="button" role="tab" id="rt5" data-tab="t5" aria-selected="false" aria-controls="panel-t5">
-    <span class="n">⑤</span>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6h10M9.5 12h10M9.5 18h10"/><path d="M3.6 6l1.3 1.3L7.2 5"/><path d="M3.6 12l1.3 1.3L7.2 11"/><path d="M3.6 18l1.3 1.3L7.2 17"/></svg>
-    <span data-i18n="tab.routine">오늘 루틴</span>
   </button>
 </nav>
 
@@ -1601,8 +1672,64 @@
 
 <main>
 
-  <!-- ===================== ① 간식 판독 ===================== -->
-  <section class="panel on" id="panel-t1" role="tabpanel" aria-labelledby="rt1">
+  <!-- ===================== ① 오늘 루틴 ===================== -->
+  <section class="panel on" id="panel-t5" role="tabpanel" aria-labelledby="rt5">
+    <div class="wrap t5">
+
+      <section class="card rt-hero" aria-labelledby="h-rt1">
+        <div class="rt-top">
+          <div class="rt-date">
+            <span class="wd" id="rtWd"></span>
+            <b id="rtDate"></b>
+          </div>
+          <div class="rt-right">
+            <span class="rt-streak zero" id="rtStreak"></span>
+            <span class="rt-stamp" id="rtStamp" aria-hidden="true">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="15.4" rx="4.6" ry="3.7"/><ellipse cx="6.4" cy="10.2" rx="1.9" ry="2.4"/><ellipse cx="17.6" cy="10.2" rx="1.9" ry="2.4"/><ellipse cx="9.4" cy="6.6" rx="1.7" ry="2.2"/><ellipse cx="14.6" cy="6.6" rx="1.7" ry="2.2"/></svg>
+                <i id="rtStampTx"></i>
+                <em id="rtStampTime"></em>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div class="rt-next" id="rtNext"></div>
+        <p class="hint tight" data-i18n="routine.webHint">안드로이드 앱에서는 정한 시각에 폰 알림이 울려요. 브라우저에서는 이 화면을 열어 둔 동안 화면으로 알려드려요.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-rt2">
+        <div class="sec-head">
+          <h2 id="h-rt2"><span class="dot"></span><span data-i18n="routine.title">오늘의 순서</span></h2>
+          <button type="button" class="chip-all" id="rtEditToggle" aria-pressed="false">편집</button>
+        </div>
+        <p class="hint tight" data-i18n="routine.tip">이전 단계를 완료하거나 건너뛰어야 다음 단계가 열려요. ②~⑤ 탭은 그대로 쓸 수 있어요.</p>
+        <div class="rt-prog"><span class="rt-bar"><i id="rtBar"></i></span><span id="rtProg"></span></div>
+        <div class="rt-steps" id="rtSteps"></div>
+        <button type="button" class="btn-ghost rt-add" id="rtAdd" hidden>+ 항목 추가</button>
+      </section>
+
+      <section class="card" aria-labelledby="h-rt3">
+        <div class="sec-head">
+          <h2 id="h-rt3"><span class="dot amber"></span><span data-i18n="routine.histTitle">기록 달력</span></h2>
+        </div>
+        <div class="rt-cal">
+          <div class="rt-cal-h">
+            <button type="button" class="rt-cal-nav" id="rtCalPrev" aria-label="이전 달" data-i18n-aria="routine.calPrev">‹</button>
+            <b id="rtCalTitle" aria-live="polite"></b>
+            <button type="button" class="rt-cal-nav" id="rtCalNext" aria-label="다음 달" data-i18n-aria="routine.calNext">›</button>
+          </div>
+          <div class="rt-cal-wd" id="rtCalWd" aria-hidden="true"></div>
+          <div class="rt-cal-g" id="rtCalG" role="group" aria-label="날짜별 기록" data-i18n-aria="routine.calAria"></div>
+        </div>
+        <div class="rt-day" id="rtDay"></div>
+        <p class="hint tight" data-i18n="routine.histHint">날짜를 누르면 그날 어떤 항목을 몇 시에 어떤 아이가 끝냈는지 볼 수 있어요. 기록은 이 기기에 남아요.</p>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- ===================== ② 간식 판독 ===================== -->
+  <section class="panel" id="panel-t1" role="tabpanel" aria-labelledby="rt1" hidden>
     <div class="wrap t1">
 
       <section class="card profiles" aria-labelledby="h-prof">
@@ -1736,7 +1863,7 @@
     </div>
   </section>
 
-  <!-- ===================== ② 검사지 번역 ===================== -->
+  <!-- ===================== ③ 검사지 번역 ===================== -->
   <section class="panel" id="panel-t2" role="tabpanel" aria-labelledby="rt2" hidden>
     <div class="wrap t2">
 
@@ -1828,9 +1955,30 @@
         </div>
         <p class="ocr-msg review" id="labOcrHint" hidden data-i18n="lab.ocrReviewHint">노란 테두리 값은 사진·PDF에서 읽은 값이에요. 저장 전에 꼭 확인해 주세요.</p>
         <div class="lab-grid" id="labInputs"></div>
+        <div class="lab-add">
+          <button type="button" class="btn-ghost lab-add-btn" id="labItemAdd" data-i18n="lab.itemAdd">+ 항목 추가</button>
+          <button type="button" class="btn-ghost lab-add-btn" id="labItemRestore" hidden></button>
+        </div>
+        <div class="lab-add-form" id="labItemForm" hidden>
+          <input type="text" id="labItemName" maxlength="16" autocomplete="off" data-i18n-ph="lab.itemName" placeholder="항목 이름 (예: 총단백 TP)">
+          <input type="text" id="labItemUnit" maxlength="10" autocomplete="off" data-i18n-ph="lab.itemUnit" placeholder="단위 (예: g/dL)">
+          <input type="number" id="labItemLow" inputmode="decimal" step="any" data-i18n-ph="lab.itemLow" placeholder="정상 최소">
+          <input type="number" id="labItemHigh" inputmode="decimal" step="any" data-i18n-ph="lab.itemHigh" placeholder="정상 최대">
+          <div class="lab-add-acts">
+            <button type="button" class="btn-primary" id="labItemSave" data-i18n="lab.itemSave">추가</button>
+            <button type="button" class="btn-ghost" id="labItemCancel" data-i18n="lab.itemCancel">취소</button>
+          </div>
+        </div>
         <div class="row">
           <button type="button" class="btn-primary" id="labSave" data-i18n="lab.save">이 회차 저장</button>
           <span class="count" id="labDirty"></span>
+        </div>
+        <div class="lab-hist">
+          <div class="lab-hist-h">
+            <b data-i18n="lab.histTitle">저장된 검사 기록</b>
+            <span id="labHistCount"></span>
+          </div>
+          <div class="lab-hist-list" id="labHistList"></div>
         </div>
         <p class="hint tight" data-i18n="lab.rangeHint">정상 범위는 일반 성견 기준이에요. 나이·검사 장비에 따라 다를 수 있어, 수의사 설명이 항상 우선입니다.</p>
       </section>
@@ -1858,7 +2006,7 @@
     </div>
   </section>
 
-  <!-- ===================== ③ 병원·위치 ===================== -->
+  <!-- ===================== ④ 병원·위치 ===================== -->
   <section class="panel" id="panel-t3" role="tabpanel" aria-labelledby="rt3" hidden>
     <div class="wrap t3">
 
@@ -1893,7 +2041,7 @@
     </div>
   </section>
 
-  <!-- ===================== ④ 맡김용 공유 ===================== -->
+  <!-- ===================== ⑤ 맡김용 공유 ===================== -->
   <section class="panel" id="panel-t4" role="tabpanel" aria-labelledby="rt4" hidden>
     <div class="wrap t4">
 
@@ -1902,7 +2050,7 @@
           <h2 id="h-share1"><span class="dot"></span><span data-i18n="share.dogTitle">맡길 아이</span></h2>
         </div>
         <div class="chips-row" id="shareDogs" role="group" aria-label="맡길 아이 선택" data-i18n-aria="share.dogAria"></div>
-        <p class="hint" data-i18n-html="share.allergyHint">① 간식 판독 탭에 등록한 <b>알러지·못 먹는 음식</b>이 그대로 넘어와요. 바꾸려면 ① 탭에서 프로필을 고쳐주세요.</p>
+        <p class="hint" data-i18n-html="share.allergyHint">② 간식 판독 탭에 등록한 <b>알러지·못 먹는 음식</b>이 그대로 넘어와요. 바꾸려면 ② 탭에서 프로필을 고쳐주세요.</p>
       </section>
 
       <section class="card" aria-labelledby="h-share2">
@@ -1954,53 +2102,6 @@
         <div class="ro-head" id="roHead"></div>
         <div id="roBody"></div>
         <p class="ro-foot" data-i18n="share.roFoot">읽기 전용 화면이에요 · 맡는 사람은 내용을 고칠 수 없어요</p>
-      </section>
-
-    </div>
-  </section>
-
-  <!-- ===================== ⑤ 오늘 루틴 ===================== -->
-  <section class="panel" id="panel-t5" role="tabpanel" aria-labelledby="rt5" hidden>
-    <div class="wrap t5">
-
-      <section class="card rt-hero" aria-labelledby="h-rt1">
-        <div class="rt-top">
-          <div class="rt-date">
-            <span class="wd" id="rtWd"></span>
-            <b id="rtDate"></b>
-          </div>
-          <div class="rt-right">
-            <span class="rt-streak zero" id="rtStreak"></span>
-            <span class="rt-stamp" id="rtStamp" aria-hidden="true">
-              <span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="15.4" rx="4.6" ry="3.7"/><ellipse cx="6.4" cy="10.2" rx="1.9" ry="2.4"/><ellipse cx="17.6" cy="10.2" rx="1.9" ry="2.4"/><ellipse cx="9.4" cy="6.6" rx="1.7" ry="2.2"/><ellipse cx="14.6" cy="6.6" rx="1.7" ry="2.2"/></svg>
-                <i id="rtStampTx"></i>
-                <em id="rtStampTime"></em>
-              </span>
-            </span>
-          </div>
-        </div>
-        <div class="rt-next" id="rtNext"></div>
-        <p class="hint tight" data-i18n="routine.webHint">안드로이드 앱에서는 정한 시각에 폰 알림이 울려요. 브라우저에서는 이 화면을 열어 둔 동안 화면으로 알려드려요.</p>
-      </section>
-
-      <section class="card" aria-labelledby="h-rt2">
-        <div class="sec-head">
-          <h2 id="h-rt2"><span class="dot"></span><span data-i18n="routine.title">오늘의 순서</span></h2>
-          <button type="button" class="chip-all" id="rtEditToggle" aria-pressed="false">편집</button>
-        </div>
-        <p class="hint tight" data-i18n="routine.tip">이전 단계를 완료하거나 건너뛰어야 다음 단계가 열려요. ①~④ 탭은 그대로 쓸 수 있어요.</p>
-        <div class="rt-prog"><span class="rt-bar"><i id="rtBar"></i></span><span id="rtProg"></span></div>
-        <div class="rt-steps" id="rtSteps"></div>
-        <button type="button" class="btn-ghost rt-add" id="rtAdd" hidden>+ 항목 추가</button>
-      </section>
-
-      <section class="card" aria-labelledby="h-rt3">
-        <div class="sec-head">
-          <h2 id="h-rt3"><span class="dot amber"></span><span data-i18n="routine.histTitle">지난 7일</span></h2>
-        </div>
-        <div class="rt-hist" id="rtHist"></div>
-        <p class="hint tight" data-i18n="routine.histHint">날짜가 바뀌면 새 날로 자동으로 초기화되고, 지난 기록은 이 기기에 남아요.</p>
       </section>
 
     </div>
@@ -2098,7 +2199,11 @@
 
 <div class="dock">
   <nav class="tabbar" role="tablist" aria-label="아로꼬 탭" data-i18n-aria="nav.tabs">
-    <button type="button" role="tab" id="tb1" data-tab="t1" aria-selected="true" aria-controls="panel-t1">
+    <button type="button" role="tab" id="tb5" data-tab="t5" aria-selected="true" aria-controls="panel-t5">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6h10M9.5 12h10M9.5 18h10"/><path d="M3.6 6l1.3 1.3L7.2 5"/><path d="M3.6 12l1.3 1.3L7.2 11"/><path d="M3.6 18l1.3 1.3L7.2 17"/></svg></span>
+      <span class="lbl" data-i18n="tab.routine">오늘 루틴</span>
+    </button>
+    <button type="button" role="tab" id="tb1" data-tab="t1" aria-selected="false" aria-controls="panel-t1">
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.6 9.6 4H19a1 1 0 0 1 1 1v9.4L14.4 20 4 9.6Z"/><circle cx="15.3" cy="8.7" r="1.4"/></svg></span>
       <span class="lbl" data-i18n="tab.treat">간식 판독</span>
     </button>
@@ -2113,10 +2218,6 @@
     <button type="button" role="tab" id="tb4" data-tab="t4" aria-selected="false" aria-controls="panel-t4">
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2v11.3"/><path d="M8 6.6 12 3l4 3.6"/><path d="M5 13.2v5.6A1.6 1.6 0 0 0 6.6 20.4h10.8A1.6 1.6 0 0 0 19 18.8v-5.6"/></svg></span>
       <span class="lbl" data-i18n="tab.share">맡김 공유</span>
-    </button>
-    <button type="button" role="tab" id="tb5" data-tab="t5" aria-selected="false" aria-controls="panel-t5">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6h10M9.5 12h10M9.5 18h10"/><path d="M3.6 6l1.3 1.3L7.2 5"/><path d="M3.6 12l1.3 1.3L7.2 11"/><path d="M3.6 18l1.3 1.3L7.2 17"/></svg></span>
-      <span class="lbl" data-i18n="tab.routine">오늘 루틴</span>
     </button>
   </nav>
 </div>
@@ -2281,9 +2382,9 @@ var STR = {
   "tab.place": ["병원·위치", "Vets & places", "病院・場所"],
   "tab.share": ["맡김 공유", "Care handover", "お預け共有"],
   "tab.routine": ["오늘 루틴", "Routine", "ルーティン"],
-  /* ---- ⑤ 오늘 루틴 ---- */
+  /* ---- ① 오늘 루틴 ---- */
   "routine.title": ["오늘의 순서", "Today's routine", "今日の順番"],
-  "routine.tip": ["이전 단계를 완료하거나 건너뛰어야 다음 단계가 열려요. ①~④ 탭은 그대로 쓸 수 있어요.", "Finish or skip a step to unlock the next one. Tabs ①–④ stay open.", "前の段階を完了するかスキップすると次が開きます。①〜④のタブはそのまま使えます。"],
+  "routine.tip": ["이전 단계를 완료하거나 건너뛰어야 다음 단계가 열려요. ②~⑤ 탭은 그대로 쓸 수 있어요.", "Finish or skip a step to unlock the next one. Tabs ②–⑤ stay open.", "前の段階を完了するかスキップすると次が開きます。②〜⑤のタブはそのまま使えます。"],
   "routine.edit": ["편집", "Edit", "編集"],
   "routine.editDone": ["편집 끝", "Done", "編集おわり"],
   "routine.add": ["+ 항목 추가", "+ Add a step", "＋ 項目を追加"],
@@ -2315,7 +2416,7 @@ var STR = {
   "routine.unskip": ["건너뛰기 취소", "Unskip", "スキップ解除"],
   "routine.progress2": ["{d}/{n}단계 완료", "{d}/{n} steps done", "{d}/{n}ステップ完了"],
   "routine.dogCount": ["{d}/{n}", "{d}/{n}", "{d}/{n}"],
-  "routine.noDogs": ["① 탭에서 켜둔 아이가 없어요. '전체 완료'로 단계를 넘길 수 있어요.", "No dog is switched on in tab ①. Use “Complete all” to move on.", "①タブでオンにした犬がいません。「全部完了」で次へ進めます。"],
+  "routine.noDogs": ["이 단계에 체크할 아이가 없어요. '전체 완료'로 단계를 넘길 수 있어요.", "No dog is set for this step. Use “Complete all” to move on.", "この項目にチェックする犬がいません。「全部完了」で次へ進めます。"],
   "routine.editName": ["항목 이름", "Step name", "項目名"],
   "routine.editTime": ["시각", "Time", "時刻"],
   "routine.alarmOn": ["알림 켜짐", "Alarm on", "アラームON"],
@@ -2324,8 +2425,20 @@ var STR = {
   "routine.del": ["삭제", "Delete", "削除"],
   "routine.delAria": ["{name} 삭제", "Delete {name}", "{name}を削除"],
   "routine.delArm": ["한 번 더", "Again", "もう一度"],
-  "routine.histTitle": ["지난 7일", "Last 7 days", "過去7日"],
-  "routine.histHint": ["날짜가 바뀌면 새 날로 자동으로 초기화되고, 지난 기록은 이 기기에 남아요.", "A new day starts empty automatically; past days stay on this device.", "日付が変わると新しい日として自動リセットされ、過去の記録はこの端末に残ります。"],
+  "routine.histTitle": ["기록 달력", "Routine calendar", "ルーティンカレンダー"],
+  "routine.calPrev": ["이전 달", "Previous month", "前の月"],
+  "routine.calNext": ["다음 달", "Next month", "次の月"],
+  "routine.calAria": ["날짜별 루틴 기록", "Routine record by date", "日付ごとのルーティン記録"],
+  "routine.dayNoRec": ["이 날은 기록이 없어요", "No record for this day", "この日の記録はありません"],
+  "routine.dayNone": ["기록 없음", "No record", "記録なし"],
+  "routine.dayAll": ["전체 완료", "All done", "全部完了"],
+  "routine.dayPartHead": ["일부 진행", "Partly done", "一部だけ完了"],
+  "routine.statusPart": ["일부 {d}/{n}", "Partly {d}/{n}", "一部 {d}/{n}"],
+  "routine.statusNone": ["미완료", "Not done", "未完了"],
+  "routine.dogFallback": ["아이", "Dog", "犬"],
+  "routine.editDogs": ["참여할 아이", "Dogs for this step", "この項目の犬"],
+  "routine.editNoDogs": ["등록된 아이가 없어요", "No dogs yet", "犬がいません"],
+  "routine.histHint": ["날짜를 누르면 그날 어떤 항목을 몇 시에 어떤 아이가 끝냈는지 볼 수 있어요. 기록은 이 기기에 남아요.", "Tap a date to see which step was done, when, and by which dog. Records stay on this device.", "日付を押すと、その日にどの項目を何時にどの犬が終えたか見られます。記録はこの端末に残ります。"],
   "routine.histNone": ["아직 기록이 없어요", "No record yet", "まだ記録がありません"],
   "routine.doneToast": ["오늘 루틴 완료! 연속 {n}일이에요 🐾", "Today's routine is done! {n}-day streak 🐾", "今日のルーティン完了！{n}日連続 🐾"],
   "routine.added": ["항목을 추가했어요", "Step added", "項目を追加しました"],
@@ -2526,16 +2639,43 @@ var STR = {
   "lab.savedRounds": ["저장된 회차 {n}개", "{n} rounds saved", "保存済み{n}回"],
   "lab.noSaved": ["저장된 회차 없음", "No saved rounds", "保存された回はありません"],
   "lab.newChip": ["새 회차", "New round", "新しい回"],
+  "lab.roundShort": ["{n}회차", "Test {n}", "{n}回目"],
+  "lab.delRound": ["회차 삭제", "Delete this test", "この回を削除"],
+  "lab.delRoundAria": ["{n}회차 삭제", "Delete test {n}", "{n}回目を削除"],
+  "lab.roundDeleted": ["회차를 지웠어요", "Test deleted", "検査を削除しました"],
+  "lab.histTitle": ["저장된 검사 기록", "Saved tests", "保存した検査記録"],
+  "lab.histNone": ["저장된 검사 기록이 없어요. 수치를 넣고 '이 회차 저장'을 눌러 주세요.", "No saved tests yet. Enter values and tap “Save this test”.", "保存した検査記録はありません。数値を入れて「この回を保存」を押してください。"],
+  "lab.histVals": ["값 {n}개", "{n} values", "値{n}件"],
+  "lab.itemAdd": ["+ 항목 추가", "+ Add an item", "＋ 項目を追加"],
+  "lab.itemName": ["항목 이름 (예: 총단백 TP)", "Item name (e.g. Total protein)", "項目名（例：総蛋白）"],
+  "lab.itemUnit": ["단위 (예: g/dL)", "Unit (e.g. g/dL)", "単位（例：g/dL）"],
+  "lab.itemLow": ["정상 최소 (선택)", "Normal min (optional)", "正常下限（任意）"],
+  "lab.itemHigh": ["정상 최대 (선택)", "Normal max (optional)", "正常上限（任意）"],
+  "lab.itemSave": ["추가", "Add", "追加"],
+  "lab.itemCancel": ["취소", "Cancel", "キャンセル"],
+  "lab.itemDel": ["이 항목 빼기", "Remove this item", "この項目を外す"],
+  "lab.itemDelAria": ["{name} 항목 빼기", "Remove {name}", "{name}を外す"],
+  "lab.itemMine": ["직접 추가", "custom", "追加項目"],
+  "lab.itemRestore": ["숨긴 항목 되돌리기 ({n})", "Show {n} hidden items", "隠した項目を戻す（{n}）"],
+  "lab.itemRemoved": ["항목을 뺐어요", "Item removed", "項目を外しました"],
+  "lab.itemRestored": ["숨긴 항목을 되돌렸어요", "Hidden items are back", "隠した項目を戻しました"],
+  "lab.itemAdded": ["{name} 항목을 추가했어요", "Added {name}", "{name}を追加しました"],
+  "lab.itemNameNeeded": ["항목 이름을 적어 주세요", "Enter an item name", "項目名を入力してください"],
+  "lab.itemsEmpty": ["보여 줄 항목이 없어요. 위에서 되돌리거나 새로 추가해 주세요.", "No items to show. Restore or add one above.", "表示する項目がありません。上で戻すか追加してください。"],
+  "lab.noRange": ["정상 범위 없음", "No normal range", "正常範囲なし"],
+  "lab.valueClear": ["이 값 지우기", "Clear this value", "この値を消す"],
+  "lab.valueClearAria": ["{name} 값 지우기", "Clear the {name} value", "{name}の値を消す"],
+  "lab.valueCleared": ["값을 지웠어요", "Value cleared", "値を消しました"],
   "lab.roundN": ["{n}차 {date}", "Round {n} · {date}", "{n}回目 {date}"],
   "lab.dirty": ["저장 안 됨", "Not saved", "未保存"],
   "lab.saved": ["저장했어요", "Saved", "保存しました"],
   "lab.savedAt": ["저장 {time}", "Saved {time}", "保存 {time}"],
   "lab.newSavedAt": ["새 회차 {date}", "New round {date}", "新しい回 {date}"],
   "lab.sampleLoaded": ["샘플 2회차 불러옴", "2 sample rounds loaded", "サンプル2回分を読み込みました"],
-  "lab.noDogs": ["아이가 없어요 · ① 탭에서 추가해 주세요", "No dogs yet · add one in ①", "犬がいません ・①タブで追加してください"],
-  "lab.emptyNoDog": ["<b>아이를 먼저 등록해 주세요</b>① 탭에서 아이를 추가하면 검사지를 볼 수 있어요.", "<b>Add a dog first</b>Once you add a dog in tab ①, you can look at lab reports.", "<b>先に犬を登録してください</b>①タブで犬を追加すると検査結果を見られます。"],
+  "lab.noDogs": ["아이가 없어요 · ② 탭에서 추가해 주세요", "No dogs yet · add one in ②", "犬がいません ・②タブで追加してください"],
+  "lab.emptyNoDog": ["<b>아이를 먼저 등록해 주세요</b>② 탭에서 아이를 추가하면 검사지를 볼 수 있어요.", "<b>Add a dog first</b>Once you add a dog in tab ②, you can look at lab reports.", "<b>先に犬を登録してください</b>②タブで犬を追加すると検査結果を見られます。"],
   "lab.emptyNoValues": ["<b>수치를 입력해 주세요</b>샘플 검사지를 불러오면 1차·2차 비교 화면을 바로 볼 수 있어요.", "<b>Enter the values</b>Load the sample reports to see a round 1 vs 2 comparison right away.", "<b>数値を入力してください</b>サンプルを読み込むと、1回目と2回目の比較をすぐに見られます。"],
-  "lab.emptyInputs": ["① 탭에서 아이를 먼저 등록해 주세요.", "Add a dog in tab ① first.", "①タブで先に犬を登録してください。"],
+  "lab.emptyInputs": ["② 탭에서 아이를 먼저 등록해 주세요.", "Add a dog in tab ② first.", "②タブで先に犬を登録してください。"],
   "lab.summaryHead": ["{name} · {date} 검사", "{name} · {date} test", "{name}・{date} 検査"],
   "lab.summaryCompare": [" — 지난 검사({date})와 비교했어요.", " — compared with the last test ({date}).", " — 前回の検査（{date}）と比べました。"],
   "lab.summaryNoPrev": [" — 비교할 지난 검사가 없어 이번 수치만 봤어요.", " — no earlier test to compare, so this round only.", " — 比較できる前回の検査がないため、今回の数値のみです。"],
@@ -2695,7 +2835,7 @@ var STR = {
   /* ---- 탭4 · 맡김 ---- */
   "share.dogTitle": ["맡길 아이", "Dog being handed over", "預ける犬"],
   "share.dogAria": ["맡길 아이 선택", "Choose the dog", "預ける犬を選ぶ"],
-  "share.allergyHint": ["① 간식 판독 탭에 등록한 <b>알러지·못 먹는 음식</b>이 그대로 넘어와요. 바꾸려면 ① 탭에서 프로필을 고쳐주세요.", "The <b>allergies and off-limits foods</b> from tab ① carry over. To change them, edit the profile in tab ①.", "①おやつ判定タブで登録した<b>アレルギー・食べられないもの</b>がそのまま反映されます。変えるには①タブでプロフィールを編集してください。"],
+  "share.allergyHint": ["② 간식 판독 탭에 등록한 <b>알러지·못 먹는 음식</b>이 그대로 넘어와요. 바꾸려면 ② 탭에서 프로필을 고쳐주세요.", "The <b>allergies and off-limits foods</b> from tab ② carry over. To change them, edit the profile in tab ②.", "②おやつ判定タブで登録した<b>アレルギー・食べられないもの</b>がそのまま反映されます。変えるには②タブでプロフィールを編集してください。"],
   "share.careTitle": ["돌봄 정보", "Care notes", "お世話の情報"],
   "share.food": ["사료 양 · 급여 시간", "Food · feeding times", "フードの量・時間"],
   "share.foodPh": ["예: 하루 2번, 아침 7시 · 저녁 7시 각 40g", "e.g. twice a day, 40 g at 7 am and 7 pm", "例）1日2回、朝7時・夜7時に各40g"],
@@ -2703,7 +2843,7 @@ var STR = {
   "share.medsPh": ["예: 산책 후 발 씻기 / 큰 소리에 놀라니 안아 올리기 / 혼자 두면 짖어요", "e.g. wash paws after walks / pick up when there's a loud noise / barks if left alone", "例）散歩の後は足を洗う／大きな音が苦手なので抱き上げる／一人にすると吠える"],
   "share.vet": ["단골 병원 연락처", "Regular vet contact", "かかりつけ病院の連絡先"],
   "share.vetPh": ["예: 평택 OO동물병원 031-000-0000", "e.g. OO Animal Clinic, Pyeongtaek, 031-000-0000", "例）平沢OO動物病院 031-000-0000"],
-  "share.careHint": ["여기 적은 내용은 이 미니앱에만 저장돼요. ② 탭의 검사 수치와는 별도로 관리돼요.", "What you write here is saved in this mini-app only, separately from the lab values in tab ②.", "ここに書いた内容はこのミニアプリにだけ保存され、②タブの検査数値とは別に管理されます。"],
+  "share.careHint": ["여기 적은 내용은 이 미니앱에만 저장돼요. ③ 탭의 검사 수치와는 별도로 관리돼요.", "What you write here is saved in this mini-app only, separately from the lab values in tab ③.", "ここに書いた内容はこのミニアプリにだけ保存され、③タブの検査数値とは別に管理されます。"],
   "share.setTitle": ["공유 설정", "Sharing", "共有設定"],
   "share.expiry": ["공유 만료 기간", "Link expiry", "共有の有効期限"],
   "share.expiryAria": ["공유 만료 기간", "Share expiry", "共有の有効期限"],
@@ -2714,9 +2854,9 @@ var STR = {
   "share.honestBody": ["외부에 <b>공유 URL을 발급하는 서버가 아직 없어요.</b> 지금은 미리보기와 <b>텍스트 복사</b>로 체험할 수 있고, 만료 기간은 정식 공유 링크에 적용될 설정이에요.", "<b>There's no server issuing share links yet.</b> For now you can use the preview and <b>copy the text</b>; the expiry will apply to real share links.", "外部に<b>共有URLを発行するサーバーはまだありません。</b>今はプレビューと<b>テキストのコピー</b>で試せます。有効期限は正式な共有リンクに適用される設定です。"],
   "share.roBadge": ["읽기 전용", "READ ONLY", "閲覧のみ"],
   "share.roFoot": ["읽기 전용 화면이에요 · 맡는 사람은 내용을 고칠 수 없어요", "Read-only screen · the sitter can't change anything", "閲覧専用の画面です ・預かる人は内容を変更できません"],
-  "share.noDogsPill": ["아이가 없어요 · ① 탭에서 추가해 주세요", "No dogs yet · add one in ①", "犬がいません ・①タブで追加してください"],
-  "share.noDogLb": ["① 탭에서 아이를 먼저 등록해 주세요", "Add a dog in tab ① first", "①タブで先に犬を登録してください"],
-  "share.allergyLb": ["알러지 · 못 먹는 음식 <b>① 탭에서 자동 연동</b>", "Allergies · off-limits foods <b>synced from tab ①</b>", "アレルギー・食べられないもの <b>①タブから自動連携</b>"],
+  "share.noDogsPill": ["아이가 없어요 · ② 탭에서 추가해 주세요", "No dogs yet · add one in ②", "犬がいません ・②タブで追加してください"],
+  "share.noDogLb": ["② 탭에서 아이를 먼저 등록해 주세요", "Add a dog in tab ② first", "②タブで先に犬を登録してください"],
+  "share.allergyLb": ["알러지 · 못 먹는 음식 <b>② 탭에서 자동 연동</b>", "Allergies · off-limits foods <b>synced from tab ②</b>", "アレルギー・食べられないもの <b>②タブから自動連携</b>"],
   "share.noLimit": ["제한 없음", "No restrictions", "制限なし"],
   "share.exp24h": ["24시간", "24 hours", "24時間"],
   "share.exp3d": ["3일", "3 days", "3日"],
@@ -2740,7 +2880,7 @@ var STR = {
   "share.guideMemo": ["메모: {v}", "Note: {v}", "メモ：{v}"],
   "share.guideExpiry": ["공유 기간: {label} ({time}까지)", "Share period: {label} (until {time})", "共有期間：{label}（{time}まで）"],
   "share.guideFoot": ["— 아로꼬 돌봄 안내서", "— AROKKO Care Guide", "— アロッコ お世話ガイド"],
-  "share.copyNoDog": ["① 탭에서 아이를 먼저 등록해 주세요.", "Add a dog in tab ① first.", "①タブで先に犬を登録してください。"],
+  "share.copyNoDog": ["② 탭에서 아이를 먼저 등록해 주세요.", "Add a dog in tab ② first.", "②タブで先に犬を登録してください。"],
 
   /* ---- 아이 편집 시트 ---- */
   "sheet.addTitle": ["아이 추가", "Add a dog", "犬を追加"],
@@ -3595,7 +3735,7 @@ function renderDogs(){
   if(minus) minus.setAttribute("aria-disabled", dogs.length <= 1 ? "true" : "false");
   if(plus) plus.setAttribute("aria-disabled", dogs.length >= DOG_MAX ? "true" : "false");
   $("#dogHint").innerHTML = dogs.length ? t("t1.hintSeeded") : t("t1.hintEmpty");
-  /* 켜둔 아이가 바뀌면 ⑤ 오늘 루틴의 아이 칩도 따라 바뀌게 */
+  /* 켜둔 아이가 바뀌면 ① 오늘 루틴의 아이 칩도 따라 바뀌게 */
   if(RT.cfg) renderRoutine();
 }
 
@@ -4584,14 +4724,17 @@ function deleteSheetDog(){
 }
 
 /* =====================================================================
-   ②③④ + 4탭 셸 — 기존 ① 간식 판독 로직은 그대로 두고 위에 얹었다
+   탭 셸 — 기존 간식 판독(t1) 로직은 그대로 두고 위에 얹었다
    ===================================================================== */
 
 /* ---------- 저장 키 확장 ---------- */
-KEY.mainTab = "session:mainTab";
+KEY.mainTab = "session:mainTab2";
 KEY.labDog = "session:labDog";
 KEY.labIdx = function(id){ return "lab:idx:" + id; };
 KEY.labRound = function(id){ return "lab:r:" + id; };
+/* 아이별로 직접 넣은 항목과 뺀 항목 — 회차 값과 별도로 저장한다 */
+KEY.labCustom = function(id){ return "lab:custom:" + id; };
+KEY.labHide = function(id){ return "lab:hide:" + id; };
 KEY.shareDog = "session:shareDog";
 KEY.sharePrev = "session:sharePrev";
 KEY.locFilter = "session:locFilter";
@@ -4633,12 +4776,16 @@ function cloneRound(r){
   return {id:r.id, dogId:r.dogId, date:r.date, values:JSON.parse(JSON.stringify(r.values || {}))};
 }
 
-/* ============================ 4탭 셸 ============================ */
+/* ============================ 5탭 셸 ============================
+   화면 순서(1.0.4): ① t5 오늘 루틴 · ② t1 간식 판독 · ③ t2 검사지 번역
+                    ④ t3 병원·위치 · ⑤ t4 맡김용 공유
+   내부 id(t1~t5)는 1.0.3에서 만든 순서 그대로 두어 저장된 데이터·딥링크와
+   기존 코드가 어긋나지 않게 한다. 화면에 보이는 순서는 위와 같다. */
 var MAIN_TABS = ["t1", "t2", "t3", "t4", "t5"];
-var mainTab = "t1";
+var mainTab = "t5";
 
 function setMainTab(id){
-  if(MAIN_TABS.indexOf(id) === -1) id = "t1";
+  if(MAIN_TABS.indexOf(id) === -1) id = "t5";
   mainTab = id;
   for(var i = 0; i < MAIN_TABS.length; i++){
     var p = document.getElementById("panel-" + MAIN_TABS[i]);
@@ -4659,7 +4806,7 @@ function setMainTab(id){
   }
 }
 
-/* ========================= ② 검사지 번역 ========================= */
+/* ========================= ③ 검사지 번역 ========================= */
 var LAB_MARKERS = [
   {id:"bun",  name:"BUN",  full:["혈중요소질소","Blood urea nitrogen","血中尿素窒素"], unit:"mg/dL", low:7,   high:27,  dec:0},
   {id:"crea", name:"CREA", full:["크레아티닌","Creatinine","クレアチニン"], unit:"mg/dL", low:0.5, high:1.8, dec:1},
@@ -4717,7 +4864,7 @@ var LAB_Q_EXTRA = {
   glu:"lab.qExtra.glu"
 };
 
-var LAB = {dogId:null, rounds:[], cur:null, dirty:false};
+var LAB = {dogId:null, rounds:[], cur:null, dirty:false, custom:[], hidden:[], items:[]};
 
 function labDog(){
   for(var i = 0; i < dogs.length; i++){ if(dogs[i].id === LAB.dogId) return dogs[i]; }
@@ -4737,10 +4884,15 @@ function newRoundObj(dogId){
   return {id:uid(), dogId:dogId, date:todayStr(), values:{}};
 }
 function normalizeRound(r, dogId){
-  var vals = {}, i, id;
+  var vals = {}, i, id, src = (r.values && typeof r.values === "object") ? r.values : {};
   for(i = 0; i < LAB_MARKERS.length; i++){
     id = LAB_MARKERS[i].id;
-    vals[id] = (r.values && r.values[id] != null && r.values[id] !== "") ? String(r.values[id]) : "";
+    vals[id] = (src[id] != null && src[id] !== "") ? String(src[id]) : "";
+  }
+  /* 직접 넣은 항목 등 기본 목록에 없는 값도 그대로 살린다 */
+  for(id in src){
+    if(!Object.prototype.hasOwnProperty.call(src, id)) continue;
+    if(vals[id] === undefined) vals[id] = (src[id] == null ? "" : String(src[id]));
   }
   return {id:r.id, dogId:r.dogId || dogId, date:r.date || "", values:vals};
 }
@@ -4781,6 +4933,44 @@ function previousOfCur(){
   return null;
 }
 
+function loadLabCustom(dogId){
+  var a = readLS(KEY.labCustom(dogId), []), out = [], i, m, lo, hi;
+  if(!Array.isArray(a)) return out;
+  for(i = 0; i < a.length && out.length < 12; i++){
+    m = a[i];
+    if(!m || typeof m !== "object" || !m.name) continue;
+    lo = parseFloat(m.low); hi = parseFloat(m.high);
+    out.push({
+      id:String(m.id || ("lc" + uid())),
+      name:String(m.name).slice(0, 16),
+      unit:String(m.unit || "").slice(0, 10),
+      low:(isNaN(lo) ? null : lo),
+      high:(isNaN(hi) ? null : hi),
+      dec:1,
+      custom:true
+    });
+  }
+  return out;
+}
+function saveLabCustom(){ if(LAB.dogId) writeLS(KEY.labCustom(LAB.dogId), LAB.custom); }
+function loadLabHidden(dogId){
+  var a = readLS(KEY.labHide(dogId), []);
+  if(!Array.isArray(a)) return [];
+  return a.filter(function(x){ return typeof x === "string"; });
+}
+function saveLabHidden(){ if(LAB.dogId) writeLS(KEY.labHide(LAB.dogId), LAB.hidden); }
+function labItems(){
+  var out = [], i;
+  for(i = 0; i < LAB_MARKERS.length; i++){ if(LAB.hidden.indexOf(LAB_MARKERS[i].id) === -1) out.push(LAB_MARKERS[i]); }
+  for(i = 0; i < LAB.custom.length; i++) out.push(LAB.custom[i]);
+  return out;
+}
+function labItemById(id){
+  var i;
+  for(i = 0; i < LAB_MARKERS.length; i++){ if(LAB_MARKERS[i].id === id) return LAB_MARKERS[i]; }
+  for(i = 0; i < LAB.custom.length; i++){ if(LAB.custom[i].id === id) return LAB.custom[i]; }
+  return null;
+}
 function labStatus(m, v){
   if(v >= m.low && v <= m.high) return {level:"normal", label:"정상"};
   var span = Math.abs(m.high - m.low) || 1;
@@ -4830,6 +5020,8 @@ function renderLabAll(){
   ensureLabDog();
   renderLabDogs();
   renderLabVirtual();
+  LAB.custom = LAB.dogId ? loadLabCustom(LAB.dogId) : [];
+  LAB.hidden = LAB.dogId ? loadLabHidden(LAB.dogId) : [];
   if(LAB.dirty) saveLabRound(true);
   LAB.rounds = LAB.dogId ? loadLabRounds(LAB.dogId) : [];
   var keep = LAB.cur && LAB.cur.dogId === LAB.dogId && labRoundById(LAB.cur.id);
@@ -4841,6 +5033,7 @@ function renderLabAll(){
   renderLabInputs();
   renderLabRounds();
   renderLabResults();
+  renderLabHistory();
   renderLabReport();
   renderLabPreview();
   updateLabDirty();
@@ -4864,18 +5057,81 @@ function renderLabDogs(){
 }
 
 function renderLabRounds(){
-  var box = $("#labRounds"), html = "", i, r;
+  var box = $("#labRounds"), html = "", i, r, on;
   if(!box) return;
   if(!LAB.cur){ box.innerHTML = ""; return; }
   for(i = 0; i < LAB.rounds.length; i++){
     r = LAB.rounds[i];
-    html += '<button type="button" class="pick small' + (r.id === LAB.cur.id ? " on" : "") + '" data-round="' + esc(r.id) + '" aria-pressed="' + (r.id === LAB.cur.id ? "true" : "false") + '">' +
-      esc(t("lab.roundN", {n:i + 1, date:fmtShortDate(r.date)})) + "</button>";
+    on = r.id === LAB.cur.id;
+    html += '<span class="lab-round' + (on ? " on" : "") + '">' +
+      '<button type="button" class="pick small' + (on ? " on" : "") + '" data-round="' + esc(r.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        esc(t("lab.roundN", {n:i + 1, date:fmtShortDate(r.date)})) + "</button>" +
+      '<button type="button" class="lab-round-x" data-rounddel="' + esc(r.id) + '" aria-label="' + esc(t("lab.delRoundAria", {n:i + 1})) + '" title="' + esc(t("lab.delRound")) + '">✕</button>' +
+    "</span>";
   }
   if(!LAB.rounds.length || !labRoundById(LAB.cur.id)){
     html += '<span class="pick small" style="cursor:default">' + esc(t("lab.newChip")) + '</span>';
   }
   box.innerHTML = html;
+}
+/* 저장된 검사 기록 목록 — 눌러서 열고, ✕로 한 회차씩 지운다 */
+function renderLabHistory(){
+  var box = $("#labHistList"), cnt = $("#labHistCount"), html = "", i, r, n, k, on;
+  if(!box) return;
+  if(cnt) cnt.textContent = LAB.rounds.length ? t("lab.savedRounds", {n:LAB.rounds.length}) : "";
+  if(!LAB.rounds.length){
+    box.innerHTML = '<p class="lab-hist-none">' + esc(t("lab.histNone")) + "</p>";
+    return;
+  }
+  for(i = LAB.rounds.length - 1; i >= 0; i--){
+    r = LAB.rounds[i];
+    n = 0;
+    for(k in (r.values || {})){ if(r.values[k] !== "" && r.values[k] != null) n++; }
+    on = !!(LAB.cur && LAB.cur.id === r.id);
+    html += '<div class="lab-hist-row' + (on ? " on" : "") + '">' +
+      '<button type="button" class="lab-hist-open" data-round="' + esc(r.id) + '">' +
+        "<b>" + esc(t("lab.roundShort", {n:i + 1})) + "</b>" +
+        "<span>" + esc(fmtShortDate(r.date)) + "</span>" +
+        "<em>" + esc(t("lab.histVals", {n:n})) + "</em>" +
+      "</button>" +
+      '<button type="button" class="lab-round-x" data-rounddel="' + esc(r.id) + '" aria-label="' + esc(t("lab.delRoundAria", {n:i + 1})) + '" title="' + esc(t("lab.delRound")) + '">✕</button>' +
+    "</div>";
+  }
+  box.innerHTML = html;
+}
+/* 회차 하나 지우기 — 한 번 더 눌러야 지워진다 */
+function deleteLabRound(id, btn){
+  if(!LAB.dogId || !id) return;
+  if(!labRoundById(id)){
+    /* 아직 저장 전인 새 회차는 기록에서 지울 것이 없다 */
+    return;
+  }
+  if(btn && btn.getAttribute("data-armed") !== "1"){
+    btn.setAttribute("data-armed", "1");
+    btn.textContent = "!";
+    setTimeout(function(){
+      if(btn && btn.getAttribute("data-armed") === "1"){ btn.removeAttribute("data-armed"); btn.textContent = "✕"; }
+    }, 3200);
+    return;
+  }
+  var ids = readLS(KEY.labIdx(LAB.dogId), []);
+  ids = (Array.isArray(ids) ? ids : []).filter(function(x){ return x !== id; });
+  writeLS(KEY.labIdx(LAB.dogId), ids);
+  removeLS(KEY.labRound(id));
+  var wasCur = !!(LAB.cur && LAB.cur.id === id);
+  LAB.rounds = loadLabRounds(LAB.dogId);
+  if(wasCur){
+    LAB.cur = LAB.rounds.length ? cloneRound(LAB.rounds[LAB.rounds.length - 1]) : newRoundObj(LAB.dogId);
+    LAB.dirty = false;
+  }
+  renderLabInputs();
+  renderLabRounds();
+  renderLabResults();
+  renderLabHistory();
+  updateLabDirty();
+  $("#labSavedAt").textContent = LAB.rounds.length ? t("lab.savedRounds", {n:LAB.rounds.length}) : t("lab.noSaved");
+  bkToast(t("lab.roundDeleted"));
+  arokkoTrack("lab_round_delete", {left:LAB.rounds.length});
 }
 
 function renderLabInputs(){
@@ -4886,18 +5142,97 @@ function renderLabInputs(){
     if(dateEl) dateEl.value = "";
     return;
   }
-  var html = "", i, m, v;
-  for(i = 0; i < LAB_MARKERS.length; i++){
-    m = LAB_MARKERS[i];
+  var html = "", i, m, v, items = labItems(), ref;
+  for(i = 0; i < items.length; i++){
+    m = items[i];
     v = LAB.cur.values[m.id] == null ? "" : LAB.cur.values[m.id];
-    html += '<label class="lab-field">' +
-      '<span class="nm">' + m.name + " <i>" + esc(tri(m.full)) + "</i></span>" +
-      '<span class="ref">' + fmtNum(m.low, m.dec) + "–" + fmtNum(m.high, m.dec) + " " + m.unit + "</span>" +
-      '<input type="number" inputmode="decimal" step="any" data-mk="' + m.id + '" value="' + esc(v) + '" placeholder="—" aria-label="' + m.name + " " + esc(tri(m.full)) + '">' +
-    "</label>";
+    ref = (m.low == null || m.high == null)
+      ? (m.unit || t("lab.noRange"))
+      : fmtNum(m.low, m.dec) + "–" + fmtNum(m.high, m.dec) + " " + m.unit;
+    html += '<div class="lab-field">' +
+      '<button type="button" class="lf-x" data-itemdel="' + esc(m.id) + '" aria-label="' + esc(t("lab.itemDelAria", {name:m.name})) + '" title="' + esc(t("lab.itemDel")) + '">✕</button>' +
+      '<span class="nm">' + esc(m.name) + (m.custom ? ' <i>' + esc(t("lab.itemMine")) + "</i>" : " <i>" + esc(tri(m.full)) + "</i>") + "</span>" +
+      '<span class="ref">' + esc(ref) + "</span>" +
+      '<input type="number" inputmode="decimal" step="any" data-mk="' + esc(m.id) + '" value="' + esc(v) + '" placeholder="—" aria-label="' + esc(m.name) + " " + esc(m.custom ? "" : tri(m.full)) + '">' +
+    "</div>";
   }
+  if(!items.length) html += '<p class="lab-empty" style="grid-column:1/-1">' + esc(t("lab.itemsEmpty")) + "</p>";
   box.innerHTML = html;
   if(dateEl) dateEl.value = LAB.cur.date || "";
+  var rb = $("#labItemRestore");
+  if(rb){
+    rb.hidden = !LAB.hidden.length;
+    rb.textContent = t("lab.itemRestore", {n:LAB.hidden.length});
+  }
+}
+/* 항목 빼기 — 기본 항목은 숨기고, 직접 넣은 항목은 정의를 지운다 */
+function labItemDel(id){
+  var i, hit = false;
+  for(i = 0; i < LAB.custom.length; i++){
+    if(LAB.custom[i].id === id){ LAB.custom.splice(i, 1); hit = true; break; }
+  }
+  if(hit){ saveLabCustom(); }
+  else if(LAB.hidden.indexOf(id) === -1){ LAB.hidden.push(id); saveLabHidden(); }
+  renderLabInputs();
+  renderLabResults();
+  bkToast(t("lab.itemRemoved"));
+  arokkoTrack("lab_item_delete", {custom:hit ? 1 : 0, hidden:LAB.hidden.length});
+}
+function labItemRestore(){
+  if(!LAB.hidden.length) return;
+  LAB.hidden = [];
+  saveLabHidden();
+  renderLabInputs();
+  bkToast(t("lab.itemRestored"));
+}
+function labItemAddOpen(open){
+  var f = $("#labItemForm"), b = $("#labItemAdd");
+  if(!f || !b) return;
+  f.hidden = !open;
+  b.setAttribute("aria-expanded", open ? "true" : "false");
+  if(open){
+    var n = $("#labItemName");
+    if(n){ try{ n.focus(); }catch(e){} }
+  }
+}
+function labItemAddSave(){
+  if(!LAB.dogId) return;
+  var nameEl = $("#labItemName"), unitEl = $("#labItemUnit"), loEl = $("#labItemLow"), hiEl = $("#labItemHigh");
+  var name = nameEl ? String(nameEl.value || "").trim().slice(0, 16) : "";
+  if(!name){
+    bkToast(t("lab.itemNameNeeded"));
+    if(nameEl){ try{ nameEl.focus(); }catch(e){} }
+    return;
+  }
+  var lo = loEl ? parseFloat(loEl.value) : NaN, hi = hiEl ? parseFloat(hiEl.value) : NaN;
+  LAB.custom.push({
+    id:"lc" + uid(),
+    name:name,
+    unit:unitEl ? String(unitEl.value || "").trim().slice(0, 10) : "",
+    low:(isNaN(lo) ? null : lo),
+    high:(isNaN(hi) ? null : hi),
+    dec:1,
+    custom:true
+  });
+  saveLabCustom();
+  if(nameEl) nameEl.value = "";
+  if(unitEl) unitEl.value = "";
+  if(loEl) loEl.value = "";
+  if(hiEl) hiEl.value = "";
+  labItemAddOpen(false);
+  renderLabInputs();
+  renderLabResults();
+  bkToast(t("lab.itemAdded", {name:name}));
+  arokkoTrack("lab_item_add", {items:labItems().length});
+}
+/* 쉬운 말 풀이에서 값 한 줄 지우기 */
+function labResultDel(id){
+  if(!LAB.cur || !id) return;
+  LAB.cur.values[id] = "";
+  saveLabRound(true);
+  renderLabInputs();
+  renderLabResults();
+  bkToast(t("lab.valueCleared"));
 }
 
 function updateLabDirty(){
@@ -4908,15 +5243,16 @@ function updateLabDirty(){
 }
 
 function collectFindings(){
-  var cur = readLabInputs(), prev = previousOfCur(), out = [], i, m, raw, v, st, pv;
+  var cur = readLabInputs(), prev = previousOfCur(), out = [], i, m, raw, v, st, pv, items = labItems();
   if(!cur) return {findings:out, cur:null, prev:prev};
-  for(i = 0; i < LAB_MARKERS.length; i++){
-    m = LAB_MARKERS[i];
+  for(i = 0; i < items.length; i++){
+    m = items[i];
     raw = cur.values[m.id];
     if(raw === "" || raw == null) continue;
     v = parseFloat(String(raw).replace(",", "."));
     if(isNaN(v)) continue;
-    st = labStatus(m, v);
+    /* 직접 넣은 항목에 정상 범위가 없으면 판정 없이 값만 보여 준다 */
+    st = (m.low == null || m.high == null) ? {level:"plain", label:""} : labStatus(m, v);
     pv = prev ? parseFloat(String(prev.values[m.id] == null ? "" : prev.values[m.id])) : NaN;
     out.push({m:m, v:v, st:st, prev:(isNaN(pv) ? null : pv)});
   }
@@ -4946,7 +5282,7 @@ function renderLabResults(){
   }
 
   var cnt = {normal:0, border:0, high:0, low:0};
-  for(i = 0; i < f.length; i++) cnt[f[i].st.level]++;
+  for(i = 0; i < f.length; i++){ if(cnt[f[i].st.level] !== undefined) cnt[f[i].st.level]++; }
 
   var parts = [];
   if(cnt.normal) parts.push(t("lab.cntNormal", {n:cnt.normal}));
@@ -4977,11 +5313,13 @@ function renderLabResults(){
       }
     }
     easy = (LAB_EASY[m.id] && LAB_EASY[m.id][st.level]) ? tri(LAB_EASY[m.id][st.level]) : "";
-    html += '<div class="lr ' + cls + '">' +
+    if(st.level === "plain"){ cls = "plain"; bcls = ""; }
+    html += '<div class="lr ' + cls + '" data-lrrow="' + esc(m.id) + '">' +
+      '<button type="button" class="lr-x" data-lrdel="' + esc(m.id) + '" aria-label="' + esc(t("lab.valueClearAria", {name:m.name})) + '" title="' + esc(t("lab.valueClear")) + '">✕</button>' +
       '<div class="lr-top">' +
-        '<span class="lr-name">' + m.name + '</span><span class="lr-full">' + esc(tri(m.full)) + "</span>" +
-        '<span class="lr-val">' + fmtNum(v, m.dec) + "<i>" + m.unit + "</i></span>" +
-        '<span class="bdg ' + bcls + '">' + esc(t("lab.st." + st.level)) + "</span>" +
+        '<span class="lr-name">' + esc(m.name) + '</span><span class="lr-full">' + esc(m.custom ? t("lab.itemMine") : tri(m.full)) + "</span>" +
+        '<span class="lr-val">' + fmtNum(v, m.dec) + "<i>" + esc(m.unit) + "</i></span>" +
+        (st.level === "plain" ? "" : '<span class="bdg ' + bcls + '">' + esc(t("lab.st." + st.level)) + "</span>") +
       "</div>" + delta +
       '<p class="lr-easy">' + esc(easy) + "</p>" +
     "</div>";
@@ -4994,7 +5332,7 @@ function buildQuestions(f){
   var q = [], i, x, extra, key, range, head;
   for(i = 0; i < f.length; i++){
     x = f[i];
-    if(x.st.level === "normal") continue;
+    if(x.st.level === "normal" || x.st.level === "plain") continue;
     if(x.st.level === "high"){ key = "lab.qHigh"; range = fmtNum(x.m.high, x.m.dec) + " " + x.m.unit; }
     else if(x.st.level === "low"){ key = "lab.qLow"; range = fmtNum(x.m.low, x.m.dec) + " " + x.m.unit; }
     else if(x.v > x.m.high){ key = "lab.qBorderHigh"; range = fmtNum(x.m.high, x.m.dec); }
@@ -5006,7 +5344,7 @@ function buildQuestions(f){
   }
   var ups = [], j;
   for(j = 0; j < f.length; j++){
-    if(f[j].prev !== null && f[j].v > f[j].prev && f[j].st.level !== "normal") ups.push(f[j].m.name);
+    if(f[j].prev !== null && f[j].v > f[j].prev && f[j].st.level !== "normal" && f[j].st.level !== "plain") ups.push(f[j].m.name);
   }
   if(ups.length) q.push(t("lab.qRise", {list:ups.join("·")}));
   q.push(t("lab.qWatch"));
@@ -5018,7 +5356,7 @@ function buildQuestions(f){
 function buildAdvice(f){
   var renal = false, liver = false, sugar = false, any = false, i, id;
   for(i = 0; i < f.length; i++){
-    if(f[i].st.level === "normal") continue;
+    if(f[i].st.level === "normal" || f[i].st.level === "plain") continue;
     any = true;
     id = f[i].m.id;
     if(id === "bun" || id === "crea" || id === "sdma") renal = true;
@@ -5065,6 +5403,7 @@ function saveLabRound(silent){
   updateLabDirty();
   renderLabRounds();
   renderLabResults();
+  renderLabHistory();
   if(!silent){
     $("#labSavedAt").textContent = t("lab.savedAt", {time:fmtTime(Date.now())});
     var el = $("#labDirty");
@@ -5096,6 +5435,7 @@ function newLabRound(){
   renderLabInputs();
   renderLabRounds();
   renderLabResults();
+  renderLabHistory();
   updateLabDirty();
   $("#labSavedAt").textContent = t("lab.newSavedAt", {date:fmtShortDate(r.date)});
   try{ $("#labInputs").scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
@@ -5132,6 +5472,7 @@ function loadSampleLab(){
   renderLabInputs();
   renderLabRounds();
   renderLabResults();
+  renderLabHistory();
   updateLabDirty();
   $("#labSavedAt").textContent = t("lab.sampleLoaded");
 }
@@ -5210,6 +5551,7 @@ function loadVirtualLab(dogId){
   renderLabInputs();
   renderLabRounds();
   renderLabResults();
+  renderLabHistory();
   updateLabDirty();
   $("#labSavedAt").textContent = t("lab.virtualLoaded", {name:dog.name});
   try{ document.getElementById("labResultCard").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
@@ -5223,7 +5565,7 @@ function copyQuestions(){
   copyOrReveal(lines.join("\n"), $("#labAdvice"), "questionsRaw", msg);
 }
 
-/* ========================= ③ 병원 · 위치 ========================= */
+/* ========================= ④ 병원 · 위치 ========================= */
 var geoLast = null;
 
 function naverSearch(q){ return mapSearchUrl(q); }
@@ -7178,7 +7520,7 @@ function handleLabFile(file){
   });
 }
 
-/* ========================= ⑤ 내 주변 지도 (Leaflet · OSM) =========================
+/* ========================= ④ 내 주변 지도 (Leaflet · OSM) =========================
    주변 장소 목록은 쓰지 않는다(서버 응답이 느리거나 비어 목록이 오히려 걸림돌이 된다는 피드백).
    대신 GPS(실패하면 동네·역 검색) 위치를 지도에 핀으로 정확히 찍고,
    그 위치 기준으로 네이버 지도(해외는 구글 지도)에서 ‘주변 동물병원·반려견 공원’을 바로 연다.
@@ -7333,7 +7675,7 @@ function searchNearPlace(q){
     mapStatus("loc.searchFail", {q:q}, "warn");
   });
 }
-/* ========================= ④ 맡김용 공유 ========================= */
+/* ========================= ⑤ 맡김용 공유 ========================= */
 var EXPIRY = [
   {id:"24h", label:"share.exp24h"},
   {id:"3d", label:"share.exp3d"},
@@ -7547,10 +7889,10 @@ function copyGuide(){
   copyOrReveal(guideText(), msg, "guideRaw", msg);
 }
 
-/* ============================ ⑤ 오늘 루틴 ============================
+/* ============================ ① 오늘 루틴 ============================
    순차 체크리스트 + 정시 알림.
    · 저장: routine:cfg(항목 이름·시각·알림) / routine:log(날짜별 체크 기록, 최근 120일)
-   · 순차 잠금: 앞 단계를 완료하거나 건너뛰어야 다음 단계가 열린다(①~④ 탭은 그대로).
+   · 순차 잠금: 앞 단계를 완료하거나 건너뛰어야 다음 단계가 열린다(②~⑤ 탭은 그대로).
    · 앱(WebView)에서는 window.ArokkoNative.scheduleRoutineAlarms(json)으로 폰 알림을 예약한다.
    ==================================================================== */
 var RT_KEY_CFG = "routine:cfg";
@@ -7561,7 +7903,8 @@ var RT_DEFAULT_STEPS = [
   {id:"rt-walk",    key:"walk",    time:"17:00"},
   {id:"rt-evening", key:"evening", time:"20:00"}
 ];
-var RT = {cfg:null, log:null, day:"", editing:false, reminding:{}, native:false, saveT:null, timer:null, justStamped:false, toasted:""};
+var RT = {cfg:null, log:null, day:"", editing:false, reminding:{}, native:false, saveT:null, timer:null, justStamped:false, toasted:"",
+          calY:0, calM:0, selDate:""};
 
 function rtTimeOk(v){ return /^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(String(v || "")); }
 function rtDateKey(d){
@@ -7578,12 +7921,18 @@ function rtDefaultCfg(){
 }
 function rtNormStep(s){
   s = s || {};
+  var d = [], i;
+  if(Array.isArray(s.dogs)){
+    for(i = 0; i < s.dogs.length; i++){ if(typeof s.dogs[i] === "string" && d.indexOf(s.dogs[i]) === -1) d.push(s.dogs[i]); }
+  }
   return {
     id: String(s.id || ("rt" + uid())),
     key: String(s.key || ""),
     name: String(s.name || "").slice(0, 24),
     time: rtTimeOk(s.time) ? s.time : "08:00",
-    alarm: s.alarm !== false
+    alarm: s.alarm !== false,
+    /* 비어 있으면 '전체 아이' — ② 탭에서 켜둔 아이 모두가 참여한다 */
+    dogs: d
   };
 }
 function rtNormCfg(c, existed){
@@ -7593,6 +7942,24 @@ function rtNormCfg(c, existed){
     for(i = 0; i < c.steps.length && out.steps.length < RT_MAX_STEPS; i++){
       if(c.steps[i] && typeof c.steps[i] === "object") out.steps.push(rtNormStep(c.steps[i]));
     }
+  }
+  return out;
+}
+function rtNormTimes(m){
+  var out = {}, k;
+  if(!m || typeof m !== "object" || Array.isArray(m)) return out;
+  for(k in m){
+    if(!Object.prototype.hasOwnProperty.call(m, k)) continue;
+    if(typeof m[k] === "string" && rtTimeOk(m[k])) out[k] = m[k];
+  }
+  return out;
+}
+function rtNormOn(a){
+  var out = [], i;
+  if(!Array.isArray(a)) return out;
+  for(i = 0; i < a.length; i++){
+    if(!a[i] || typeof a[i] !== "object") continue;
+    out.push({id:String(a[i].id || ""), name:String(a[i].name || "").slice(0, 12)});
   }
   return out;
 }
@@ -7614,7 +7981,12 @@ function rtNormLog(l){
           done:!!s.done,
           skip:!!s.skip,
           at:(typeof s.at === "string" ? s.at : ""),
-          dogs:(s.dogs && typeof s.dogs === "object" && !Array.isArray(s.dogs) ? s.dogs : {})
+          dogs:rtNormTimes(s.dogs),
+          /* 그날의 모습 그대로 — 나중에 이름·시각·참여 아이를 바꿔도 지난 날은 안 바뀐다 */
+          name:(typeof s.name === "string" ? s.name.slice(0, 24) : ""),
+          key:(typeof s.key === "string" ? s.key.slice(0, 16) : ""),
+          time:(typeof s.time === "string" && rtTimeOk(s.time) ? s.time : ""),
+          on:rtNormOn(s.on)
         };
       }
     }
@@ -7640,6 +8012,23 @@ function rtOnDogs(){
   for(i = 0; i < dogs.length; i++){ if(selected[dogs[i].id]) out.push(dogs[i]); }
   return out;
 }
+/* 이 단계에 참여하는 아이 — 단계에 아무도 지정하지 않았으면 켜둔 아이 전부 */
+function rtStepDogs(s){
+  var on = rtOnDogs(), out = [], i;
+  if(!s || !s.dogs || !s.dogs.length) return on;
+  for(i = 0; i < on.length; i++){ if(s.dogs.indexOf(on[i].id) !== -1) out.push(on[i]); }
+  return out;
+}
+/* 오늘 기록에 그날의 이름·시각·참여 아이를 남겨 둔다 */
+function rtSnapStep(st, s){
+  var on = rtStepDogs(s), arr = [], i;
+  /* 직접 정한 이름만 굳혀 두고, 기본 이름은 key로 남겨 언어를 바꿔도 함께 바뀌게 한다 */
+  st.name = s.name ? String(s.name).slice(0, 24) : "";
+  st.key = String(s.key || "");
+  st.time = s.time;
+  for(i = 0; i < on.length; i++) arr.push({id:on[i].id, name:on[i].name});
+  st.on = arr;
+}
 function rtIndexOf(id){
   for(var i = 0; i < RT.cfg.steps.length; i++){ if(RT.cfg.steps[i].id === id) return i; }
   return -1;
@@ -7653,7 +8042,7 @@ function rtStepName(s){
   return t("routine.step." + (s.key || "custom"));
 }
 function rtState(day, s){
-  var st = day.steps[s.id], on = rtOnDogs(), need = on.length, got = 0, i, done;
+  var st = day.steps[s.id], on = rtStepDogs(s), need = on.length, got = 0, i, done;
   if(st && st.skip) return {done:true, skip:true, need:need, got:need};
   if(!st) return {done:false, skip:false, need:need, got:0};
   for(i = 0; i < need; i++){ if(st.dogs && st.dogs[on[i].id]) got++; }
@@ -7661,7 +8050,9 @@ function rtState(day, s){
   return {done:done, skip:false, need:need, got:got};
 }
 function rtSync(s){
-  var day = rtMakeDay(RT.day), st = rtSt(day, s.id), on = rtOnDogs(), got = 0, i;
+  var day = rtMakeDay(RT.day), st = rtSt(day, s.id), on = rtStepDogs(s), got = 0, i;
+  st.dogs = rtNormTimes(st.dogs);
+  rtSnapStep(st, s);
   if(st.skip){
     st.done = true;
   } else {
@@ -7792,6 +8183,7 @@ function rtStepHtml(s, i, st, state, locked, on, isNow){
   if(state.skip) badge = t("routine.statusSkip");
   else if(state.done) badge = t("routine.statusDone", {time:st.at || ""});
   else if(locked) badge = t("routine.statusLock");
+  else if(state.got) badge = t("routine.statusPart", {d:state.got, n:state.need});
   else badge = t("routine.statusWait");
   for(j = 0; j < on.length; j++){
     d = on[j];
@@ -7826,6 +8218,13 @@ function rtStepHtml(s, i, st, state, locked, on, isNow){
     "</article>";
 }
 function rtEditRowHtml(s, i){
+  var dogHtml = "", j, d, isOn;
+  for(j = 0; j < dogs.length; j++){
+    d = dogs[j];
+    isOn = (!s.dogs || !s.dogs.length) ? true : (s.dogs.indexOf(d.id) !== -1);
+    dogHtml += '<button type="button" class="rt-dog' + (isOn ? " on" : "") + '" data-rtedog="' + esc(s.id) + '" data-dog="' + esc(d.id) + '" aria-pressed="' + (isOn ? "true" : "false") + '">' +
+      dogAV(AVATARS[d.avatar % AVATARS.length], 20) + "<b>" + esc(d.name) + '</b><span class="ck" aria-hidden="true">✓</span></button>';
+  }
   return '<div class="rt-step" data-step="' + esc(s.id) + '">' +
     '<div class="rt-ehead">' +
       '<span class="rt-n" aria-hidden="true">' + (i + 1) + "</span>" +
@@ -7836,10 +8235,13 @@ function rtEditRowHtml(s, i){
       '<label>' + esc(t("routine.editTime")) + '<input type="time" data-rttime="' + esc(s.id) + '" value="' + esc(s.time) + '"></label>' +
       '<button type="button" class="rt-ealarm' + (s.alarm ? " on" : "") + '" data-rtalarm="' + esc(s.id) + '" aria-pressed="' + (s.alarm ? "true" : "false") + '"><span class="switch"><span></span></span><b>' + esc(s.alarm ? t("routine.alarmOn") : t("routine.alarmOff")) + "</b></button>" +
     "</div>" +
+    '<div class="rt-edogs"><span class="rt-edogs-t">' + esc(t("routine.editDogs")) + "</span>" +
+      (dogs.length ? dogHtml : '<span class="rt-edogs-none">' + esc(t("routine.editNoDogs")) + "</span>") +
+    "</div>" +
     "</div>";
 }
 function rtStepsHtml(){
-  var day = rtMakeDay(RT.day), on = rtOnDogs(), html = "", i, s, st, state, prevDone = true, locked, firstOpen = -1;
+  var day = rtMakeDay(RT.day), html = "", i, s, st, state, prevDone = true, locked, firstOpen = -1;
   if(!RT.cfg.steps.length) return '<p class="rt-empty">' + esc(t("routine.empty")) + "</p>";
   for(i = 0; i < RT.cfg.steps.length; i++){
     if(!rtState(day, RT.cfg.steps[i]).done){ firstOpen = i; break; }
@@ -7852,32 +8254,172 @@ function rtStepsHtml(){
     /* 앞 단계가 끝나지 않으면 잠김 — 이미 끝낸 단계는 잠금 표시 없이 완료로 보여 준다 */
     locked = i > 0 && !prevDone && !state.done;
     prevDone = state.done;
-    html += rtStepHtml(s, i, st, state, locked, on, i === firstOpen);
+    html += rtStepHtml(s, i, st, state, locked, rtStepDogs(s), i === firstOpen);
   }
   return html;
 }
-function rtHistHtml(){
-  var html = "", i, d, key, day, cls, lbl;
-  for(i = 6; i >= 0; i--){
-    d = new Date(); d.setDate(d.getDate() - i);
-    key = rtDateKey(d);
-    day = RT.log[key];
-    cls = "rt-hd" + (day && day.stamp ? " on" : "") + (key === RT.day ? " today" : "");
-    lbl = (d.getMonth() + 1) + "/" + d.getDate();
-    html += '<span class="' + cls + '" title="' + esc(key) + '"><b>' + esc(lbl) + '</b><i aria-hidden="true">' + (day && day.stamp ? "✓" : "·") + "</i></span>";
+/* ---- 월별 캘린더 · 날짜별 상세 기록 ----
+   달력은 routine:log의 날짜 키만 본다. 초록 = 그날 전체 완료(도장), 연한 점 = 일부만 진행.
+   날짜를 누르면 그날 단계별 완료 시각과 아이별 체크 시각이 아래에 펼쳐진다. */
+function rtCalFix(){
+  var d = new Date();
+  if(!RT.calY){ RT.calY = d.getFullYear(); RT.calM = d.getMonth(); }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(RT.selDate || ""))) RT.selDate = rtDateKey(d);
+}
+function rtMonthTitle(y, m){
+  if(AROKKO_LANG === "en") return ["January","February","March","April","May","June","July","August","September","October","November","December"][m] + " " + y;
+  if(AROKKO_LANG === "ja") return y + "年" + (m + 1) + "月";
+  return y + "년 " + (m + 1) + "월";
+}
+function rtWdShort(){
+  if(AROKKO_LANG === "en") return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  if(AROKKO_LANG === "ja") return ["日","月","火","水","木","金","土"];
+  return ["일","월","화","수","목","금","토"];
+}
+function rtDayStat(key){
+  var day = RT.log[key], sid, st, k, done = 0, touched = 0, any = false;
+  if(!day) return {full:false, part:false, done:0, touched:0};
+  for(sid in day.steps){
+    if(!Object.prototype.hasOwnProperty.call(day.steps, sid)) continue;
+    st = day.steps[sid];
+    if(!st) continue;
+    touched++;
+    if(st.done || st.skip) done++;
+    else for(k in st.dogs){ if(st.dogs[k]){ any = true; break; } }
   }
-  return html;
+  return {full:!!day.stamp, part:(!day.stamp && (done > 0 || any)), done:done, touched:touched};
+}
+function rtCalRender(){
+  var title = $("#rtCalTitle"), wd = $("#rtCalWd"), g = $("#rtCalG"), i, html, key, stat, cls, d;
+  if(!title || !g) return;
+  rtCalFix();
+  title.textContent = rtMonthTitle(RT.calY, RT.calM);
+  if(wd){
+    html = "";
+    var wn = rtWdShort();
+    for(i = 0; i < 7; i++) html += '<span class="' + (i === 0 ? "sun" : "") + '">' + esc(wn[i]) + "</span>";
+    wd.innerHTML = html;
+  }
+  var lead = new Date(RT.calY, RT.calM, 1).getDay();
+  var last = new Date(RT.calY, RT.calM + 1, 0).getDate();
+  var today = todayStr();
+  html = "";
+  for(i = 0; i < lead; i++) html += '<span class="rt-cd blank" aria-hidden="true"></span>';
+  for(d = 1; d <= last; d++){
+    key = RT.calY + "-" + pad2(RT.calM + 1) + "-" + pad2(d);
+    stat = rtDayStat(key);
+    cls = "rt-cd" + (stat.full ? " full" : (stat.part ? " part" : "")) +
+          (key === today ? " today" : "") + (key === RT.selDate ? " sel" : "");
+    html += '<button type="button" class="' + cls + '" data-rtday="' + key + '" aria-pressed="' + (key === RT.selDate ? "true" : "false") + '" aria-label="' + esc(fmtFullDate(key)) + '">' +
+      "<b>" + d + '</b><i aria-hidden="true">' + (stat.full ? "✓" : (stat.part ? "·" : "")) + "</i></button>";
+  }
+  g.innerHTML = html;
+  rtDayRender();
+}
+function rtCalShift(n){
+  RT.calM += n;
+  if(RT.calM < 0){ RT.calM = 11; RT.calY--; }
+  else if(RT.calM > 11){ RT.calM = 0; RT.calY++; }
+  rtCalRender();
+}
+function rtDogName(id){
+  var i;
+  for(i = 0; i < dogs.length; i++){ if(dogs[i].id === id) return dogs[i].name; }
+  return "";
+}
+function rtLogStepName(st, s){
+  if(st && st.name) return st.name;
+  if(st && st.key) return t("routine.step." + st.key);
+  return s ? rtStepName(s) : t("routine.step.custom");
+}
+/* 그날 기록에 남은 단계들 — 지금 목록에서 지운 단계도 기록에 남아 있으면 함께 보여 준다 */
+function rtDayRows(key){
+  var day = RT.log[key], out = [], seen = {}, i, s, st, sid;
+  if(!day) return out;
+  for(i = 0; i < RT.cfg.steps.length; i++){
+    s = RT.cfg.steps[i];
+    st = day.steps[s.id];
+    seen[s.id] = 1;
+    if(!st) continue;
+    out.push({id:s.id, name:rtLogStepName(st, s), time:st.time || s.time, st:st, cur:s});
+  }
+  for(sid in day.steps){
+    if(!Object.prototype.hasOwnProperty.call(day.steps, sid) || seen[sid]) continue;
+    st = day.steps[sid];
+    if(!st || (!st.done && !st.skip && !Object.keys(st.dogs || {}).length)) continue;
+    out.push({id:sid, name:rtLogStepName(st, null), time:st.time || "", st:st, cur:null});
+  }
+  return out;
+}
+function rtDayRender(){
+  var box = $("#rtDay");
+  if(!box || !RT.cfg) return;
+  rtCalFix();
+  var key = RT.selDate, day = RT.log[key], wds = rtWdShort(), dt = null, wd = "", i, j, k, html = "", rows, stat, cls, badge, on, got, dogsHtml, id, nm, at, scls;
+  try{
+    dt = new Date(parseInt(key.slice(0, 4), 10), parseInt(key.slice(5, 7), 10) - 1, parseInt(key.slice(8, 10), 10));
+    wd = wds[dt.getDay()];
+  }catch(e){}
+  rows = rtDayRows(key);
+  stat = rtDayStat(key);
+  var head = esc(fmtFullDate(key)) + (wd ? " (" + esc(wd) + ")" : "");
+  var doneAll = !!(rows.length && day && day.stamp);
+  var statusTx = doneAll ? t("routine.dayAll") : (stat.part ? t("routine.dayPartHead") : t("routine.dayNone"));
+  scls = doneAll ? "ok" : (stat.part ? "mid" : "");
+  html = '<div class="rt-day-h"><b>' + head + '</b>' + (rows.length ? '<span class="' + scls + '">' + esc(statusTx) + "</span>" : "") + "</div>";
+  if(!rows.length){
+    html += '<p class="rt-day-none">' + esc(t("routine.dayNoRec")) + "</p>";
+    box.innerHTML = html;
+    return;
+  }
+  for(i = 0; i < rows.length; i++){
+    var r = rows[i], st = r.st, curStep = r.cur;
+    /* 그날 참여한 아이 — 스냅샷이 없던 옛 기록은 지금 설정으로 되짚는다 */
+    on = [];
+    for(j = 0; j < (st.on || []).length; j++) on.push(st.on[j].id);
+    if(!on.length && curStep){
+      var cd = rtStepDogs(curStep);
+      for(j = 0; j < cd.length; j++) on.push(cd[j].id);
+    }
+    if(!on.length) on = Object.keys(st.dogs || {});
+    got = 0;
+    for(j = 0; j < on.length; j++){ if(st.dogs && st.dogs[on[j]]) got++; }
+    if(st.skip){ cls = "rt-dr skip"; badge = t("routine.statusSkip") + (st.at ? " " + st.at : ""); }
+    else if(st.done){ cls = "rt-dr done"; badge = t("routine.statusDone", {time:st.at || ""}); }
+    else if(got){ cls = "rt-dr"; badge = t("routine.statusPart", {d:got, n:on.length}); }
+    else { cls = "rt-dr"; badge = t("routine.statusNone"); }
+    dogsHtml = "";
+    for(j = 0; j < on.length; j++){
+      id = on[j];
+      nm = "";
+      for(k = 0; k < (st.on || []).length; k++){ if(st.on[k].id === id){ nm = st.on[k].name; break; } }
+      if(!nm) nm = rtDogName(id) || t("routine.dogFallback");
+      at = (st.dogs && st.dogs[id]) || "";
+      dogsHtml += '<span class="rt-dchip' + (at ? " on" : "") + '">' + esc(nm) + (at ? " <i>" + esc(at) + "</i>" : "") + "</span>";
+    }
+    html += '<div class="' + cls + '">' +
+      '<div class="rt-dr-h">' + (r.time ? '<span class="rt-dr-t">' + esc(r.time) + "</span>" : "") +
+        '<span class="rt-dr-n">' + esc(r.name || (curStep ? rtStepName(curStep) : "")) + "</span>" +
+        '<span class="rt-dr-b">' + esc(badge) + "</span></div>" +
+      (dogsHtml ? '<div class="rt-dr-dogs">' + dogsHtml + "</div>" : "") +
+    "</div>";
+  }
+  box.innerHTML = html;
 }
 function renderRoutine(){
   if(!RT.cfg || !$("#rtSteps")) return;
-  if(RT.day !== todayStr()){ RT.day = todayStr(); RT.editing = false; rtMakeDay(RT.day); }
+  if(RT.day !== todayStr()){
+    RT.day = todayStr(); RT.editing = false; rtMakeDay(RT.day);
+    var nd = new Date();
+    RT.selDate = RT.day; RT.calY = nd.getFullYear(); RT.calM = nd.getMonth();
+  }
   var day = rtMakeDay(RT.day), doneN = 0, i;
   for(i = 0; i < RT.cfg.steps.length; i++){ if(rtState(day, RT.cfg.steps[i]).done) doneN++; }
   rtRenderHero();
   $("#rtProg").textContent = t("routine.progress2", {d:doneN, n:RT.cfg.steps.length});
   $("#rtBar").style.width = (RT.cfg.steps.length ? Math.round(doneN * 100 / RT.cfg.steps.length) : 0) + "%";
   $("#rtSteps").innerHTML = rtStepsHtml();
-  $("#rtHist").innerHTML = rtHistHtml();
+  rtCalRender();
   var eb = $("#rtEditToggle");
   eb.textContent = RT.editing ? t("routine.editDone") : t("routine.edit");
   eb.className = "chip-all" + (RT.editing ? " on" : "");
@@ -7896,7 +8438,7 @@ function rtAfterChange(){
 }
 function rtDoAll(id){
   var o = rtFind(id); if(!o) return;
-  var day = rtMakeDay(RT.day), st = rtSt(day, id), on = rtOnDogs(), i;
+  var day = rtMakeDay(RT.day), st = rtSt(day, id), on = rtStepDogs(o.step), i;
   st.skip = false; st.done = false;
   for(i = 0; i < on.length; i++){ if(!st.dogs[on[i].id]) st.dogs[on[i].id] = clockNow(); }
   if(!on.length) st.done = true;
@@ -7905,7 +8447,7 @@ function rtDoAll(id){
 }
 function rtToggleDog(sid, dogId){
   var o = rtFind(sid); if(!o) return;
-  var day = rtMakeDay(RT.day), st = rtSt(day, sid), on = rtOnDogs(), i, hit = false;
+  var day = rtMakeDay(RT.day), st = rtSt(day, sid), on = rtStepDogs(o.step), i, hit = false;
   if(st.skip) return;
   for(i = 0; i < on.length; i++){ if(on[i].id === dogId) hit = true; }
   if(!hit) return;
@@ -7915,9 +8457,23 @@ function rtToggleDog(sid, dogId){
   rtSync(o.step);
   rtAfterChange();
 }
+/* 편집 화면에서 단계마다 참여할 아이를 켜고 끈다. 전부 켜면 '전체'로 저장한다. */
+function rtToggleStepDog(sid, dogId){
+  var o = rtFind(sid); if(!o || !dogs.length) return;
+  var all = [], i, k, cur;
+  for(i = 0; i < dogs.length; i++) all.push(dogs[i].id);
+  cur = (o.step.dogs && o.step.dogs.length) ? o.step.dogs.slice() : all.slice();
+  k = cur.indexOf(dogId);
+  if(k === -1) cur.push(dogId); else cur.splice(k, 1);
+  o.step.dogs = (cur.length === all.length) ? [] : cur;
+  rtSaveCfg();
+  renderRoutine();
+  arokkoTrack("routine_step_dogs", {dogs:o.step.dogs.length || all.length, all:o.step.dogs.length ? 0 : 1});
+}
 function rtToggleSkip(id){
   var o = rtFind(id); if(!o) return;
   var day = rtMakeDay(RT.day), st = rtSt(day, id);
+  rtSnapStep(st, o.step);
   if(st.skip){ st.skip = false; st.done = false; st.at = ""; }
   else { st.skip = true; st.done = true; st.at = clockNow(); }
   rtStampCheck();
@@ -8013,6 +8569,7 @@ function rtTick(){
   if(today !== RT.day){
     RT.day = today; RT.editing = false; RT.toasted = "";
     rtMakeDay(today);
+    RT.selDate = today;
     rtScheduleAlarms();
     renderRoutine();
   } else {
@@ -8038,7 +8595,7 @@ function rtInit(){
 /* ============================ 데이터 백업 ============================ */
 var BK = {pending:null, lastJson:"", lastName:""};
 var BK_INDEX_KEYS = {"dogs:index":1, "hist:index":1};
-var BK_PREFIXES = ["dog:", "hist:", "lab:idx:", "lab:r:", "care:", "routine:"];
+var BK_PREFIXES = ["dog:", "hist:", "lab:idx:", "lab:r:", "lab:custom:", "lab:hide:", "care:", "routine:"];
 
 function bkHas(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
 function bkIsKey(k){
@@ -8743,7 +9300,7 @@ function init(){
     tabBtns[i].addEventListener("click", function(){ setMainTab(this.getAttribute("data-tab")); });
   }
 
-  /* ---- ② 검사지 이벤트 ---- */
+  /* ---- ③ 검사지 이벤트 ---- */
   $("#labDogs").addEventListener("click", function(e){
     var b = e.target.closest("[data-labdog]");
     if(!b) return;
@@ -8754,11 +9311,29 @@ function init(){
     if(!b) return;
     loadVirtualLab(b.getAttribute("data-vlab"));
   });
-  $("#labRounds").addEventListener("click", function(e){
+  function labRoundChipClick(e){
+    var del = e.target.closest("[data-rounddel]");
+    if(del){ e.preventDefault(); deleteLabRound(del.getAttribute("data-rounddel"), del); return; }
     var b = e.target.closest("[data-round]");
     if(!b) return;
     openRound(b.getAttribute("data-round"));
+  }
+  $("#labRounds").addEventListener("click", labRoundChipClick);
+  $("#labHistList").addEventListener("click", labRoundChipClick);
+  $("#labInputs").addEventListener("click", function(e){
+    var b = e.target.closest("[data-itemdel]");
+    if(!b) return;
+    labItemDel(b.getAttribute("data-itemdel"));
   });
+  $("#labRows").addEventListener("click", function(e){
+    var b = e.target.closest("[data-lrdel]");
+    if(!b) return;
+    labResultDel(b.getAttribute("data-lrdel"));
+  });
+  $("#labItemAdd").addEventListener("click", function(){ labItemAddOpen($("#labItemForm").hidden); });
+  $("#labItemCancel").addEventListener("click", function(){ labItemAddOpen(false); });
+  $("#labItemSave").addEventListener("click", labItemAddSave);
+  $("#labItemRestore").addEventListener("click", labItemRestore);
   $("#labInputs").addEventListener("input", function(e){
     dismissLabPreview("input");
     if(e.target && e.target.classList) e.target.classList.remove("from-ocr");
@@ -8836,7 +9411,7 @@ function init(){
     });
   });
 
-  /* ---- ③ 위치 이벤트 ---- */
+  /* ---- ④ 위치 이벤트 ---- */
   $("#geoBtn").addEventListener("click", function(){
     arokkoTrack("location_check", { trigger: "geo_button", result: "request" });
     findNearMe();
@@ -8857,7 +9432,7 @@ function init(){
     if(g){ geoLast = JSON.parse(g); }
   }catch(e){}
 
-  /* ---- ④ 맡김 이벤트 ---- */
+  /* ---- ⑤ 맡김 이벤트 ---- */
   $("#shareDogs").addEventListener("click", function(e){
     var b = e.target.closest("[data-sharedog]");
     if(!b) return;
@@ -8925,7 +9500,7 @@ function init(){
   });
   bkRestoredNotice();
 
-  /* ---- ⑤ 오늘 루틴 ---- */
+  /* ---- ① 오늘 루틴 ---- */
   $("#rtEditToggle").addEventListener("click", function(){
     RT.editing = !RT.editing;
     renderRoutine();
@@ -8947,8 +9522,19 @@ function init(){
     if(b){ rtUndoStep(b.getAttribute("data-rtundo")); return; }
     b = e.target.closest("[data-rtalarm]");
     if(b){ rtToggleAlarm(b.getAttribute("data-rtalarm")); return; }
+    b = e.target.closest("[data-rtedog]");
+    if(b){ rtToggleStepDog(b.getAttribute("data-rtedog"), b.getAttribute("data-dog")); return; }
     b = e.target.closest("[data-rtdel]");
     if(b){ rtDeleteStep(b); return; }
+  });
+  $("#rtCalPrev").addEventListener("click", function(){ rtCalShift(-1); });
+  $("#rtCalNext").addEventListener("click", function(){ rtCalShift(1); });
+  $("#rtCalG").addEventListener("click", function(e){
+    var b = e.target.closest("[data-rtday]");
+    if(!b) return;
+    RT.selDate = b.getAttribute("data-rtday");
+    rtCalRender();
+    arokkoTrack("routine_day_open", {day:RT.selDate});
   });
   $("#rtSteps").addEventListener("input", rtEditInput);
   $("#rtSteps").addEventListener("change", rtEditInput);
@@ -8959,7 +9545,7 @@ function init(){
   ensureShareDog();
   renderLabDogs();
   renderShareDogs();
-  var startTab = readSS(KEY.mainTab, "t1");
+  var startTab = readSS(KEY.mainTab, "t5");
   try{
     /* 폰 알림을 눌러 열면 ?app=1#routine 으로 들어온다 */
     if((location.hash || "").replace("#", "") === "routine") startTab = "t5";
@@ -8972,7 +9558,7 @@ function init(){
   }catch(e){}
   /* 퍼널 칸 1: 첫 방문 (한 세션 1회) */
   arokkoFunnel(1, "arokko_funnel_step1_visit", {
-    tab: readSS(KEY.mainTab, "t1"),
+    tab: readSS(KEY.mainTab, "t5"),
     lang: AROKKO_LANG,
     width: window.innerWidth,
     source: document.referrer ? "referral" : "direct"
@@ -8991,7 +9577,7 @@ else init();
 /* ========================= 안드로이드 뒤로가기 =========================
    앱 WebView의 onBackPressed가 window.__arkHandleBack()을 부른다.
    ① 열린 팝업(사용법 영상·강아지 편집·백업/불러오기·판독 공유 카드)을 닫고 true
-   ② 다른 탭이면 ①번(간식 판독) 탭으로 돌아가고 true
+   ② 다른 탭이면 ①번(오늘 루틴) 탭으로 돌아가고 true
    ③ 이미 ①번 탭이고 팝업도 없으면 false — 앱 쪽에서 종료를 판단한다 */
 function arkOverlayOpen(el){
   if(!el || el.hidden) return false;
@@ -9011,7 +9597,7 @@ window.__arkHandleBack = function(){
     if(arkOverlayOpen($("#bkSheet"))){ bkClose(); return true; }
     if(arkOverlayOpen($("#scSheet"))){ scClose(); return true; }
     if(arkOverlayOpen($("#sheet"))){ closeSheet(); return true; }
-    if(mainTab !== "t1"){ setMainTab("t1"); return true; }
+    if(mainTab !== "t5"){ setMainTab("t5"); return true; }
   }catch(e){ return false; }
   return false;
 };
