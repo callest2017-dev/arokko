@@ -5820,9 +5820,11 @@ function labHasValues(){
 function repUseful(d){
   if(!d) return false;
   if(d.facts.dx) return true;
-  if(d.facts.tests && /biops|cytolog|histopath|patholog|biochem|hematolog|test/i.test(d.facts.tests)) return true;
+  if(d.facts.tests && /biops|cytolog|histopath|biochem|hematolog/i.test(d.facts.tests)) return true;
   var body = (d.sections.micro || "") + " " + (d.sections.comments || "") + " " + (d.sections.findings || "");
-  return body.replace(/\s+/g, " ").trim().length >= 120;
+  /* 소견 문단이 충분히 길고, 실제 문장 풀이·용어가 여러 개 잡힐 때만 카드로 낸다.
+     (2쪽처럼 연락처만 있는 페이지가 '빈 카드'로 나오지 않게) */
+  return body.replace(/\s+/g, " ").trim().length >= 120 && d.sentences.length >= 2 && d.terms.length >= 3;
 }
 function labClearReport(){
   LAB_REPORT = {text:"", src:"", ts:0, data:null};
