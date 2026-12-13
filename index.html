@@ -2303,7 +2303,6 @@ var STR = {
   "lab.ocrReviewHint": ["노란 테두리 값은 사진·PDF에서 읽은 값이에요. 저장 전에 꼭 확인해 주세요.", "Values with a yellow border were read from the photo or PDF — please check them before saving.", "黄色い枠の値は写真・PDFから読み取った値です。保存前に必ず確認してください。"],
   "lab.ocrPdf": ["PDF 글자 뽑는 중", "Reading PDF text", "PDFの文字を抽出中"],
   "lab.ocrScan": ["스캔한 PDF라 그림으로 읽는 중 (앞 2쪽)", "Scanned PDF — reading up to 2 pages as images", "スキャンPDFのため画像として読み取り中（最初の2ページ）"],
-  "lab.ocrTable": ["표 숫자를 한 번 더 읽는 중", "Re-reading the table numbers", "表の数値をもう一度読み取り中"],
   "lab.ocrDone": ["인식 완료", "Reading finished", "読み取り完了"],
   "lab.ocrFound": ["{n}개 수치를 찾아 채웠어요 ({names}). 틀린 값은 직접 고쳐 주세요.", "Filled {n} values ({names}). Please correct any wrong numbers.", "{n}件の数値を入力しました（{names}）。違う値は直してください。"],
   "lab.ocrNone": ["수치를 찾지 못했어요. 아래 칸에 직접 입력하거나 샘플 검사지로 화면을 볼 수 있어요.", "No values found. Type them in below, or try a sample report.", "数値が見つかりませんでした。下の欄に直接入力するか、サンプルで試してください。"],
@@ -5267,19 +5266,6 @@ function pdfToText(file, prog){
               if(prog) prog(44 + Math.round(((n - 1) / max) * 14 + (mp.pct / 100) * (30 / max)), mp.key);
             }, function(d){ words = labOcrWords(d); }).then(function(txt){
               texts.push(txt);
-              var isTable = false, wi;
-              for(wi = 0; wi < words.length; wi++){ if(/^reference$/i.test(words[wi].t)){ isTable = true; break; } }
-              /* 표는 라틴 문자·숫자만 있으니 영어 모델로 한 번 더 읽는다(한국어 모델은 11.7%를 117%로 읽는다) */
-              if(isTable){
-                var words2 = [];
-                return ocrRun(prep, function(m){
-                  var mp = ocrMapProgress(m);
-                  if(prog) prog(76 + Math.round(((n - 1) / max) * 4 + (mp.pct / 100) * (14 / max)), "lab.ocrTable");
-                }, function(d){ words2 = labOcrWords(d); }, "eng", {tessedit_pageseg_mode:"6", preserve_interword_spaces:"1"}).then(function(){
-                  LAB_OCR.pages.push({n:n, w:c.width, h:c.height, words:words2.length ? words2 : words});
-                  return pageStep();
-                });
-              }
               LAB_OCR.pages.push({n:n, w:c.width, h:c.height, words:words});
               return pageStep();
             });
@@ -5558,7 +5544,7 @@ function labFixValue(v, ref, factors){
     if(f !== 1 && tried.indexOf(f) === -1){
       tried.push(f);
       x = Math.round(v * f * 1000) / 1000;
-      if(x >= lo && x <= hi) return {v:x, scaled:true};
+      if(x >= lo * 0.97 && x <= hi) return {v:x, scaled:true};
     }
   }
   if(v > hi * 5 || (v > hi && Math.abs(v - Math.round(v)) < 1e-9)){
@@ -5829,7 +5815,7 @@ function labParseWords(pages){
       /* 결과 칸: 신뢰도 낮은 티끌은 버린다 */
       resTxt = ""; resConf = 0; resN = 0;
       for(j = 0; j < resW.length; j++){
-        if(resW[j].c < 45) continue;
+        if(resW[j].c < 60) continue;
         resTxt += (resTxt ? " " : "") + resW[j].t;
         resConf += resW[j].c; resN++;
       }
