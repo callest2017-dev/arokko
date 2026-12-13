@@ -5736,8 +5736,10 @@ function labParseWords(pages){
   function add(list){
     for(var q = 0; q < list.length; q++){
       var x = list[q];
-      if(!x || !x.text || !x.bbox) continue;
-      var tx = String(x.text).replace(/\s+/g, " ").trim();
+      if(!x || !x.bbox) continue;
+      var raw = (x.t != null ? x.t : x.text);
+      if(raw == null) continue;
+      var tx = String(raw).replace(/\s+/g, " ").trim();
       if(!tx) continue;
       words.push({t:tx, c:(typeof x.confidence === "number" ? x.confidence : 100),
         x0:x.bbox.x0, x1:x.bbox.x1, y0:x.bbox.y0, y1:x.bbox.y1, line:(x.line == null ? 0 : x.line)});
