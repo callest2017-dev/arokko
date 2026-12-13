@@ -5551,7 +5551,7 @@ function labFixValue(v, ref, factors){
     for(i = 0; i < 2; i++){
       f = [0.1, 0.01][i];
       x = Math.round(v * f * 1000) / 1000;
-      if(x >= lo && x <= hi) return {v:x, scaled:true};
+      if(x >= lo * 0.97 && x <= hi) return {v:x, scaled:true};
     }
   }
   if(v > 0 && v < lo / 5){
@@ -6861,7 +6861,6 @@ function handleLabFile(file){
     var n = (filled && filled.n) || 0;
     if(looksTable){
       table.matched = matched;
-      try{ window.__labDebug = {rows:table.rows, meta:meta, pages:LAB_OCR.pages}; }catch(e){}
       LAB_REPORT.data = table;
       renderLabReport();
       renderLabPreview();
