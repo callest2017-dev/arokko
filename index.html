@@ -5271,8 +5271,8 @@ var REP_SECTIONS = [
   {id:"source",  re:/^\s*(?:source|specimen\s*(?:source|site)|site|검체\s*부위)\s*(?::|\s*$)\s*/i, label:["검체 부위", "Source", "検体部位"]},
   {id:"gross",   re:/^\s*gross(?:\s*(?:description|findings?))?\s*(?::|\s*$)\s*/i, label:["육안 소견", "Gross findings", "肉眼的所見"]},
   {id:"diagnosis", re:/^\s*(?:diagnosis|morphologic\s*diagnosis|final\s*diagnosis|impression|진단)\s*(?::|\s*$)\s*/i, label:["진단", "Diagnosis", "診断"]},
-  {id:"findings",re:/^\s*(?:microscopic\s*findings?|현미경\s*소견)\s*(?::|\s*$)\s*/i, label:["현미경 소견", "Microscopic findings", "顕微鏡所見"]},
-  {id:"micro",   re:/^\s*(?:microscopic\s*(?:description|examination)|histopath(?:ology)?\s*(?:description|findings?)?|현미경\s*소견)\s*(?::|\s*$)\s*/i, label:["현미경 소견", "Microscopic description", "顕微鏡所見"]},
+  {id:"findings",re:/^\s*(?:microscopic\s*findings?|현미경\s*소견)\s*(?::|\s*$)\s*/i, label:["핵심 소견", "Key findings", "主要所見"]},
+  {id:"micro",   re:/^\s*(?:microscopic\s*(?:description|examination)|histopath(?:ology)?\s*(?:description|findings?)?|현미경\s*소견)\s*(?::|\s*$)\s*/i, label:["현미경 설명", "Microscopic description", "顕微鏡の説明"]},
   {id:"comments",re:/^\s*(?:comments?|notes?)\s*(?::|\s*$)\s*/i, label:["코멘트", "Comments", "コメント"]},
   {id:"references", re:/^\s*references?\s*(?::|\s*$)\s*/i, label:["참고문헌", "References", "参考文献"]},
   {id:"pathologist", re:/^\s*pathologist\s*(?::|\s*$)\s*/i, label:["병리학자", "Pathologist", "病理学者"]}
