@@ -1114,6 +1114,18 @@
   .ocr-msg{margin:0;font-size:11.5px;line-height:1.55;color:var(--ink-soft)}
   .ocr-msg.warn{color:var(--amber)}
   .ocr-msg.ok{color:var(--green)}
+  .ocr-msg.review{margin:0 0 9px;padding:8px 10px;border-radius:10px;border:1px solid rgba(180,83,9,.3);background:rgba(180,83,9,.07);color:var(--amber);font-weight:700}
+  .ocr-raw{margin:0;font-size:11.5px;color:var(--ink-soft)}
+  .ocr-raw summary{cursor:pointer;font-weight:700}
+  .ocr-raw pre{
+    margin:6px 0 0;max-height:150px;overflow:auto;white-space:pre-wrap;word-break:break-word;
+    font-family:var(--read);font-size:11px;line-height:1.55;color:var(--ink);
+    background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 9px;
+  }
+  .lab-field input.from-ocr{
+    border-color:var(--amber);background:rgba(180,83,9,.05);
+    box-shadow:0 0 0 2px rgba(180,83,9,.12);
+  }
 
   /* ---------- ③ 내 주변 지도 ---------- */
   .map-actions{display:grid;gap:8px;margin-top:10px}
@@ -1544,8 +1556,12 @@
           <div class="ocr-head"><span id="labOcrStatus">—</span><b id="labOcrPct">0%</b></div>
           <div class="ocr-bar"><i id="labOcrBar"></i></div>
           <p class="ocr-msg" id="labOcrMsg"></p>
+          <details class="ocr-raw" id="labRawWrap" hidden>
+            <summary data-i18n="lab.ocrRawOpen">읽은 글자 보기</summary>
+            <pre id="labRawText"></pre>
+          </details>
           <div class="row">
-            <button type="button" class="btn-ghost" id="labOcrAgain" data-i18n="t1.ocrAgain">다른 파일로</button>
+            <button type="button" class="btn-ghost" id="labOcrAgain" data-i18n="lab.ocrAgain">다른 파일로</button>
           </div>
         </div>
         <div class="honest">
@@ -1564,6 +1580,7 @@
           <label class="inline-field"><span data-i18n="lab.date">검사일</span><input type="date" id="labDate"></label>
           <button type="button" class="btn-ghost" id="labNewRound" data-i18n="lab.newRound">+ 새 회차</button>
         </div>
+        <p class="ocr-msg review" id="labOcrHint" hidden data-i18n="lab.ocrReviewHint">노란 테두리 값은 사진·PDF에서 읽은 값이에요. 저장 전에 꼭 확인해 주세요.</p>
         <div class="lab-grid" id="labInputs"></div>
         <div class="row">
           <button type="button" class="btn-primary" id="labSave" data-i18n="lab.save">이 회차 저장</button>
@@ -2143,6 +2160,9 @@ var STR = {
   "lab.photoBtn": ["검사지 사진·PDF 올리기", "Lab report photo or PDF", "検査結果の写真・PDF"],
   "lab.ocrNoteTitle": ["검사지 인식 안내", "About reading the report", "検査結果の読み取りについて"],
   "lab.ocrStart": ["검사지 준비 중", "Preparing the report", "検査結果を準備中"],
+  "lab.ocrAgain": ["다른 사진·PDF로", "Try another photo or PDF", "別の写真・PDFで"],
+  "lab.ocrRawOpen": ["읽은 글자 보기", "Show the recognised text", "読み取った文字を見る"],
+  "lab.ocrReviewHint": ["노란 테두리 값은 사진·PDF에서 읽은 값이에요. 저장 전에 꼭 확인해 주세요.", "Values with a yellow border were read from the photo or PDF — please check them before saving.", "黄色い枠の値は写真・PDFから読み取った値です。保存前に必ず確認してください。"],
   "lab.ocrPdf": ["PDF 글자 뽑는 중", "Reading PDF text", "PDFの文字を抽出中"],
   "lab.ocrScan": ["스캔한 PDF라 그림으로 읽는 중 (앞 2쪽)", "Scanned PDF — reading up to 2 pages as images", "スキャンPDFのため画像として読み取り中（最初の2ページ）"],
   "lab.ocrDone": ["인식 완료", "Reading finished", "読み取り完了"],
@@ -5109,10 +5129,23 @@ function labFillValues(found){
     }
   }
   renderLabInputs();
+  markLabOcrInputs(found);
   renderLabResults();
   LAB.dirty = true;
   updateLabDirty();
   return {n:ids.length, names:names};
+}
+
+/* 사진·PDF에서 읽은 칸에 노란 테두리를 두른다 — 저장 전에 눈으로 확인하도록. */
+function markLabOcrInputs(found){
+  var ins = document.querySelectorAll("#labInputs input[data-mk]"), i, id;
+  for(i = 0; i < ins.length; i++){
+    id = ins[i].getAttribute("data-mk");
+    ins[i].classList.remove("from-ocr");
+    if(found && found[id] != null) ins[i].classList.add("from-ocr");
+  }
+  var hint = $("#labOcrHint");
+  if(hint) hint.hidden = !(found && Object.keys(found).length);
 }
 
 /* 간식 성분표 사진 → OCR → 입력창 */
@@ -5204,6 +5237,12 @@ function handleLabFile(file){
       arokkoTrack("lab_ocr", {type: isPdf ? "pdf" : "image", result:"empty"});
       return;
     }
+    var rawWrap = $("#labRawWrap"), rawText = $("#labRawText");
+    var raw = ocrClean(text);
+    if(rawWrap && rawText && raw.length){
+      rawText.textContent = raw.length > 4000 ? raw.slice(0, 4000) + "…" : raw;
+      rawWrap.hidden = false;
+    }
     var res = labFillValues(found);
     var n = (res && res.n) || 0;
     prog(100, "lab.ocrDone", t("lab.ocrFound", {n:n, names:(res && res.names ? res.names.join("·") : "")}));
@@ -5220,8 +5259,10 @@ function handleLabFile(file){
 
 /* ========================= ⑤ 내 주변 지도 (Leaflet · OSM · Overpass) ========================= */
 var OSM_TILES = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+/* Overpass 공개 서버들. 한 곳이 막혔을 때를 대비해 여러 곳을 동시에 보내고 가장 먼저 온 답을 쓴다. */
 var OVERPASS_EPS = [
   "https://overpass-api.de/api/interpreter",
+  "https://lz4.overpass-api.de/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
   "https://overpass.monicz.dev/api/interpreter"
@@ -5283,33 +5324,42 @@ function overpassQuery(lat, lng, radius){
 }
 function overpassFetch(lat, lng, radius){
   var body = "data=" + encodeURIComponent(overpassQuery(lat, lng, radius));
-  var i = 0;
-  function attempt(){
-    if(i >= OVERPASS_EPS.length) return Promise.resolve(null);
-    var ep = OVERPASS_EPS[i++];
-    var ctl = null, timer = null;
-    try{ ctl = new AbortController(); }catch(e){ ctl = null; }
-    if(ctl) timer = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 18000);
-    return fetch(ep, {
-      method:"POST",
-      headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8", "Accept":"application/json"},
-      body:body,
-      signal:ctl ? ctl.signal : undefined
-    }).then(function(r){
-      if(timer) clearTimeout(timer);
-      if(!r.ok) throw new Error("http-" + r.status);
-      return r.text();
-    }).then(function(txt){
-      var d = null;
-      try{ d = JSON.parse(txt); }catch(e){ throw new Error("bad-json"); }
-      if(!d || !d.elements) throw new Error("bad-body");
-      return d.elements;
-    }).catch(function(){
-      if(timer) clearTimeout(timer);
-      return attempt();
-    });
+  var ctls = [], timers = [], done = false, left = OVERPASS_EPS.length;
+  function cleanup(keep){
+    for(var i = 0; i < timers.length; i++){ if(timers[i]){ clearTimeout(timers[i]); timers[i] = null; } }
+    for(var j = 0; j < ctls.length; j++){
+      if(j !== keep && ctls[j]){ try{ ctls[j].abort(); }catch(e){} ctls[j] = null; }
+    }
   }
-  return attempt();
+  return new Promise(function(resolve){
+    OVERPASS_EPS.forEach(function(ep, idx){
+      var ctl = null, timer = null;
+      try{ ctl = new AbortController(); }catch(e){ ctl = null; }
+      if(ctl) timer = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 15000);
+      ctls[idx] = ctl; timers[idx] = timer;
+      fetch(ep, {
+        method:"POST",
+        headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8", "Accept":"application/json"},
+        body:body,
+        signal:ctl ? ctl.signal : undefined
+      }).then(function(r){
+        if(!r.ok) throw new Error("http-" + r.status);
+        return r.text();
+      }).then(function(txt){
+        var d = null;
+        try{ d = JSON.parse(txt); }catch(e){ throw new Error("bad-json"); }
+        if(!d || !d.elements) throw new Error("bad-body");
+        if(done) return;
+        done = true;
+        cleanup(idx);
+        resolve(d.elements);
+      }).catch(function(){
+        if(timer){ clearTimeout(timer); timers[idx] = null; }
+        left--;
+        if(left <= 0 && !done){ done = true; resolve(null); }
+      });
+    });
+  });
 }
 function nearNormalize(elements, lat, lng){
   var out = [], seen = {}, i, e, tags, kind, la, ln, name, id;
@@ -6444,7 +6494,8 @@ function init(){
     if(!b) return;
     openRound(b.getAttribute("data-round"));
   });
-  $("#labInputs").addEventListener("input", function(){
+  $("#labInputs").addEventListener("input", function(e){
+    if(e.target && e.target.classList) e.target.classList.remove("from-ocr");
     LAB.dirty = true;
     updateLabDirty();
     renderLabResults();
