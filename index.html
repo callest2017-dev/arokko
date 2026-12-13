@@ -2333,6 +2333,7 @@ var STR = {
   "lab.ocrReport": ["서술형·영문 검사지로 읽었어요. 아래 한글 풀이를 확인해 주세요. 읽은 글자는 위에서 고칠 수 있어요.", "Read as a descriptive or English report. Check the Korean summary below; the text above can be edited.", "記述式・英語の検査結果として読み取りました。下の韓国語解説を確認してください。上の文字は修正できます。"],
   "lab.ocrReportValues": ["수치 {n}개를 채웠고, 서술형 검사지 풀이도 함께 만들었어요. 아래 한글 풀이를 확인해 주세요.", "Filled {n} values and also built a summary of the descriptive report. Check the Korean summary below.", "数値{n}件を入力し、記述式の解説も作りました。下の韓国語解説を確認してください。"],
   "lab.ocrPlainOnly": ["수치도 서술형 소견도 찾지 못했어요. 위 글자를 고쳐서 다시 해석해 보세요.", "Found neither values nor descriptive findings. Edit the text above and read again.", "数値も記述所見も見つかりませんでした。上の文字を直して再解析してください。"],
+  "lab.ocrOtherPage": ["이 페이지에는 검사 소견 없이 병리학자 연락처·사진만 있어요. 검사 결과가 있는 쪽(1쪽)을 올려 주세요.", "This page has only the pathologist's contact and slide photos, no findings. Upload the page with the results (page 1).", "このページには所見がなく、病理学者の連絡先・写真だけです。結果のあるページ（1ページ目）をアップロードしてください。"],
   "lab.pvAria": ["예시 검사지 한글 풀이 미리보기 — 누르면 사라지고 검사지 올리기로 이동합니다", "Preview of an example report summary — tap to dismiss and add your own report", "例の検査結果解説のプレビュー — 押すと消えて検査結果の追加に移ります"],
   "lab.pvBadge": ["예시 미리보기 · 눌러서 내 검사지 올리기", "Example preview · tap to add your report", "例のプレビュー・押して検査結果を追加"],
   "lab.pvCap": ["예) 외부 병리 검사결과지 (예시) · 실제 기록에 남지 않아요", "e.g. an external pathology report (example) · not saved to your records", "例）外部病理検査結果（例）・実際の記録には残りません"],
@@ -5815,6 +5816,14 @@ function labHasValues(){
   }
   return false;
 }
+/* 풀이 카드로 내놓을 만한 내용이 있는지 — 2쪽처럼 연락처·사진만 있는 페이지는 카드를 만들지 않는다. */
+function repUseful(d){
+  if(!d) return false;
+  if(d.facts.dx) return true;
+  if(d.facts.tests && /biops|cytolog|histopath|patholog|biochem|hematolog|test/i.test(d.facts.tests)) return true;
+  var body = (d.sections.micro || "") + " " + (d.sections.comments || "") + " " + (d.sections.findings || "");
+  return body.replace(/\s+/g, " ").trim().length >= 120;
+}
 function labClearReport(){
   LAB_REPORT = {text:"", src:"", ts:0, data:null};
   var wrap = $("#labRawWrap"); if(wrap) wrap.hidden = true;
@@ -5860,7 +5869,8 @@ function labReparse(){
   var ids = [], id;
   for(id in found){ if(found.hasOwnProperty(id)) ids.push(id); }
   var filled = ids.length ? labFillValues(found) : null;
-  if(isNarrativeReport(raw)) LAB_REPORT.data = analyzeReport(raw);
+  var rep = isNarrativeReport(raw) ? analyzeReport(raw) : null;
+  if(rep && repUseful(rep)) LAB_REPORT.data = rep;
   else {
     LAB_REPORT.data = null;
     var m = $("#labOcrMsg");
@@ -5980,7 +5990,11 @@ function handleLabFile(file){
     var filled = ids.length ? labFillValues(found) : null;
     var n = (filled && filled.n) || 0;
     var narrative = isNarrativeReport(raw);
-    if(narrative) LAB_REPORT.data = analyzeReport(raw);
+    if(narrative){
+      var rep = analyzeReport(raw);
+      if(repUseful(rep)) LAB_REPORT.data = rep;
+      else narrative = false;
+    }
     renderLabReport();
     renderLabPreview();
     if(narrative){
@@ -5997,7 +6011,8 @@ function handleLabFile(file){
       return;
     }
     if(!n){
-      prog(100, "lab.ocrDone", t("lab.ocrNone"));
+      var otherPage = /pathologist|laboratory|please contact/i.test(raw) && raw.length < 900;
+      prog(100, "lab.ocrDone", t(otherPage ? "lab.ocrOtherPage" : "lab.ocrNone"));
       if(msg) msg.className = "ocr-msg warn";
       arokkoTrack("lab_ocr", {type: isPdf ? "pdf" : "image", result:"empty"});
       return;
