@@ -5769,9 +5769,9 @@ function labParseWords(pages){
     labParseWords.headerFound = true;
     /* 열 경계는 머리글의 x 가운데값 사이로 잡는다. 참고치 숫자는 오른쪽 정렬이라
        시작점(x0)이 ‘Reference’ 머리글보다 왼쪽에 있을 수 있기 때문. */
-    var nameX = header.name ? header.name.x0 : header.ref.x0 * 0.35;
-    var unitX = header.unit ? header.unit.x0 : header.res.x0 + (page.w || 1000) * 0.12;
-    cols = {b1:(nameX + header.ref.x0) / 2, b2:(header.ref.x0 + header.res.x0) / 2, b3:(header.res.x0 + unitX) / 2};
+    var nameX1 = header.name ? header.name.x1 : header.ref.x0 - 40;
+    var unitX = header.unit ? header.unit.x0 : header.res.x1 + 20;
+    cols = {b1:(nameX1 + header.ref.x0) / 2, b2:(header.ref.x1 + header.res.x0) / 2, b3:(header.res.x1 + unitX) / 2};
     for(i = 0; i < clusters.length; i++){
       cl = clusters[i];
       var nameW = [], refW = [], resW = [], unitW = [], cw, cx;
@@ -5810,6 +5810,10 @@ function labParseWords(pages){
       var utxt = unitW.map(function(x){ return x.t; }).join(" ");
       var um = utxt.match(/(mg\s*\/?\s*d[lL]|U\s*\/?\s*L|IU\s*\/?\s*L|mmol\s*\/?\s*L|mmol|K\s*\/?\s*uL|M\s*\/?\s*uL|fL|pg|g\s*\/?\s*dL|G\s*\/\s*DL|%|Vol%|mmHg|ug\s*\/?\s*d[lL]|MG\s*\/?|mEq\s*\/?\s*L)/i);
       var row = labMakeRow(nameTxt, ref, vt.v, vt.op, um ? um[0].replace(/\s+/g, "") : "");
+      if(row && !/[A-Za-z]/.test(labCleanName(nameTxt))){
+        /* 이름을 못 읽은 줄은 참고치가 사전과 정확히 맞을 때만 (주소·안내 줄 제외) */
+        if(!row.k || !row.ref || labRefDist(row.ref[0], row.ref[1], (LAB_DICT_BY_KEY[row.k].ref || row.ref)) > 0.06) row = null;
+      }
       if(row){ row.conf = resN ? resConf / resN : 0; out.push(row); }
     }
   }
