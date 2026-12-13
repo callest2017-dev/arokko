@@ -5068,7 +5068,7 @@ function pdfToText(file, prog){
         var n = k++;
         if(prog) prog(46 + Math.round(((n - 1) / max) * 20), "lab.ocrScan");
         return doc.getPage(n).then(function(page){
-          var vp = page.getViewport({scale:2});
+          var vp = page.getViewport({scale:3});
           var c = document.createElement("canvas");
           c.width = Math.round(vp.width); c.height = Math.round(vp.height);
           return page.render({canvasContext:c.getContext("2d"), viewport:vp}).promise.then(function(){
@@ -5092,9 +5092,28 @@ var LAB_PARSE = {
   glu:  {alias:[/\bglu(?:cose)?\b/i, /혈당/], min:10, max:900},
   sdma: {alias:[/\bsdma\b/i], min:0, max:200}
 };
+var LAB_UNIT_RE = /^\s*(mg\s*\/\s*dL|U\s*\/\s*L|IU\s*\/\s*L|[uμ\u00b5]g\s*\/\s*dL|mmol\s*\/\s*L|g\s*\/\s*dL|%)/i;
+/* 라벨 뒤 48자 안에서 ‘값’을 고른다.
+   · 한글·영문 글자에 바로 붙은 숫자(예: ‘조7| 지표’)는 쓰지 않는다 → 앞뒤가 공백·구분자인 숫자만
+   · 단위(mg/dL·U/L 등)가 바로 뒤따르는 숫자를 가장 먼저 고른다 */
+function pickLabNumber(tail, conf){
+  var re = /(?:^|[\s:：=()\[\],;/])([0-9]+(?:[.,][0-9]+)?)(?=[\s)\]},;/]|$)/g;
+  var m, best = null, bestScore = -1, idx = 0;
+  while((m = re.exec(tail))){
+    var v = parseFloat(m[1].replace(",", "."));
+    if(!isFinite(v) || v < conf.min || v > conf.max) continue;
+    var after = tail.slice(m.index + m[0].length, m.index + m[0].length + 12);
+    var score = 0;
+    if(LAB_UNIT_RE.test(after)) score += 3;
+    if(idx === 0) score += 1;
+    if(score > bestScore){ bestScore = score; best = v; }
+    idx++;
+  }
+  return best;
+}
 function parseLabText(text){
-  var norm = String(text || "").replace(/\u00a0/g, " ").replace(/[|│¦]/g, " ");
-  var out = {}, id, conf, i, re, m, tail, vm, v;
+  var norm = String(text || "").replace(/\u00a0/g, " ").replace(/[|│¦]/g, " ").replace(/\s+/g, " ");
+  var out = {}, id, conf, i, re, m, tail, v;
   for(id in LAB_PARSE){
     if(!LAB_PARSE.hasOwnProperty(id)) continue;
     conf = LAB_PARSE[id];
@@ -5103,11 +5122,8 @@ function parseLabText(text){
       m = re.exec(norm);
       while(m){
         tail = norm.slice(m.index + m[0].length, m.index + m[0].length + 48);
-        vm = tail.match(/([0-9]+(?:[.,][0-9]+)?)/);
-        if(vm){
-          v = parseFloat(vm[1].replace(",", "."));
-          if(isFinite(v) && v >= conf.min && v <= conf.max){ out[id] = v; break; }
-        }
+        v = pickLabNumber(tail, conf);
+        if(v != null){ out[id] = v; break; }
         m = re.exec(norm);
       }
       if(out[id] != null) break;
