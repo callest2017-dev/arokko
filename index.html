@@ -1326,6 +1326,10 @@
   .copy-note{font-size:10px;color:var(--ink-soft);margin:4px 0 0;min-height:12px;line-height:1.4}
   .lab-pv{margin:12px 0}
   .lab-pv .pv-blur{max-height:212px}
+  /* 검사지 탭은 데스크톱에서 2단 그리드라, 풀이 카드·예시는 두 칸을 다 쓴다 */
+  .wrap.t2 > .lab-pv,
+  .wrap.t2 > #labReportCard{grid-column:1 / -1}
+  #labReportCard{scroll-margin-top:72px}
   .rep-verdict{
     border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;
     background:var(--paper2);padding:11px 12px;margin-bottom:9px;
