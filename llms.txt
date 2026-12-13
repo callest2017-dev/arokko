@@ -6,7 +6,7 @@
 - 언어: 한국어 / English / 日本語 (헤더 KO·EN·JA)
 - 형태: 단일 HTML 웹 앱 (서버·로그인 없음, 데이터는 localStorage)
 - 요금: 6개월 이용권 $9 (검로드, 판매 중) · 크몽 6개월 5,000원 / 12개월 8,000원은 판매 준비 중
-- 단계: 프로토타입 (사진 OCR·서버 AI 미연동)
+- 단계: 공개 베타 (사진·PDF 글자 인식 내장, 서버 AI 없음)
 - 이 문서의 갱신: 2026-12-10
 
 ## 무엇인가
@@ -17,14 +17,14 @@
 
 1. **간식 판독 (①)** — 원재료명을 붙여넣으면 대조 결과를 보여 줍니다. 아이를 최대 10마리까지 등록해 다견 가정에서도 한 번에 판독합니다. 강아지 공통 위험 성분(포도·건포도, 자일리톨, 양파, 마늘, 부추, 초콜릿·카카오, 마카다미아, 알코올, 카페인, 아보카도, 사카린, 뼈, 훈제·염장, 나트륨)과 20가지 알러지 원료 그룹(닭고기, 소고기, 돼지고기, 유제품, 밀·글루텐, 생선, 계란, 대두, 옥수수, 양고기, 오리, 칠면조, 감자, 고구마, 쌀, 땅콩, 견과류, 갑각류·패류, 효모, 토마토)을 한국어·영어·일본어 표기로 함께 잡습니다. "육류부산물", "동물성유지", "조미료"처럼 표기가 모호한 원료도 따로 표시합니다.
 2. **검사지 번역 (②)** — BUN·CREA·ALT·ALP·GLU·SDMA 수치를 회차별로 저장하고, 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 줍니다.
-3. **병원·위치 (③)** — 현재 위치를 기준으로 동물병원·응급실·산책로를 네이버 지도·카카오맵(해외는 구글 지도·애플 지도)으로 연결합니다.
+3. **병원·위치 (③)** — 현재 위치나 동네·역 이름으로 반경 3km의 동물병원·반려견 공원·공원을 OpenStreetMap 지도에 표시하고(Overpass API), 각 항목을 네이버 지도·카카오맵 길찾기로 연결합니다.
 4. **맡김용 공유 (④)** — 맡길 아이의 알러지·식사·특이사항을 한 장 안내서로 정리해 미리보기·텍스트 복사할 수 있습니다.
 
 그 밖에 아이 프로필·판독·검사·맡김 정보를 JSON 파일 하나로 저장·복원하는 **백업** 기능과 KO/EN/JA **다국어**가 있습니다.
 
 ## 지금 단계에서 정확히 알아둘 것
 
-- **사진 자동 인식(OCR)과 서버 AI는 아직 연동되지 않았습니다.** 사진은 이 기기에서 미리보기로만 보이고, 판독은 성분표 글자를 복사해 '글자 붙여넣기'에 넣는 방식입니다. 샘플 원재료 버튼으로 화면을 체험할 수 있습니다.
+- **사진·PDF 글자 인식은 브라우저 안에서 동작합니다(Tesseract.js·PDF.js).** 성분표 사진은 한국어·영어로 글자를 읽어 입력창에 채우고, 병원 검사지는 사진과 PDF를 모두 읽어 BUN·CREA·ALT·ALP·GLU·SDMA 수치를 찾아 채웁니다. 사진·PDF는 서버로 전송되지 않으며, 인식 결과는 저장 전에 직접 확인·수정할 수 있습니다. 서버 AI 해석은 없습니다.
 - **입력값은 서버로 전송되지 않습니다.** 아이 프로필·판독 기록·검사 기록·맡김 정보는 이 기기 브라우저(localStorage)에만 저장됩니다.
 - **참고용입니다.** 알러지·질병의 판단과 치료는 수의사 상담이 우선이며, 아로꼬는 수의학적 진단·처방을 대신하지 않습니다.
 
@@ -49,7 +49,7 @@
 - Languages: Korean / English / Japanese
 - Form: single-page web app, no server, data in localStorage
 - Pricing: 6-month pass $9 on Gumroad (on sale); Kmong ₩5,000 / ₩8,000 passes being prepared
-- Stage: prototype (no OCR or server-side AI yet)
+- Stage: public beta (on-device OCR for photos and PDFs, no server-side AI)
 
 ## What it does
 
@@ -66,7 +66,7 @@ Also: JSON backup and restore of all profiles and records, and a Korean/English/
 
 ## What to know now
 
-- OCR and server-side AI are **not connected yet**; photos are previewed on the device only and checks run on pasted ingredient text.
+- OCR runs in the browser (Tesseract.js for photos, PDF.js for PDFs); photos and PDFs are never uploaded, and recognised values can be corrected before saving. There is no server-side AI.
 - Nothing is uploaded: everything is stored in this browser (localStorage).
 - For reference only — a vet comes first for allergies and illness.
 
