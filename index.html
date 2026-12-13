@@ -5229,9 +5229,12 @@ function labItemAddSave(){
 function labResultDel(id){
   if(!LAB.cur || !id) return;
   LAB.cur.values[id] = "";
-  saveLabRound(true);
+  /* 이미 저장된 회차면 바로 저장, 아직 새 회차면 저장 버튼을 누를 때 함께 저장된다 */
+  if(labRoundById(LAB.cur.id)) saveLabRound(true);
+  else { LAB.dirty = true; updateLabDirty(); }
   renderLabInputs();
   renderLabResults();
+  renderLabHistory();
   bkToast(t("lab.valueCleared"));
 }
 
