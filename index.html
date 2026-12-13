@@ -5820,6 +5820,11 @@ function labClearReport(){
   var wrap = $("#labRawWrap"); if(wrap) wrap.hidden = true;
   var ta = $("#labRawText"); if(ta) ta.value = "";
   var msg = $("#labRawMsg"); if(msg) msg.textContent = "";
+  var box = $("#labOcrBox"); if(box) box.hidden = true;
+  var pw = $("#labPrevWrap"); if(pw) pw.hidden = true;
+  var bar = $("#labOcrBar"); if(bar) bar.style.width = "0%";
+  var pct = $("#labOcrPct"); if(pct) pct.textContent = "0%";
+  var om = $("#labOcrMsg"); if(om){ om.textContent = ""; om.className = "ocr-msg"; }
   renderLabReport();
   renderLabPreview();
 }

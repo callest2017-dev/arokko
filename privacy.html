@@ -99,7 +99,7 @@
         <td data-label="구분">위치 정보</td>
         <td data-label="항목">위도·경도(정확도 포함)</td>
         <td data-label="보관 위치">이용자 기기 화면(메모리)만 — 아로꼬는 저장하지 않습니다.</td>
-        <td data-label="목적">[내 위치로 찾기]를 누른 경우에만 위치 권한을 요청합니다. 반경 3km의 동물병원·공원을 찾기 위해 <b>좌표가 OpenStreetMap 공개 서비스(Overpass API)로 전송</b>되고, 동네·역 이름 검색어는 <b>Nominatim</b>으로 전송됩니다. 그 밖의 목적으로 쓰지 않으며 아로꼬는 좌표를 보관하지 않습니다.</td>
+        <td data-label="목적">[내 위치로 찾기]를 누른 경우에만 위치 권한을 요청합니다. 좌표는 <b>지도에 내 위치를 핀으로 표시하는 데만</b> 쓰고 서버로 보내지 않습니다. 지도 그림은 <b>OpenStreetMap 지도 타일</b>에서 받고, 동네·역 이름을 직접 입력한 경우에만 그 <b>검색어가 Nominatim</b>으로 전송됩니다. 아로꼬는 좌표를 보관하지 않습니다.</td>
       </tr>
       <tr>
         <td data-label="구분">방문 통계(익명)</td>
@@ -142,7 +142,7 @@
   <h2>6. 제3자 제공·판매</h2>
   <p>아로꼬는 이용자의 개인정보를 판매하지 않으며, 법령에 따른 요청이 없는 한 제3자에게 제공하지 않습니다. 위 3·4항의 통계·외부 서비스 이용은 그 목적 범위에서만 이뤄집니다.</p>
   <ul>
-    <li><b>OpenStreetMap 공개 서비스</b> — 주변 동물병원·공원을 찾을 때 좌표(또는 입력한 동네·역 이름)가 Overpass API·Nominatim 서버로 전송됩니다. 해당 서버의 처리 방침은 OpenStreetMap Foundation의 정책을 따릅니다. 아로꼬는 이 값을 저장하지 않습니다.</li>
+    <li><b>OpenStreetMap 공개 서비스</b> — 지도 그림(타일)을 받기 위해 지도 타일 서버에 접속하며, 동네·역 이름을 직접 입력한 경우 그 검색어가 <b>Nominatim</b>으로 전송됩니다. GPS 좌표는 기기 밖으로 보내지 않습니다. 해당 서버의 처리 방침은 OpenStreetMap Foundation의 정책을 따르며, 아로꼬는 이 값을 저장하지 않습니다.</li>
     <li><b>CDN(jsDelivr·unpkg)</b> — 글자 인식·PDF·지도 라이브러리 파일을 내려받기 위해 접속 기록(IP 등)이 남을 수 있습니다. 이용자가 입력한 내용은 전송되지 않습니다.</li>
     <li><b>Google Analytics 4</b> — 위 4항의 익명 방문 통계.</li>
   </ul>
@@ -184,7 +184,7 @@
   <ul>
     <li><b>What you type in</b> — dog name, breed, age, allergies, foods to avoid, check history, lab values, handover notes (food, medication, clinic phone), share expiry, language. Stored in your browser's localStorage on your device. The operator cannot read it.</li>
     <li><b>Photos and PDFs you pick</b> — used for on-screen preview and <b>on-device text recognition (OCR)</b>. The file itself is <b>not uploaded</b> and not sent to AROKKO or any other server; only the library code is downloaded.</li>
-    <li><b>Location</b> — requested only when you tap "내 위치로 찾기" (find near me). To list vets and parks within 3 km, the coordinates are sent to the public <b>OpenStreetMap services (Overpass API)</b>, and a typed area or station name to <b>Nominatim</b>. AROKKO does not store the coordinates.</li>
+    <li><b>Location</b> — requested only when you tap "내 위치로 찾기" (find near me). The coordinates are used only to <b>drop a pin on the map</b> and are never sent to a server. Map tiles come from <b>OpenStreetMap</b>; only an area or station name you type yourself is sent to <b>Nominatim</b>. AROKKO does not store the coordinates.</li>
     <li><b>Anonymous analytics</b> — device/browser information, screen size, pages and feature events, approximate region derived from IP, and cookie identifiers, collected by Google Analytics 4 (Google LLC, USA) to improve the app.</li>
   </ul>
 
