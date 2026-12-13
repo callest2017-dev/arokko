@@ -1330,6 +1330,57 @@
   .wrap.t2 > .lab-pv,
   .wrap.t2 > #labReportCard{grid-column:1 / -1}
   #labReportCard{scroll-margin-top:72px}
+  /* ---- 검사지 표(항목·참고치·결과) 풀이 ---- */
+  .lt-meta{border:1px solid var(--line);border-radius:var(--r-mid);background:var(--paper2);padding:10px 12px;margin-bottom:10px}
+  .lt-dog{font-family:var(--display);font-size:17px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;line-height:1.25}
+  .lt-dog small{font-family:var(--read);font-size:11px;color:var(--ink-soft);font-weight:400}
+  .lt-match{display:inline-block;margin-top:6px;font-size:10px;color:var(--green);background:var(--green-soft);border-radius:999px;padding:2px 8px;line-height:1.4}
+  .lt-mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:7px 12px;margin-top:9px}
+  .lt-mgrid span{display:block;font-size:9.5px;color:var(--ink-soft)}
+  .lt-mgrid b{display:block;font-weight:600;font-size:12px;line-height:1.35;word-break:keep-all}
+  .lt-alert{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;border:1px solid var(--red-soft);border-left:3px solid var(--red);border-radius:10px;background:var(--red-soft);padding:8px 10px;margin:0 0 8px;font-size:12px;line-height:1.45}
+  .lt-alert b{font-family:var(--display);font-weight:400;font-size:13px}
+  .lt-alert.ok{border-color:var(--line);border-left-color:var(--green);background:var(--green-soft)}
+  .lt-chips{display:grid;gap:6px;margin-bottom:11px}
+  .lt-chip{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;background:var(--paper);padding:7px 10px}
+  .lt-chip.warn{border-left-color:var(--amber);background:var(--amber-soft)}
+  .lt-chip.check{border-left-color:var(--amber)}
+  .lt-ctop{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .lt-ctop b{font-family:var(--display);font-weight:400;font-size:13.5px}
+  .lt-ctop i{font-style:normal;font-size:10px;color:var(--ink-soft)}
+  .lt-cval{margin-left:auto;font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lt-ctop em{font-style:normal;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;background:var(--red);color:#fff;white-space:nowrap}
+  .lt-ctop em.warn{background:var(--amber)}
+  .lt-cmeta{font-size:10px;color:var(--ink-soft);margin-top:2px}
+  .lt-cd{font-size:11px;line-height:1.55;margin:4px 0 0;color:var(--ink)}
+  .lt-all{border:1px solid var(--line);border-radius:var(--r-mid);background:var(--paper);margin-top:4px;overflow:hidden}
+  .lt-all > summary{cursor:pointer;list-style:none;padding:10px 12px;font-family:var(--display);font-size:13px;display:flex;align-items:center;gap:7px}
+  .lt-all > summary::-webkit-details-marker{display:none}
+  .lt-all > summary:after{content:"▾";margin-left:auto;color:var(--ink-soft);transition:transform .15s}
+  .lt-all[open] > summary:after{transform:rotate(180deg)}
+  .lt-all > summary small{font-family:var(--read);font-size:10px;color:var(--ink-soft);font-weight:400}
+  .lt-body{padding:0 10px 10px}
+  .lt-gtitle{font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--ink-soft);margin:11px 2px 5px;text-transform:uppercase}
+  .lt-list{display:grid;gap:5px}
+  .lt-row{border:1px solid var(--line);border-left:3px solid var(--green);border-radius:9px;background:var(--paper2);padding:7px 9px}
+  .lt-row.no{border-left-color:var(--red)}
+  .lt-row.warn{border-left-color:var(--amber);background:var(--amber-soft)}
+  .lt-rowtop{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .lt-nm{display:flex;align-items:baseline;gap:5px;min-width:0}
+  .lt-nm b{font-family:var(--display);font-weight:400;font-size:12.5px;white-space:nowrap}
+  .lt-nm i{font-style:normal;font-size:9.5px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+  .lt-v{margin-left:auto;font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lt-badge{font-size:9.5px;font-weight:700;border-radius:999px;padding:1px 7px;background:var(--green-soft);color:var(--green);white-space:nowrap}
+  .lt-badge.no{background:var(--red);color:#fff}
+  .lt-badge.warn{background:var(--amber);color:#fff}
+  .lt-sub{font-size:9.5px;color:var(--ink-soft);margin-top:2px;font-variant-numeric:tabular-nums}
+  .lt-search{color:var(--accent);text-decoration:underline;text-underline-offset:2px;font-weight:600}
+  .lt-d{font-size:10.5px;line-height:1.5;margin:3px 0 0;color:var(--ink-soft)}
+  .lt-d.warn{color:var(--amber);font-weight:600}
+  .lt-note{font-size:10px;line-height:1.55;color:var(--ink-soft);background:var(--paper2);border:1px dashed var(--line);border-radius:9px;padding:7px 9px;margin:8px 0 0}
+  .lt-empty{text-align:center;padding:18px 12px;border:1px solid var(--line);border-radius:var(--r-mid);background:var(--paper2)}
+  .lt-empty b{display:block;font-family:var(--display);font-weight:400;font-size:14px;margin-bottom:5px}
+  .lt-empty p{font-size:11.5px;line-height:1.65;color:var(--ink-soft);margin:0}
   .rep-verdict{
     border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;
     background:var(--paper2);padding:11px 12px;margin-bottom:9px;
@@ -1712,14 +1763,14 @@
 
       <section class="card map-card" aria-labelledby="h-geo">
         <div class="sec-head">
-          <h2 id="h-geo"><span class="dot"></span><span data-i18n="loc.mapNow">내 주변 지도</span></h2>
+          <h2 id="h-geo"><span class="dot"></span><span data-i18n="loc.mapNow">1. 내 위치 먼저 잡기</span></h2>
           <span class="stamp-time" id="geoStamp"></span>
         </div>
         <div class="map-actions">
-          <button type="button" class="btn-primary" id="geoBtn" data-i18n="loc.findMe">내 위치로 찾기</button>
+          <button type="button" class="btn-primary" id="geoBtn" data-i18n="loc.findMe">1. 내 위치로 찾기</button>
           <form class="map-search" id="locSearchForm" role="search">
             <input type="search" id="locSearch" autocomplete="off" enterkeyhint="search" data-i18n-ph="loc.searchPh" data-i18n-aria="loc.searchPh" placeholder="동네·역 이름 (예: 평택역)">
-            <button type="submit" data-i18n="loc.searchGo">이 지역에서 찾기</button>
+            <button type="submit" data-i18n="loc.searchGo">동네 이름으로 찾기</button>
           </form>
         </div>
         <p class="minor" data-i18n="loc.privacy">‘내 위치로 찾기’를 눌렀을 때만 위치 권한을 요청해요. 좌표는 이 화면 안에서만 쓰고 저장하거나 보내지 않아요. 지도 그림은 OpenStreetMap에서 받아요.</p>
@@ -1729,8 +1780,9 @@
       </section>
 
       <section class="card" aria-labelledby="h-map">
-        <h2 id="h-map"><span class="dot"></span><span data-i18n="loc.mapTitle">지도 앱에서 바로 찾기</span></h2>
+        <h2 id="h-map"><span class="dot"></span><span data-i18n="loc.mapTitle">2. 잡은 위치 기준으로 지도 앱에서 바로 찾기</span></h2>
         <p class="hint tight" data-i18n="loc.mapHint">지도에 표시된 위치를 기준으로 가까운 곳부터 보여줘요. 버튼을 누르면 지도 앱이 바로 열려요.</p>
+        <p class="map-step-hint" id="mapLinksHint" data-i18n="loc.stepIdle">① 위에서 내 위치나 동네를 먼저 잡으면 그 주변부터 바로 열려요.</p>
         <div class="map-links" style="margin-top:9px">
           <a class="primary" id="naverMap" href="https://map.naver.com/p/search/%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">네이버 지도 · 주변 동물병원</a>
           <a id="kakaoMap" href="https://map.kakao.com/?q=%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">카카오맵 · 주변 동물병원</a>
@@ -2368,17 +2420,45 @@ var STR = {
   "lab.repDisclaimer": ["<b>참고용 풀이예요.</b> 번역·풀이는 기기 안에서 사전 규칙으로 만들며, 진단·치료를 대신하지 않아요. 최종 판단은 <b>수의사 설명이 우선</b>입니다.", "<b>For reference only.</b> The summary is generated on this device from dictionary rules; it doesn't replace diagnosis or treatment. <b>Your vet's explanation comes first.</b>", "<b>参考のための解説です。</b>翻訳・解説は端末内の辞書ルールで作り、診断・治療の代わりにはなりません。<b>獣医師の説明が優先</b>です。"],
   "lab.repDisclaimerPlain": ["※ 참고용 풀이입니다. 진단·치료는 수의사 설명이 우선입니다.", "For reference only. Your vet's advice comes first.", "※参考のための解説です。診断・治療は獣医師の説明が優先です。"],
 
+  /* ---- 검사지 표 풀이 ---- */
+  "lt.title": ["검사지 표 한글 풀이", "Lab table summary", "検査表のやさしい解説"],
+  "lt.patient": ["반려견", "Patient", "ペット"],
+  "lt.owner": ["보호자", "Owner", "保護者"],
+  "lt.date": ["검사일", "Test date", "検査日"],
+  "lt.hospital": ["병원", "Hospital", "病院"],
+  "lt.purpose": ["방문 목적", "Purpose of visit", "来院目的"],
+  "lt.abnormal": ["참고치를 벗어난 항목 {n}개", "{n} outside the reference range", "基準範囲を外れた項目 {n}件"],
+  "lt.noneAbnormal": ["참고치를 벗어난 항목이 없어요.", "No value is outside its reference range.", "基準範囲を外れた項目はありません。"],
+  "lt.all": ["전체 항목 {n}개 펼쳐 보기", "Show all {n} items", "全 {n} 項目を表示"],
+  "lt.ref": ["참고", "Ref", "基準"],
+  "lt.noRef": ["참고치 없음", "No reference printed", "基準値の記載なし"],
+  "lt.normal": ["정상", "Normal", "正常"],
+  "lt.high": ["높음", "High", "高い"],
+  "lt.low": ["낮음", "Low", "低い"],
+  "lt.border": ["경계", "Borderline", "境界"],
+  "lt.check": ["확인 필요", "Check", "要確認"],
+  "lt.na": ["—", "—", "—"],
+  "lt.checkNote": ["숫자를 또렷하게 읽지 못했어요. 원본 검사지와 비교해 주세요.", "The number was not read clearly. Please compare it with the original report.", "数字をはっきり読み取れませんでした。原本と比べてください。"],
+  "lt.scaledNote": ["사진에서 빠진 소수점을 참고치에 맞춰 되살렸어요. 원본과 한 번만 비교해 주세요.", "Missing decimal points were restored to fit the reference range. A quick look at the original is worth it.", "写真で欠けた小数点を基準値に合わせて補いました。原本と一度見比べてください。"],
+  "lt.search": ["이 항목 뜻 검색", "Search this item", "この項目の意味を検索"],
+  "lt.searchPrefix": ["강아지 혈액검사", "dog blood test", "犬 血液検査"],
+  "lt.emptyTitle": ["측정된 결과 수치가 비어 있는 서식 페이지예요", "This page is a blank result form", "測定値が空の書式ページです"],
+  "lt.emptyBody": ["검사 항목과 참고치만 인쇄된 페이지예요. 결과 숫자가 있는 페이지를 올리면 항목별로 풀어 드려요.", "Only test names and reference ranges are printed here. Upload the page with result numbers and each item is explained.", "検査項目と基準値だけが印刷されたページです。結果数値のあるページを上げると項目ごとに解説します。"],
+  "lt.matched": ["등록된 ‘{name}’와 이름이 같아 자동으로 맞췄어요", "Matched the registered dog ‘{name}’", "登録されている「{name}」と一致したので自動で選びました"],
+  "lt.items": ["항목 {n}개를 읽었어요", "Read {n} items", "{n} 項目を読み取りました"],
+  "lt.dictNote": ["표에 있는 항목을 참고치와 비교해 정상·높음·낮음만 표시해요. 진단이 아니에요.", "Values are compared with the printed reference range only — not a diagnosis.", "表の基準値と比べて正常・高い・低いを示すだけです。診断ではありません。"],
+
   /* ---- 탭3 · 병원·위치 ---- */
   "loc.me": ["내 위치", "My location", "現在地"],
   "loc.check": ["내 위치 확인", "Check my location", "現在地を確認"],
   "loc.checking": ["위치 확인 중…", "Checking location…", "現在地を確認中…"],
   "loc.recheck": ["내 위치 다시 확인", "Check again", "現在地を再確認"],
   "loc.privacy": ["‘내 위치로 찾기’를 눌렀을 때만 위치 권한을 요청해요. 좌표는 이 화면 안에서만 쓰고 저장하거나 보내지 않아요. 지도 그림은 OpenStreetMap에서 받아요.", "Location permission is asked only when you press ‘Find near me’. The coordinates stay on this screen and are never stored or sent. Map tiles come from OpenStreetMap.", "「現在地で探す」を押したときだけ位置情報の許可を求めます。座標はこの画面内だけで使い、保存も送信もしません。地図画像はOpenStreetMapから取得します。"],
-  "loc.mapNow": ["내 주변 지도", "Nearby map", "近くの地図"],
-  "loc.findMe": ["내 위치로 찾기", "Find near me", "現在地で探す"],
+  "loc.mapNow": ["1. 내 위치 먼저 잡기", "1. Set your location first", "1. まず現在地を設定"],
+  "loc.findMe": ["1. 내 위치로 찾기", "1. Find near me", "1. 現在地で探す"],
   "loc.locating": ["위치 확인 중…", "Getting your location…", "現在地を確認中…"],
   "loc.searchPh": ["동네·역 이름 (예: 평택역)", "Area or station (e.g. Pyeongtaek Stn.)", "町名・駅名（例：平沢駅）"],
-  "loc.searchGo": ["이 지역에서 찾기", "Search here", "この地域で探す"],
+  "loc.searchGo": ["동네 이름으로 찾기", "Search by area", "町名で探す"],
   "loc.mapIdle": ["‘내 위치로 찾기’를 누르면 내 위치를 지도에 핀으로 표시해요. 위치를 못 받으면 동네·역 이름으로 찾을 수 있어요.", "Press ‘Find near me’ to drop a pin on your location. If location isn't available, search by area or station name.", "「現在地で探す」を押すと現在地を地図にピンで表示します。位置を取得できないときは町名・駅名で探せます。"],
   "loc.mapAria": ["주변 지도", "Nearby map", "周辺の地図"],
   "loc.pinned": ["지도에 내 위치를 표시했어요 {acc}. 아래 버튼으로 주변 동물병원·반려견 공원을 바로 열어 보세요.", "Your location is pinned on the map {acc}. Use the buttons below to open nearby vets and dog parks.", "現在地を地図に表示しました {acc}。下のボタンで周辺の動物病院・ドッグパークを開けます。"],
@@ -2396,7 +2476,8 @@ var STR = {
   "loc.geoNote": ["{time}에 확인한 위치예요. 이 좌표는 화면에만 쓰고 서버로 보내지 않아요.", "Location checked at {time}. These coordinates are used on this screen only and never sent to a server.", "{time}に確認した位置です。この座標は画面内だけで使い、サーバーには送りません。"],
   "loc.stampNew": ["확인 {time}", "Checked {time}", "{time}に確認"],
   "loc.stampOld": ["마지막 확인 {time}", "Last checked {time}", "最終確認 {time}"],
-  "loc.mapTitle": ["지도 앱에서 바로 찾기", "Open in a map app", "地図アプリで探す"],
+  "loc.mapTitle": ["2. 잡은 위치 기준으로 지도 앱에서 바로 찾기", "2. Open a map app around that spot", "2. 設定した場所の周辺を地図アプリで開く"],
+  "loc.stepIdle": ["① 위에서 내 위치나 동네를 먼저 잡으면 그 주변부터 바로 열려요.", "① Set your location or area above first, and these buttons open around it.", "① 上で現在地か町名を設定すると、その周辺がすぐ開きます。"],
   "loc.mapHint": ["지도에 표시된 위치를 기준으로 가까운 곳부터 보여줘요. 버튼을 누르면 지도 앱이 바로 열려요.", "The map app lists places nearest to the shown location first. A button opens the map app right away.", "地図に表示した位置に近い順に表示します。ボタンを押すと地図アプリがすぐ開きます。"],
   "loc.map1": ["네이버 지도 · 주변 동물병원", "Google Maps · Vet clinics", "Googleマップ・動物病院"],
   "loc.map2": ["카카오맵 · 주변 동물병원", "Apple Maps · Vet clinics", "Appleマップ・動物病院"],
@@ -2861,12 +2942,20 @@ var pvDismissed = false;     /* 이 화면에서 한 번 치우면 다시 띄우
 
 function toLower(s){ return String(s == null ? "" : s).toLowerCase(); }
 
-/* 원재료 텍스트 → 원료 배열 */
+/* 원재료 텍스트 → 원료 배열
+   OCR로 읽은 성분표는 '등록성분량(조단백질 …)' 표와 '사용한 원료' 목록이 한 덩어리로 온다.
+   → 라벨(사용한 원료·원재료명·원재료 및 함량·원재료) 뒤만 원료로 보고,
+     영양성분 줄(%이상/%이하)은 원료 목록에서 뺀다. */
+var ING_LABEL_RE = /(사용한\s*원료|원재료\s*및\s*함량|원재료명|원재료|원료명|원료)/gi;
+var ING_NUTRI_RE = /^(조\s*단백질|조\s*지방|조\s*회분|조\s*섬유|조\s*수분|수분|수보|칼슘|인|나트륨|등록성분량|회분|조회분|단백질|지방)\b/;
 function splitIngredients(raw){
   if(raw == null) return [];
   var s = String(raw).replace(/\r/g, "");
-  s = s.replace(/^\s*(원\s*재\s*료\s*명?|ingredients?|ingredient list|原材料名?|原材料)\s*[:：]?\s*/i, "");
-  s = s.replace(/(원재료명|ingredients?|原材料名?)\s*[:：]/gi, "");
+  var m, last = -1;
+  ING_LABEL_RE.lastIndex = 0;
+  while((m = ING_LABEL_RE.exec(s))){ last = m.index + m[0].length; }
+  if(last >= 0) s = s.slice(last);                 /* 라벨 뒤만 */
+  s = s.replace(/^[\s:：\-–—]+/, "");
   s = s.replace(/[\n;；|·•⋅∙]/g, ",");
   s = s.replace(/\//g, ",");
 
@@ -2880,18 +2969,21 @@ function splitIngredients(raw){
   }
   parts.push(buf);
 
-  var out = [], seen = {};
+  var out = [], seen = {}, k;
   for(i = 0; i < parts.length; i++){
-    var t = parts[i].replace(/\s+/g, " ").trim();
+    var src = parts[i];
+    if(/%\s*(이상|이하|미만|초과)/.test(src)) continue;       /* 영양성분 줄 */
+    var t = src.replace(/\s+/g, " ").trim();
     t = t.replace(/^[-*•·\s]+/, "");
     t = t.replace(/^\(?\d+\s*[).]\s*/, "");
-    t = t.replace(/\s*\d+(\.\d+)?\s*%/g, "");
+    t = t.replace(/\s*\d+([.,]\d+)?\s*%\s*(이상|이하|미만|초과)?/g, "");
     t = t.replace(/\s{2,}/g, " ").trim();
     t = t.replace(/[.。]+$/, "").trim();
     if(!t) continue;
-    if(/^\d+(\.\d+)?$/.test(t)) continue;
+    if(ING_NUTRI_RE.test(t)) continue;                        /* 조단백질 64.9 이상 … */
+    if(/^\d+([.,]\d+)?$/.test(t)) continue;
     if(/^(원재료|원료|함량|함유|이상|이하|기타|등|ingredients?|contains|原材料|添加物|原材料名)$/i.test(t)) continue;
-    var k = toLower(t);
+    k = toLower(t);
     if(seen[k]) continue;
     seen[k] = 1;
     out.push(t);
@@ -5077,13 +5169,14 @@ function ocrCanvasPrep(c){
   }catch(e){ return c; }
 }
 /* Tesseract 실행 (한국어+영어) */
-function ocrRun(source, onProgress){
+function ocrRun(source, onProgress, collect){
   return extLoad("js", CDN.tesseract).then(function(){
     if(!window.Tesseract) throw new Error("no-lib");
     return window.Tesseract.recognize(source, "kor+eng", {
       logger: function(m){ if(onProgress) onProgress(m || {}); }
     });
   }).then(function(res){
+    if(collect && res && res.data) collect(res.data);
     return (res && res.data && res.data.text) ? res.data.text : "";
   });
 }
@@ -5095,7 +5188,37 @@ function ocrClean(text){
     .filter(function(l){ return l.length > 0; })
     .join("\n");
 }
-/* PDF → 글자. 텍스트가 거의 없으면(스캔본) 앞 2쪽을 그림으로 만들어 OCR. */
+/* PDF → 글자. 텍스트가 거의 없으면(스캔본) 앞 2쪽을 그림으로 만들어 OCR.
+   표 검사지는 글자만으로는 빈 결과 칸을 구분할 수 없어, 단어 상자(좌표·신뢰도)도 같이 남긴다. */
+var LAB_OCR = {pages:[]};
+function labOcrWords(data){
+  var out = [];
+  function push(w){
+    if(!w || !w.text || !w.bbox) return;
+    var tx = String(w.text).replace(/\s+/g, " ").trim();
+    if(!tx) return;
+    out.push({t:tx, confidence:(typeof w.confidence === "number" ? w.confidence : 100),
+      bbox:{x0:w.bbox.x0, y0:w.bbox.y0, x1:w.bbox.x1, y1:w.bbox.y1}});
+  }
+  var i, b, q, l, ws, pars, lns;
+  if(data && data.words && data.words.length){
+    for(i = 0; i < data.words.length; i++) push(data.words[i]);
+    return out;
+  }
+  if(data && data.blocks){
+    for(b = 0; b < data.blocks.length; b++){
+      pars = data.blocks[b].paragraphs || [];
+      for(q = 0; q < pars.length; q++){
+        lns = pars[q].lines || [];
+        for(l = 0; l < lns.length; l++){
+          ws = lns[l].words || [];
+          for(i = 0; i < ws.length; i++) push(ws[i]);
+        }
+      }
+    }
+  }
+  return out;
+}
 function pdfToText(file, prog){
   return extLoad("js", CDN.pdf).then(function(){
     if(!window.pdfjsLib) throw new Error("no-lib");
@@ -5129,11 +5252,16 @@ function pdfToText(file, prog){
           var c = document.createElement("canvas");
           c.width = Math.round(vp.width); c.height = Math.round(vp.height);
           return page.render({canvasContext:c.getContext("2d"), viewport:vp}).promise.then(function(){
+            var words = [];
             return ocrRun(ocrCanvasPrep(c), function(m){
               var mp = ocrMapProgress(m);
               if(prog) prog(46 + Math.round(((n - 1) / max) * 20 + (mp.pct / 100) * (54 / max)), mp.key);
+            }, function(d){ words = labOcrWords(d); }).then(function(txt){
+              texts.push(txt);
+              LAB_OCR.pages.push({n:n, w:c.width, h:c.height, words:words});
+              return pageStep();
             });
-          }).then(function(txt){ texts.push(txt); return pageStep(); });
+          });
         });
       }
       return pageStep();
@@ -5214,6 +5342,533 @@ function parseLabText(text){
   }
   return out;
 }
+/* =====================================================================
+   표 검사지(항목·참고치·결과·단위) 파서와 항목 사전 · 파일 하단 LAB_TABLE_END까지
+   ===================================================================== */
+/* ===== LAB_TABLE_BEGIN ===== */
+/* 표 형태(항목·참고치·결과·단위) 검사지 파서 + 항목 뜻풀이 사전.
+   DOM을 쓰지 않는 순수 함수만 둔다(브라우저와 테스트에서 같이 쓴다). */
+
+var LAB_GROUPS = [
+  {id:"gas",  label:["혈액가스·전해질", "Blood gas & electrolytes", "血液ガス・電解質"]},
+  {id:"cbc",  label:["혈액 CBC", "CBC", "血液CBC"]},
+  {id:"chem", label:["생화학", "Biochemistry", "生化学"]},
+  {id:"crp",  label:["염증 (CRP)", "Inflammation (CRP)", "炎症（CRP）"]},
+  {id:"other",label:["기타 항목", "Other items", "その他"]}
+];
+
+/* k: 내부 키 · a: OCR에서 나오는 이름 별칭(정규화 비교) · ko: 쉬운 이름 · ref: 일반 참고치(소수점 보정용)
+   u: 단위 · g: 묶음 · d: [한국어, English] 뜻풀이 · hi/lo: 높/낮을 때 한 줄 안내 */
+var LAB_DICT = [
+  /* --- 혈액가스 · 전해질 --- */
+  {k:"ph", a:["PH"], ko:"pH(혈액 산도)", ref:[7.31,7.46], u:"", g:"gas", d:["혈액이 산성인지 알칼리성인지 보는 수치예요.", "Shows how acidic or alkaline the blood is."], hi:"숨이 차거나 탈수 있을 때 올라갈 수 있어요.", lo:"구토·설사로 몸이 알칼리 쪽으로 기울 때 내려가요."},
+  {k:"pco2", a:["PCO2"], ko:"이산화탄소 분압", ref:[27,50], u:"mmHg", g:"gas", d:["숨으로 내보내는 이산화탄소의 양이에요.", "The amount of carbon dioxide carried in the blood."], hi:"환기가 부족할 때 올라가요.", lo:"빠르게 헐떡일 때 내려가요."},
+  {k:"po2", a:["PO2"], ko:"산소 분압", ref:[24,48], u:"mmHg", g:"gas", d:["피에 녹아 있는 산소의 양이에요.", "The oxygen dissolved in the blood."], lo:"산소 공급이 부족할 때 내려가요."},
+  {k:"hct", a:["HCT","HEMATOCRIT"], ko:"적혈구 용적률", ref:[37.3,61.7], u:"%", g:"cbc", d:["피 속에서 적혈구가 차지하는 비율이에요.", "The share of blood made up of red cells."], hi:"탈수 때 진해 보일 수 있어요.", lo:"빈혈이면 내려가요."},
+  {k:"cthb", a:["CTHB","THB"], ko:"총 헤모글로빈", ref:[12,18], u:"g/dL", g:"gas", d:["산소를 나르는 헤모글로빈의 총량이에요.", "Total haemoglobin, which carries oxygen."], lo:"빈혈이면 내려가요."},
+  {k:"na", a:["NA","NA+"], ko:"나트륨", ref:[145,151], u:"mmol/L", g:"gas", d:["체액의 수분 균형을 잡는 전해질이에요.", "An electrolyte that keeps water balance."], hi:"물을 적게 마시면 올라갈 수 있어요.", lo:"물을 많이 마시거나 토할 때 내려가요."},
+  {k:"k", a:["K","K+"], ko:"칼륨", ref:[3.9,5.1], u:"mmol/L", g:"gas", d:["심장과 근육이 움직이는 데 쓰는 전해질이에요.", "An electrolyte used by heart and muscles."], hi:"심장 리듬과 관련되어 꼭 수의사 확인이 필요해요.", lo:"식사·구토 영향으로 내려갈 수 있어요."},
+  {k:"caion", a:["CA++","CA2+","ICA"], ko:"칼슘(이온화)", ref:[1.16,1.40], u:"mmol/L", g:"gas", d:["신경과 근육이 쓰는 활성 칼슘이에요.", "The active, ionised form of calcium."], lo:"떨림·경련과 관련될 수 있어요."},
+  {k:"cl", a:["CL","CL-"], ko:"염소", ref:[110,119], u:"mmol/L", g:"gas", d:["체액의 산·염기 균형을 맞추는 전해질이에요.", "An electrolyte that helps balance acid and base."], hi:"탈수나 산증에서 올라갈 수 있어요.", lo:"구토가 많을 때 내려가요."},
+  {k:"chco3", a:["CHCO3","HCO3","CHCO3P"], ko:"중탄산염", ref:[17,28], u:"mmol/L", g:"gas", d:["몸이 산성을 중화할 때 쓰는 완충 물질이에요.", "A buffer the body uses to neutralise acid."], lo:"산이 쌓이면 내려가요."},
+  {k:"cbase", a:["CBASE","BASE","BE","BASEEFC"], ko:"염기과잉", ref:[-7,2.9], u:"mmol/L", g:"gas", d:["산·염기 균형이 어느 쪽으로 치우쳤는지 보는 수치예요.", "Shows whether the acid-base balance leans acid or alkaline."], lo:"산이 많아지는 쪽이면 내려가요.", hi:"알칼리 쪽으로 기울면 올라가요."},
+  {k:"ctco2", a:["CTCO2","TCO2"], ko:"총 이산화탄소", ref:[17,28], u:"mmol/L", g:"gas", d:["피 속 이산화탄소 관련 물질을 모두 더한 값이에요.", "Total carbon dioxide in the blood."]},
+  {k:"anion", a:["ANION"], ko:"음이온", ref:[11,20], u:"mmol/L", g:"gas", d:["나트륨·칼륨과 짝을 이루는 음이온의 합이에요.", "The sum of negatively charged ions."]},
+  {k:"aniongap", a:["ANIONGAP","AG"], ko:"음이온차", ref:[7,16], u:"mmol/L", g:"gas", d:["측정된 이온들의 차이로 보이지 않는 산을 짐작하는 수치예요.", "An estimate of unmeasured acids from the ion gap."], hi:"젖산 같은 산이 쌓이면 올라가요.", lo:"단백질이 적거나 묽을 때 내려가요."},
+  {k:"cto2", a:["CTO2"], ko:"총 산소량", ref:[8.4,9.9], u:"Vol%", g:"gas", d:["피가 실제로 실어 나르는 산소의 총량이에요.", "The total amount of oxygen the blood carries."], lo:"산소 운반이 부족한 상태를 보여줄 수 있어요."},
+  {k:"so2", a:["SO2","O2SAT"], ko:"산소포화도", ref:[94,100], u:"%", g:"gas", d:["헤모글로빈에 산소가 얼마나 붙었는지 보는 비율이에요.", "How much oxygen is bound to haemoglobin."], lo:"산소가 부족하면 내려가요."},
+  {k:"cca", a:["CCA","CCA7","CCA740"], ko:"보정 칼슘(7.40)", ref:[1.1,1.35], u:"mmol/L", g:"gas", d:["체온·산도를 7.40 기준으로 맞춘 칼슘이에요.", "Calcium corrected to pH 7.40."]},
+
+  /* --- CBC --- */
+  {k:"rbc", a:["RBC"], ko:"적혈구 수", ref:[5.65,8.87], u:"M/uL", g:"cbc", d:["피 속 적혈구의 개수예요.", "The number of red blood cells."], lo:"빈혈이면 내려가요.", hi:"탈수 때 진해 보일 수 있어요."},
+  {k:"hgb", a:["HGB","HB"], ko:"헤모글로빈", ref:[13.1,20.5], u:"g/dL", g:"cbc", d:["산소를 나르는 색소 단백질의 양이에요.", "The oxygen-carrying pigment in red cells."], lo:"빈혈이면 내려가요."},
+  {k:"mcv", a:["MCV"], ko:"평균 적혈구 크기", ref:[61.6,73.5], u:"fL", g:"cbc", d:["적혈구 한 개의 평균 크기예요.", "Average size of a red blood cell."]},
+  {k:"mch", a:["MCH"], ko:"적혈구 한 개의 헤모글로빈", ref:[21.2,25.9], u:"pg", g:"cbc", d:["적혈구 한 개에 든 헤모글로빈 양이에요.", "Haemoglobin per red blood cell."]},
+  {k:"mchc", a:["MCHC"], ko:"적혈구 헤모글로빈 농도", ref:[32,37.9], u:"g/dL", g:"cbc", d:["적혈구 안에서 헤모글로빈이 얼마나 진한지예요.", "How concentrated haemoglobin is inside red cells."]},
+  {k:"rdw", a:["RDW"], ko:"적혈구 크기 편차", ref:[13.6,21.7], u:"%", g:"cbc", d:["적혈구 크기가 얼마나 들쭉날쭉한지 보는 수치예요.", "How uneven the sizes of red cells are."]},
+  {k:"retics", a:["RETICS","RECTICS","RETIC"], ko:"망상적혈구 비율", ref:[0,1.5], u:"%", g:"cbc", d:["새로 만들어진 어린 적혈구의 비율이에요.", "The share of young red blood cells."], hi:"빈혈을 회복하려고 새 피를 많이 만들 때 올라가요."},
+  {k:"retichgb", a:["RETICHGB","RETICHB"], ko:"망상적혈구 헤모글로빈", ref:[22.3,29.6], u:"pg", g:"cbc", d:["어린 적혈구에 든 헤모글로빈 양이에요.", "Haemoglobin in young red cells."]},
+  {k:"wbc", a:["WBC"], ko:"백혈구 수", ref:[5.05,16.76], u:"K/uL", g:"cbc", d:["몸을 지키는 백혈구의 개수예요.", "The number of white blood cells."], hi:"염증·감염 때 올라갈 수 있어요.", lo:"면역이 약해졌을 때 내려갈 수 있어요."},
+  {k:"ne", a:["NE%","NE","NEU%"], ko:"호중구 비율", ref:[60,80], u:"%", g:"cbc", d:["세균을 잡는 호중구의 비율이에요.", "The share of neutrophils, which fight bacteria."], hi:"세균 감염·염증 때 올라가요.", lo:"심한 염증 뒤나 면역 문제에서 내려갈 수 있어요."},
+  {k:"ly", a:["LY%"], ko:"림프구 비율", ref:[12,30], u:"%", g:"cbc", d:["바이러스와 기억을 담당하는 림프구 비율이에요.", "The share of lymphocytes."]},
+  {k:"lyna", a:["LY"], ko:"림프구 수", ref:[1.05,5.10], u:"K/uL", g:"cbc", d:["림프구의 실제 개수예요.", "The absolute number of lymphocytes."], lo:"면역 반응이 약해질 때 내려갈 수 있어요."},
+  {k:"mo", a:["MO%"], ko:"단핵구 비율", ref:[3,14], u:"%", g:"cbc", d:["만성 염증을 정리하는 단핵구 비율이에요.", "The share of monocytes."]},
+  {k:"moa", a:["MO"], ko:"단핵구 수", ref:[0.16,1.12], u:"K/uL", g:"cbc", d:["단핵구의 실제 개수예요.", "The absolute number of monocytes."], hi:"만성 염증 때 올라갈 수 있어요."},
+  {k:"eo", a:["EO%"], ko:"호산구 비율", ref:[2,10], u:"%", g:"cbc", d:["알레르기·기생충에 반응하는 호산구 비율이에요.", "The share of eosinophils."], hi:"알레르기나 기생충 때 올라갈 수 있어요."},
+  {k:"ba", a:["BA%"], ko:"호염기구 비율", ref:[0,1], u:"%", g:"cbc", d:["알레르기 반응에 관여하는 호염기구 비율이에요.", "The share of basophils."]},
+  {k:"neu", a:["NEU","NEUT"], ko:"호중구 수", ref:[2.95,11.64], u:"K/uL", g:"cbc", d:["호중구의 실제 개수예요.", "The absolute number of neutrophils."], hi:"세균 감염 때 올라갈 수 있어요."},
+  {k:"band", a:["BAND"], ko:"띠호중구", ref:[0,0.3], u:"K/uL", g:"cbc", d:["아주 어린 호중구의 수예요.", "Young neutrophils."], hi:"급성 염증 때 올라갈 수 있어요."},
+  {k:"eos", a:["EOS"], ko:"호산구 수", ref:[0.06,1.23], u:"K/uL", g:"cbc", d:["호산구의 실제 개수예요.", "The absolute number of eosinophils."]},
+  {k:"baa", a:["BA#","BA"], ko:"호염기구 수", ref:[0,0.10], u:"K/uL", g:"cbc", d:["호염기구의 실제 개수예요.", "The absolute number of basophils."]},
+  {k:"plt", a:["PLT","PLATELET"], ko:"혈소판 수", ref:[148,484], u:"K/uL", g:"cbc", d:["피를 멈추게 하는 혈소판의 개수예요.", "The number of platelets, which stop bleeding."], lo:"혈소판이 적으면 멍·출혈이 늘 수 있어요.", hi:"염증 때 함께 올라가기도 해요."},
+  {k:"mpv", a:["MPV"], ko:"평균 혈소판 크기", ref:[8.7,13.2], u:"fL", g:"cbc", d:["혈소판 한 개의 평균 크기예요.", "Average platelet size."]},
+  {k:"pdw", a:["PDW"], ko:"혈소판 크기 편차", ref:[9.1,19.4], u:"fL", g:"cbc", d:["혈소판 크기가 얼마나 다양한지 보는 수치예요.", "How varied platelet sizes are."]},
+  {k:"pct", a:["PCT"], ko:"혈소판 용적률", ref:[0.14,0.46], u:"%", g:"cbc", d:["피에서 혈소판이 차지하는 부피 비율이에요.", "The volume share of platelets."]},
+
+  /* --- 생화학 --- */
+  {k:"alt", a:["ALT","ALTGPT","SGPT","CALTGPT"], ko:"ALT(간 효소)", ref:[17,78], u:"U/L", g:"chem", d:["간세포가 다치면 피로 새어 나오는 효소예요.", "An enzyme that leaks out when liver cells are damaged."], hi:"간세포가 스트레스를 받았다는 신호일 수 있어요.", lo:"대부분 큰 의미는 없어요."},
+  {k:"ast", a:["AST","ASTGOT","SGOT","CASTGOT"], ko:"AST(간·근육 효소)", ref:[17,44], u:"U/L", g:"chem", d:["간이나 근육 세포가 다칠 때 올라가는 효소예요.", "An enzyme released from damaged liver or muscle cells."], hi:"간·근육 어느 쪽인지는 다른 수치와 함께 봐요."},
+  {k:"alp", a:["ALP","ALKP"], ko:"ALP(간·뼈 효소)", ref:[47,254], u:"U/L", g:"chem", d:["간·담즙·뼈에서 나오는 효소예요.", "An enzyme from liver, bile and bone."], hi:"성장기 아이는 원래 높게 나오기도 해요."},
+  {k:"glu", a:["GLU","GLUCOSE"], ko:"혈당", ref:[75,128], u:"mg/dL", g:"chem", d:["검사 순간의 피 속 당 수치예요.", "Blood sugar at the moment of the test."], hi:"긴장·식사로도 올라가요.", lo:"식사 간격이 길면 내려갈 수 있어요."},
+  {k:"bun", a:["BUN","UREA"], ko:"혈중요소질소", ref:[9.2,29.2], u:"mg/dL", g:"chem", d:["단백질을 분해한 뒤 생기는 노폐물이에요.", "A waste product from protein breakdown."], hi:"신장이 걸러내는 힘이 떨어지거나 탈수일 때 올라가요.", lo:"단백질 섭취가 적으면 내려갈 수 있어요."},
+  {k:"crea", a:["CREA","CREATININE","CREATIINE","CREATININ"], ko:"크레아티닌", ref:[0.4,1.4], u:"mg/dL", g:"chem", d:["근육에서 생겨 신장으로 나가는 노폐물이에요.", "A muscle waste product cleared by the kidneys."], hi:"신장 기능을 보는 핵심 수치예요.", lo:"근육량이 적으면 낮게 나오기도 해요."},
+  {k:"tp", a:["TP","TPROTEIN","TOTALPROTEIN"], ko:"총단백", ref:[5.0,7.2], u:"g/dL", g:"chem", d:["피 속 단백질을 모두 더한 양이에요.", "Total protein in the blood."], lo:"단백질이 부족하거나 잃었을 때 내려가요."},
+  {k:"alb", a:["ALB","ALBUMIN"], ko:"알부민", ref:[2.6,4.0], u:"g/dL", g:"chem", d:["혈관 안에 물을 붙잡아 두는 단백질이에요.", "A protein that holds water inside blood vessels."], lo:"간·신장·장 문제로 내려갈 수 있어요."},
+  {k:"nh3", a:["NH3","AMMONIA"], ko:"암모니아", ref:[16,75], u:"ug/dL", g:"chem", d:["단백질이 분해될 때 나오는 물질이에요.", "A by-product of protein breakdown."], hi:"간이 처리하지 못하면 올라갈 수 있어요."},
+  {k:"ggt", a:["GGT"], ko:"GGT(담즙 효소)", ref:[5,14], u:"U/L", g:"chem", d:["담즙 길이 막히거나 간이 부을 때 올라가는 효소예요.", "An enzyme that rises with bile or liver problems."]},
+  {k:"tbil", a:["TBIL","TBILIRUBIN","BILIRUBIN"], ko:"총빌리루빈", ref:[0.1,0.5], u:"mg/dL", g:"chem", d:["적혈구가 분해되며 생기는 노란 색소예요.", "A yellow pigment from red-cell breakdown."], hi:"간·담즙 문제나 용혈 때 올라가요."},
+  {k:"lip", a:["LIP","LIPASE"], ko:"리파제(췌장 효소)", ref:[0,160], u:"IU/L", g:"chem", d:["췌장에서 나오는 소화 효소예요.", "A digestive enzyme from the pancreas."], hi:"췌장이 부을 때 크게 올라가는 경우가 많아요."},
+  {k:"amy", a:["AMY","AMYLASE"], ko:"아밀라제(췌장 효소)", ref:[269,2299], u:"U/L", g:"chem", d:["녹말을 분해하는 소화 효소예요.", "A starch-digesting enzyme."], hi:"췌장·침샘 문제에서 올라갈 수 있어요."},
+  {k:"phos", a:["PHOS","PHOSPHORUS","P"], ko:"인", ref:[1.9,5.0], u:"mg/dL", g:"chem", d:["뼈와 세포 에너지에 쓰이는 미네랄이에요.", "A mineral used in bone and cell energy."]},
+  {k:"ck", a:["CK","CPK"], ko:"CK(근육 효소)", ref:[49,166], u:"U/L", g:"chem", d:["근육이 다칠 때 올라가는 효소예요.", "An enzyme released when muscle is damaged."], hi:"격한 운동·근육 손상 때 올라갈 수 있어요."},
+  {k:"tg", a:["TG","TRIGLYCERIDE"], ko:"중성지방", ref:[30,133], u:"mg/dL", g:"chem", d:["피 속 지방(에너지 저장)의 양이에요.", "Fat stored for energy in the blood."], hi:"식사 직후나 지방 대사 문제로 올라가요."},
+  {k:"cath", a:["CA","CALCIUM"], ko:"총칼슘", ref:[9.3,12.1], u:"mg/dL", g:"chem", d:["피 속 칼슘의 전체 양이에요.", "Total calcium in the blood."]},
+  {k:"chol", a:["CHOL","CHOLESTEROL","TCHOLESTEROL"], ko:"총콜레스테롤", ref:[111,312], u:"mg/dL", g:"chem", d:["피 속 콜레스테롤의 전체 양이에요.", "Total cholesterol in the blood."]},
+  {k:"glob", a:["GLOB","GLOBULIN"], ko:"글로불린", ref:[1.6,3.7], u:"g/dL", g:"chem", d:["면역에 관여하는 단백질 무리예요.", "Proteins involved in immunity."]},
+  {k:"albglob", a:["ALBGLOB","AG RATIO","ALBGLOBRATIO"], ko:"알부민/글로불린 비", ref:[0.4,1.9], u:"", g:"chem", d:["알부민과 글로불린의 비율이에요.", "The albumin-to-globulin ratio."]},
+  {k:"buncre", a:["BUNCRE","BUNCREA","BUNCREATININE"], ko:"BUN/크레아티닌 비", ref:[12.5,31.8], u:"", g:"chem", d:["요소질소와 크레아티닌의 비율이에요.", "The BUN-to-creatinine ratio."]},
+  {k:"nak", a:["NAK","NAK RATIO"], ko:"나트륨/칼륨 비", ref:[27,39.2], u:"", g:"chem", d:["나트륨과 칼륨의 비율이에요.", "The sodium-to-potassium ratio."]},
+  {k:"mg", a:["MG","MAGNESIUM"], ko:"마그네슘", ref:[1.5,2.7], u:"mg/dL", g:"chem", d:["근육·신경이 안정되게 움직이는 미네랄이에요.", "A mineral that keeps nerves and muscles steady."]},
+  {k:"ldh", a:["LDH"], ko:"LDH(세포 손상 효소)", ref:[20,109], u:"U/L", g:"chem", d:["세포가 다칠 때 나오는 효소예요.", "An enzyme released when cells are damaged."], hi:"여러 조직 중 어디인지는 다른 수치와 함께 봐요."},
+
+  /* --- 염증 --- */
+  {k:"crp", a:["CRP"], ko:"CRP(염증 수치)", ref:[0,7], u:"mg/L", g:"crp", d:["몸에 염증이 있을 때 빨리 올라가는 단백질이에요.", "A protein that rises quickly with inflammation."], hi:"세균·조직 염증을 시사할 수 있어요."}
+];
+
+var LAB_DICT_BY_KEY = {};
+(function(){ for(var i = 0; i < LAB_DICT.length; i++){ LAB_DICT_BY_KEY[LAB_DICT[i].k] = LAB_DICT[i]; } })();
+
+function labPad2(n){ n = String(n); return n.length < 2 ? "0" + n : n; }
+
+/* 이름 정규화: 분석기 괄호(ABL80F 등)·공백·마침표 제거, (%)는 %로 남긴다. */
+function labNameNorm(s){
+  s = String(s == null ? "" : s);
+  s = s.replace(/\((?:%|％)\)/g, "%");
+  s = s.replace(/\((?:#|＃)\)/g, "#");
+  s = s.replace(/\([^)]*\)/g, " ");
+  s = s.replace(/\(?A?BL[0-9OS]{1,6}[A-Z]{0,3}\)?/gi, " ");
+  s = s.replace(/[–—−]/g, "-");
+  return s.toUpperCase().replace(/[^A-Z0-9%+#]/g, "");
+}
+
+/* 숫자 토큰. ‘17-78’ 같은 참고치 범위와 ‘-5.8’ 같은 음수를 구분한다. */
+function labPrepLine(line){
+  return String(line == null ? "" : line)
+    .replace(/[–—−]/g, "-")
+    .replace(/(\d)(\s*[-~]\s*)(\d)/g, function(m, a, sep, b){
+      var d = sep.indexOf("-") >= 0 ? sep.indexOf("-") : sep.indexOf("~");
+      var before = d > 0 && /\s/.test(sep.charAt(d - 1));
+      var after = d < sep.length - 1 && /\s/.test(sep.charAt(d + 1));
+      if(before !== after) return m;        /* ‘29 -5.8’의 -는 음수 부호 */
+      return a + " - " + b;
+    });
+}
+function labNums(line){
+  var re = /([<>]=?)?(-?\d+(?:[.,]\d+)?)/g, out = [], m, prev;
+  while((m = re.exec(line))){
+    prev = m.index > 0 ? line.charAt(m.index - 1) : " ";
+    if(/[A-Za-z0-9]/.test(prev)) continue;          /* NH3, pCO2, ABL80F의 숫자는 값이 아니다 */
+    if(m[2] === "-" ) continue;
+    out.push({
+      op: m[1] || "",
+      raw: (m[1] || "") + m[2],
+      v: parseFloat(m[2].replace(",", ".")),
+      i: m.index,
+      end: m.index + m[0].length
+    });
+  }
+  return out;
+}
+function labFindRanges(line, nums){
+  var out = [], i, between;
+  for(i = 0; i + 1 < nums.length; i++){
+    between = line.slice(nums[i].end, nums[i + 1].i);
+    if(/^\s*-\s*$/.test(between)){
+      out.push({a: nums[i].v, b: nums[i + 1].v, i0: nums[i].i, i1: nums[i + 1].end, n0: i, n1: i + 1});
+    }
+  }
+  return out;
+}
+function labRefDist(a1, a2, ref){
+  var span = Math.abs(ref[1] - ref[0]) || Math.abs(ref[0]) || 1;
+  var d1 = Math.abs(a1 - ref[0]) / span, d2 = Math.abs(a2 - ref[1]) / span;
+  var e1 = Math.abs(a2 - ref[0]) / span, e2 = Math.abs(a1 - ref[1]) / span;
+  return Math.min(Math.max(d1, d2), Math.max(e1, e2));
+}
+/* 문서 참고치가 사전 참고치보다 10·100배 크게 읽혔는지 보고 소수점 배율을 되돌린다. */
+function labScaleFor(docRef, dictRef){
+  if(!docRef || !dictRef) return 1;
+  var opts = [1, 0.01, 0.1, 10, 100], best = 1, bd = Infinity, i, d;
+  for(i = 0; i < opts.length; i++){
+    d = labRefDist(docRef[0] * opts[i], docRef[1] * opts[i], dictRef);
+    if(d < bd - 1e-9){ bd = d; best = opts[i]; }
+  }
+  return best;
+}
+/* 참고치 두 끝을 각각 사전 참고치에 맞춰 소수점을 되살린다.
+   예: 731-746 → 7.31-7.46, 13.1-205 → 13.1-20.5 (한쪽만 소수점이 빠진 경우도) */
+function labRepairRef(docRef, dictRef){
+  if(!docRef) return {ref:null, factors:[1,1]};
+  if(!dictRef || !dictRef.length) return {ref:docRef.slice(), factors:[1,1]};
+  var opts = [1, 0.1, 0.01, 10, 100, -1, -0.1, -0.01, -10, -100], out = [], fac = [], i, j, best, bd, err, x;
+  for(i = 0; i < 2; i++){
+    best = 1; bd = Infinity;
+    for(j = 0; j < opts.length; j++){
+      x = docRef[i] * opts[j];
+      err = Math.abs(x - dictRef[i]) / (Math.abs(dictRef[i]) || 1);
+      if(err < bd){ bd = err; best = opts[j]; }
+    }
+    if(bd > 0.06) best = 1;      /* 6% 넘게 어긋나면 배율로 설명되지 않는다 */
+    fac.push(best);
+    out.push(Math.round(docRef[i] * best * 1000) / 1000);
+  }
+  return {ref:out, factors:fac};
+}
+/* 값의 소수점을 참고치에 맞춰 되살린다. 이미 범위 안이면 손대지 않고,
+   참고치에서 소수점이 빠졌거나(배율 단서) 값이 범위의 5배 이상일 때만 되살린다. */
+function labFixValue(v, ref, factors){
+  var lo, hi, i, x, f, tried = [1];
+  if(!ref) return {v:v, scaled:false};
+  lo = Math.min(ref[0], ref[1]); hi = Math.max(ref[0], ref[1]);
+  if(v >= lo && v <= hi) return {v:v, scaled:false};
+  for(i = 0; i < (factors || []).length; i++){
+    f = factors[i];
+    if(f !== 1 && tried.indexOf(f) === -1){
+      tried.push(f);
+      x = Math.round(v * f * 1000) / 1000;
+      if(x >= lo && x <= hi) return {v:x, scaled:true};
+    }
+  }
+  if(v > hi * 5){
+    for(i = 0; i < 2; i++){
+      f = [0.1, 0.01][i];
+      x = Math.round(v * f * 1000) / 1000;
+      if(x >= lo && x <= hi) return {v:x, scaled:true};
+    }
+  }
+  if(v > 0 && v < lo / 5){
+    for(i = 0; i < 2; i++){
+      f = [10, 100][i];
+      x = Math.round(v * f * 1000) / 1000;
+      if(x >= lo && x <= hi) return {v:x, scaled:true};
+    }
+  }
+  return {v:v, scaled:false};
+}
+function labEditDist(a, b){
+  a = String(a); b = String(b);
+  if(a === b) return 0;
+  var la = a.length, lb = b.length, i, j, prev = [], cur = [], t;
+  if(!la) return lb;
+  if(!lb) return la;
+  if(Math.abs(la - lb) > 3) return 9;
+  for(j = 0; j <= lb; j++) prev[j] = j;
+  for(i = 1; i <= la; i++){
+    cur[0] = i;
+    for(j = 1; j <= lb; j++){
+      t = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + t);
+    }
+    for(j = 0; j <= lb; j++) prev[j] = cur[j];
+  }
+  return prev[lb];
+}
+function labMatchDict(nameNorm, range){
+  var ra = range ? (range.a != null ? range.a : range[0]) : null;
+  var rb = range ? (range.b != null ? range.b : range[1]) : null;
+  var best = null, bestScore = 0, i, j, it, al, sc, rsc, s, d;
+  if(!nameNorm && ra == null) return null;
+  for(i = 0; i < LAB_DICT.length; i++){
+    it = LAB_DICT[i];
+    sc = 0;
+    if(nameNorm){
+      for(j = 0; j < it.a.length; j++){
+        al = it.a[j];
+        if(nameNorm === al){ sc = Math.max(sc, 100); }
+        else if(nameNorm.length >= 4 && al.length >= 4 && (nameNorm.indexOf(al) === 0 || al.indexOf(nameNorm) === 0)){ sc = Math.max(sc, 86); }
+        else if(nameNorm.length >= 4 && al.length >= 4 && labEditDist(nameNorm, al) <= 2){ sc = Math.max(sc, 72); }
+      }
+    }
+    rsc = 0;
+    if(ra != null && it.ref){
+      for(s = 0; s < 5; s++){
+        var k = [1, 0.01, 0.1, 10, 100][s];
+        d = labRefDist(ra * k, rb * k, it.ref);
+        if(d < 0.04){ rsc = 70; break; }
+        if(d < 0.35) rsc = Math.max(rsc, 45);
+      }
+    }
+    if(sc && rsc) sc = Math.max(sc, 100) + 10;
+    else sc = Math.max(sc, rsc);
+    if(sc > bestScore){ bestScore = sc; best = it; }
+  }
+  return bestScore >= 60 ? best : null;
+}
+function labCleanName(s){
+  return String(s == null ? "" : s)
+    .replace(/\(?A?BL[0-9OS]{1,6}[A-Z]{0,3}\)?/gi, " ")
+    .replace(/\s+/g, " ")
+    .replace(/^[\s|:;,.·\-_]+/, "")
+    .replace(/[\s|:;,_\-]+$/, "")
+    .trim();
+}
+function labFmtNum(v){
+  if(!isFinite(v)) return "";
+  var r = Math.round(v * 1000) / 1000;
+  return String(r);
+}
+/* 한 줄(또는 표 한 행) → 항목 객체. 값이 없으면 null. */
+function labUnitFix(u){
+  var s = String(u || "").replace(/\s+/g, "");
+  if(!s) return "";
+  if(/^mg\/?d[l1i]$/i.test(s) || /^mg\/$/i.test(s)) return "mg/dL";
+  if(/^g\/?d[l1i]$/i.test(s)) return "g/dL";
+  if(/^ull$|^ul$|^u\/?l$/i.test(s)) return "U/L";
+  if(/^iu\/?l$/i.test(s)) return "IU/L";
+  if(/^mmol$|^mmol\/?l$/i.test(s)) return "mmol/L";
+  if(/^k\/?ul$/i.test(s)) return "K/uL";
+  if(/^m\/?ul$|^mall$/i.test(s)) return "M/uL";
+  if(/^fl\.?$/i.test(s)) return "fL";
+  if(/^pg$/i.test(s)) return "pg";
+  if(/^vol%$/i.test(s)) return "Vol%";
+  if(/^mmhg$/i.test(s)) return "mmHg";
+  if(/^ug\/?d[l1i]$/i.test(s)) return "ug/dL";
+  if(/^mEq\/?l$/i.test(s)) return "mEq/L";
+  return u;
+}
+function labMakeRow(nameRaw, ref, val, op, unit){
+  var name = labCleanName(nameRaw), norm = labNameNorm(nameRaw), it, rep, vfix, st, out;
+  it = labMatchDict(norm, ref);
+  if(val == null || !isFinite(val)) return null;
+  rep = labRepairRef(ref, it ? it.ref : null);
+  vfix = labFixValue(val, rep.ref, rep.factors);
+  ref = rep.ref;
+  val = vfix.v;
+  unit = labUnitFix(unit);
+  if(it && it.u) unit = it.u;
+  out = {
+    k: it ? it.k : "",
+    name: (/[A-Za-z]/.test(name) ? name : (it ? it.a[0] : name)),
+    ko: it ? it.ko : "",
+    d: it ? it.d : null,
+    ref: ref || null,
+    v: val,
+    op: op || "",
+    u: unit || "",
+    g: it ? it.g : "other",
+    scaled: vfix.scaled,
+    dictRef: it && !ref ? it.ref : null,
+    status: "na",
+    note: ""
+  };
+  if(ref){
+    st = labStatusOf(val, ref);
+    out.status = st.level;
+    if(st.level === "check") out.note = "check";
+  }
+  return out;
+}
+function labStatusOf(v, ref){
+  var lo = Math.min(ref[0], ref[1]), hi = Math.max(ref[0], ref[1]), span = Math.abs(hi - lo) || 1;
+  if(lo > 0 && v < lo / 10) return {level:"check"};
+  if(v > hi * 100 && v > 1000) return {level:"check"};
+  if(v < lo) return {level: (v >= lo - span * 0.1) ? "border" : "low"};
+  if(v > hi) return {level: (v <= hi + span * 0.1) ? "border" : "high"};
+  return {level:"normal"};
+}
+/* 글자만 있을 때(붙여넣기·직접 수정)의 표 파서 */
+function labParseLines(text){
+  var lines = String(text || "").replace(/\u00a0/g, " ").replace(/[|│¦]/g, " ").split(/\n/);
+  var out = [], i, line, nums, ranges, nameRaw, norm, ref = null, valTok = null, j, unit = "", used, m;
+  for(i = 0; i < lines.length; i++){
+    line = labPrepLine(lines[i]).trim();
+    if(!line || line.length > 120) continue;
+    if(/\bpage\s*:?\s*\d/i.test(line)) continue;
+    nums = labNums(line);
+    if(!nums.length) continue;
+    ranges = labFindRanges(line, nums);
+    nameRaw = line.slice(0, (ranges.length ? ranges[0].i0 : nums[0].i));
+    norm = labNameNorm(nameRaw);
+    if(norm.length < 2 && !ranges.length) continue;
+    if(/TEL|DATE|PAGE|RECORD|CLIENT|PATIENT|OWNER|PURPOSE|LABORATORY/.test(norm)) continue;
+    if(/^(NAME|REFERENCE|RESULT|UNIT|DATE|LABORATORYDATE|TEL|TELNO|CLIENT|PATIENT|OWNER|PURPOSE|RECORDUSER|LABORATORYRESULT|HOSPITAL)$/.test(norm)) continue;
+    if(/DATE|PATIENT|CLIENT|OWNER|PURPOSE|RECORD|LABORATORY|TEL|PAGE|NAME|REFERENCE|RESULT|UNIT/.test(norm) && norm.length > 8) continue;
+    used = {};
+    valTok = null;
+    unit = "";
+    if(ranges.length){
+      ref = [ranges[0].a, ranges[0].b];
+      used[0] = used[1] = 1;
+      for(j = ranges[0].n1 + 1; j < nums.length; j++){ valTok = nums[j]; break; }
+    } else {
+      ref = null;
+      valTok = nums[0];
+    }
+    if(!valTok) continue;
+    /* 값 뒤 단위 */
+    m = line.slice(valTok.end).match(/\b(mg\s*\/?\s*d[lL]|U\s*\/?\s*L|IU\s*\/?\s*L|mmol\s*\/?\s*L|mmol|K\s*\/?\s*uL|M\s*\/?\s*uL|fL|pg|g\s*\/?\s*dL|G\s*\/\s*DL|%|Vol%|mmHg|ug\s*\/?\s*d[lL]|MG\s*\/?|mEq\s*\/?\s*L)/i);
+    if(m) unit = m[0].replace(/\s+/g, "");
+    var row = labMakeRow(nameRaw, ref, valTok.v, valTok.op, unit);
+    if(row && !/[A-Za-z]/.test(labCleanName(nameRaw))){
+      /* 이름을 못 읽은 줄은 참고치가 사전과 정확히 맞을 때만 받는다 */
+      if(!row.k || !row.ref || labRefDist(row.ref[0], row.ref[1], (LAB_DICT_BY_KEY[row.k].ref || row.ref)) > 0.06) row = null;
+    }
+    if(row) out.push(row);
+  }
+  return out;
+}
+/* OCR 단어 상자(y·x)로 표의 열을 나눠 읽는다. 결과 칸이 빈 줄은 값이 없다고 본다. */
+function labParseWords(pages){
+  labParseWords.headerFound = false;
+  var out = [], p, w, page, words, heights, medH, clusters, i, j, cl, ys, header = null, cols = null, hw;
+  function pushWord(list){
+    for(var q = 0; q < list.length; q++){
+      w = list[q];
+      if(!w || !w.t || !String(w.t).trim() || !w.bbox) continue;
+      words.push({t:String(w.t).trim(), x0:w.bbox.x0, x1:w.bbox.x1, y0:w.bbox.y0, y1:w.bbox.y1, c:(typeof w.confidence === "number" ? w.confidence : 100)});
+    }
+  }
+  for(p = 0; p < (pages || []).length; p++){
+    page = pages[p];
+    if(!page || !page.words || !page.words.length) continue;
+    words = []; pushWord(page.words);
+    if(!words.length) continue;
+    heights = words.map(function(x){ return x.y1 - x.y0; }).sort(function(a,b){ return a - b; });
+    medH = heights[Math.floor(heights.length / 2)] || 10;
+    /* y 가운데 값으로 행 묶기 */
+    words.sort(function(a,b){ return (a.y0 + a.y1) - (b.y0 + b.y1); });
+    clusters = []; 
+    for(i = 0; i < words.length; i++){
+      w = words[i];
+      cl = null;
+      for(j = clusters.length - 1; j >= 0 && j >= clusters.length - 2; j--){
+        var cy = clusters[j].cy;
+        if(Math.abs(((w.y0 + w.y1) / 2) - cy) <= medH * 0.55){ cl = clusters[j]; break; }
+      }
+      if(!cl){ cl = {words:[], cy:(w.y0 + w.y1) / 2}; clusters.push(cl); }
+      cl.words.push(w);
+      cl.cy = (cl.cy * (cl.words.length - 1) + (w.y0 + w.y1) / 2) / cl.words.length;
+    }
+    clusters.sort(function(a,b){ return a.cy - b.cy; });
+    for(i = 0; i < clusters.length; i++) clusters[i].words.sort(function(a,b){ return a.x0 - b.x0; });
+    /* 머리글(Name/Reference/Result/Unit) 찾기 */
+    header = null;
+    for(i = 0; i < clusters.length && !header; i++){
+      hw = {};
+      for(j = 0; j < clusters[i].words.length; j++){
+        w = clusters[i].words[j];
+        if(/^name$/i.test(w.t)) hw.name = w;
+        else if(/^reference/i.test(w.t)) hw.ref = w;
+        else if(/^result/i.test(w.t)) hw.res = w;
+        else if(/^unit/i.test(w.t)) hw.unit = w;
+      }
+      if(hw.ref && hw.res) header = hw;
+    }
+    if(!header) continue;
+    labParseWords.headerFound = true;
+    cols = {ref: header.ref.x0, res: header.res.x0, unit: header.unit ? header.unit.x0 : header.res.x0 + (header.res.x1 - header.res.x0) * 2};
+    var tol = Math.max(6, (page.w || 1000) * 0.006);
+    for(i = 0; i < clusters.length; i++){
+      cl = clusters[i];
+      var nameW = [], refW = [], resW = [], unitW = [], cw;
+      for(j = 0; j < cl.words.length; j++){
+        cw = cl.words[j];
+        if(cw.x0 < cols.ref - tol) nameW.push(cw);
+        else if(cw.x0 < cols.res - tol) refW.push(cw);
+        else if(cw.x0 < cols.unit - tol) resW.push(cw);
+        else unitW.push(cw);
+      }
+      if(!nameW.length) continue;
+      var nameTxt = nameW.map(function(x){ return x.t; }).join(" ").trim();
+      var norm = labNameNorm(nameTxt);
+      if(/^(NAME|REFERENCE|RESULT|UNIT|DATE|TEL|CLIENT|PATIENT|OWNER|PURPOSE|LABORATORYRESULT)$/.test(norm)) continue;
+      if(/DATE|PATIENT|CLIENT|OWNER|PURPOSE|RECORD|LABORATORY|TEL|PAGE/.test(norm)) continue;
+      if(norm.length < 2){
+        if(!refW.length) continue;          /* 이름을 못 읽어도 참고치로 찾을 수 있다 */
+      } else if(/TEL|DATE|PAGE|RECORD|CLIENT|PATIENT|OWNER|PURPOSE|LABORATORY/.test(norm)) continue;
+      var refTxt = refW.map(function(x){ return x.t; }).join(" ");
+      var refNums = labNums(labPrepLine(refTxt));
+      var refRanges = labFindRanges(labPrepLine(refTxt), refNums);
+      var ref = refRanges.length ? [refRanges[0].a, refRanges[0].b] : (refNums.length === 2 ? [refNums[0].v, refNums[1].v] : null);
+      /* 결과 칸: 신뢰도 낮은 티끌은 버린다 */
+      var resTxt = "", resConf = 0, resN = 0;
+      for(j = 0; j < resW.length; j++){
+        if(resW[j].c < 45) continue;
+        resTxt += (resTxt ? " " : "") + resW[j].t;
+        resConf += resW[j].c; resN++;
+      }
+      if(!resTxt) continue;
+      var resNums = labNums(labPrepLine(resTxt));
+      if(!resNums.length) continue;
+      var vt = resNums[0];
+      var utxt = unitW.map(function(x){ return x.t; }).join(" ");
+      var um = utxt.match(/(mg\s*\/?\s*d[lL]|U\s*\/?\s*L|IU\s*\/?\s*L|mmol\s*\/?\s*L|mmol|K\s*\/?\s*uL|M\s*\/?\s*uL|fL|pg|g\s*\/?\s*dL|G\s*\/\s*DL|%|Vol%|mmHg|ug\s*\/?\s*d[lL]|MG\s*\/?|mEq\s*\/?\s*L)/i);
+      var row = labMakeRow(nameTxt, ref, vt.v, vt.op, um ? um[0].replace(/\s+/g, "") : "");
+      if(row){ row.conf = resN ? resConf / resN : 0; out.push(row); }
+    }
+  }
+  return out;
+}
+/* 보호자·반려견·검사일·목적·병원 이름 */
+function extractLabMeta(text){
+  var s = String(text || "").replace(/\u00a0/g, " ");
+  var meta = {hospital:"", owner:"", patient:"", date:"", purpose:""}, m;
+  m = s.match(/([가-힣]{2,}(?:\s*[가-힣]{1,8})?\s*(?:동물의료센터|동물메디컬센터|동물병원|동물클리닉|반려동물병원))/);
+  if(m) meta.hospital = m[1].replace(/\s+/g, " ").trim();
+  m = s.match(/진료기록\s*[-–]\s*([^(\n]{1,14})\s*\(\s*([^)\n]{1,14})\s*\)/);
+  if(m){ meta.owner = m[1].trim(); meta.patient = m[2].trim(); }
+  if(!meta.owner){
+    m = s.match(/(?:Client|Owner|보호자)\s*[:：]?\s*([가-힣]{2,8}|[A-Za-z]{2,20})/i);
+    if(m) meta.owner = m[1].trim();
+  }
+  if(!meta.patient){
+    m = s.match(/Patient(?:\s*Name)?\s*[:：]?\s*([가-힣]{1,8}|[A-Za-z]{2,20})/i);
+    if(m) meta.patient = m[1].trim();
+  }
+  m = s.match(/(?:Laboratory\s*date|검사일)\s*[:：]?\s*(\d{4})\s*[-.\/]\s*(\d{1,2})\s*[-.\/]\s*(\d{1,2})/i) ||
+      s.match(/\bDate\s*[:：]\s*(\d{4})\s*[-.\/]\s*(\d{1,2})\s*[-.\/]\s*(\d{1,2})/i);
+  if(m) meta.date = m[1] + "-" + labPad2(m[2]) + "-" + labPad2(m[3]);
+  m = s.match(/Purpose\s*of\s*visit\s*[:：]?\s*([^\n]{0,70})/i);
+  if(m){
+    var p = m[1].replace(/Record\s*User.*$/i, "").replace(/^[\s.:;·\-]+/, "").trim();
+    if(p) meta.purpose = p;
+  }
+  return meta;
+}
+function labDedupe(rows){
+  var seen = {}, out = [], i, r, key;
+  for(i = 0; i < rows.length; i++){
+    r = rows[i];
+    key = r.k || ("N:" + labNameNorm(r.name));
+    if(seen[key] != null){
+      var prev = out[seen[key]];
+      if((!prev.v && r.v) || (prev.status === "check" && r.status !== "check")) out[seen[key]] = r;
+      continue;
+    }
+    seen[key] = out.length;
+    out.push(r);
+  }
+  return out;
+}
+function labStatusRank(s){ return s === "high" || s === "low" ? 0 : (s === "border" ? 1 : (s === "check" ? 2 : 3)); }
+function buildLabTable(meta, rows){
+  rows = labDedupe(rows || []);
+  rows.sort(function(a, b){
+    var d = labStatusRank(a.status) - labStatusRank(b.status);
+    return d;
+  });
+  var groups = [], abnormal = [], gi = {}, i, r, g;
+  for(i = 0; i < rows.length; i++){ if(rows[i].status === "high" || rows[i].status === "low") abnormal.push(rows[i]); }
+  for(i = 0; i < LAB_GROUPS.length; i++){
+    g = {id:LAB_GROUPS[i].id, label:LAB_GROUPS[i].label, rows:[]};
+    groups.push(g); gi[g.id] = g;
+  }
+  for(i = 0; i < rows.length; i++){ r = rows[i]; (gi[r.g] || gi.other).rows.push(r); }
+  groups = groups.filter(function(x){ return x.rows.length; });
+  return {kind:"table", meta:meta || {}, rows:rows, groups:groups, abnormal:abnormal, empty:!rows.length};
+}
+/* ===== LAB_TABLE_END ===== */
+
 function labFillValues(found){
   var ids = [], id, names = [], i, m;
   for(id in found){ if(found.hasOwnProperty(id)) ids.push(id); }
@@ -5746,9 +6401,142 @@ function repBodyHtml(d){
   }
   return html;
 }
+/* ---- 표 검사지 카드 ---- */
+function ltDesc(d){
+  if(!d) return "";
+  return AROKKO_LANG === "ko" ? (d[0] || "") : (d[1] || d[0] || "");
+}
+function ltStatusLabel(s){
+  if(s === "high") return t("lt.high");
+  if(s === "low") return t("lt.low");
+  if(s === "border") return t("lt.border");
+  if(s === "check") return t("lt.check");
+  if(s === "normal") return t("lt.normal");
+  return t("lt.na");
+}
+function ltStatusClass(s){
+  return (s === "high" || s === "low") ? "no" : (s === "border" || s === "check") ? "warn" : "ok";
+}
+function ltValTxt(r){ return (r.op || "") + labFmtNum(r.v) + (r.u ? " " + r.u : ""); }
+function ltRefTxt(r){
+  if(!r.ref) return t("lt.noRef");
+  return labFmtNum(Math.min(r.ref[0], r.ref[1])) + "–" + labFmtNum(Math.max(r.ref[0], r.ref[1]));
+}
+function ltSearchHref(name){
+  return "https://search.naver.com/search.naver?query=" + encodeURIComponent(t("lt.searchPrefix") + " " + name);
+}
+function ltBadge(s){
+  if(s === "na") return "";
+  return '<span class="lt-badge ' + ltStatusClass(s) + '">' + esc(ltStatusLabel(s)) + "</span>";
+}
+function ltChipHtml(r){
+  var cls = (r.status === "border" || r.status === "check") ? "warn" : "";
+  var html = '<div class="lt-chip ' + cls + '"><div class="lt-ctop"><b>' + esc(r.name) + "</b>" +
+    (r.ko && r.ko !== r.name ? "<i>" + esc(r.ko) + "</i>" : "") +
+    '<span class="lt-cval">' + esc(ltValTxt(r)) + "</span>" +
+    '<em class="' + cls + '">' + esc(ltStatusLabel(r.status)) + "</em></div>" +
+    '<div class="lt-cmeta">' + esc(t("lt.ref")) + " " + esc(ltRefTxt(r)) + "</div>";
+  if(r.status === "check") html += '<p class="lt-cd">' + esc(t("lt.checkNote")) + "</p>";
+  else if(r.d) html += '<p class="lt-cd">' + esc(ltDesc(r.d)) + "</p>";
+  return html + "</div>";
+}
+function ltRowHtml(r){
+  var html = '<div class="lt-row ' + ltStatusClass(r.status) + '"><div class="lt-rowtop">' +
+    '<span class="lt-nm"><b>' + esc(r.name) + "</b>" + (r.ko && r.ko !== r.name ? "<i>" + esc(r.ko) + "</i>" : "") + "</span>" +
+    '<span class="lt-v">' + esc(ltValTxt(r)) + "</span>" + ltBadge(r.status) + "</div>" +
+    '<div class="lt-sub">' + esc(t("lt.ref")) + " " + esc(ltRefTxt(r));
+  if(!r.k) html += ' · <a class="lt-search" href="' + esc(ltSearchHref(r.name)) + '" target="_blank" rel="noopener">' + esc(t("lt.search")) + "</a>";
+  html += "</div>";
+  if(r.status === "check") html += '<p class="lt-d warn">' + esc(t("lt.checkNote")) + "</p>";
+  else if(r.d) html += '<p class="lt-d">' + esc(ltDesc(r.d)) + "</p>";
+  return html + "</div>";
+}
+function ltBodyHtml(d){
+  var m = d.meta || {}, html = "", i, j, g, rows = d.rows || [];
+  html += '<div class="lt-meta"><div class="lt-dog">' +
+    esc(m.patient || t("lab.repTitleShort")) +
+    (m.owner ? "<small>" + esc(t("lt.owner")) + " " + esc(m.owner) + "</small>" : "") + "</div>";
+  if(d.matched && m.patient) html += '<span class="lt-match">' + esc(t("lt.matched", {name:m.patient})) + "</span>";
+  var cells = [];
+  if(m.date) cells.push([t("lt.date"), m.date]);
+  if(m.hospital) cells.push([t("lt.hospital"), m.hospital]);
+  if(m.purpose) cells.push([t("lt.purpose"), m.purpose]);
+  if(cells.length){
+    html += '<div class="lt-mgrid">';
+    for(i = 0; i < cells.length; i++) html += "<div><span>" + esc(cells[i][0]) + "</span><b>" + esc(cells[i][1]) + "</b></div>";
+    html += "</div>";
+  }
+  html += "</div>";
+
+  if(d.empty){
+    return html + '<div class="lt-empty"><b>' + esc(t("lt.emptyTitle")) + "</b><p>" + esc(t("lt.emptyBody")) + "</p></div>";
+  }
+  var top = [];
+  for(i = 0; i < rows.length; i++){
+    if(rows[i].status === "high" || rows[i].status === "low" || rows[i].status === "border" || rows[i].status === "check") top.push(rows[i]);
+  }
+  if(top.length){
+    html += '<div class="lt-alert"><b>' + esc(t("lt.abnormal", {n:top.length})) + "</b></div>";
+    html += '<div class="lt-chips">';
+    for(i = 0; i < top.length; i++) html += ltChipHtml(top[i]);
+    html += "</div>";
+  } else {
+    html += '<div class="lt-alert ok"><b>' + esc(t("lt.noneAbnormal")) + "</b></div>";
+  }
+  html += '<details class="lt-all"' + (top.length ? " open" : "") + "><summary>" +
+    esc(t("lt.all", {n:rows.length})) + "<small>" + esc(t("lt.dictNote")) + "</small></summary><div class=\"lt-body\">";
+  for(i = 0; i < d.groups.length; i++){
+    g = d.groups[i];
+    html += '<div class="lt-gtitle">' + esc(tri(g.label)) + '</div><div class="lt-list">';
+    for(j = 0; j < g.rows.length; j++) html += ltRowHtml(g.rows[j]);
+    html += "</div>";
+  }
+  html += "</div></details>";
+  var anyScaled = false;
+  for(i = 0; i < rows.length; i++){ if(rows[i].scaled){ anyScaled = true; break; } }
+  if(anyScaled) html += '<p class="lt-note">' + esc(t("lt.scaledNote")) + "</p>";
+  return html;
+}
+function ltPlain(d){
+  var m = d.meta || {}, out = [], i, r;
+  out.push(t("lt.title") + (m.patient ? " — " + m.patient : ""));
+  if(m.owner) out.push(t("lt.owner") + ": " + m.owner);
+  if(m.date) out.push(t("lt.date") + ": " + m.date);
+  if(m.hospital) out.push(t("lt.hospital") + ": " + m.hospital);
+  if(m.purpose) out.push(t("lt.purpose") + ": " + m.purpose);
+  out.push("");
+  if(d.empty){
+    out.push(t("lt.emptyTitle"));
+    return out.join("\n");
+  }
+  var top = [], rows = d.rows || [];
+  for(i = 0; i < rows.length; i++){ if(rows[i].status === "high" || rows[i].status === "low") top.push(rows[i]); }
+  if(top.length){
+    out.push(t("lt.abnormal", {n:top.length}));
+    for(i = 0; i < top.length; i++){
+      r = top[i];
+      out.push("- " + r.name + " " + ltValTxt(r) + " (" + ltStatusLabel(r.status) + ", " + t("lt.ref") + " " + ltRefTxt(r) + ")" + (r.d ? ": " + ltDesc(r.d) : ""));
+    }
+    out.push("");
+  }
+  out.push(t("lt.all", {n:rows.length}));
+  for(i = 0; i < rows.length; i++){
+    r = rows[i];
+    out.push((r.ko ? r.ko + " (" + r.name + ")" : r.name) + " " + ltValTxt(r) + " · " + t("lt.ref") + " " + ltRefTxt(r) + " · " + ltStatusLabel(r.status) + (r.d ? " — " + ltDesc(r.d) : ""));
+  }
+  out.push("");
+  out.push(t("lab.repDisclaimerPlain"));
+  return out.join("\n");
+}
 function renderLabReport(){
   var card = $("#labReportCard"), body = $("#labRepBody");
   if(!card || !body) return;
+  var isTable = !!(LAB_REPORT.data && LAB_REPORT.data.kind === "table");
+  var titleEl = card.querySelector("#h-labrep span[data-i18n]");
+  if(titleEl){
+    titleEl.setAttribute("data-i18n", isTable ? "lt.title" : "lab.repTitle");
+    titleEl.textContent = t(isTable ? "lt.title" : "lab.repTitle");
+  }
   if(!LAB_REPORT.data){
     card.hidden = true;
     body.innerHTML = "";
@@ -5759,7 +6547,7 @@ function renderLabReport(){
     return;
   }
   card.hidden = false;
-  body.innerHTML = repBodyHtml(LAB_REPORT.data);
+  body.innerHTML = isTable ? ltBodyHtml(LAB_REPORT.data) : repBodyHtml(LAB_REPORT.data);
   var meta = $("#labRepMeta");
   if(meta) meta.textContent = LAB_REPORT.ts ? t("lab.repMeta", {time:fmtTime(LAB_REPORT.ts)}) : "";
   /* 서술형 검사지에 혈액 수치가 없으면, 빈 ‘수치 입력’ 결과·질문 카드는 접어 둔다(풀이 카드가 그 역할을 한다). */
@@ -5767,11 +6555,12 @@ function renderLabReport(){
   var rc = $("#labResultCard"), ac = $("#labAskCard"), ic = $("#labInputsCard");
   if(rc) rc.hidden = !hasNum;
   if(ac) ac.hidden = !hasNum;
-  if(ic) ic.hidden = !hasNum && !!(LAB_REPORT.data && !LAB_REPORT.data.fallback);
+  if(ic) ic.hidden = !hasNum && !!(LAB_REPORT.data && !LAB_REPORT.data.fallback) && !isTable;
 }
 function labReportPlain(){
   var d = LAB_REPORT.data;
   if(!d) return "";
+  if(d.kind === "table") return ltPlain(d);
   var f = d.facts, out = [];
   out.push(t("lab.repTitle") + " — " + repVerdictTitle(d));
   out.push(repOneLiner(f));
@@ -5928,7 +6717,7 @@ function handleIngPhoto(file){
       setOcrState(box, $("#ocrStatus"), $("#ocrBar"), $("#ocrPct"), msg, mp.pct, mp.key, "");
     });
   }).then(function(text){
-    var clean = ocrClean(text).split("\n").join(" ").replace(/\s{2,}/g, " ").trim();
+    var clean = ocrClean(text);   /* 줄바꿈을 살려 두어야 라벨·영양성분 줄을 구분할 수 있다 */
     if(!clean){
       setOcrState(box, $("#ocrStatus"), $("#ocrBar"), $("#ocrPct"), msg, 100, "t1.ocrDone", t("t1.ocrEmpty"), "warn");
       arokkoTrack("treat_ocr", {result:"empty"});
@@ -5972,6 +6761,7 @@ function handleLabFile(file){
   }
   /* 새 파일을 고르면 지난 서술형 풀이와 원문은 지운다 */
   LAB_REPORT = {text:"", src:file.name, ts:0, data:null};
+  LAB_OCR = {pages:[]};
   renderLabReport();
   $("#labRawWrap").hidden = true;
   $("#labRawText").value = "";
@@ -5994,10 +6784,54 @@ function handleLabFile(file){
     LAB_REPORT.text = raw;
     LAB_REPORT.ts = Date.now();
     if(raw) showLabRaw(raw);
-    var found = parseLabText(raw), ids = [], id;
-    for(id in found){ if(found.hasOwnProperty(id)) ids.push(id); }
-    var filled = ids.length ? labFillValues(found) : null;
+    var meta = extractLabMeta(raw);
+    var hadWords = !!(LAB_OCR.pages && LAB_OCR.pages.length);
+    var rows = hadWords ? labParseWords(LAB_OCR.pages) : labParseLines(raw);
+    if(hadWords && !rows.length && !labParseWords.headerFound) rows = labParseLines(raw);
+    var table = buildLabTable(meta, rows);
+    var looksTable = hadWords || rows.length > 0 || /reference|result\s*unit|참고치/i.test(raw);
+    /* 6종 수치는 기존 입력칸에도 채워 1·2차 비교가 되게 한다 */
+    var found = {}, k, r2, row, di, matched = false, hasSix = false;
+    for(r2 = 0; r2 < table.rows.length; r2++){
+      row = table.rows[r2];
+      if(row.k && (row.k === "bun" || row.k === "crea" || row.k === "alt" || row.k === "alp" || row.k === "glu" || row.k === "sdma") && found[row.k] == null){
+        found[row.k] = row.v;
+      }
+    }
+    /* 검사지의 반려견 이름이 등록된 아이와 같으면 그 아이로 맞춘다 */
+    if(meta.patient && dogs.length){
+      for(di = 0; di < dogs.length; di++){
+        if(String(dogs[di].name || "").trim() === meta.patient){
+          if(LAB.dogId !== dogs[di].id){ setLabDog(dogs[di].id); matched = true; }
+          break;
+        }
+      }
+    }
+    if(meta.date && LAB.cur){
+      if(labRoundById(LAB.cur.id) && LAB.cur.date !== meta.date){
+        LAB.cur = newRoundObj(LAB.dogId);
+        LAB.cur.date = meta.date;
+        LAB.dirty = false;
+      } else {
+        LAB.cur.date = meta.date;
+      }
+    }
+    for(k in found){ if(found.hasOwnProperty(k)){ hasSix = true; break; } }
+    var filled = hasSix ? labFillValues(found) : null;
     var n = (filled && filled.n) || 0;
+    if(looksTable){
+      table.matched = matched;
+      LAB_REPORT.data = table;
+      renderLabReport();
+      renderLabPreview();
+      if(msg) msg.className = "ocr-msg " + (table.empty ? "warn" : "ok");
+      prog(100, "lab.ocrDone", t(table.empty ? "lt.emptyTitle" : "lt.items", {n:table.rows.length}));
+      if(!table.empty){
+        try{ $("#labReportCard").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+      }
+      arokkoTrack("lab_ocr", {type: isPdf ? "pdf" : "image", result: table.empty ? "empty" : "table", markers:n});
+      return;
+    }
     var narrative = isNarrativeReport(raw);
     if(narrative){
       var rep = analyzeReport(raw);
@@ -6052,6 +6886,13 @@ function mapStatus(key, vars, cls){
   el.textContent = key ? t(key, vars) : "";
   el.className = "map-status" + (cls ? " " + cls : "");
 }
+/* 2단계 버튼은 위치가 잡힌 뒤에만 의미가 있다 — 안내 문구를 함께 바꾼다. */
+function mapStepHint(){
+  var el = $("#mapLinksHint");
+  if(!el) return;
+  var has = !!(MAP_STATE.me || MAP_STATE.center);
+  el.hidden = has;
+}
 function mapEnsure(){
   if(MAP_STATE.map) return Promise.resolve(MAP_STATE.map);
   var el = $("#nearbyMap");
@@ -6105,6 +6946,7 @@ function mapDraw(){
     }
     bounds.push([c.lat, c.lng]);
   }
+  mapStepHint();
   if(bounds.length === 1){
     MAP_STATE.map.setView(bounds[0], 15);
   } else if(bounds.length > 1){
