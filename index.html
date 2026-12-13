@@ -6829,6 +6829,7 @@ function handleLabFile(file){
     var n = (filled && filled.n) || 0;
     if(looksTable){
       table.matched = matched;
+      try{ window.__labDebug = {rows:table.rows, meta:meta, pages:LAB_OCR.pages}; }catch(e){}
       LAB_REPORT.data = table;
       renderLabReport();
       renderLabPreview();
