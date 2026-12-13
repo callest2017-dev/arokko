@@ -5718,6 +5718,7 @@ function labParseLines(text){
     m = line.slice(valTok.end).match(/\b(mg\s*\/?\s*d[lL]|U\s*\/?\s*L|IU\s*\/?\s*L|mmol\s*\/?\s*L|mmol|K\s*\/?\s*uL|M\s*\/?\s*uL|fL|pg|g\s*\/?\s*dL|G\s*\/\s*DL|%|Vol%|mmHg|ug\s*\/?\s*d[lL]|MG\s*\/?|mEq\s*\/?\s*L)/i);
     if(m) unit = m[0].replace(/\s+/g, "");
     var row = labMakeRow(nameRaw, ref, valTok.v, valTok.op, unit);
+    if(row) row.rawVal = valTok.raw;
     if(row && !/[A-Za-z]/.test(labCleanName(nameRaw))){
       /* 이름을 못 읽은 줄은 참고치가 사전과 정확히 맞을 때만 받는다 */
       if(!row.k || !row.ref || labRefDist(row.ref[0], row.ref[1], (LAB_DICT_BY_KEY[row.k].ref || row.ref)) > 0.06) row = null;
@@ -5871,19 +5872,26 @@ function labWordColumns(pages){
 /* 글자 줄 파서가 고른 값이 표의 ‘결과’ 칸에 실제로 있는 숫자인지 확인한다.
    스캔 여백·그래프 쪽에 찍힌 티끌 숫자(예: 글로불린 줄 끝의 5)를 걷어내기 위한 것. */
 function labFilterByWords(rows, pages){
-  var cols = labWordColumns(pages), out = [], i, j, r, w, seen, ok, wt, cx;
+  var cols = labWordColumns(pages), out = [], i, j, r, w, seen, ok, wt, rt, cx, cands;
   if(!cols) return rows;
   for(i = 0; i < rows.length; i++){
     r = rows[i];
     seen = false; ok = false;
+    cands = [String(r.rawVal == null ? "" : r.rawVal).replace(/[<>%\s]/g, ""), String(r.v)];
     for(j = 0; j < cols.words.length && !ok; j++){
       w = cols.words[j];
-      wt = w.t.replace(/[<>%]/g, "").replace(/,/g, ".");
+      wt = w.t.replace(/[<>%\s]/g, "").replace(/,/g, ".");
       if(wt === "" || isNaN(parseFloat(wt))) continue;
-      if(Math.abs(parseFloat(wt) - r.v) > 1e-9) continue;
+      var hit = false;
+      for(var q = 0; q < cands.length; q++){
+        rt = cands[q];
+        if(!rt) continue;
+        if(wt === rt || Math.abs(parseFloat(wt) - parseFloat(rt)) < 1e-9){ hit = true; break; }
+      }
+      if(!hit) continue;
       seen = true;
       cx = (w.x0 + w.x1) / 2;
-      if(cx >= cols.b2 && cx < cols.b3 && w.c >= 45) ok = true;
+      if(cx >= cols.b2 && cx < cols.b3 && w.c >= 40) ok = true;
     }
     if(!seen || ok) out.push(r);
   }
