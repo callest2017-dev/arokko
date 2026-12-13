@@ -5192,30 +5192,38 @@ function ocrClean(text){
    표 검사지는 글자만으로는 빈 결과 칸을 구분할 수 없어, 단어 상자(좌표·신뢰도)도 같이 남긴다. */
 var LAB_OCR = {pages:[]};
 function labOcrWords(data){
-  var out = [];
-  function push(w){
+  var out = [], lineNo = 0, i, b, q, l, ws, pars, lns, tx;
+  function push(w, ln){
     if(!w || !w.text || !w.bbox) return;
-    var tx = String(w.text).replace(/\s+/g, " ").trim();
+    tx = String(w.text).replace(/\s+/g, " ").trim();
     if(!tx) return;
     out.push({t:tx, confidence:(typeof w.confidence === "number" ? w.confidence : 100),
-      bbox:{x0:w.bbox.x0, y0:w.bbox.y0, x1:w.bbox.x1, y1:w.bbox.y1}});
+      bbox:{x0:w.bbox.x0, y0:w.bbox.y0, x1:w.bbox.x1, y1:w.bbox.y1}, line:ln});
   }
-  var i, b, q, l, ws, pars, lns;
-  if(data && data.words && data.words.length){
-    for(i = 0; i < data.words.length; i++) push(data.words[i]);
-    return out;
-  }
-  if(data && data.blocks){
+  if(data && data.blocks && data.blocks.length){
     for(b = 0; b < data.blocks.length; b++){
       pars = data.blocks[b].paragraphs || [];
       for(q = 0; q < pars.length; q++){
         lns = pars[q].lines || [];
         for(l = 0; l < lns.length; l++){
+          lineNo++;
           ws = lns[l].words || [];
-          for(i = 0; i < ws.length; i++) push(ws[i]);
+          for(i = 0; i < ws.length; i++) push(ws[i], lineNo);
         }
       }
     }
+    return out;
+  }
+  if(data && data.lines && data.lines.length){
+    for(l = 0; l < data.lines.length; l++){
+      lineNo++;
+      ws = data.lines[l].words || [];
+      for(i = 0; i < ws.length; i++) push(ws[i], lineNo);
+    }
+    return out;
+  }
+  if(data && data.words){
+    for(i = 0; i < data.words.length; i++) push(data.words[i], i);
   }
   return out;
 }
@@ -5721,95 +5729,102 @@ function labParseLines(text){
 /* OCR 단어 상자(y·x)로 표의 열을 나눠 읽는다. 결과 칸이 빈 줄은 값이 없다고 본다. */
 function labParseWords(pages){
   labParseWords.headerFound = false;
-  var out = [], p, w, page, words, heights, medH, clusters, i, j, cl, ys, header = null, cols = null, hw;
-  function pushWord(list){
+  var out = [], p, page, words, i, j, w, medH, heights, groups, order, ln, clusters, cur, lastCy, cy, lw;
+  var header, nameX1, unitX, b1, b2, b3, cl, nameW, refW, resW, unitW, cw, cx, nameTxt, norm, refTxt, refNums, refRanges;
+  var ref, resTxt, resN, resConf, resNums, vt, utxt, um, row;
+  function add(list){
     for(var q = 0; q < list.length; q++){
-      w = list[q];
-      if(!w || !w.t || !String(w.t).trim() || !w.bbox) continue;
-      words.push({t:String(w.t).trim(), x0:w.bbox.x0, x1:w.bbox.x1, y0:w.bbox.y0, y1:w.bbox.y1, c:(typeof w.confidence === "number" ? w.confidence : 100)});
+      var x = list[q];
+      if(!x || !x.text || !x.bbox) continue;
+      var tx = String(x.text).replace(/\s+/g, " ").trim();
+      if(!tx) continue;
+      words.push({t:tx, c:(typeof x.confidence === "number" ? x.confidence : 100),
+        x0:x.bbox.x0, x1:x.bbox.x1, y0:x.bbox.y0, y1:x.bbox.y1, line:(x.line == null ? 0 : x.line)});
     }
   }
   for(p = 0; p < (pages || []).length; p++){
     page = pages[p];
     if(!page || !page.words || !page.words.length) continue;
-    words = []; pushWord(page.words);
+    words = [];
+    add(page.words);
     if(!words.length) continue;
-    heights = words.map(function(x){ return x.y1 - x.y0; }).sort(function(a,b){ return a - b; });
+    heights = words.map(function(x){ return x.y1 - x.y0; }).sort(function(a, b){ return a - b; });
     medH = heights[Math.floor(heights.length / 2)] || 10;
-    /* y 가운데 값으로 행 묶기 */
-    words.sort(function(a,b){ return (a.y0 + a.y1) - (b.y0 + b.y1); });
-    clusters = []; 
+    /* OCR이 묶은 줄 단위로 행을 잡고, 한 줄에 두 행이 붙은 경우만 y 간격으로 나눈다.
+       (스캔이 조금 기울면 같은 행의 칸끼리 y가 달라 y로만 묶으면 행이 깨진다) */
+    groups = {}; order = [];
     for(i = 0; i < words.length; i++){
       w = words[i];
-      cl = null;
-      for(j = clusters.length - 1; j >= 0 && j >= clusters.length - 2; j--){
-        var cy = clusters[j].cy;
-        if(Math.abs(((w.y0 + w.y1) / 2) - cy) <= medH * 0.55){ cl = clusters[j]; break; }
-      }
-      if(!cl){ cl = {words:[], cy:(w.y0 + w.y1) / 2}; clusters.push(cl); }
-      cl.words.push(w);
-      cl.cy = (cl.cy * (cl.words.length - 1) + (w.y0 + w.y1) / 2) / cl.words.length;
+      ln = w.line == null ? i : w.line;
+      if(!groups[ln]){ groups[ln] = []; order.push(ln); }
+      groups[ln].push(w);
     }
-    clusters.sort(function(a,b){ return a.cy - b.cy; });
-    for(i = 0; i < clusters.length; i++) clusters[i].words.sort(function(a,b){ return a.x0 - b.x0; });
-    /* 머리글(Name/Reference/Result/Unit) 찾기 */
-    header = null;
-    for(i = 0; i < clusters.length && !header; i++){
-      hw = {};
-      for(j = 0; j < clusters[i].words.length; j++){
-        w = clusters[i].words[j];
-        if(/^name$/i.test(w.t)) hw.name = w;
-        else if(/^reference/i.test(w.t)) hw.ref = w;
-        else if(/^result/i.test(w.t)) hw.res = w;
-        else if(/^unit/i.test(w.t)) hw.unit = w;
+    clusters = [];
+    for(i = 0; i < order.length; i++){
+      cur = []; lastCy = null;
+      lw = groups[order[i]].slice().sort(function(a, b){ return (a.y0 + a.y1) - (b.y0 + b.y1); });
+      for(j = 0; j < lw.length; j++){
+        cy = (lw[j].y0 + lw[j].y1) / 2;
+        if(cur.length && Math.abs(cy - lastCy) > medH * 0.9){ clusters.push(cur); cur = []; }
+        cur.push(lw[j]); lastCy = cy;
       }
-      if(hw.ref && hw.res) header = hw;
+      if(cur.length) clusters.push(cur);
     }
-    if(!header) continue;
+    for(i = 0; i < clusters.length; i++) clusters[i].sort(function(a, b){ return a.x0 - b.x0; });
+    /* 머리글 단어는 같은 줄에 없어도(스캔 기울어짐) 페이지에서 찾아 열 경계로 쓴다 */
+    header = {};
+    for(i = 0; i < words.length; i++){
+      w = words[i];
+      if(!header.name && /^name$/i.test(w.t) && w.x0 < (page.w || 1000) * 0.25) header.name = w;
+      else if(!header.ref && /^reference/i.test(w.t)) header.ref = w;
+      else if(!header.res && /^result/i.test(w.t)) header.res = w;
+      else if(!header.unit && /^unit$/i.test(w.t)) header.unit = w;
+    }
+    if(!header.ref || !header.res) continue;
     labParseWords.headerFound = true;
-    /* 열 경계는 머리글의 x 가운데값 사이로 잡는다. 참고치 숫자는 오른쪽 정렬이라
-       시작점(x0)이 ‘Reference’ 머리글보다 왼쪽에 있을 수 있기 때문. */
-    var nameX1 = header.name ? header.name.x1 : header.ref.x0 - 40;
-    var unitX = header.unit ? header.unit.x0 : header.res.x1 + 20;
-    cols = {b1:(nameX1 + header.ref.x0) / 2, b2:(header.ref.x1 + header.res.x0) / 2, b3:(header.res.x1 + unitX) / 2};
+    /* 참고치 숫자는 오른쪽 정렬이라 머리글 시작점보다 왼쪽에서 시작할 수 있다 → 머리글 끝과 다음 머리글 시작의 가운데를 경계로 */
+    nameX1 = header.name ? header.name.x1 : header.ref.x0 - 40;
+    unitX = header.unit ? header.unit.x0 : header.res.x1 + 20;
+    b1 = (nameX1 + header.ref.x0) / 2;
+    b2 = (header.ref.x1 + header.res.x0) / 2;
+    b3 = (header.res.x1 + unitX) / 2;
     for(i = 0; i < clusters.length; i++){
       cl = clusters[i];
-      var nameW = [], refW = [], resW = [], unitW = [], cw, cx;
-      for(j = 0; j < cl.words.length; j++){
-        cw = cl.words[j];
+      nameW = []; refW = []; resW = []; unitW = [];
+      for(j = 0; j < cl.length; j++){
+        cw = cl[j];
         cx = (cw.x0 + cw.x1) / 2;
-        if(cx < cols.b1) nameW.push(cw);
-        else if(cx < cols.b2) refW.push(cw);
-        else if(cx < cols.b3) resW.push(cw);
+        if(cx < b1) nameW.push(cw);
+        else if(cx < b2) refW.push(cw);
+        else if(cx < b3) resW.push(cw);
         else unitW.push(cw);
       }
       if(!nameW.length) continue;
-      var nameTxt = nameW.map(function(x){ return x.t; }).join(" ").trim();
-      if(/\(T\)|\(T,/.test(nameTxt)) continue;    /* 체온 보정 중복 항목 */
-      var norm = labNameNorm(nameTxt);
-      if(/^(NAME|REFERENCE|RESULT|UNIT|DATE|TEL|CLIENT|PATIENT|OWNER|PURPOSE|LABORATORYRESULT)$/.test(norm)) continue;
-      if(/DATE|PATIENT|CLIENT|OWNER|PURPOSE|RECORD|LABORATORY|TEL|PAGE/.test(norm)) continue;
+      nameTxt = nameW.map(function(x){ return x.t; }).join(" ").trim();
+      if(/name\s+reference|reference\s+result/i.test(nameTxt)) continue;   /* 머리글 줄 */
+      if(/\(T\)|\(T,/.test(nameTxt)) continue;                              /* 체온 보정 중복 */
+      norm = labNameNorm(nameTxt);
       if(norm.length < 2){
-        if(!refW.length) continue;          /* 이름을 못 읽어도 참고치로 찾을 수 있다 */
+        if(!refW.length) continue;                                          /* 이름을 못 읽어도 참고치로 찾을 수 있다 */
       } else if(/TEL|DATE|PAGE|RECORD|CLIENT|PATIENT|OWNER|PURPOSE|LABORATORY/.test(norm)) continue;
-      var refTxt = refW.map(function(x){ return x.t; }).join(" ");
-      var refNums = labNums(labPrepLine(refTxt));
-      var refRanges = labFindRanges(labPrepLine(refTxt), refNums);
-      var ref = refRanges.length ? [refRanges[0].a, refRanges[0].b] : (refNums.length === 2 ? [refNums[0].v, refNums[1].v] : null);
+      refTxt = refW.map(function(x){ return x.t; }).join(" ");
+      refNums = labNums(labPrepLine(refTxt));
+      refRanges = labFindRanges(labPrepLine(refTxt), refNums);
+      ref = refRanges.length ? [refRanges[0].a, refRanges[0].b] : (refNums.length === 2 ? [refNums[0].v, refNums[1].v] : null);
       /* 결과 칸: 신뢰도 낮은 티끌은 버린다 */
-      var resTxt = "", resConf = 0, resN = 0;
+      resTxt = ""; resConf = 0; resN = 0;
       for(j = 0; j < resW.length; j++){
         if(resW[j].c < 45) continue;
         resTxt += (resTxt ? " " : "") + resW[j].t;
         resConf += resW[j].c; resN++;
       }
       if(!resTxt) continue;
-      var resNums = labNums(labPrepLine(resTxt));
+      resNums = labNums(labPrepLine(resTxt));
       if(!resNums.length) continue;
-      var vt = resNums[0];
-      var utxt = unitW.map(function(x){ return x.t; }).join(" ");
-      var um = utxt.match(/(mg\s*\/?\s*d[lL]|U\s*\/?\s*L|IU\s*\/?\s*L|mmol\s*\/?\s*L|mmol|K\s*\/?\s*uL|M\s*\/?\s*uL|fL|pg|g\s*\/?\s*dL|G\s*\/\s*DL|%|Vol%|mmHg|ug\s*\/?\s*d[lL]|MG\s*\/?|mEq\s*\/?\s*L)/i);
-      var row = labMakeRow(nameTxt, ref, vt.v, vt.op, um ? um[0].replace(/\s+/g, "") : "");
+      vt = resNums[0];
+      utxt = unitW.map(function(x){ return x.t; }).join(" ");
+      um = utxt.match(/(mg\s*\/?\s*d[lL]|U\s*\/?\s*L|IU\s*\/?\s*L|mmol\s*\/?\s*L|mmol|K\s*\/?\s*uL|M\s*\/?\s*uL|fL|pg|g\s*\/?\s*dL|G\s*\/\s*DL|%|Vol%|mmHg|ug\s*\/?\s*d[lL]|MG\s*\/?|mEq\s*\/?\s*L)/i);
+      row = labMakeRow(nameTxt, ref, vt.v, vt.op, um ? um[0].replace(/\s+/g, "") : "");
       if(row && !/[A-Za-z]/.test(labCleanName(nameTxt))){
         /* 이름을 못 읽은 줄은 참고치가 사전과 정확히 맞을 때만 (주소·안내 줄 제외) */
         if(!row.k || !row.ref || labRefDist(row.ref[0], row.ref[1], (LAB_DICT_BY_KEY[row.k].ref || row.ref)) > 0.06) row = null;
@@ -5819,6 +5834,7 @@ function labParseWords(pages){
   }
   return out;
 }
+
 /* 보호자·반려견·검사일·목적·병원 이름 */
 function extractLabMeta(text){
   var s = String(text || "").replace(/\u00a0/g, " ");
