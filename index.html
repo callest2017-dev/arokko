@@ -5379,7 +5379,7 @@ var LAB_TERMS = [
   {re:/\bmuscle\b|\bmuscular\b/i, ko:"근육"},
   {re:/\bvascular\b|\bunvascularized\b|\bavascular\b/i, ko:"혈관(혈관이 없는)"},
   {re:/\binvasive\b/i, ko:"침윤성(주변으로 파고드는)"},
-  {re:/\bexpansive\b/i, ko:"팽창성(부피가 커지는)"},
+  {re:/\bexpans(?:ive|ile)\b/i, ko:"팽창성(부피가 커지는)"},
   {re:/\blytic\b/i, ko:"용해성(뼈가 녹는)"},
   {re:/\bsclerotic\b|\bsclerosis\b/i, ko:"경화(딱딱해진)"},
   {re:/\bcontrast enhancement\b/i, ko:"조영 증강(CT·MRI에서 염색약이 보이는 정도)"},
@@ -5471,7 +5471,7 @@ var LAB_SENT_KO = [
   {re:/^left ear canal: most consistent with auricular tympanokeratoma \(cholesteatoma\)$/, ko:"왼쪽 외이도: 귀 고막각질종(진주종)과 가장 일치합니다."},
   {re:/^the presence of large amount of lamellar keratin debris admixed with scattered neutrophils is suggestive of cholesteatoma$/, ko:"판판한 각질 부스러기가 많고 호중구가 드문드문 섞인 소견은 진주종(콜레스테아토마)을 시사합니다."},
   {re:/^auricular tympanokeratoma is a rare complication of otitis media in dogs,? and can result in neurologic signs of a head tilt or facial nerve paralysis$/, ko:"귀 고막각질종은 개의 중이염에서 드물게 생기는 합병증으로, 머리 기울임이나 안면신경 마비 같은 신경학적 증상이 나타날 수 있습니다."},
-  {re:/^it is an epidermoid cyst lined by very thick keratinizing epithelium and filled with abundant keratin debris,? and this cyst can undergo expansive growth to cause destruction of the surrounding soft tissue and bone$/, ko:"이 병변은 두꺼운 각질화 상피로 둘러싸이고 각질 부스러기가 가득 찬 표피낭종으로, 커지면서 주변 연부조직과 뼈를 파괴할 수 있습니다."},
+  {re:/^it is an epidermoid cyst lined by very thick keratinizing epithelium and filled with abundant keratin debris,? and this cyst can undergo expans(?:ive|ile) growth to cause destruction of the surrounding soft tissue and bone$/, ko:"이 병변은 두꺼운 각질화 상피로 둘러싸이고 각질 부스러기가 가득 찬 표피낭종으로, 커지면서 주변 연부조직과 뼈를 파괴할 수 있습니다."},
   {re:/^it is thought to arise from an attempt at regrowth of a ruptured ear drum or by retraction of the ear drum into the middle ear due to inflammation or negative pressure$/, ko:"고막이 터진 뒤 다시 자라려는 과정, 또는 염증이나 음압 때문에 고막이 중이 쪽으로 함몰되면서 생기는 것으로 생각됩니다."},
   {re:/^on ct scan,? tympanokeratomas caused distinctive features: the presence of an expansive and invasive unvascularized lesion involving the tympanic cavity,? lytic and\/or sclerotic changes of the bulla wall,? absent or minimal contrast enhancement,? and tmj sclerosis$/, ko:"CT에서는 중이강을 침범한 팽창성·침윤성 병변, 고실벽의 용해성·경화성 변화, 조영 증강이 거의 없는 점, 턱관절 경화가 특징으로 나타났습니다."},
   {re:/^surgery is the most common treatment,? but 50% of the dogs in one study had recurrence within 2-13 months$/, ko:"수술이 가장 흔한 치료이지만, 한 연구에서는 수술한 개의 50%가 2~13개월 안에 재발했습니다."},
@@ -5517,7 +5517,34 @@ function repTranslateSentence(s){
     var d4 = repTermKo(m[1]);
     if(d4) return d4.replace(/ —.*/, "") + "는 확인되지 않았습니다.";
   }
+  /* 문장 통째 번역이 없으면 핵심 단어만이라도 짚어 준다 */
+  var terms = repFindTerms(s), picks = [], seen = {};
+  for(i = 0; i < terms.length && picks.length < 4; i++){
+    var short = terms[i].ko.split(" — ")[0];
+    if(seen[short]) continue;
+    seen[short] = 1;
+    picks.push(terms[i].en + "=" + short);
+  }
+  if(picks.length >= 2) return "핵심 단어: " + picks.join(" · ");
   return "";
+}
+/* OCR은 한 문장을 여러 줄로 끊어 놓는다. 줄이 마침표로 끝나지 않으면 앞 줄에 이어 붙여
+   문장 사전과 맞출 수 있게 한다. */
+function repUnwrap(text){
+  var lines = repCleanLines(text), out = [], cur = "", i, line;
+  for(i = 0; i < lines.length; i++){
+    line = lines[i];
+    if(/^[A-Z][A-Z0-9 \/&().,'’\-]{2,}\s*:?$/.test(line)){
+      if(cur){ out.push(cur); cur = ""; }
+      out.push(line);
+      continue;
+    }
+    if(!cur){ cur = line; continue; }
+    if(/[.!?)]$/.test(cur)){ out.push(cur); cur = line; }
+    else cur += " " + line;
+  }
+  if(cur) out.push(cur);
+  return out.join("\n");
 }
 /* 문장 나누기: 줄 단위로 먼저 나누고, 한 줄 안의 마침표 뒤 대문자에서 자른다. */
 function repSentences(text, max){
@@ -5577,7 +5604,7 @@ function analyzeReport(text){
   facts.chol = chol; facts.otitis = otitis; facts.inflam = inflam;
   facts.surg = surg; facts.recur = recur; facts.ct = ct;
 
-  var sents = repSentences([s.findings, s.micro, s.comments, s.history].filter(Boolean).join("\n"), 18);
+  var sents = repSentences(repUnwrap([s.findings, s.micro, s.comments, s.history].filter(Boolean).join("\n")), 20);
   var seen = {}, sentOut = [];
   for(i = 0; i < sents.length; i++){
     var en = sents[i], ko = repTranslateSentence(en), key = repNorm(en).slice(0, 80);
@@ -5704,11 +5731,23 @@ function repBodyHtml(d){
 function renderLabReport(){
   var card = $("#labReportCard"), body = $("#labRepBody");
   if(!card || !body) return;
-  if(!LAB_REPORT.data){ card.hidden = true; body.innerHTML = ""; return; }
+  if(!LAB_REPORT.data){
+    card.hidden = true;
+    body.innerHTML = "";
+    var r0 = $("#labResultCard"), a0 = $("#labAskCard");
+    if(r0) r0.hidden = false;
+    if(a0) a0.hidden = false;
+    return;
+  }
   card.hidden = false;
   body.innerHTML = repBodyHtml(LAB_REPORT.data);
   var meta = $("#labRepMeta");
   if(meta) meta.textContent = LAB_REPORT.ts ? t("lab.repMeta", {time:fmtTime(LAB_REPORT.ts)}) : "";
+  /* 서술형 검사지에 혈액 수치가 없으면, 빈 ‘수치 입력’ 결과·질문 카드는 접어 둔다(풀이 카드가 그 역할을 한다). */
+  var hasNum = collectFindings().findings.length > 0;
+  var rc = $("#labResultCard"), ac = $("#labAskCard");
+  if(rc) rc.hidden = !hasNum;
+  if(ac) ac.hidden = !hasNum;
 }
 function labReportPlain(){
   var d = LAB_REPORT.data;
