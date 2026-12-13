@@ -5791,11 +5791,6 @@ function labParseWords(pages){
     b1 = (nameX1 + header.ref.x0) / 2;
     b2 = (header.ref.x1 + header.res.x0) / 2;
     b3 = (header.res.x1 + unitX) / 2;
-    labParseWords.lastCols = {b1:b1, b2:b2, b3:b3,
-      name:(header.name ? header.name.t + "@" + Math.round(header.name.x0) + "-" + Math.round(header.name.x1) : ""),
-      ref:header.ref.t + "@" + Math.round(header.ref.x0) + "-" + Math.round(header.ref.x1),
-      res:header.res.t + "@" + Math.round(header.res.x0) + "-" + Math.round(header.res.x1),
-      unit:(header.unit ? header.unit.t + "@" + Math.round(header.unit.x0) + "-" + Math.round(header.unit.x1) : "")};
     for(i = 0; i < clusters.length; i++){
       cl = clusters[i];
       nameW = []; refW = []; resW = []; unitW = [];
@@ -6832,9 +6827,7 @@ function handleLabFile(file){
     var meta = extractLabMeta(raw);
     var hadWords = !!(LAB_OCR.pages && LAB_OCR.pages.length);
     var rows = hadWords ? labParseWords(LAB_OCR.pages) : labParseLines(raw);
-    var dbgHf = labParseWords.headerFound, dbgN = rows.length;
     if(hadWords && !rows.length && !labParseWords.headerFound) rows = labParseLines(raw);
-    try{ document.body.setAttribute("data-labdbg", JSON.stringify({had:hadWords, hf:dbgHf, rows:dbgN, after:rows.length, pages:(LAB_OCR.pages||[]).length})); }catch(e){}
     var table = buildLabTable(meta, rows);
     var looksTable = hadWords || rows.length > 0 || /reference|result\s*unit|참고치/i.test(raw);
     /* 6종 수치는 기존 입력칸에도 채워 1·2차 비교가 되게 한다 */
@@ -6870,7 +6863,6 @@ function handleLabFile(file){
     var n = (filled && filled.n) || 0;
     if(looksTable){
       table.matched = matched;
-      try{ window.__labDebug = {rows:table.rows, pages:LAB_OCR.pages, cols:labParseWords.lastCols}; }catch(e){}
       LAB_REPORT.data = table;
       renderLabReport();
       renderLabPreview();
