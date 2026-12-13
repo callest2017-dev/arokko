@@ -6886,15 +6886,13 @@ function handleLabFile(file){
     var meta = extractLabMeta(raw);
     var hadWords = !!(LAB_OCR.pages && LAB_OCR.pages.length);
     var wordRows = hadWords ? labParseWords(LAB_OCR.pages) : [];
-    var rows;
-    if(hadWords && labParseWords.headerFound){
-      /* 표로 인식됐고 결과 칸에 읽힌 값이 하나도 없으면 빈 서식 페이지 */
-      rows = wordRows.length ? labParseLines(raw) : [];   /* 값은 글자 줄에서, 빈 서식 여부는 단어 칸에서 */
-    } else {
-      rows = labParseLines(raw);
-    }
+    /* 표 검사지인지: 결과 칸에 값이 읽혔거나, 머리글(Reference/Result)과 참고치 줄이 실제로 있을 때 */
+    var tableHeader = /name\s+reference|reference\s+result|참고치\s*[:\-]/i.test(raw);
+    var isTablePage = !!(hadWords && labParseWords.headerFound && (wordRows.length > 0 || tableHeader));
+    /* 값은 글자 줄에서, 빈 서식 여부는 단어 칸에서 */
+    var rows = isTablePage ? (wordRows.length ? labParseLines(raw) : []) : labParseLines(raw);
     var table = buildLabTable(meta, rows);
-    var looksTable = hadWords || rows.length > 0 || /reference|result\s*unit|참고치/i.test(raw);
+    var looksTable = isTablePage || rows.length > 0;
     /* 6종 수치는 기존 입력칸에도 채워 1·2차 비교가 되게 한다 */
     var found = {}, k, r2, row, di, matched = false, hasSix = false;
     for(r2 = 0; r2 < table.rows.length; r2++){
