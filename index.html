@@ -5891,7 +5891,8 @@ function labFilterByWords(rows, pages){
       if(!hit) continue;
       seen = true;
       cx = (w.x0 + w.x1) / 2;
-      if(cx >= cols.b2 && cx < cols.b3 && w.c >= 40) ok = true;
+      /* 표 오른쪽 여백·그래프 쪽에 찍힌 티끌(화면 폭의 끝)은 결과 칸으로 보지 않는다 */
+      if(cx > cols.b1 && cx < cols.b3 * 1.15 && w.c >= 20) ok = true;
     }
     if(!seen || ok) out.push(r);
   }
