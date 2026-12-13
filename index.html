@@ -1661,7 +1661,7 @@
         <p class="disclaimer" data-i18n-html="lab.repDisclaimer"><b>참고용 풀이예요.</b> 번역·풀이는 기기 안에서 사전 규칙으로 만들며, 진단·치료를 대신하지 않아요. 최종 판단은 <b>수의사 설명이 우선</b>입니다.</p>
       </section>
 
-      <section class="card" aria-labelledby="h-lab2">
+      <section class="card" id="labInputsCard" aria-labelledby="h-lab2">
         <div class="sec-head">
           <h2 id="h-lab2"><span class="dot amber"></span><span data-i18n="lab.inputs">수치 입력</span></h2>
           <div class="chips-row" id="labRounds" role="group" aria-label="검사 회차" data-i18n-aria="lab.roundsAria"></div>
@@ -4510,6 +4510,7 @@ function readLabInputs(){
 
 function setLabDog(id){
   if(LAB.dirty) saveLabRound(true);
+  labClearReport();
   LAB.dogId = id;
   writeSS(KEY.labDog, id);
   LAB.cur = null;
@@ -4809,6 +4810,7 @@ var LAB_SAMPLES = [
 function loadSampleLab(){
   if(!LAB.dogId) return;
   dismissLabPreview("sample");
+  labClearReport();
   if(LAB.dirty) saveLabRound(true);
   LAB.rounds = loadLabRounds(LAB.dogId);
   var i, s, existing, target = null;
@@ -4884,6 +4886,7 @@ function loadVirtualLab(dogId){
   for(i = 0; i < dogs.length; i++){ if(dogs[i].id === dogId){ dog = dogs[i]; idx = i; break; } }
   if(!dog) return;
   dismissLabPreview("virtual");
+  labClearReport();
   if(LAB.dirty) saveLabRound(true);
   LAB.dogId = dog.id;
   writeSS(KEY.labDog, dog.id);
@@ -5239,7 +5242,7 @@ var REP_HINT = /biops|cytolog|histopath|microscopic|neoplas|cholesteatoma|tympan
 function repNorm(s){
   return String(s || "").toLowerCase()
     .replace(/[’‘]/g, "'").replace(/[“”]/g, '"')
-    .replace(/[–—−]/g, "-")
+    .replace(/[–—−]/g, "-").replace(/[、]/g, " ")
     .replace(/\s+/g, " ").trim()
     .replace(/[.;:]+$/, "");
 }
@@ -5534,6 +5537,9 @@ function repUnwrap(text){
   var lines = repCleanLines(text), out = [], cur = "", i, line;
   for(i = 0; i < lines.length; i++){
     line = lines[i];
+    /* OCR 잡음: 낱말 사이에 끼어든 마침표("most . common"), 문장 끝의 " .", 중국어 쉼표 */
+    line = line.replace(/\s+\.\s+(?=[a-z])/g, " ").replace(/\s+\.$/, "").replace(/[、]/g, " ");
+    if(!line) continue;
     if(/^[A-Z][A-Z0-9 \/&().,'’\-]{2,}\s*:?$/.test(line)){
       if(cur){ out.push(cur); cur = ""; }
       out.push(line);
@@ -5734,9 +5740,10 @@ function renderLabReport(){
   if(!LAB_REPORT.data){
     card.hidden = true;
     body.innerHTML = "";
-    var r0 = $("#labResultCard"), a0 = $("#labAskCard");
+    var r0 = $("#labResultCard"), a0 = $("#labAskCard"), i0 = $("#labInputsCard");
     if(r0) r0.hidden = false;
     if(a0) a0.hidden = false;
+    if(i0) i0.hidden = false;
     return;
   }
   card.hidden = false;
@@ -5745,9 +5752,10 @@ function renderLabReport(){
   if(meta) meta.textContent = LAB_REPORT.ts ? t("lab.repMeta", {time:fmtTime(LAB_REPORT.ts)}) : "";
   /* 서술형 검사지에 혈액 수치가 없으면, 빈 ‘수치 입력’ 결과·질문 카드는 접어 둔다(풀이 카드가 그 역할을 한다). */
   var hasNum = collectFindings().findings.length > 0;
-  var rc = $("#labResultCard"), ac = $("#labAskCard");
+  var rc = $("#labResultCard"), ac = $("#labAskCard"), ic = $("#labInputsCard");
   if(rc) rc.hidden = !hasNum;
   if(ac) ac.hidden = !hasNum;
+  if(ic) ic.hidden = !hasNum && !!(LAB_REPORT.data && !LAB_REPORT.data.fallback);
 }
 function labReportPlain(){
   var d = LAB_REPORT.data;
@@ -5802,6 +5810,14 @@ function labHasValues(){
     for(var k in v){ if(v[k] !== "" && v[k] != null) return true; }
   }
   return false;
+}
+function labClearReport(){
+  LAB_REPORT = {text:"", src:"", ts:0, data:null};
+  var wrap = $("#labRawWrap"); if(wrap) wrap.hidden = true;
+  var ta = $("#labRawText"); if(ta) ta.value = "";
+  var msg = $("#labRawMsg"); if(msg) msg.textContent = "";
+  renderLabReport();
+  renderLabPreview();
 }
 function renderLabPreview(){
   var pv = $("#labPreview");
