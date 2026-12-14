@@ -1451,6 +1451,8 @@
   /* ---------- 이용권(구독) 카드 ---------- */
   .plans{max-width:1180px;margin:0 auto;padding:0 14px 24px;position:relative;z-index:1}
   .pl-inner{border:1px solid var(--line-2);border-radius:var(--r-card);background:var(--paper);padding:13px;box-shadow:var(--shadow)}
+  /* 이용권이 하나뿐이므로 넓은 화면에서는 패널도 내용 폭에 맞춰 가운데 놓는다 */
+  @media (min-width:900px){ .pl-inner{max-width:760px;margin:0 auto} }
   .pl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;margin:0 auto 10px;max-width:720px}
   .pl-head h2{
     font-family:var(--display);font-weight:400;font-size:16px;margin:0;
