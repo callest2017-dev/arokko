@@ -5,15 +5,15 @@
 - 공식 URL: https://callest2017-dev.github.io/arokko/
 - 언어: 한국어 / English / 日本語 (헤더 KO·EN·JA)
 - 형태: 단일 HTML 웹 앱 (서버·로그인 없음, 데이터는 localStorage)
-- 요금: 6개월 이용권 $9 (검로드, 판매 중) · 크몽 6개월 5,000원 / 12개월 8,000원은 판매 준비 중
+- 요금: 웹앱 본체는 무료 · 6개월 이용권 크몽 5,000원(국내) / 검로드 $9(해외) 판매 중 · 12개월 이용권은 준비 중
 - 단계: 공개 베타 (사진·PDF 글자 인식 내장, 서버 AI 없음)
-- 이 문서의 갱신: 2026-12-10
+- 이 문서의 갱신: 2026-12-14
 
 ## 무엇인가
 
 반려견 보호자를 위한 생활 관리 웹앱입니다. 간식 포장지의 원재료명을 붙여넣으면 강아지가 먹어도 되는지 아이별로 대조해 주고, 병원에서 받은 혈액검사 수치를 쉬운 말과 "수의사에게 물어볼 질문"으로 바꿔 주며, 현재 위치 기준 동물병원·응급실·산책로를 지도 앱으로 연결하고, 맡길 때 필요한 알러지·식사·특이사항을 한 장 안내서로 정리합니다.
 
-## 네 가지 기능
+## 다섯 가지 기능(탭 5개)
 
 1. **간식 판독 (①)** — 원재료명을 붙여넣으면 대조 결과를 보여 줍니다. 아이를 최대 10마리까지 등록해 다견 가정에서도 한 번에 판독합니다. 강아지 공통 위험 성분(포도·건포도, 자일리톨, 양파, 마늘, 부추, 초콜릿·카카오, 마카다미아, 알코올, 카페인, 아보카도, 사카린, 뼈, 훈제·염장, 나트륨)과 20가지 알러지 원료 그룹(닭고기, 소고기, 돼지고기, 유제품, 밀·글루텐, 생선, 계란, 대두, 옥수수, 양고기, 오리, 칠면조, 감자, 고구마, 쌀, 땅콩, 견과류, 갑각류·패류, 효모, 토마토)을 한국어·영어·일본어 표기로 함께 잡습니다. "육류부산물", "동물성유지", "조미료"처럼 표기가 모호한 원료도 따로 표시합니다.
 2. **검사지 번역 (②)** — BUN·CREA·ALT·ALP·GLU·SDMA 수치를 회차별로 저장하고, 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 줍니다.
@@ -30,13 +30,15 @@
 
 ## 가격
 
-- 6개월 이용권 **$9** — [검로드](https://callest.gumroad.com/l/arokko6month) (판매 중)
-- 크몽 6개월 5,000원 · 12개월 8,000원 — 판매 준비 중 (버튼 숨김 상태)
+- 6개월 이용권 **5,000원** — [크몽](https://kmong.com/gig/902615) (국내, 판매 중)
+- 6개월 이용권 **$9** — [검로드](https://callest.gumroad.com/l/arokko6month) (해외, 판매 중)
+- 12개월 이용권 — 준비 중
 - 이용권으로 아로꼬 전 기능을 기간 동안 이어서 씁니다. 업데이트되는 기능도 그대로 적용됩니다.
 
 ## 공식 링크
 
 - 사이트: https://callest2017-dev.github.io/arokko/
+- 6개월 이용권(크몽): https://kmong.com/gig/902615
 - 6개월 이용권(검로드): https://callest.gumroad.com/l/arokko6month
 
 ---
@@ -48,14 +50,14 @@
 - URL: https://callest2017-dev.github.io/arokko/
 - Languages: Korean / English / Japanese
 - Form: single-page web app, no server, data in localStorage
-- Pricing: 6-month pass $9 on Gumroad (on sale); Kmong ₩5,000 / ₩8,000 passes being prepared
+- Pricing: the web app is free; 6-month pass ₩5,000 on Kmong (Korea) or $9 on Gumroad; a 12-month pass is coming
 - Stage: public beta (on-device OCR for photos and PDFs, no server-side AI)
 
 ## What it does
 
 For each dog in the household the app checks a food's ingredient list against that dog's allergies and against common canine hazards, explains blood test numbers in plain words with questions to ask the vet, opens nearby vets, emergency clinics and walking spots in a map app, and turns care notes into one handover sheet.
 
-## Four features
+## Five features (five tabs)
 
 1. **Treat check** — paste ingredients, get a per-dog result. Up to 10 dogs at once. Hazards checked: grapes and raisins, xylitol, onion, garlic, chives, chocolate and cacao, macadamia, alcohol, caffeine, avocado, saccharin, cooked bone, smoked or cured food, sodium. Allergen groups (20): chicken, beef, pork, dairy, wheat/gluten, fish, egg, soy, corn, lamb, duck, turkey, potato, sweet potato, rice, peanut, nuts, shellfish, yeast, tomato — matched in Korean, English and Japanese spellings. Vague labels ("meat by-products", "animal fat", "seasoning") are flagged separately.
 2. **Lab report notes** — store BUN, CREA, ALT, ALP, GLU and SDMA values visit by visit, with plain-language notes and questions for the vet.
