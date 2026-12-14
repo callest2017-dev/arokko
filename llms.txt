@@ -5,7 +5,7 @@
 - 공식 URL: https://callest2017-dev.github.io/arokko/
 - 언어: 한국어 / English / 日本語 (헤더 KO·EN·JA)
 - 형태: 단일 HTML 웹 앱 (서버·로그인 없음, 데이터는 localStorage)
-- 요금: 웹앱 본체는 무료 · 6개월 이용권 크몽 5,000원(국내) / 검로드 $9(해외) 판매 중 · 12개월 이용권은 준비 중
+- 요금: 웹앱 본체는 무료 · 이용권은 6개월 하나 — 크몽 5,000원(국내) / 검로드 $9(해외) 판매 중
 - 단계: 공개 베타 (사진·PDF 글자 인식 내장, 서버 AI 없음)
 - 이 문서의 갱신: 2026-12-14
 
@@ -32,7 +32,7 @@
 
 - 6개월 이용권 **5,000원** — [크몽](https://kmong.com/gig/902615) (국내, 판매 중)
 - 6개월 이용권 **$9** — [검로드](https://callest.gumroad.com/l/arokko6month) (해외, 판매 중)
-- 12개월 이용권 — 준비 중
+- 이용권은 6개월권 하나로 운영합니다.
 - 이용권으로 아로꼬 전 기능을 기간 동안 이어서 씁니다. 업데이트되는 기능도 그대로 적용됩니다.
 
 ## 공식 링크
@@ -50,7 +50,7 @@
 - URL: https://callest2017-dev.github.io/arokko/
 - Languages: Korean / English / Japanese
 - Form: single-page web app, no server, data in localStorage
-- Pricing: the web app is free; 6-month pass ₩5,000 on Kmong (Korea) or $9 on Gumroad; a 12-month pass is coming
+- Pricing: the web app is free; one 6-month pass — ₩5,000 on Kmong (Korea) or $9 on Gumroad, both on sale
 - Stage: public beta (on-device OCR for photos and PDFs, no server-side AI)
 
 ## What it does
@@ -75,7 +75,7 @@ Also: JSON backup and restore of all profiles and records, and a Korean/English/
 ## Pricing
 
 - 6-month pass **$9** — [Gumroad](https://callest.gumroad.com/l/arokko6month) (on sale)
-- Kmong ₩5,000 (6 months) and ₩8,000 (12 months) — being prepared
+- 6-month pass **₩5,000** — [Kmong](https://kmong.com/gig/902615) (Korea, on sale)
 
 ## Official links
 

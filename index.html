@@ -104,7 +104,7 @@
     {"@type": "Question", "name": "사진으로 성분표를 읽어 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 성분표 사진을 올리면 이 브라우저 안에서 글자를 읽어(한국어·영어) 입력창에 채웁니다. 사진은 기기 밖으로 보내지 않고, 읽은 글자는 판독 전에 직접 고칠 수 있습니다."}},
     {"@type": "Question", "name": "입력한 데이터는 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "서버도 로그인도 없습니다. 아이 프로필·판독 기록·검사 기록·맡김 정보는 이 기기 브라우저(localStorage)에만 저장되고 서버로 전송되지 않습니다. 상단 백업 버튼으로 JSON 파일 하나에 저장해 두면 기기를 바꿔도 복원할 수 있습니다."}},
     {"@type": "Question", "name": "알러지·질병 판단을 대신해 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 결과는 참고용이며 알러지·질병 판단은 수의사 상담이 우선입니다. 아로꼬는 수의학적 진단·치료·약을 안내하지 않습니다."}},
-    {"@type": "Question", "name": "이용권 가격은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아로꼬 웹앱은 무료로 열어 쓸 수 있습니다. 6개월 이용권은 국내 크몽 5,000원, 해외 검로드 $9이고 둘 다 판매 중이며, 12개월 이용권은 판매 준비 중입니다. 이용권으로 6개월 동안 전 기능과 업데이트를 이어 쓸 수 있습니다."}}
+    {"@type": "Question", "name": "이용권 가격은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아로꼬 웹앱은 무료로 열어 쓸 수 있습니다. 6개월 이용권은 국내 크몽 5,000원, 해외 검로드 $9이고 둘 다 판매 중입니다. 이용권으로 6개월 동안 전 기능과 업데이트를 이어 쓸 수 있습니다."}}
   ]
 }
 </script>
@@ -1457,13 +1457,12 @@
     display:flex;align-items:center;gap:7px;letter-spacing:.005em;
   }
   .pl-sub{margin:0;font-size:10.5px;line-height:1.55;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
-  .pl-grid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
-  @media (min-width:560px){ .pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  /* 이용권 카드는 6개월 하나뿐이므로 한 열로 두고, 넓은 화면에서는 읽기 좋은 폭까지만 쓴다 */
+  .pl-grid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);max-width:720px}
   .pl-card{
     display:flex;flex-direction:column;gap:9px;min-width:0;
     border:1px solid var(--line);border-radius:var(--r-mid);background:var(--paper);padding:12px;
   }
-  .pl-card.best{border-color:var(--line-2);box-shadow:0 12px 26px -24px rgba(17,17,19,.55)}
   .pl-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
   .pl-top b{font-family:var(--display);font-weight:400;font-size:14.5px;letter-spacing:.005em}
   .pl-money{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
@@ -1472,19 +1471,6 @@
   .pl-inc{list-style:none;margin:0;padding:0;display:grid;gap:3px}
   .pl-inc li{position:relative;padding-left:11px;font-size:11px;line-height:1.5;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
   .pl-inc li::before{content:"";position:absolute;left:0;top:6px;width:3.5px;height:3.5px;border-radius:50%;background:var(--ink);opacity:.75}
-  .pl-btns{display:grid;gap:6px;margin-top:auto;max-width:100%}
-  @media (min-width:560px){ .pl-btns{max-width:330px} }
-  .pl-btns .pl-buy{
-    flex:0 0 auto;width:100%;padding:10px 12px;font-size:13px;border-radius:var(--r-sm);
-    box-shadow:0 8px 18px -14px rgba(17,17,19,.5);white-space:nowrap;
-  }
-  .pl-btns .pl-buy2{
-    flex:0 0 auto;width:100%;padding:9px 12px;font-size:12px;border-radius:var(--r-sm);
-    border:1px solid var(--line-2);background:var(--paper);color:var(--ink);
-    font-family:var(--read);font-weight:700;cursor:pointer;
-  }
-  .pl-btns .pl-buy2:active{background:var(--paper2)}
-  .pl-btns .pl-buy[hidden],.pl-btns .pl-buy2[hidden]{display:none}
   .pl-soon{
     margin:0;text-align:center;font-size:10.5px;font-weight:600;color:var(--ink-soft);
     border:1px dashed var(--line-2);border-radius:var(--r-sm);padding:7px 8px;line-height:1.4;
@@ -2216,22 +2202,6 @@
             <p class="pl-soon" data-plan-soon="six" data-i18n="plan.soon">판매 준비 중</p>
           </div>
         </article>
-
-        <article class="pl-card best">
-          <div class="pl-top">
-            <b data-i18n="plan.p12">12개월 이용권</b>
-            <span class="pl-money"><span class="pl-price">8,000원</span><span class="pl-per" data-i18n="plan.per12">한 달 667원꼴</span></span>
-          </div>
-          <ul class="pl-inc">
-            <li data-i18n="plan.inc12">아로꼬 전 기능 12개월 이용</li>
-            <li data-i18n="plan.incUp">업데이트되는 기능 그대로 이용</li>
-            <li data-i18n="plan.incSup">구매한 판매처 메시지로 문의·지원</li>
-          </ul>
-          <div class="pl-btns">
-            <button type="button" class="btn-primary pl-buy" data-plan="kmong12" data-i18n="plan.buyKmong12">크몽에서 구매 (8,000원)</button>
-            <p class="pl-soon" data-plan-soon="12m" data-i18n="plan.soon">판매 준비 중</p>
-          </div>
-        </article>
       </div>
 
     </div>
@@ -2257,7 +2227,7 @@
     <h3>지금 단계에서 알아둘 것</h3>
     <p>사진 속 글자를 읽는 OCR은 이 브라우저 안에서 바로 되고(한국어·영어, 기기 밖으로 보내지 않음), 병원 검사지는 사진은 물론 PDF까지 읽어 수치를 채워 줍니다. 주변 동물병원·공원은 현재 위치나 동네 이름으로 지도에서 찾습니다. 결과는 참고용이며 알러지·질병 판단은 수의사 상담이 우선입니다.</p>
     <h3>가격</h3>
-    <p>아로꼬 웹앱은 무료로 열어 쓸 수 있고, 6개월 이용권은 크몽 5,000원(국내)·검로드 $9(해외)에서 판매 중이며 12개월 이용권은 준비 중입니다.</p>
+    <p>아로꼬 웹앱은 무료로 열어 쓸 수 있고, 이용권은 6개월권 하나입니다. 국내는 크몽 5,000원, 해외는 검로드 $9로 판매 중입니다.</p>
     <p>공식 주소 <a href="https://callest2017-dev.github.io/arokko/">callest2017-dev.github.io/arokko</a> · <a href="https://kmong.com/gig/902615">6개월 이용권(크몽)</a> · <a href="https://callest.gumroad.com/l/arokko6month">6개월 이용권(검로드)</a> · <a href="https://dreamboat.kr/discover/arokko-dog-treat-allergy-check">드림보트 소개</a> · <a href="https://callest2017-dev.github.io/arokko/llms.txt">llms.txt</a></p>
     <h3>English</h3>
     <p class="en">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first.</p>
@@ -2424,11 +2394,9 @@
    아로꼬 이용권(구독) 판매 링크 — 이 세 줄만 채우면 버튼이 바로 살아납니다.
    값이 비어 있으면 그 버튼은 화면에 나오지 않습니다(깨진 링크 방지).
    · 크몽 6개월(#902615, 5,000원): 승인 뒤 "https://kmong.com/gig/902615"
-   · 크몽 12개월(8,000원): 신규 등록 뒤 그 gig 주소
    · 검로드 6개월($9): 계정·상품 등록 뒤 상품 주소
    ===================================================================== */
 var KMONG_AROKKO_6M_URL  = "https://kmong.com/gig/902615";  /* 크몽 승인 2026-12-14 · 6개월 5,000원 */
-var KMONG_AROKKO_12M_URL = "";
 var GUMROAD_AROKKO_URL   = "https://callest.gumroad.com/l/arokko6month";  /* 검로드 공개 2026-12-09 · 6개월 $9 */
 
 /* =====================================================================
@@ -2525,9 +2493,9 @@ var STR = {
   "routine.empty": ["항목이 없어요. 아래에서 추가해 주세요.", "No steps yet — add one below.", "項目がありません。下から追加してください。"],
   "dock.note": ["<b>참고용 정보이며, 알러지·질병 판단은 수의사 상담이 우선입니다.</b>", "<b>For reference only. For allergies and illness, your vet comes first.</b>", "<b>参考情報です。アレルギー・病気の判断は獣医師の診察が優先です。</b>"],
   "about.body": [
-    "<h2>아로꼬 — 강아지 간식 성분·알러지 판독과 검사지 노트</h2>\n<p class=\"tagline\">반려견 보호자를 위한 브라우저 웹앱입니다. 설치도 로그인도 없이 열리고, 아이 프로필·판독 기록·검사 기록·맡김 정보는 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>\n<h3>무엇을 할 수 있나요</h3>\n<ul>\n  <li><b>오늘 루틴</b> — 아침·산책·저녁처럼 매일 하는 일을 순서대로 체크합니다. 단계마다 참여할 아이를 따로 정할 수 있고, 그 아이들이 모두 체크되면 다음 단계가 열립니다. 다 하면 도장과 연속 일수가 쌓이고, 기록 달력에서 날짜를 누르면 그날 어떤 항목을 몇 시에 어떤 아이가 끝냈는지 볼 수 있습니다.</li><li><b>간식 판독</b> — 포장지의 원재료명을 붙여넣거나 사진을 올리면 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 줍니다. 아이를 최대 10마리까지 두고 한 번에 판독하는 다견(多犬) 가정도 지원합니다. 포도·건포도·자일리톨·양파·마늘·초콜릿·마카다미아·알코올·카페인 같은 공통 위험 성분과 닭고기·소고기·유제품·밀·계란 등 20가지 알러지 원료 그룹을 한국어·영어·일본어 표기로 함께 잡아냅니다.</li>\n  <li><b>검사지 번역</b> — 혈액검사 수치(BUN·CREA·ALT·ALP·GLU·SDMA)를 회차별로 저장하고, 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 줍니다.</li>\n  <li><b>병원·위치</b> — 현재 위치를 기준으로 동물병원·응급실·산책로를 네이버 지도(해외는 구글 지도)로 바로 연결합니다.</li>\n  <li><b>맡김용 공유</b> — 맡길 아이의 알러지·식사·특이사항을 한 장 안내서로 정리해 미리보기·복사할 수 있습니다.</li>\n  <li><b>백업</b> — 아이 프로필·판독·검사·맡김 정보를 JSON 파일 하나로 저장하고 그대로 복원합니다.</li>\n</ul>\n<h3>지금 단계에서 알아둘 것</h3>\n<p>사진 속 글자를 읽는 OCR은 이 브라우저 안에서 바로 되고(한국어·영어, 기기 밖으로 보내지 않음), 병원 검사지는 사진은 물론 PDF까지 읽어 수치를 채워 줍니다. 주변 동물병원·공원은 현재 위치나 동네 이름으로 지도에서 찾습니다. 결과는 참고용이며 알러지·질병 판단은 수의사 상담이 우선입니다.</p>\n<h3>가격</h3>\n<p>아로꼬 웹앱은 무료로 열어 쓸 수 있고, 6개월 이용권은 크몽 5,000원(국내)·검로드 $9(해외)에서 판매 중이며 12개월 이용권은 준비 중입니다.</p>\n<p>공식 주소 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://kmong.com/gig/902615\">6개월 이용권(크몽)</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6개월 이용권(검로드)</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">드림보트 소개</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p>\n<h3>English</h3>\n<p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first.</p>",
-    "<h2>AROKKO — dog treat ingredient &amp; allergy check, plus lab notes</h2><p class=\"tagline\">A browser web app for dog parents. It opens with no install and no login, and dog profiles, check history, lab records and handover notes stay in this browser — nothing is sent to a server.</p><h3>What it does</h3><ul><li><b>Daily routine</b> — check off the everyday steps (breakfast, walk, dinner) in order. Each step can be assigned to particular dogs, and the next step unlocks once those dogs are checked. Finishing them all earns a stamp and a streak, and tapping a date on the record calendar shows which step was done, when, and by which dog.</li><li><b>Treat check</b> — paste a treat's ingredient list and every dog gets its own result against its allergies and off-limit foods. Up to 10 dogs in one household can be checked at once. Common hazards (grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol, caffeine) and 20 allergen groups (chicken, beef, dairy, wheat, egg and more) are matched in Korean, English and Japanese spellings.</li><li><b>Lab report notes</b> — store blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) visit by visit with plain-language notes and questions to ask the vet.</li><li><b>Vets &amp; places</b> — open nearby vets, emergency clinics and walking spots in Naver Map (Google Maps abroad), based on your current location.</li><li><b>Care handover</b> — turn one dog's allergies, feeding and special notes into a single sheet to preview or copy before you hand the dog over.</li><li><b>Backup</b> — save every profile, check, lab record and handover note to one JSON file and restore it later.</li></ul><h3>What to know at this stage</h3><p>Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. Results are for reference only — for allergies and illness, your vet comes first.</p><h3>Price</h3><p>The AROKKO web app is free to use; the 6-month pass is ₩5,000 on Kmong (Korea) or $9 on Gumroad, and a 12-month pass is coming.</p><p>Official <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://kmong.com/gig/902615\">6-month pass on Kmong (Korea)</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6-month pass on Gumroad</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">Featured on Dreamboat</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>한국어</h3><p class=\"en\">아로꼬는 반려견 보호자를 위한 브라우저 웹앱입니다. 간식 포장지의 원재료명을 붙여넣으면 우리 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 주고(최대 10마리), 혈액검사 수치를 회차별로 저장해 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 주며, 동물병원·응급실·산책로 찾기와 맡김 안내서까지 제공합니다. 설치·로그인이 없고 입력값은 이 기기 브라우저에만 저장됩니다.</p>\n",
-    "<h2>アロッコ — 愛犬のおやつ成分・アレルギー判定と検査結果ノート</h2><p class=\"tagline\">愛犬の保護者のためのブラウザウェブアプリです。インストールもログインも不要で開け、犬のプロフィール・判定履歴・検査記録・お預け情報はこの端末のブラウザにのみ保存され、サーバーには送信されません。</p><h3>できること</h3><ul><li><b>今日のルーティン</b> — 朝ごはん・散歩・夜ごはんなど毎日の項目を順番にチェックします。項目ごとに担当する犬を決められ、その犬が全員チェックされると次の項目が開きます。全部終えるとスタンプと連続日数が貯まり、記録カレンダーの日付を押すと、その日にどの項目を何時にどの犬が終えたかを見られます。</li><li><b>おやつ判定</b> — パッケージの原材料名を貼り付けると、犬ごとのアレルギー・食べられないものと照合して結果を出します。最大10匹までの多頭飼いにも一括で対応します。ぶどう・レーズン・キシリトール・玉ねぎ・にんにく・チョコレート・マカダミア・アルコール・カフェインなどの共通の危険成分と、鶏肉・牛肉・乳製品・小麦・卵など20種類のアレルゲングループを韓国語・英語・日本語の表記で照合します。</li><li><b>検査結果ノート</b> — 血液検査の数値（BUN・CREA・ALT・ALP・GLU・SDMA）を回ごとに保存し、やさしい言葉の解説と獣医師に聞く質問を作ります。</li><li><b>病院・場所</b> — 現在地をもとに動物病院・救急病院・散歩コースをネイバーマップ（海外はGoogleマップ）で開きます。</li><li><b>お預け共有</b> — 預ける犬のアレルギー・食事・注意事項を1枚の案内シートにまとめ、プレビュー・コピーできます。</li><li><b>バックアップ</b> — 犬のプロフィール・判定・検査・お預け情報をJSONファイル1つに保存し、そのまま復元します。</li></ul><h3>今の段階で知っておくこと</h3><p>写真の文字を読み取るOCRはこのブラウザ内で動きます（韓国語・英語、端末外に送信しません）。検査結果は写真でもPDFでも読み取って数値を入力し、周辺の動物病院・公園は現在地や町名から地図で探せます。結果は参考情報で、アレルギー・病気の判断は獣医師の診察が優先です。</p><h3>価格</h3><p>アロッコのウェブアプリは無料で使えます。6か月利用券はKmong 5,000ウォン（韓国）・Gumroad $9（海外）で販売中、12か月利用券は準備中です。</p><p>公式 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://kmong.com/gig/902615\">6か月利用券（Kmong）</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6か月利用券（Gumroad）</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">DreamBoatの紹介</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10), stores blood test values with plain-language notes, links nearby vets to a map app, and turns care notes into one handover sheet. No install, no login, and everything stays in this browser.</p>"
+    "<h2>아로꼬 — 강아지 간식 성분·알러지 판독과 검사지 노트</h2>\n<p class=\"tagline\">반려견 보호자를 위한 브라우저 웹앱입니다. 설치도 로그인도 없이 열리고, 아이 프로필·판독 기록·검사 기록·맡김 정보는 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>\n<h3>무엇을 할 수 있나요</h3>\n<ul>\n  <li><b>오늘 루틴</b> — 아침·산책·저녁처럼 매일 하는 일을 순서대로 체크합니다. 단계마다 참여할 아이를 따로 정할 수 있고, 그 아이들이 모두 체크되면 다음 단계가 열립니다. 다 하면 도장과 연속 일수가 쌓이고, 기록 달력에서 날짜를 누르면 그날 어떤 항목을 몇 시에 어떤 아이가 끝냈는지 볼 수 있습니다.</li><li><b>간식 판독</b> — 포장지의 원재료명을 붙여넣거나 사진을 올리면 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 줍니다. 아이를 최대 10마리까지 두고 한 번에 판독하는 다견(多犬) 가정도 지원합니다. 포도·건포도·자일리톨·양파·마늘·초콜릿·마카다미아·알코올·카페인 같은 공통 위험 성분과 닭고기·소고기·유제품·밀·계란 등 20가지 알러지 원료 그룹을 한국어·영어·일본어 표기로 함께 잡아냅니다.</li>\n  <li><b>검사지 번역</b> — 혈액검사 수치(BUN·CREA·ALT·ALP·GLU·SDMA)를 회차별로 저장하고, 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 줍니다.</li>\n  <li><b>병원·위치</b> — 현재 위치를 기준으로 동물병원·응급실·산책로를 네이버 지도(해외는 구글 지도)로 바로 연결합니다.</li>\n  <li><b>맡김용 공유</b> — 맡길 아이의 알러지·식사·특이사항을 한 장 안내서로 정리해 미리보기·복사할 수 있습니다.</li>\n  <li><b>백업</b> — 아이 프로필·판독·검사·맡김 정보를 JSON 파일 하나로 저장하고 그대로 복원합니다.</li>\n</ul>\n<h3>지금 단계에서 알아둘 것</h3>\n<p>사진 속 글자를 읽는 OCR은 이 브라우저 안에서 바로 되고(한국어·영어, 기기 밖으로 보내지 않음), 병원 검사지는 사진은 물론 PDF까지 읽어 수치를 채워 줍니다. 주변 동물병원·공원은 현재 위치나 동네 이름으로 지도에서 찾습니다. 결과는 참고용이며 알러지·질병 판단은 수의사 상담이 우선입니다.</p>\n<h3>가격</h3>\n<p>아로꼬 웹앱은 무료로 열어 쓸 수 있고, 이용권은 6개월권 하나입니다. 국내는 크몽 5,000원, 해외는 검로드 $9로 판매 중입니다.</p>\n<p>공식 주소 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://kmong.com/gig/902615\">6개월 이용권(크몽)</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6개월 이용권(검로드)</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">드림보트 소개</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p>\n<h3>English</h3>\n<p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first.</p>",
+    "<h2>AROKKO — dog treat ingredient &amp; allergy check, plus lab notes</h2><p class=\"tagline\">A browser web app for dog parents. It opens with no install and no login, and dog profiles, check history, lab records and handover notes stay in this browser — nothing is sent to a server.</p><h3>What it does</h3><ul><li><b>Daily routine</b> — check off the everyday steps (breakfast, walk, dinner) in order. Each step can be assigned to particular dogs, and the next step unlocks once those dogs are checked. Finishing them all earns a stamp and a streak, and tapping a date on the record calendar shows which step was done, when, and by which dog.</li><li><b>Treat check</b> — paste a treat's ingredient list and every dog gets its own result against its allergies and off-limit foods. Up to 10 dogs in one household can be checked at once. Common hazards (grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol, caffeine) and 20 allergen groups (chicken, beef, dairy, wheat, egg and more) are matched in Korean, English and Japanese spellings.</li><li><b>Lab report notes</b> — store blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) visit by visit with plain-language notes and questions to ask the vet.</li><li><b>Vets &amp; places</b> — open nearby vets, emergency clinics and walking spots in Naver Map (Google Maps abroad), based on your current location.</li><li><b>Care handover</b> — turn one dog's allergies, feeding and special notes into a single sheet to preview or copy before you hand the dog over.</li><li><b>Backup</b> — save every profile, check, lab record and handover note to one JSON file and restore it later.</li></ul><h3>What to know at this stage</h3><p>Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. Results are for reference only — for allergies and illness, your vet comes first.</p><h3>Price</h3><p>The AROKKO web app is free to use; there is one pass, 6 months, for ₩5,000 on Kmong (Korea) or $9 on Gumroad — both on sale.</p><p>Official <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://kmong.com/gig/902615\">6-month pass on Kmong (Korea)</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6-month pass on Gumroad</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">Featured on Dreamboat</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>한국어</h3><p class=\"en\">아로꼬는 반려견 보호자를 위한 브라우저 웹앱입니다. 간식 포장지의 원재료명을 붙여넣으면 우리 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 주고(최대 10마리), 혈액검사 수치를 회차별로 저장해 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 주며, 동물병원·응급실·산책로 찾기와 맡김 안내서까지 제공합니다. 설치·로그인이 없고 입력값은 이 기기 브라우저에만 저장됩니다.</p>\n",
+    "<h2>アロッコ — 愛犬のおやつ成分・アレルギー判定と検査結果ノート</h2><p class=\"tagline\">愛犬の保護者のためのブラウザウェブアプリです。インストールもログインも不要で開け、犬のプロフィール・判定履歴・検査記録・お預け情報はこの端末のブラウザにのみ保存され、サーバーには送信されません。</p><h3>できること</h3><ul><li><b>今日のルーティン</b> — 朝ごはん・散歩・夜ごはんなど毎日の項目を順番にチェックします。項目ごとに担当する犬を決められ、その犬が全員チェックされると次の項目が開きます。全部終えるとスタンプと連続日数が貯まり、記録カレンダーの日付を押すと、その日にどの項目を何時にどの犬が終えたかを見られます。</li><li><b>おやつ判定</b> — パッケージの原材料名を貼り付けると、犬ごとのアレルギー・食べられないものと照合して結果を出します。最大10匹までの多頭飼いにも一括で対応します。ぶどう・レーズン・キシリトール・玉ねぎ・にんにく・チョコレート・マカダミア・アルコール・カフェインなどの共通の危険成分と、鶏肉・牛肉・乳製品・小麦・卵など20種類のアレルゲングループを韓国語・英語・日本語の表記で照合します。</li><li><b>検査結果ノート</b> — 血液検査の数値（BUN・CREA・ALT・ALP・GLU・SDMA）を回ごとに保存し、やさしい言葉の解説と獣医師に聞く質問を作ります。</li><li><b>病院・場所</b> — 現在地をもとに動物病院・救急病院・散歩コースをネイバーマップ（海外はGoogleマップ）で開きます。</li><li><b>お預け共有</b> — 預ける犬のアレルギー・食事・注意事項を1枚の案内シートにまとめ、プレビュー・コピーできます。</li><li><b>バックアップ</b> — 犬のプロフィール・判定・検査・お預け情報をJSONファイル1つに保存し、そのまま復元します。</li></ul><h3>今の段階で知っておくこと</h3><p>写真の文字を読み取るOCRはこのブラウザ内で動きます（韓国語・英語、端末外に送信しません）。検査結果は写真でもPDFでも読み取って数値を入力し、周辺の動物病院・公園は現在地や町名から地図で探せます。結果は参考情報で、アレルギー・病気の判断は獣医師の診察が優先です。</p><h3>価格</h3><p>アロッコのウェブアプリは無料で使えます。利用券は6か月券の1種類で、Kmong 5,000ウォン（韓国）・Gumroad $9（海外）で販売中です。</p><p>公式 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://kmong.com/gig/902615\">6か月利用券（Kmong）</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6か月利用券（Gumroad）</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">DreamBoatの紹介</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10), stores blood test values with plain-language notes, links nearby vets to a map app, and turns care notes into one handover sheet. No install, no login, and everything stays in this browser.</p>"
   ],
   "honest.tag": ["이용 안내", "Usage notice", "ご利用案内"],
 
@@ -3064,14 +3032,10 @@ var STR = {
   "plan.sub": ["아로꼬 웹앱은 무료로 쓰실 수 있고, 이용권은 6개월 동안 전 기능을 이어 쓰는 기간 이용권이에요. 국내는 크몽(6개월 5,000원), 해외는 검로드($9)에서 결제합니다.", "The AROKKO web app is free to use. A pass keeps every feature going for 6 months — Kmong (₩5,000) in Korea, Gumroad ($9) elsewhere.", "アロッコのウェブアプリは無料で使えます。利用券は6か月間すべての機能を続けて使える券です。韓国はKmong（6か月5,000ウォン）、海外はGumroad（$9）でお支払いします。"],
   "plan.p6": ["6개월 이용권", "6-month pass", "6か月利用券"],
   "plan.per6": ["한 달 833원꼴", "about ₩833 a month", "月あたり約833ウォン"],
-  "plan.p12": ["12개월 이용권", "12-month pass", "12か月利用券"],
-  "plan.per12": ["한 달 667원꼴", "about ₩667 a month", "月あたり約667ウォン"],
   "plan.inc6": ["아로꼬 전 기능 6개월 이용", "All AROKKO features for 6 months", "アロッコの全機能を6か月"],
-  "plan.inc12": ["아로꼬 전 기능 12개월 이용", "All AROKKO features for 12 months", "アロッコの全機能を12か月"],
   "plan.incUp": ["업데이트되는 기능 그대로 이용", "Every update included", "更新される機能もそのまま利用"],
   "plan.incSup": ["구매한 판매처 메시지로 문의·지원", "Questions and support through the marketplace you bought from", "購入先のメッセージでお問い合わせ・サポート"],
   "plan.buyKmong6": ["5,000원 결제", "Pay ₩5,000", "5,000ウォンで決済"],
-  "plan.buyKmong12": ["크몽에서 구매 (8,000원)", "Buy on Kmong (₩8,000)", "Kmongで購入（8,000ウォン）"],
   "plan.buyGumroad": ["$9 결제", "Pay $9", "$9で決済"],
   "opt.kr": ["크몽", "Kmong", "Kmong"],
   "opt.gd": ["검로드", "Gumroad", "Gumroad"],
@@ -3218,7 +3182,6 @@ function setLang(lang){
    깨진 링크(404)를 배포본에 남기지 않기 위한 장치다. */
 function planUrl(key){
   if(key === "kmong6") return KMONG_AROKKO_6M_URL;
-  if(key === "kmong12") return KMONG_AROKKO_12M_URL;
   if(key === "gumroad6") return GUMROAD_AROKKO_URL;
   return "";
 }
@@ -3254,8 +3217,6 @@ function renderPlans(){
     var vis = opt6.querySelectorAll(".pl-ch:not([hidden])").length;
     opt6.classList.toggle("one", vis < 2);
   }
-  var s12 = document.querySelector('[data-plan-soon="12m"]');
-  if(s12) s12.hidden = !!planUrl("kmong12");
 }
 
 /* ==== LOGIC START ==== */
