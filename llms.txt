@@ -3,7 +3,7 @@
 > 강아지 간식의 원재료명을 붙여넣으면 우리 아이 알러지·주의 성분과 대조해 아이별로 판독하고, 혈액검사 수치를 쉬운 말로 풀어 주며, 동물병원·응급실 찾기와 맡김 안내서까지 제공하는 반려견 보호자용 브라우저 웹앱입니다. 설치·로그인이 없고 입력값은 이 기기 브라우저에만 저장됩니다.
 
 - 공식 URL: https://callest2017-dev.github.io/arokko/
-- 언어: 한국어 / English / 日本語 (헤더 KO·EN·JA)
+- 언어: 한국어 / English / 日本語 / 繁體中文(대만·홍콩 번체, 헤더 繁中 · ?lang=zh-TW)
 - 형태: 단일 HTML 웹 앱 (서버·로그인 없음, 데이터는 localStorage)
 - 요금: 웹앱 본체는 무료 · 이용권은 6개월 하나 — 크몽 5,000원(국내) / 검로드 $9(해외) 판매 중
 - 단계: 공개 베타 (사진·PDF 글자 인식 내장, 서버 AI 없음)
@@ -48,7 +48,7 @@
 > A browser web app for dog parents: paste a treat's ingredient list to check it against each dog's allergies, keep blood test values in plain language, find nearby vets, and make a one-page handover sheet. No install, no login, and data stays in the browser.
 
 - URL: https://callest2017-dev.github.io/arokko/
-- Languages: Korean / English / Japanese
+- Languages: Korean / English / Japanese / Traditional Chinese (zh-TW)
 - Form: single-page web app, no server, data in localStorage
 - Pricing: the web app is free; one 6-month pass — ₩5,000 on Kmong (Korea) or $9 on Gumroad, both on sale
 - Stage: public beta (on-device OCR for photos and PDFs, no server-side AI)
@@ -64,7 +64,7 @@ For each dog in the household the app checks a food's ingredient list against th
 3. **Vets & places** — nearby vets, emergency clinics and walking spots in Naver Map or Kakao Map (Google or Apple Maps abroad), based on current location.
 4. **Care handover** — allergies, feeding and special notes on one sheet to preview or copy.
 
-Also: JSON backup and restore of all profiles and records, and a Korean/English/Japanese interface.
+Also: JSON backup and restore of all profiles and records, and a Korean/English/Japanese/Traditional Chinese interface.
 
 ## What to know now
 
