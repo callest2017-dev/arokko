@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-pay="free">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -30,11 +30,21 @@
   if(app) document.documentElement.classList.add("app-mode");
 })();
 </script>
+<!-- 무료/유료 상태를 첫 페인트 전에 정한다 — 이용권 해제 기록이 살아 있으면 "on", 아니면 "free"
+     (data-pay="free"는 html 태그에 미리 적어 둔 기본값) -->
+<script>
+(function(){
+  try{
+    var pp = JSON.parse(window.localStorage.getItem("arokko:pass") || "null");
+    if(pp && pp.exp && Date.now() < pp.exp) document.documentElement.setAttribute("data-pay", "on");
+  }catch(e){}
+})();
+</script>
 <!-- 안드로이드·삼성 인터넷·크롬의 강제 다크 모드 자동 반전 방지: 라이트 전용 선언 -->
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light">
 <title>아로꼬(AROKKO) — 강아지 간식 성분·알러지 판독, 검사지 풀이, 병원·맡김 노트</title>
-<meta name="description" content="반려견 보호자를 위한 브라우저 웹앱. 간식 포장지 원재료명을 붙여넣으면 우리 아이 알러지·주의 성분을 아이별로 대조하고(최대 10마리 다견), 혈액검사 수치를 쉬운 말로 풀어 주며, 동물병원·응급실·산책로와 맡김 안내서까지 한 화면에서. 설치·로그인 없이 쓰고 입력값은 이 기기에만 저장됩니다.">
+<meta name="description" content="반려견 보호자를 위한 브라우저 웹앱. 간식 포장지 원재료명을 붙여넣으면 우리 아이 알러지·주의 성분을 대조해 주고, 간식 판독은 1마리까지 무료입니다. 오늘 루틴·검사지 번역·병원·위치 지도·맡김 공유·다견 비교는 6개월 이용권으로 열립니다. 설치·로그인 없이 쓰고 입력값은 이 기기에만 저장됩니다.">
 <meta name="keywords" content="강아지 알러지, 간식 성분 판독, 반려견 성분표, 강아지 못 먹는 음식, 포도·자일리톨, 혈액검사 수치, BUN CREA SDMA, 반려견 검사지, 동물병원 찾기, 반려견 맡김, 다견 가정, dog allergy checker, dog treat ingredients, AROKKO">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="alternate" type="text/markdown" href="https://callest2017-dev.github.io/arokko/llms.txt" title="llms.txt — AI 검색·LLM용 서비스 요약">
@@ -53,7 +63,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="아로꼬 (AROKKO)">
 <meta property="og:title" content="아로꼬 (AROKKO) — 강아지 간식 성분·알러지 판독과 검사지 노트">
-<meta property="og:description" content="간식 원재료명을 붙여넣으면 우리 아이 알러지·주의 성분을 아이별로 대조(최대 10마리), 혈액검사 수치는 쉬운 말로, 동물병원·응급실·맡김 안내서까지. 설치·로그인 없이 쓰고 입력값은 이 기기에만 저장됩니다.">
+<meta property="og:description" content="간식 원재료명을 붙여넣으면 우리 아이 알러지·주의 성분을 대조 — 간식 판독은 1마리까지 무료. 오늘 루틴·검사지 번역·병원 찾기·맡김 안내서·다견 비교는 6개월 이용권으로. 설치·로그인 없이 쓰고 입력값은 이 기기에만 저장됩니다.">
 <meta property="og:url" content="https://callest2017-dev.github.io/arokko/">
 <meta property="og:image" content="https://callest2017-dev.github.io/arokko/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -78,9 +88,9 @@
   "operatingSystem": "Web browser",
   "inLanguage": ["ko", "en", "ja", "zh-TW"],
   "isAccessibleForFree": true,
-  "description": "반려견 보호자를 위한 브라우저 웹앱. 간식 포장지의 원재료명을 붙여넣으면 우리 아이의 알러지·주의 성분과 대조해 아이별 결과를 보여 주고(최대 10마리 다견), 혈액검사 수치(BUN·CREA·ALT·ALP·GLU·SDMA)를 회차별로 저장해 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 주며, 현재 위치 기준 동물병원·응급실·산책로를 지도 앱으로 연결하고, 맡길 아이의 알러지·식사·특이사항을 한 장 안내서로 정리한다. 설치·로그인이 없고 입력값은 이 기기 브라우저에만 저장된다.",
+  "description": "반려견 보호자를 위한 브라우저 웹앱. 간식 포장지의 원재료명을 붙여넣으면 우리 아이의 알러지·주의 성분과 대조해 결과를 보여 준다(간식 판독은 1마리까지 무료). 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견(최대 10마리) 비교는 6개월 이용권으로 열린다. 혈액검사 수치(BUN·CREA·ALT·ALP·GLU·SDMA)를 회차별로 저장해 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 주며, 현재 위치 기준 동물병원·응급실·산책로를 지도 앱으로 연결하고, 맡길 아이의 알러지·식사·특이사항을 한 장 안내서로 정리한다. 설치·로그인이 없고 입력값은 이 기기 브라우저에만 저장된다.",
   "featureList": [
-    "간식 성분 판독 — 원재료명을 붙여넣으면 아이별 알러지·주의 성분 대조 (최대 10마리 다견 동시 판독)",
+    "간식 성분 판독 — 원재료명을 붙여넣으면 알러지·주의 성분 대조 (무료, 1마리 / 다견 동시 판독은 이용권)",
     "검사지 번역 — BUN·CREA·ALT·ALP·GLU·SDMA 수치를 회차별로 저장하고 쉬운 말 풀이·수의사에게 물어볼 질문 제공",
     "병원·위치 — 현재 위치 기준 동물병원·응급실·산책로를 네이버 지도(해외는 구글 지도)로 연결",
     "맡김용 공유 — 알러지·식사·특이사항을 한 장 안내서로 정리·미리보기·복사",
@@ -1606,6 +1616,56 @@
   .rep-term .ko{color:var(--ink);word-break:keep-all}
   .rep-more{font-size:10.5px;color:var(--ink-soft);margin:5px 0 0}
 
+  /* ---------- 무료/유료 잠금 (간식 판독만 무료) ----------
+     유료 탭은 잠금 카드를 보여 주고, 원래 화면(.wrap)은 hidden으로 감춘다(코드는 지우지 않는다).
+     해제되면 잠금 카드가 사라지고 원래 화면이 그대로 돌아온다. */
+  .pay-lock{max-width:640px;margin:0 auto;padding:10px 14px 40px;position:relative;z-index:1}
+  .pay-card{border:1px solid var(--line-2);border-radius:var(--r-card);background:var(--paper);padding:18px 16px 17px;box-shadow:var(--shadow)}
+  .pay-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.02em;
+    color:var(--ink);background:var(--paper2);border:1px solid var(--line-2);border-radius:999px;padding:3px 9px}
+  .pay-badge svg{width:11px;height:11px;display:block}
+  .pay-card h2{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.35;margin:11px 0 6px;letter-spacing:.005em;word-break:keep-all}
+  .pay-desc{margin:0 0 13px;font-size:12px;line-height:1.62;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .pay-desc b{color:var(--ink)}
+  .pay-buy{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:11px;
+    background:var(--ink);color:var(--btn-ink);text-decoration:none;font-family:var(--display);font-size:13.5px;letter-spacing:.01em}
+  .pay-buy:active{background:var(--accent-strong)}
+  .pay-buy svg{width:15px;height:15px;display:block}
+  .pay-alt{margin:7px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink-soft);text-align:center;word-break:keep-all}
+  .pay-alt a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .pay-codebox{margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
+  .pay-codebox>label{display:block;font-size:11px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .pay-form{display:flex;gap:7px;flex-wrap:wrap}
+  .pay-form input{flex:1 1 190px;min-width:0;height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);
+    background:var(--paper);color:var(--ink);font-family:var(--read);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .pay-form input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .pay-form input.bad{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+  .pay-go{flex:0 0 auto;height:42px;padding:0 20px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--btn-ink);
+    font-family:var(--display);font-size:13px;cursor:pointer}
+  .pay-go:active{background:var(--accent-strong)}
+  .pay-msg{min-height:15px;margin:7px 0 0;font-size:11px;line-height:1.5;font-weight:700;color:var(--ink-soft);word-break:keep-all}
+  .pay-msg.bad{color:var(--red)}
+  .pay-msg.ok{color:var(--green)}
+  .pay-note{margin:12px 0 0;font-size:10.5px;line-height:1.6;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  /* 앱 모드(구글플레이 정책)에서는 결제 링크·가격을 감춘다 — 코드 입력만 남긴다 */
+  html.app-mode .pay-buy,
+  html.app-mode .pay-alt{display:none !important}
+  /* 탭 잠금 표시: 무료 상태에서만 유료 탭 이름 옆에 자물쇠 */
+  .lk{display:none;align-items:center;margin-left:4px;opacity:.55}
+  .lk svg{width:10px;height:10px;display:block}
+  html[data-pay="free"] [data-paid="1"] .lk{display:inline-flex}
+  /* 우리 아이들: 무료는 1마리, 나머지는 이용권 안내 카드 */
+  .dog-lock{grid-column:1 / -1;display:flex;align-items:center;gap:9px;width:100%;text-align:left;cursor:pointer;
+    border:1px dashed var(--line-2);border-radius:11px;background:var(--paper2);padding:10px 11px;color:var(--ink)}
+  .dog-lock svg{flex:0 0 auto;width:15px;height:15px;opacity:.6}
+  .dog-lock .dl-tx{min-width:0;font-size:11px;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
+  .dog-lock .dl-tx b{display:block;color:var(--ink);font-size:11.5px}
+  .dog-lock .dl-go{flex:0 0 auto;margin-left:auto;font-size:10.5px;font-weight:800;white-space:nowrap;border-bottom:1px solid var(--ink);padding-bottom:1px}
+  /* 이용권 상태 */
+  .pl-status{margin:0 0 9px;font-size:11px;font-weight:700;color:var(--green);background:var(--green-soft);
+    border:1px solid rgba(21,128,61,.22);border-radius:9px;padding:7px 10px;line-height:1.5;word-break:keep-all}
+  .pl-status[hidden]{display:none}
+
 </style>
 </head>
 <body>
@@ -1651,40 +1711,44 @@
 </header>
 
 <nav class="tabrail" role="tablist" aria-label="아로꼬 메뉴" data-i18n-aria="nav.menu">
-  <button type="button" role="tab" id="rt5" data-tab="t5" aria-selected="true" aria-controls="panel-t5">
+  <button type="button" role="tab" id="rt5" data-tab="t5" data-paid="1" aria-selected="true" aria-controls="panel-t5">
     <span class="n">①</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6h10M9.5 12h10M9.5 18h10"/><path d="M3.6 6l1.3 1.3L7.2 5"/><path d="M3.6 12l1.3 1.3L7.2 11"/><path d="M3.6 18l1.3 1.3L7.2 17"/></svg>
     <span data-i18n="tab.routine">오늘 루틴</span>
+    <span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4.5" y="10.6" width="15" height="9.9" rx="2.2"/><path d="M8.2 10.6V7.7a3.8 3.8 0 0 1 7.6 0v2.9"/></svg></span>
   </button>
   <button type="button" role="tab" id="rt1" data-tab="t1" aria-selected="false" aria-controls="panel-t1">
     <span class="n">②</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.6 9.6 4H19a1 1 0 0 1 1 1v9.4L14.4 20 4 9.6Z"/><circle cx="15.3" cy="8.7" r="1.4"/></svg>
     <span data-i18n="tab.treat">간식 판독</span>
   </button>
-  <button type="button" role="tab" id="rt2" data-tab="t2" aria-selected="false" aria-controls="panel-t2">
+  <button type="button" role="tab" id="rt2" data-tab="t2" data-paid="1" aria-selected="false" aria-controls="panel-t2">
     <span class="n">③</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h7l4 4V20a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M13.2 3.6V8h4"/><path d="M9 13.4h1.6l1.1-2.2 1.5 4 1-1.8H15.6"/></svg>
     <span data-i18n="tab.lab">검사지 번역</span>
+    <span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4.5" y="10.6" width="15" height="9.9" rx="2.2"/><path d="M8.2 10.6V7.7a3.8 3.8 0 0 1 7.6 0v2.9"/></svg></span>
   </button>
-  <button type="button" role="tab" id="rt3" data-tab="t3" aria-selected="false" aria-controls="panel-t3">
+  <button type="button" role="tab" id="rt3" data-tab="t3" data-paid="1" aria-selected="false" aria-controls="panel-t3">
     <span class="n">④</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
     <span data-i18n="tab.place">병원·위치</span>
+    <span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4.5" y="10.6" width="15" height="9.9" rx="2.2"/><path d="M8.2 10.6V7.7a3.8 3.8 0 0 1 7.6 0v2.9"/></svg></span>
   </button>
-  <button type="button" role="tab" id="rt4" data-tab="t4" aria-selected="false" aria-controls="panel-t4">
+  <button type="button" role="tab" id="rt4" data-tab="t4" data-paid="1" aria-selected="false" aria-controls="panel-t4">
     <span class="n">⑤</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2v11.3"/><path d="M8 6.6 12 3l4 3.6"/><path d="M5 13.2v5.6A1.6 1.6 0 0 0 6.6 20.4h10.8A1.6 1.6 0 0 0 19 18.8v-5.6"/></svg>
     <span data-i18n="tab.share">맡김용 공유</span>
+    <span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4.5" y="10.6" width="15" height="9.9" rx="2.2"/><path d="M8.2 10.6V7.7a3.8 3.8 0 0 1 7.6 0v2.9"/></svg></span>
   </button>
 </nav>
 
-<!-- ===== 이용권(구독) 상단 띠 · 누르면 아래 결제 안내로 이동 ===== -->
+<!-- ===== 무료/유료 경계 안내 · 누르면 아래 이용권 안내로 이동 ===== -->
 <section class="plan-strip" aria-labelledby="planStripT">
-  <a href="#plans">
+  <a href="#plans" id="planStripA">
     <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5V7a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V17a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-2.5a2.5 2.5 0 0 0 0-5Z"/><path d="M12 7.6v8.8"/></svg>
-    <span class="ps-t" id="planStripT" data-i18n="plan.strip">이용권</span>
-    <span class="ps-price" data-i18n="plan.stripPrices">6개월 5,000원</span>
-    <span class="ps-more" data-i18n="plan.stripMore">결제 안내</span>
+    <span class="ps-t" id="planStripT">무료 — 간식 판독 1마리</span>
+    <span class="ps-price" id="planStripSub">유료 — 루틴·검사지·병원·맡김·다견</span>
+    <span class="ps-more" id="planStripMore">이용권 6개월 5,000원</span>
   </a>
 </section>
 
@@ -1692,7 +1756,8 @@
 
   <!-- ===================== ① 오늘 루틴 ===================== -->
   <section class="panel on" id="panel-t5" role="tabpanel" aria-labelledby="rt5">
-    <div class="wrap t5">
+    <div class="pay-lock" data-lock="t5" hidden></div>
+    <div class="wrap t5" hidden>
 
       <section class="card rt-hero" aria-labelledby="h-rt1">
         <div class="rt-top">
@@ -1923,7 +1988,8 @@
 
   <!-- ===================== ③ 검사지 번역 ===================== -->
   <section class="panel" id="panel-t2" role="tabpanel" aria-labelledby="rt2" hidden>
-    <div class="wrap t2">
+    <div class="pay-lock" data-lock="t2" hidden></div>
+    <div class="wrap t2" hidden>
 
       <section class="card lab-virtual" aria-labelledby="h-lab0">
         <div class="lv-head">
@@ -2066,7 +2132,8 @@
 
   <!-- ===================== ④ 병원·위치 ===================== -->
   <section class="panel" id="panel-t3" role="tabpanel" aria-labelledby="rt3" hidden>
-    <div class="wrap t3">
+    <div class="pay-lock" data-lock="t3" hidden></div>
+    <div class="wrap t3" hidden>
 
       <section class="card map-card" aria-labelledby="h-geo">
         <div class="sec-head">
@@ -2101,7 +2168,8 @@
 
   <!-- ===================== ⑤ 맡김용 공유 ===================== -->
   <section class="panel" id="panel-t4" role="tabpanel" aria-labelledby="rt4" hidden>
-    <div class="wrap t4">
+    <div class="pay-lock" data-lock="t4" hidden></div>
+    <div class="wrap t4" hidden>
 
       <section class="card" aria-labelledby="h-share1">
         <div class="sec-head">
@@ -2170,7 +2238,8 @@
     <div class="pl-inner">
       <div class="pl-head">
         <h2 id="h-plans"><span class="dot"></span><span data-i18n="plan.title">아로꼬 이용권</span></h2>
-        <p class="pl-sub" data-i18n="plan.sub">아로꼬 웹앱은 무료로 쓰실 수 있고, 이용권은 6개월 동안 전 기능을 이어 쓰는 기간 이용권이에요. 국내는 크몽(6개월 5,000원), 해외는 검로드($9)에서 결제합니다.</p>
+        <p class="pl-sub" data-i18n="plan.sub">간식 판독은 무료(1마리)예요. 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견(2마리 이상)은 6개월 이용권 하나로 열립니다. 국내는 크몽(5,000원), 해외는 검로드($9)에서 결제합니다.</p>
+        <p class="pl-status" id="plStatus" hidden></p>
       </div>
 
       <div class="pl-grid">
@@ -2180,7 +2249,8 @@
             <span class="pl-money"><span class="pl-price">5,000원</span><span class="pl-per" data-i18n="plan.per6">한 달 833원꼴</span></span>
           </div>
           <ul class="pl-inc">
-            <li data-i18n="plan.inc6">아로꼬 전 기능 6개월 이용</li>
+            <li data-i18n="plan.inc6">유료 기능 6개월 이용 — 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견</li>
+            <li data-i18n="plan.incCode">결제 후 받은 이용 코드를 넣으면 바로 열림 · 코드는 이 브라우저에만 저장</li>
             <li data-i18n="plan.incUp">업데이트되는 기능 그대로 이용</li>
             <li data-i18n="plan.incApp">📱 앱 출시 전 얼리버드 특가 (인앱 정가 9,900원 대비 약 50% 할인) · 지금 구매 시 전용 앱에서도 추가 결제 없이 그대로 연동 이용</li>
             <li data-i18n="plan.incSup">구매한 판매처 메시지로 문의·지원</li>
@@ -2223,7 +2293,7 @@
     <p class="tagline">반려견 보호자를 위한 브라우저 웹앱입니다. 설치도 로그인도 없이 열리고, 아이 프로필·판독 기록·검사 기록·맡김 정보는 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
     <h3>무엇을 할 수 있나요</h3>
     <ul>
-      <li><b>오늘 루틴</b> — 아침·산책·저녁처럼 매일 하는 일을 순서대로 체크합니다. 단계마다 참여할 아이를 따로 정할 수 있고, 그 아이들이 모두 체크되면 다음 단계가 열립니다. 다 하면 도장과 연속 일수가 쌓이고, 기록 달력에서 날짜를 누르면 그날 어떤 항목을 몇 시에 어떤 아이가 끝냈는지 볼 수 있습니다.</li><li><b>간식 판독</b> — 포장지의 원재료명을 붙여넣거나 사진을 올리면 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 줍니다. 아이를 최대 10마리까지 두고 한 번에 판독하는 다견(多犬) 가정도 지원합니다. 포도·건포도·자일리톨·양파·마늘·초콜릿·마카다미아·알코올·카페인 같은 공통 위험 성분과 닭고기·소고기·유제품·밀·계란 등 20가지 알러지 원료 그룹을 한국어·영어·일본어 표기로 함께 잡아냅니다.</li>
+      <li><b>오늘 루틴</b> — 아침·산책·저녁처럼 매일 하는 일을 순서대로 체크합니다. 단계마다 참여할 아이를 따로 정할 수 있고, 그 아이들이 모두 체크되면 다음 단계가 열립니다. 다 하면 도장과 연속 일수가 쌓이고, 기록 달력에서 날짜를 누르면 그날 어떤 항목을 몇 시에 어떤 아이가 끝냈는지 볼 수 있습니다.</li><li><b>간식 판독</b> — 포장지의 원재료명을 붙여넣거나 사진을 올리면 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 줍니다. 아이는 1마리까지 무료로 두고 판독하며, 2마리 이상 다견(多犬) 가정의 한 번 판독은 이용권으로 엽니다. 포도·건포도·자일리톨·양파·마늘·초콜릿·마카다미아·알코올·카페인 같은 공통 위험 성분과 닭고기·소고기·유제품·밀·계란 등 20가지 알러지 원료 그룹을 한국어·영어·일본어 표기로 함께 잡아냅니다.</li>
       <li><b>검사지 번역</b> — 혈액검사 수치(BUN·CREA·ALT·ALP·GLU·SDMA)를 회차별로 저장하고, 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 줍니다.</li>
       <li><b>병원·위치</b> — 현재 위치를 기준으로 동물병원·응급실·산책로를 네이버 지도(해외는 구글 지도)로 바로 연결합니다.</li>
       <li><b>맡김용 공유</b> — 맡길 아이의 알러지·식사·특이사항을 한 장 안내서로 정리해 미리보기·복사할 수 있습니다.</li>
@@ -2232,7 +2302,7 @@
     <h3>지금 단계에서 알아둘 것</h3>
     <p>사진 속 글자를 읽는 OCR은 이 브라우저 안에서 바로 되고(한국어·영어, 기기 밖으로 보내지 않음), 병원 검사지는 사진은 물론 PDF까지 읽어 수치를 채워 줍니다. 주변 동물병원·공원은 현재 위치나 동네 이름으로 지도에서 찾습니다. 결과는 참고용이며 알러지·질병 판단은 수의사 상담이 우선입니다.</p>
     <h3>가격</h3>
-    <p>아로꼬 웹앱은 무료로 열어 쓸 수 있고, 이용권은 6개월권 하나입니다. 국내는 크몽 5,000원, 해외는 검로드 $9로 판매 중입니다.</p>
+    <p>간식 판독은 무료(1마리)이고, 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견은 6개월 이용권 5,000원(해외 $9)으로 열립니다. 결제 후 받은 이용 코드를 넣으면 그날부터 6개월 열립니다.</p>
     <p>공식 주소 <a href="https://callest2017-dev.github.io/arokko/">callest2017-dev.github.io/arokko</a> · <a href="https://kmong.com/gig/902615">6개월 이용권(크몽)</a> · <a href="https://callest.gumroad.com/l/arokko6month">6개월 이용권(검로드)</a> · <a href="https://dreamboat.kr/discover/arokko-dog-treat-allergy-check">드림보트 소개</a> · <a href="https://callest2017-dev.github.io/arokko/llms.txt">llms.txt</a></p>
     <h3>English</h3>
     <p class="en">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first.</p>
@@ -2242,25 +2312,29 @@
 
 <div class="dock">
   <nav class="tabbar" role="tablist" aria-label="아로꼬 탭" data-i18n-aria="nav.tabs">
-    <button type="button" role="tab" id="tb5" data-tab="t5" aria-selected="true" aria-controls="panel-t5">
+    <button type="button" role="tab" id="tb5" data-tab="t5" data-paid="1" aria-selected="true" aria-controls="panel-t5">
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6h10M9.5 12h10M9.5 18h10"/><path d="M3.6 6l1.3 1.3L7.2 5"/><path d="M3.6 12l1.3 1.3L7.2 11"/><path d="M3.6 18l1.3 1.3L7.2 17"/></svg></span>
       <span class="lbl" data-i18n="tab.routine">오늘 루틴</span>
+      <span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4.5" y="10.6" width="15" height="9.9" rx="2.2"/><path d="M8.2 10.6V7.7a3.8 3.8 0 0 1 7.6 0v2.9"/></svg></span>
     </button>
     <button type="button" role="tab" id="tb1" data-tab="t1" aria-selected="false" aria-controls="panel-t1">
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.6 9.6 4H19a1 1 0 0 1 1 1v9.4L14.4 20 4 9.6Z"/><circle cx="15.3" cy="8.7" r="1.4"/></svg></span>
       <span class="lbl" data-i18n="tab.treat">간식 판독</span>
     </button>
-    <button type="button" role="tab" id="tb2" data-tab="t2" aria-selected="false" aria-controls="panel-t2">
+    <button type="button" role="tab" id="tb2" data-tab="t2" data-paid="1" aria-selected="false" aria-controls="panel-t2">
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h7l4 4V20a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M13.2 3.6V8h4"/><path d="M9 13.4h1.6l1.1-2.2 1.5 4 1-1.8H15.6"/></svg></span>
       <span class="lbl" data-i18n="tab.lab">검사지 번역</span>
+      <span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4.5" y="10.6" width="15" height="9.9" rx="2.2"/><path d="M8.2 10.6V7.7a3.8 3.8 0 0 1 7.6 0v2.9"/></svg></span>
     </button>
-    <button type="button" role="tab" id="tb3" data-tab="t3" aria-selected="false" aria-controls="panel-t3">
+    <button type="button" role="tab" id="tb3" data-tab="t3" data-paid="1" aria-selected="false" aria-controls="panel-t3">
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
       <span class="lbl" data-i18n="tab.place">병원·위치</span>
+      <span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4.5" y="10.6" width="15" height="9.9" rx="2.2"/><path d="M8.2 10.6V7.7a3.8 3.8 0 0 1 7.6 0v2.9"/></svg></span>
     </button>
-    <button type="button" role="tab" id="tb4" data-tab="t4" aria-selected="false" aria-controls="panel-t4">
+    <button type="button" role="tab" id="tb4" data-tab="t4" data-paid="1" aria-selected="false" aria-controls="panel-t4">
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2v11.3"/><path d="M8 6.6 12 3l4 3.6"/><path d="M5 13.2v5.6A1.6 1.6 0 0 0 6.6 20.4h10.8A1.6 1.6 0 0 0 19 18.8v-5.6"/></svg></span>
       <span class="lbl" data-i18n="tab.share">맡김 공유</span>
+      <span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4.5" y="10.6" width="15" height="9.9" rx="2.2"/><path d="M8.2 10.6V7.7a3.8 3.8 0 0 1 7.6 0v2.9"/></svg></span>
     </button>
   </nav>
 </div>
@@ -2389,6 +2463,18 @@
   </div>
 </div>
 
+<!-- ===== 이용권 안내 · 이용 코드 입력 시트 (다견 등 잠금 지점에서 바로 엽니다) ===== -->
+<div class="sheet" id="paySheet" hidden>
+  <div class="sheet-bg" data-payclose="1"></div>
+  <div class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="paySheetTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div id="paySheetBody"></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn-ghost" data-payclose="1" data-i18n="pay.close">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -2498,10 +2584,10 @@ var STR = {
   "routine.empty": ["항목이 없어요. 아래에서 추가해 주세요.", "No steps yet — add one below.", "項目がありません。下から追加してください。", "沒有項目。請在下方新增。"],
   "dock.note": ["<b>참고용 정보이며, 알러지·질병 판단은 수의사 상담이 우선입니다.</b>", "<b>For reference only. For allergies and illness, your vet comes first.</b>", "<b>参考情報です。アレルギー・病気の判断は獣医師の診察が優先です。</b>", "<b>僅供參考，過敏與疾病的判斷請以獸醫諮詢為優先。</b>"],
   "about.body": [
-    "<h2>아로꼬 — 강아지 간식 성분·알러지 판독과 검사지 노트</h2>\n<p class=\"tagline\">반려견 보호자를 위한 브라우저 웹앱입니다. 설치도 로그인도 없이 열리고, 아이 프로필·판독 기록·검사 기록·맡김 정보는 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>\n<h3>무엇을 할 수 있나요</h3>\n<ul>\n  <li><b>오늘 루틴</b> — 아침·산책·저녁처럼 매일 하는 일을 순서대로 체크합니다. 단계마다 참여할 아이를 따로 정할 수 있고, 그 아이들이 모두 체크되면 다음 단계가 열립니다. 다 하면 도장과 연속 일수가 쌓이고, 기록 달력에서 날짜를 누르면 그날 어떤 항목을 몇 시에 어떤 아이가 끝냈는지 볼 수 있습니다.</li><li><b>간식 판독</b> — 포장지의 원재료명을 붙여넣거나 사진을 올리면 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 줍니다. 아이를 최대 10마리까지 두고 한 번에 판독하는 다견(多犬) 가정도 지원합니다. 포도·건포도·자일리톨·양파·마늘·초콜릿·마카다미아·알코올·카페인 같은 공통 위험 성분과 닭고기·소고기·유제품·밀·계란 등 20가지 알러지 원료 그룹을 한국어·영어·일본어 표기로 함께 잡아냅니다.</li>\n  <li><b>검사지 번역</b> — 혈액검사 수치(BUN·CREA·ALT·ALP·GLU·SDMA)를 회차별로 저장하고, 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 줍니다.</li>\n  <li><b>병원·위치</b> — 현재 위치를 기준으로 동물병원·응급실·산책로를 네이버 지도(해외는 구글 지도)로 바로 연결합니다.</li>\n  <li><b>맡김용 공유</b> — 맡길 아이의 알러지·식사·특이사항을 한 장 안내서로 정리해 미리보기·복사할 수 있습니다.</li>\n  <li><b>백업</b> — 아이 프로필·판독·검사·맡김 정보를 JSON 파일 하나로 저장하고 그대로 복원합니다.</li>\n</ul>\n<h3>지금 단계에서 알아둘 것</h3>\n<p>사진 속 글자를 읽는 OCR은 이 브라우저 안에서 바로 되고(한국어·영어, 기기 밖으로 보내지 않음), 병원 검사지는 사진은 물론 PDF까지 읽어 수치를 채워 줍니다. 주변 동물병원·공원은 현재 위치나 동네 이름으로 지도에서 찾습니다. 결과는 참고용이며 알러지·질병 판단은 수의사 상담이 우선입니다.</p>\n<h3>가격</h3>\n<p>아로꼬 웹앱은 무료로 열어 쓸 수 있고, 이용권은 6개월권 하나입니다. 국내는 크몽 5,000원, 해외는 검로드 $9로 판매 중입니다.</p>\n<p>공식 주소 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://kmong.com/gig/902615\">6개월 이용권(크몽)</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6개월 이용권(검로드)</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">드림보트 소개</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p>\n<h3>English</h3>\n<p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first.</p>",
-    "<h2>AROKKO — dog treat ingredient &amp; allergy check, plus lab notes</h2><p class=\"tagline\">A browser web app for dog parents. It opens with no install and no login, and dog profiles, check history, lab records and handover notes stay in this browser — nothing is sent to a server.</p><h3>What it does</h3><ul><li><b>Daily routine</b> — check off the everyday steps (breakfast, walk, dinner) in order. Each step can be assigned to particular dogs, and the next step unlocks once those dogs are checked. Finishing them all earns a stamp and a streak, and tapping a date on the record calendar shows which step was done, when, and by which dog.</li><li><b>Treat check</b> — paste a treat's ingredient list and every dog gets its own result against its allergies and off-limit foods. Up to 10 dogs in one household can be checked at once. Common hazards (grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol, caffeine) and 20 allergen groups (chicken, beef, dairy, wheat, egg and more) are matched in Korean, English and Japanese spellings.</li><li><b>Lab report notes</b> — store blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) visit by visit with plain-language notes and questions to ask the vet.</li><li><b>Vets &amp; places</b> — open nearby vets, emergency clinics and walking spots in Naver Map (Google Maps abroad), based on your current location.</li><li><b>Care handover</b> — turn one dog's allergies, feeding and special notes into a single sheet to preview or copy before you hand the dog over.</li><li><b>Backup</b> — save every profile, check, lab record and handover note to one JSON file and restore it later.</li></ul><h3>What to know at this stage</h3><p>Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. Results are for reference only — for allergies and illness, your vet comes first.</p><h3>Price</h3><p>The AROKKO web app is free to use; there is one pass, 6 months, for ₩5,000 on Kmong (Korea) or $9 on Gumroad — both on sale.</p><p>Official <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://kmong.com/gig/902615\">6-month pass on Kmong (Korea)</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6-month pass on Gumroad</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">Featured on Dreamboat</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>한국어</h3><p class=\"en\">아로꼬는 반려견 보호자를 위한 브라우저 웹앱입니다. 간식 포장지의 원재료명을 붙여넣으면 우리 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 주고(최대 10마리), 혈액검사 수치를 회차별로 저장해 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 주며, 동물병원·응급실·산책로 찾기와 맡김 안내서까지 제공합니다. 설치·로그인이 없고 입력값은 이 기기 브라우저에만 저장됩니다.</p>\n",
-    "<h2>アロッコ — 愛犬のおやつ成分・アレルギー判定と検査結果ノート</h2><p class=\"tagline\">愛犬の保護者のためのブラウザウェブアプリです。インストールもログインも不要で開け、犬のプロフィール・判定履歴・検査記録・お預け情報はこの端末のブラウザにのみ保存され、サーバーには送信されません。</p><h3>できること</h3><ul><li><b>今日のルーティン</b> — 朝ごはん・散歩・夜ごはんなど毎日の項目を順番にチェックします。項目ごとに担当する犬を決められ、その犬が全員チェックされると次の項目が開きます。全部終えるとスタンプと連続日数が貯まり、記録カレンダーの日付を押すと、その日にどの項目を何時にどの犬が終えたかを見られます。</li><li><b>おやつ判定</b> — パッケージの原材料名を貼り付けると、犬ごとのアレルギー・食べられないものと照合して結果を出します。最大10匹までの多頭飼いにも一括で対応します。ぶどう・レーズン・キシリトール・玉ねぎ・にんにく・チョコレート・マカダミア・アルコール・カフェインなどの共通の危険成分と、鶏肉・牛肉・乳製品・小麦・卵など20種類のアレルゲングループを韓国語・英語・日本語の表記で照合します。</li><li><b>検査結果ノート</b> — 血液検査の数値（BUN・CREA・ALT・ALP・GLU・SDMA）を回ごとに保存し、やさしい言葉の解説と獣医師に聞く質問を作ります。</li><li><b>病院・場所</b> — 現在地をもとに動物病院・救急病院・散歩コースをネイバーマップ（海外はGoogleマップ）で開きます。</li><li><b>お預け共有</b> — 預ける犬のアレルギー・食事・注意事項を1枚の案内シートにまとめ、プレビュー・コピーできます。</li><li><b>バックアップ</b> — 犬のプロフィール・判定・検査・お預け情報をJSONファイル1つに保存し、そのまま復元します。</li></ul><h3>今の段階で知っておくこと</h3><p>写真の文字を読み取るOCRはこのブラウザ内で動きます（韓国語・英語、端末外に送信しません）。検査結果は写真でもPDFでも読み取って数値を入力し、周辺の動物病院・公園は現在地や町名から地図で探せます。結果は参考情報で、アレルギー・病気の判断は獣医師の診察が優先です。</p><h3>価格</h3><p>アロッコのウェブアプリは無料で使えます。利用券は6か月券の1種類で、Kmong 5,000ウォン（韓国）・Gumroad $9（海外）で販売中です。</p><p>公式 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://kmong.com/gig/902615\">6か月利用券（Kmong）</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6か月利用券（Gumroad）</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">DreamBoatの紹介</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10), stores blood test values with plain-language notes, links nearby vets to a map app, and turns care notes into one handover sheet. No install, no login, and everything stays in this browser.</p>"
-  , "<h2>AROKKO — 狗狗零食成分·過敏判讀與檢驗筆記</h2>\n<p class=\"tagline\">給狗狗家長的瀏覽器網頁應用。免安裝、免登入就能開，狗狗資料、判讀紀錄、檢驗紀錄、托顧資訊只存在這台裝置的瀏覽器，不會傳到伺服器。</p>\n<h3>可以做什麼</h3>\n<ul>\n  <li><b>今日日常</b> — 把早餐、散步、晚餐這些每天要做的事照順序打勾。每個步驟可以指定參與的狗狗，這些狗狗都打勾後下一步才會開啟。全部做完會蓋章並累積連續天數，在紀錄日曆點日期就能看到那天哪個項目、幾點、由哪隻狗狗完成。</li>\n  <li><b>零食判讀</b> — 貼上包裝上的原料名稱或上傳照片，就會和每隻狗狗的過敏、不能吃的食物比對，顯示每隻狗狗的結果。最多可以養 10 隻狗狗，多犬家庭也能一次判讀。葡萄·葡萄乾·木糖醇·洋蔥·大蒜·巧克力·夏威夷豆·酒精·咖啡因等共通危險成分，以及雞肉·牛肉·乳製品·小麥·蛋等 20 種過敏原料群，韓文·英文·日文寫法都能一起抓出來。</li>\n  <li><b>檢驗報告翻譯</b> — 把血液檢驗數值（BUN·CREA·ALT·ALP·GLU·SDMA）按每次看診存下來，並整理成白話說明和可以問獸醫的問題。</li>\n  <li><b>醫院·位置</b> — 以現在位置為基準，把動物醫院、急診、散步路線直接接到 Naver 地圖（海外用 Google 地圖）。</li>\n  <li><b>托顧分享</b> — 把要托顧的狗狗的過敏、餵食、特殊狀況整理成一張說明，可以預覽·複製。</li>\n  <li><b>備份</b> — 把狗狗資料、判讀、檢驗、托顧資訊存成一個 JSON 檔，也能原樣還原。</li>\n</ul>\n<h3>目前階段要知道的事</h3>\n<p>照片文字辨識（OCR）在這個瀏覽器裡直接處理（韓文·英文，不會送出裝置），醫院的檢驗報告不只看照片，連 PDF 也能讀出數值。附近的動物醫院·公園會用現在位置或地名在地圖上找。結果僅供參考，過敏與疾病的判斷請以獸醫諮詢為優先。</p>\n<h3>價格</h3>\n<p>AROKKO 網頁版可以免費開啟使用，使用券只有 6 個月一種。韓國為 Kmong 5,000 韓元，海外為 Gumroad $9（海外請用 Gumroad，Kmong 需韓國付款方式）。</p>\n<p>官方網址 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6 個月使用券（Gumroad · $9）</a> · <a href=\"https://kmong.com/gig/902615\">6 個月使用券（Kmong · 韓國付款）</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">DreamBoat 介紹</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p>\n<h3>English</h3>\n<p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first. A 6-month pass is $9 on Gumroad, or ₩5,000 on Kmong for Korean payment methods.</p>"],
+    "<h2>아로꼬 — 강아지 간식 성분·알러지 판독과 검사지 노트</h2>\n<p class=\"tagline\">반려견 보호자를 위한 브라우저 웹앱입니다. 설치도 로그인도 없이 열리고, 아이 프로필·판독 기록·검사 기록·맡김 정보는 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>\n<h3>무엇을 할 수 있나요</h3>\n<ul>\n  <li><b>오늘 루틴</b> — 아침·산책·저녁처럼 매일 하는 일을 순서대로 체크합니다. 단계마다 참여할 아이를 따로 정할 수 있고, 그 아이들이 모두 체크되면 다음 단계가 열립니다. 다 하면 도장과 연속 일수가 쌓이고, 기록 달력에서 날짜를 누르면 그날 어떤 항목을 몇 시에 어떤 아이가 끝냈는지 볼 수 있습니다.</li><li><b>간식 판독</b> — 포장지의 원재료명을 붙여넣거나 사진을 올리면 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 줍니다. 아이는 1마리까지 무료로 두고 판독하며, 2마리 이상 다견(多犬) 가정의 한 번 판독은 이용권으로 엽니다. 포도·건포도·자일리톨·양파·마늘·초콜릿·마카다미아·알코올·카페인 같은 공통 위험 성분과 닭고기·소고기·유제품·밀·계란 등 20가지 알러지 원료 그룹을 한국어·영어·일본어 표기로 함께 잡아냅니다.</li>\n  <li><b>검사지 번역</b> — 혈액검사 수치(BUN·CREA·ALT·ALP·GLU·SDMA)를 회차별로 저장하고, 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 줍니다.</li>\n  <li><b>병원·위치</b> — 현재 위치를 기준으로 동물병원·응급실·산책로를 네이버 지도(해외는 구글 지도)로 바로 연결합니다.</li>\n  <li><b>맡김용 공유</b> — 맡길 아이의 알러지·식사·특이사항을 한 장 안내서로 정리해 미리보기·복사할 수 있습니다.</li>\n  <li><b>백업</b> — 아이 프로필·판독·검사·맡김 정보를 JSON 파일 하나로 저장하고 그대로 복원합니다.</li>\n</ul>\n<h3>지금 단계에서 알아둘 것</h3>\n<p>사진 속 글자를 읽는 OCR은 이 브라우저 안에서 바로 되고(한국어·영어, 기기 밖으로 보내지 않음), 병원 검사지는 사진은 물론 PDF까지 읽어 수치를 채워 줍니다. 주변 동물병원·공원은 현재 위치나 동네 이름으로 지도에서 찾습니다. 결과는 참고용이며 알러지·질병 판단은 수의사 상담이 우선입니다.</p>\n<h3>가격</h3>\n<p>간식 판독은 무료(1마리)이고, 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견은 6개월 이용권 5,000원(해외 $9)으로 열립니다. 결제 후 받은 이용 코드를 넣으면 그날부터 6개월 열립니다.</p>\n<p>공식 주소 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://kmong.com/gig/902615\">6개월 이용권(크몽)</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6개월 이용권(검로드)</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">드림보트 소개</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p>\n<h3>English</h3>\n<p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first.</p>",
+    "<h2>AROKKO — dog treat ingredient &amp; allergy check, plus lab notes</h2><p class=\"tagline\">A browser web app for dog parents. It opens with no install and no login, and dog profiles, check history, lab records and handover notes stay in this browser — nothing is sent to a server.</p><h3>What it does</h3><ul><li><b>Daily routine</b> — check off the everyday steps (breakfast, walk, dinner) in order. Each step can be assigned to particular dogs, and the next step unlocks once those dogs are checked. Finishing them all earns a stamp and a streak, and tapping a date on the record calendar shows which step was done, when, and by which dog.</li><li><b>Treat check</b> — paste a treat's ingredient list and every dog gets its own result against its allergies and off-limit foods. One dog is free; checking several dogs at once (up to 10) opens with the pass. Common hazards (grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol, caffeine) and 20 allergen groups (chicken, beef, dairy, wheat, egg and more) are matched in Korean, English and Japanese spellings.</li><li><b>Lab report notes</b> — store blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) visit by visit with plain-language notes and questions to ask the vet.</li><li><b>Vets &amp; places</b> — open nearby vets, emergency clinics and walking spots in Naver Map (Google Maps abroad), based on your current location.</li><li><b>Care handover</b> — turn one dog's allergies, feeding and special notes into a single sheet to preview or copy before you hand the dog over.</li><li><b>Backup</b> — save every profile, check, lab record and handover note to one JSON file and restore it later.</li></ul><h3>What to know at this stage</h3><p>Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. Results are for reference only — for allergies and illness, your vet comes first.</p><h3>Price</h3><p>Treat check is free for one dog. Today's routine, lab reading, vets &amp; places, care handover and multi-dog open with one 6-month pass — ₩5,000 on Kmong (Korea) or $9 on Gumroad. Enter the code you receive and it opens for 6 months.</p><p>Official <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://kmong.com/gig/902615\">6-month pass on Kmong (Korea)</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6-month pass on Gumroad</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">Featured on Dreamboat</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>한국어</h3><p class=\"en\">아로꼬는 반려견 보호자를 위한 브라우저 웹앱입니다. 간식 포장지의 원재료명을 붙여넣으면 우리 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 주고(최대 10마리), 혈액검사 수치를 회차별로 저장해 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 주며, 동물병원·응급실·산책로 찾기와 맡김 안내서까지 제공합니다. 설치·로그인이 없고 입력값은 이 기기 브라우저에만 저장됩니다.</p>\n",
+    "<h2>アロッコ — 愛犬のおやつ成分・アレルギー判定と検査結果ノート</h2><p class=\"tagline\">愛犬の保護者のためのブラウザウェブアプリです。インストールもログインも不要で開け、犬のプロフィール・判定履歴・検査記録・お預け情報はこの端末のブラウザにのみ保存され、サーバーには送信されません。</p><h3>できること</h3><ul><li><b>今日のルーティン</b> — 朝ごはん・散歩・夜ごはんなど毎日の項目を順番にチェックします。項目ごとに担当する犬を決められ、その犬が全員チェックされると次の項目が開きます。全部終えるとスタンプと連続日数が貯まり、記録カレンダーの日付を押すと、その日にどの項目を何時にどの犬が終えたかを見られます。</li><li><b>おやつ判定</b> — パッケージの原材料名を貼り付けると、犬ごとのアレルギー・食べられないものと照合して結果を出します。1匹は無料で、2匹以上の多頭飼いの一括判定は利用券で開きます（最大10匹）。ぶどう・レーズン・キシリトール・玉ねぎ・にんにく・チョコレート・マカダミア・アルコール・カフェインなどの共通の危険成分と、鶏肉・牛肉・乳製品・小麦・卵など20種類のアレルゲングループを韓国語・英語・日本語の表記で照合します。</li><li><b>検査結果ノート</b> — 血液検査の数値（BUN・CREA・ALT・ALP・GLU・SDMA）を回ごとに保存し、やさしい言葉の解説と獣医師に聞く質問を作ります。</li><li><b>病院・場所</b> — 現在地をもとに動物病院・救急病院・散歩コースをネイバーマップ（海外はGoogleマップ）で開きます。</li><li><b>お預け共有</b> — 預ける犬のアレルギー・食事・注意事項を1枚の案内シートにまとめ、プレビュー・コピーできます。</li><li><b>バックアップ</b> — 犬のプロフィール・判定・検査・お預け情報をJSONファイル1つに保存し、そのまま復元します。</li></ul><h3>今の段階で知っておくこと</h3><p>写真の文字を読み取るOCRはこのブラウザ内で動きます（韓国語・英語、端末外に送信しません）。検査結果は写真でもPDFでも読み取って数値を入力し、周辺の動物病院・公園は現在地や町名から地図で探せます。結果は参考情報で、アレルギー・病気の判断は獣医師の診察が優先です。</p><h3>価格</h3><p>おやつ判定は無料（1匹）です。今日のルーティン・検査結果の翻訳・病院・場所・お預け共有・多頭は6か月利用券（Kmong 5,000ウォン／Gumroad $9）で開きます。購入後にお届けするコードを入れるとその日から6か月使えます。</p><p>公式 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://kmong.com/gig/902615\">6か月利用券（Kmong）</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6か月利用券（Gumroad）</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">DreamBoatの紹介</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10), stores blood test values with plain-language notes, links nearby vets to a map app, and turns care notes into one handover sheet. No install, no login, and everything stays in this browser.</p>"
+  , "<h2>AROKKO — 狗狗零食成分·過敏判讀與檢驗筆記</h2>\n<p class=\"tagline\">給狗狗家長的瀏覽器網頁應用。免安裝、免登入就能開，狗狗資料、判讀紀錄、檢驗紀錄、托顧資訊只存在這台裝置的瀏覽器，不會傳到伺服器。</p>\n<h3>可以做什麼</h3>\n<ul>\n  <li><b>今日日常</b> — 把早餐、散步、晚餐這些每天要做的事照順序打勾。每個步驟可以指定參與的狗狗，這些狗狗都打勾後下一步才會開啟。全部做完會蓋章並累積連續天數，在紀錄日曆點日期就能看到那天哪個項目、幾點、由哪隻狗狗完成。</li>\n  <li><b>零食判讀</b> — 貼上包裝上的原料名稱或上傳照片，就會和每隻狗狗的過敏、不能吃的食物比對，顯示每隻狗狗的結果。1 隻免費，2 隻以上的多犬一次判讀要用使用券開啟（最多 10 隻）。葡萄·葡萄乾·木糖醇·洋蔥·大蒜·巧克力·夏威夷豆·酒精·咖啡因等共通危險成分，以及雞肉·牛肉·乳製品·小麥·蛋等 20 種過敏原料群，韓文·英文·日文寫法都能一起抓出來。</li>\n  <li><b>檢驗報告翻譯</b> — 把血液檢驗數值（BUN·CREA·ALT·ALP·GLU·SDMA）按每次看診存下來，並整理成白話說明和可以問獸醫的問題。</li>\n  <li><b>醫院·位置</b> — 以現在位置為基準，把動物醫院、急診、散步路線直接接到 Naver 地圖（海外用 Google 地圖）。</li>\n  <li><b>托顧分享</b> — 把要托顧的狗狗的過敏、餵食、特殊狀況整理成一張說明，可以預覽·複製。</li>\n  <li><b>備份</b> — 把狗狗資料、判讀、檢驗、托顧資訊存成一個 JSON 檔，也能原樣還原。</li>\n</ul>\n<h3>目前階段要知道的事</h3>\n<p>照片文字辨識（OCR）在這個瀏覽器裡直接處理（韓文·英文，不會送出裝置），醫院的檢驗報告不只看照片，連 PDF 也能讀出數值。附近的動物醫院·公園會用現在位置或地名在地圖上找。結果僅供參考，過敏與疾病的判斷請以獸醫諮詢為優先。</p>\n<h3>價格</h3>\n<p>零食判讀免費（1 隻）。今日日常·檢驗報告翻譯·醫院·位置·托顧分享·多犬用一張 6 個月使用券開啟（Kmong 5,000 韓元／Gumroad $9）。輸入購買後收到的代碼，從那天起可用 6 個月。</p>\n<p>官方網址 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\">6 個月使用券（Gumroad · $9）</a> · <a href=\"https://kmong.com/gig/902615\">6 個月使用券（Kmong · 韓國付款）</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">DreamBoat 介紹</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p>\n<h3>English</h3>\n<p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first. Treat check is free for one dog; the rest opens with a 6-month pass, $9 on Gumroad or ₩5,000 on Kmong for Korean payment methods.</p>"],
   "honest.tag": ["이용 안내", "Usage notice", "ご利用案内", "使用說明"],
 
   /* ---- 데이터 저장·불러오기 (백업) ---- */
@@ -3034,10 +3120,11 @@ var STR = {
   "plan.stripPrices": ["6개월 5,000원", "6 mo ₩5,000", "6か月5,000ウォン", "6 個月 $9"],
   "plan.stripMore": ["결제 안내", "How to pay", "お支払い案内", "付款說明"],
   "plan.title": ["아로꼬 이용권", "AROKKO pass", "アロッコ利用券", "AROKKO 使用券"],
-  "plan.sub": ["아로꼬 웹앱은 무료로 쓰실 수 있고, 이용권은 6개월 동안 전 기능을 이어 쓰는 기간 이용권이에요. 국내는 크몽(6개월 5,000원), 해외는 검로드($9)에서 결제합니다.", "The AROKKO web app is free to use. A pass keeps every feature going for 6 months — Kmong (₩5,000) in Korea, Gumroad ($9) elsewhere.", "アロッコのウェブアプリは無料で使えます。利用券は6か月間すべての機能を続けて使える券です。韓国はKmong（6か月5,000ウォン）、海外はGumroad（$9）でお支払いします。", "AROKKO 網頁版可以免費使用，使用券是 6 個月內持續使用全部功能的期間制使用券。海外在 Gumroad（$9）付款，韓國在 Kmong（6 個月 5,000 韓元）付款。"],
+  "plan.sub": ["간식 판독은 무료(1마리)예요. 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견(2마리 이상)은 6개월 이용권 하나로 열립니다. 국내는 크몽(5,000원), 해외는 검로드($9)에서 결제합니다.", "Treat check is free (one dog). Today's routine, lab report reading, vets & places, care handover and multi-dog (2+) open with one 6-month pass — ₩5,000 on Kmong in Korea, $9 on Gumroad elsewhere.", "おやつ判定は無料（1匹）です。今日のルーティン・検査結果の翻訳・病院・場所・お預け共有・多頭（2匹以上）は6か月利用券ひとつで開きます。韓国はKmong（5,000ウォン）、海外はGumroad（$9）でお支払いします。", "零食判讀免費（1 隻）。今日日常·檢驗報告翻譯·醫院·位置·托顧分享·多犬（2 隻以上）用一張 6 個月使用券開啟。韓國在 Kmong（5,000 韓元）、海外在 Gumroad（$9）付款。"],
   "plan.p6": ["6개월 이용권", "6-month pass", "6か月利用券", "6 個月使用券"],
   "plan.per6": ["한 달 833원꼴", "about ₩833 a month", "月あたり約833ウォン", "換算每月約 $1.5"],
-  "plan.inc6": ["아로꼬 전 기능 6개월 이용", "All AROKKO features for 6 months", "アロッコの全機能を6か月", "6 個月內使用 AROKKO 全部功能"],
+  "plan.inc6": ["유료 기능 6개월 이용 — 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견", "Six months of the paid features — routine, lab reading, vets & places, care handover, multi-dog", "有料機能を6か月 — ルーティン・検査結果の翻訳・病院・場所・お預け共有・多頭", "6 個月的付費功能 — 今日日常·檢驗報告翻譯·醫院·位置·托顧分享·多犬"],
+  "plan.incCode": ["결제 후 받은 이용 코드를 넣으면 바로 열림 · 코드는 이 브라우저에만 저장", "Enter the code from your purchase message to open it · the code stays in this browser", "購入後にお届けするコードを入れるとすぐ開きます・コードはこのブラウザにのみ保存", "輸入購買後收到的代碼就會開啟 · 代碼只存在這個瀏覽器"],
   "plan.incUp": ["업데이트되는 기능 그대로 이용", "Every update included", "更新される機能もそのまま利用", "更新後的新功能也能直接用"],
   "plan.incApp": ["📱 앱 출시 전 얼리버드 특가 (인앱 정가 9,900원 대비 약 50% 할인) · 지금 구매 시 전용 앱에서도 추가 결제 없이 그대로 연동 이용", "📱 Early-bird web price (~50% off upcoming in-app price) · Purchase now to use seamlessly in the upcoming app at no extra cost", "📱 アプリリリース前の早期割引（アプリ内定価9,900ウォン比 約50%OFF）· 今ご購入で専用アプリも追加料金なしでそのまま連動利用可能", "📱 App 上架前早鳥價（約為 App 內定價 9,900 韓元的 5 折）· 現在購買，未來專用 App 也能不加價直接連動使用"],
   "plan.incSup": ["구매한 판매처 메시지로 문의·지원", "Questions and support through the marketplace you bought from", "購入先のメッセージでお問い合わせ・サポート", "透過購買處的訊息詢問·支援"],
@@ -3058,6 +3145,41 @@ var STR = {
   "plan.n3": ["달러로 결제하면 카드사 환율이 적용됩니다.", "Dollar charges use your card issuer's exchange rate.", "ドル決済にはカード会社の為替レートが適用されます。", "以美元付款時會套用發卡銀行的匯率。"],
   "plan.n4": ["크몽은 크몽 메시지로, 검로드는 결제하신 이메일로 이용 안내를 보내드립니다.", "We send the usage guide by Kmong message, or to the email you paid with on Gumroad.", "KmongはKmongメッセージで、Gumroadはお支払いのメールアドレスに利用案内をお送りします。", "Kmong 會用 Kmong 訊息、Gumroad 會寄到付款的 Email 說明使用方式。"],
   "plan.n5": ["문의: 구매하신 판매처의 메시지로 남겨 주세요.", "Questions: leave a message where you bought it.", "お問い合わせ：購入先のメッセージからご連絡ください。", "詢問：請留在購買處的訊息裡。"],
+
+  /* ---- 무료/유료 잠금 ---- */
+  "pay.badge": ["이용권 전용", "Pass only", "利用券限定", "使用券限定"],
+  "pay.routine.t": ["오늘 루틴은 이용권으로 열려요", "Today's routine opens with a pass", "今日のルーティンは利用券で開きます", "今日日常要用使用券開啟"],
+  "pay.routine.d": ["매일 순서 체크, 완료 도장과 연속 일수, 기록 달력까지 6개월 이용권에 들어 있어요. <b>간식 판독은 무료</b>로 계속 쓰실 수 있어요.", "Daily step-by-step checks, the done stamp and streak, and the record calendar come with the 6-month pass. <b>Treat check stays free.</b>", "毎日のチェック・完了スタンプ・連続日数・記録カレンダーは6か月利用券に含まれます。<b>おやつ判定は無料</b>のまま使えます。", "每天照順序打勾、完成蓋章與連續天數、紀錄日曆都包含在 6 個月使用券裡。<b>零食判讀仍可免費使用。</b>"],
+  "pay.lab.t": ["검사지 번역은 이용권으로 열려요", "Lab report reading opens with a pass", "検査結果の翻訳は利用券で開きます", "檢驗報告翻譯要用使用券開啟"],
+  "pay.lab.d": ["검사지 사진·PDF 글자 인식, 항목별 쉬운 말 풀이, 지난 검사와 비교가 6개월 이용권에 들어 있어요. <b>간식 판독은 무료</b>예요.", "Photo or PDF text reading, plain-language notes for each value, and comparison with past tests come with the 6-month pass. <b>Treat check stays free.</b>", "検査結果の写真・PDF読み取り、項目ごとのやさしい解説、前回との比較が6か月利用券に含まれます。<b>おやつ判定は無料</b>です。", "檢驗報告照片·PDF 文字辨識、各項數值的白話說明、與上次檢驗比較都包含在 6 個月使用券裡。<b>零食判讀免費</b>。"],
+  "pay.place.t": ["병원·위치 지도는 이용권으로 열려요", "Vets & places opens with a pass", "病院・場所の地図は利用券で開きます", "醫院·位置地圖要用使用券開啟"],
+  "pay.place.d": ["내 위치 기준 동물병원·응급실·산책로 지도 연결이 6개월 이용권에 들어 있어요. <b>간식 판독은 무료</b>예요.", "Opening nearby vets, emergency clinics and walking spots from your location comes with the 6-month pass. <b>Treat check stays free.</b>", "現在地からの動物病院・救急病院・散歩コースの地図連携が6か月利用券に含まれます。<b>おやつ判定は無料</b>です。", "以目前位置連接動物醫院·急診·散步路線的地圖功能包含在 6 個月使用券裡。<b>零食判讀免費</b>。"],
+  "pay.share.t": ["맡김 공유 카드는 이용권으로 열려요", "Care handover opens with a pass", "お預け共有カードは利用券で開きます", "托顧分享卡要用使用券開啟"],
+  "pay.share.d": ["알러지·식사·특이사항을 한 장 안내서로 만들고 이미지·텍스트로 저장하는 기능이 6개월 이용권에 들어 있어요. <b>간식 판독은 무료</b>예요.", "Turning allergies, feeding and special notes into one sheet, saved as an image or text, comes with the 6-month pass. <b>Treat check stays free.</b>", "アレルギー・ごはん・注意点を1枚の案内シートにして画像・テキストで保存する機能が6か月利用券に含まれます。<b>おやつ判定は無料</b>です。", "把過敏·餵食·特殊狀況整理成一張說明，存成圖片或文字的功能包含在 6 個月使用券裡。<b>零食判讀免費</b>。"],
+  "pay.dogs.t": ["다견(2마리 이상)은 이용권으로 열려요", "Two dogs or more opens with a pass", "多頭（2匹以上）は利用券で開きます", "多犬（2 隻以上）要用使用券開啟"],
+  "pay.dogs.d": ["아이를 2마리 이상 등록하고 한 번에 아이별로 비교하는 기능이 6개월 이용권에 들어 있어요. <b>간식 판독과 1마리 등록은 무료</b>예요.", "Registering more than one dog and comparing them at once comes with the 6-month pass. <b>Treat check and one dog stay free.</b>", "2匹以上を登録して一度に犬ごとに比べる機能が6か月利用券に含まれます。<b>おやつ判定と1匹の登録は無料</b>です。", "登記 2 隻以上並一次比較每隻狗狗的功能包含在 6 個月使用券裡。<b>零食判讀與 1 隻登記免費</b>。"],
+  "pay.buy": ["크몽에서 6개월 이용권 5,000원", "6-month pass — ₩5,000 on Kmong", "Kmongで6か月利用券 5,000ウォン", "在 Kmong 購買 6 個月使用券 5,000 韓元"],
+  "pay.alt": ["해외 결제는 {link} · 결제 후 받은 코드를 아래에 넣으면 바로 열려요.", "Outside Korea, pay with {link} — then put the code you receive below.", "海外のお支払いは{link}・お届けしたコードを下に入れるとすぐ開きます。", "海外付款請用 {link} · 把收到的代碼輸入下方就會開啟。"],
+  "pay.gum": ["검로드 $9", "Gumroad $9", "Gumroad $9", "Gumroad $9"],
+  "pay.gumPlain": ["검로드(해외)", "Gumroad (outside Korea)", "Gumroad（海外）", "Gumroad（海外）"],
+  "pay.codeLabel": ["이용 코드", "Pass code", "利用コード", "使用代碼"],
+  "pay.go": ["등록", "Apply", "登録", "登錄"],
+  "pay.bad": ["코드가 맞지 않아요. 구매하신 메시지의 코드를 한 번 더 확인해 주세요.", "That code doesn't match. Please check the code in your purchase message.", "コードが一致しません。購入時のメッセージのコードをもう一度ご確認ください。", "代碼不符。請再確認購買訊息裡的代碼。"],
+  "pay.fmt": ["코드 형식이 아니에요. 예) AROKKO-7K2M-9QPD", "That isn't a code. Example: AROKKO-7K2M-9QPD", "コードの形式ではありません。例）AROKKO-7K2M-9QPD", "不是代碼格式。例）AROKKO-7K2M-9QPD"],
+  "pay.ok": ["이용권이 열렸어요 · {date}까지", "Pass unlocked · valid until {date}", "利用券が開きました・{date}まで", "使用券已開啟 · 有效至 {date}"],
+  "pay.expired": ["이용 기간({date})이 끝나 다시 잠겼어요. 새 코드로 이어서 열 수 있어요.", "Your pass ended on {date}, so the paid features are locked again. A new code reopens them.", "利用期間（{date}）が終わり、再びロックされました。新しいコードで続けて開けます。", "使用期間（{date}）結束，已重新鎖定。可用新代碼繼續開啟。"],
+  "pay.note": ["간식 판독은 코드 없이 계속 무료예요. 코드는 이 브라우저에만 저장되고 서버로 보내지 않아요.", "Treat check stays free without a code. The code is stored only in this browser and never sent to a server.", "おやつ判定はコードなしで無料のままです。コードはこのブラウザにのみ保存され、サーバーには送信しません。", "零食判讀不需代碼，永久免費。代碼只存在這個瀏覽器，不會傳到伺服器。"],
+  "pay.close": ["닫기", "Close", "閉じる", "關閉"],
+  "pay.dogLockT": ["등록된 아이 {n}마리 더 있어요", "{n} more dogs are registered", "登録済みの犬がさらに{n}匹います", "還有 {n} 隻已登記的狗狗"],
+  "pay.dogLockD": ["다견(2마리 이상) 등록·아이별 비교는 이용권으로 열립니다.", "Registering more dogs and comparing them opens with a pass.", "多頭（2匹以上）の登録・犬ごとの比較は利用券で開きます。", "登記更多狗狗與逐隻比較要用使用券開啟。"],
+  "pay.dogLockGo": ["이용권 보기", "See pass", "利用券を見る", "查看使用券"],
+  "pay.stripFree": ["무료 — 간식 판독 1마리", "Free — treat check, 1 dog", "無料 — おやつ判定 1匹", "免費 — 零食判讀 1 隻"],
+  "pay.stripFreeSub": ["유료 — 루틴·검사지·병원·맡김·다견", "Paid — routine, lab, vets, handover, multi-dog", "有料 — ルーティン・検査・病院・お預け・多頭", "付費 — 日常·檢驗·醫院·托顧·多犬"],
+  "pay.stripFreeMore": ["이용권 6개월 5,000원", "6-month pass ₩5,000", "利用券 6か月 5,000ウォン", "使用券 6 個月 5,000 韓元"],
+  "pay.stripOn": ["이용권 사용 중", "Pass active", "利用券 使用中", "使用券使用中"],
+  "pay.stripOnSub": ["{date}까지", "until {date}", "{date}まで", "至 {date}"],
+  "pay.stripOnMore": ["이용권 안내", "Pass details", "利用券の案内", "使用券說明"],
+  "pay.plansOn": ["이용권 사용 중 · {date}까지 (코드 등록됨)", "Pass active · until {date} (code applied)", "利用券 使用中・{date}まで（コード登録済み）", "使用券使用中 · 至 {date}（已登錄代碼）"],
 };
 
 /* =====================================================================
@@ -3192,6 +3314,8 @@ function setLang(lang){
   ensureJaFont();
   try{ window.localStorage.setItem(LANG_KEY, lang); }catch(e){}
   applyI18n();
+  payRenderLocks();
+  payRenderStatus();
   syncMapLinks();
   renderSamplePills();
   renderDogs();
@@ -3550,6 +3674,291 @@ function readSS(k, dflt){
 }
 function writeSS(k, v){ try{ SS.setItem(k, v); }catch(e){} }
 
+/* =====================================================================
+   무료 / 유료 잠금
+   · 무료: 간식 판독(우리 아이 1마리)
+   · 유료: 오늘 루틴 · 검사지 번역 · 병원·위치 · 맡김 공유 · 다견(2마리 이상)
+   서버가 없으므로 코드는 SHA-256 해시 목록만 앱에 넣고 대조한다.
+   통과하면 이 브라우저(localStorage)에 해제 시각과 6개월 만료일을 저장한다.
+   코드 평문은 어디에도 남기지 않는다(콘솔 포함).
+   ===================================================================== */
+var PAY_KEY = "arokko:pass";
+var PAY_MONTHS = 6;
+var PAY_FREE_DOGS = 1;
+var PAY_HASHES = [
+  "f87c26ca1e6324cc908bdc7058047f6a4d091e7f2b3685d76611589f15cbbd52",
+  "63e6ebfb95c99dbeda79062dc1d7fb795c12339d078a757a31d7be91490001e6",
+  "e923a41a5f080ba175cd7657995a6496ab8eb7dc5acefdbce39c043986404ce4",
+  "62e48fffdccc78eacf5413f966c408ed73ae83a1be05d4cfd5aee293216063fd",
+  "53935e64532b87f8a6ab750669b63876bf1109c24ef57ebbc4fc97a138844264",
+  "bc166b0c2b5ca948731522087eae035fc3fdce8c79be066d18caf11b2b36a5e4",
+  "efb80e6e66dd1590ff28582f3cd8222ffbf9d1c82cc112561733fdc212b54e41",
+  "5f3438e2c3c0764c274e5e45c91c8f7545bb2456fb0dd3401ac6b5d94dc3448f",
+  "4e859f7d2f5b3fc00db62cd717d469e62273e578747ff4f255a3c485f2e2809a",
+  "03666afba7732e90a6344fd83221252424a6dbc30fee3caa4b9311f3516ccb53",
+  "c0236970d973aaa5f898abcf3e5bd196d24467ab351084f19ac4377f77033c78",
+  "90a78dba233f1a63609e60b64f0c5335dd34afaf245657aa7ff9bde00107036d",
+  "0aed51c48c490e4427a4c4f32709726d5cab3afa17805d41a0d331098a038304",
+  "650b9cff9d655b788252cfba86612ecbb86c3543493f35264d5e3ec4fe24755c",
+  "f85e08acd7a9003e0eec146e8443411ca884bfe65dfbb4e24ecb21305497da86",
+  "9493952bb9bc9d07aa9effeb5fc4651a993c3bb7156707ba57b3cea8315b1200",
+  "65e9225f213eeee2868104be73de4113baa31bdf66cabb4cac1a71b7a4eac611",
+  "5385b7771c5f80527404e7ad90da15603a04c680ec1149895f71ceb669cf002c",
+  "fd54c359c315e805bd54f1af6171ec23a59c73b1e37008e35d19571483fa5a09",
+  "bb0cc6b3a1ece074a5122fb2acb9ba2c1215b52cda074223070a28911cd85bc5",
+  "6f9f3a40cad2ca1874745d2529bb31e908cc17faf8cbed3c2162f5487476597e",
+  "153552271311e07703eb9c4cbae4144931476b1a388050cb374fb8cda025c801",
+  "4866b7f97213578e400eaa3582cd57e89850736c018d0c47c054935389bb4999",
+  "655d3bfc416cf54a4839066eecc91d2f43524fd1cf246aa358253aa904498316",
+  "2ead1883189c6c3096cb5e445bd9d61fdfebe465127d8e04c1bb717701160864",
+  "9b26865ba6fde973ad42774f559041a6c5b3d9626d46bc510185a02f55c75ca3",
+  "dd300a7111c976f0dc05be3fa33ffdd79f1deac25361a1d4c0a6f5fd0cd9320a",
+  "22b36b10acc775e8949240124b034176a1ce8facc219ffaebbd664b38c836fc0",
+  "41aa893c7656ada7a05a4dcd64e6c8f85d293cde937717efd92a045fe3a00305",
+  "55775281165e812064f325112d5580e742fda7c5b5ea141a38672b06cd122d51"
+];
+var PAY_TABS = ["t5", "t2", "t3", "t4"];
+var PAY_FEATURES = {t5:"routine", t2:"lab", t3:"place", t4:"share"};
+
+/* SHA-256 (순수 JS) — 외부 라이브러리 없이 어디서나 같은 값이 나온다 */
+function sha256hex(str){
+  function rr(v, a){ return (v >>> a) | (v << (32 - a)); }
+  var K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var s = String(str), bytes = [], i, c, c2, cp;
+  for(i = 0; i < s.length; i++){
+    c = s.charCodeAt(i);
+    if(c < 0x80) bytes.push(c);
+    else if(c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+    else if(c < 0xd800 || c >= 0xe000) bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    else {
+      i++; c2 = s.charCodeAt(i);
+      cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+      bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+    }
+  }
+  var bl = bytes.length * 8, hi = Math.floor(bl / 4294967296), lo = bl >>> 0;
+  bytes.push(0x80);
+  while(bytes.length % 64 !== 56) bytes.push(0);
+  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+  bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+  var w = new Array(64), a, b, cc, d, e, f, g, h, t1, t2, off, s0, s1;
+  for(off = 0; off < bytes.length; off += 64){
+    for(i = 0; i < 16; i++) w[i] = (bytes[off+i*4] << 24) | (bytes[off+i*4+1] << 16) | (bytes[off+i*4+2] << 8) | bytes[off+i*4+3];
+    for(i = 16; i < 64; i++){
+      s0 = rr(w[i-15], 7) ^ rr(w[i-15], 18) ^ (w[i-15] >>> 3);
+      s1 = rr(w[i-2], 17) ^ rr(w[i-2], 19) ^ (w[i-2] >>> 10);
+      w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0;
+    }
+    a=H[0]; b=H[1]; cc=H[2]; d=H[3]; e=H[4]; f=H[5]; g=H[6]; h=H[7];
+    for(i = 0; i < 64; i++){
+      t1 = (h + (rr(e,6) ^ rr(e,11) ^ rr(e,25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+      t2 = ((rr(a,2) ^ rr(a,13) ^ rr(a,22)) + ((a & b) ^ (a & cc) ^ (b & cc))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = cc; cc = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0]=(H[0]+a)|0; H[1]=(H[1]+b)|0; H[2]=(H[2]+cc)|0; H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0;
+  }
+  var out = "", hv;
+  for(i = 0; i < 8; i++){ hv = H[i] >>> 0; out += ("0000000" + hv.toString(16)).slice(-8); }
+  return out;
+}
+
+/* ---- 해제 기록 ---- */
+function payRec(){
+  var p = readLS(PAY_KEY, null);
+  if(!p || !p.exp || !p.start) return null;
+  if(Date.now() > p.exp) return null;   /* 만료되면 다시 잠근다 */
+  return p;
+}
+function payOn(){ return !!payRec(); }
+function payAddMonths(ts, n){
+  var d = new Date(ts), day = d.getDate();
+  d.setDate(1);
+  d.setMonth(d.getMonth() + n);
+  var last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  d.setDate(Math.min(day, last));
+  return d.getTime();
+}
+function payFmt(ts){
+  var d = new Date(ts);
+  return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate());
+}
+/* 입력한 코드를 AROKKO-XXXX-XXXX 형태로 되돌린다(띄우기·소문자·대시 생략 허용) */
+function payNorm(raw){
+  var s = String(raw == null ? "" : raw).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if(s.indexOf("AROKKO") === 0) s = s.slice(6);
+  if(s.length !== 8) return "";
+  return "AROKKO-" + s.slice(0, 4) + "-" + s.slice(4);
+}
+function payTry(raw){
+  var code = payNorm(raw);
+  if(!code) return {ok:false, reason:"format"};
+  var h = sha256hex(code), i, hit = false;
+  for(i = 0; i < PAY_HASHES.length; i++){ if(PAY_HASHES[i] === h){ hit = true; break; } }
+  if(!hit) return {ok:false, reason:"mismatch"};
+  var now = Date.now();
+  var rec = {v:1, start:now, exp:payAddMonths(now, PAY_MONTHS), tag:h.slice(0, 8)};
+  writeLS(PAY_KEY, rec);
+  return {ok:true, rec:rec};
+}
+function payDogs(){ return payOn() ? dogs : dogs.slice(0, PAY_FREE_DOGS); }
+
+/* ---- 잠금 화면 ---- */
+function payIconLock(cls){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.6" width="15" height="9.9" rx="2.2"/><path d="M8.2 10.6V7.7a3.8 3.8 0 0 1 7.6 0v2.9"/></svg>';
+}
+function payGumLink(){
+  if(!GUMROAD_AROKKO_URL) return esc(t("pay.gumPlain"));
+  return '<a href="' + GUMROAD_AROKKO_URL + '" target="_blank" rel="noopener" data-paybuy="gumroad">' + esc(t("pay.gum")) + "</a>";
+}
+function payLockHtml(fk, inSheet){
+  var id = "payIn-" + (inSheet ? "sheet-" : "") + fk;
+  return '<div class="pay-card">' +
+    '<span class="pay-badge">' + payIconLock() + "<span>" + esc(t("pay.badge")) + "</span></span>" +
+    "<h2" + (inSheet ? ' id="paySheetTitle"' : "") + ">" + esc(t("pay." + fk + ".t")) + "</h2>" +
+    '<p class="pay-desc">' + t("pay." + fk + ".d") + "</p>" +
+    '<a class="pay-buy" href="' + KMONG_AROKKO_6M_URL + '" target="_blank" rel="noopener" data-paybuy="kmong">' +
+      payIconLock() + "<span>" + esc(t("pay.buy")) + "</span></a>" +
+    '<p class="pay-alt">' + t("pay.alt", {link: payGumLink()}) + "</p>" +
+    '<div class="pay-codebox">' +
+      '<label for="' + id + '">' + esc(t("pay.codeLabel")) + "</label>" +
+      '<div class="pay-form">' +
+        '<input id="' + id + '" type="text" data-paycode="' + fk + '" inputmode="text" autocomplete="off" spellcheck="false" maxlength="20" placeholder="AROKKO-XXXX-XXXX" aria-label="' + esc(t("pay.codeLabel")) + '">' +
+        '<button type="button" class="pay-go" data-paygo="' + fk + '">' + esc(t("pay.go")) + "</button>" +
+      "</div>" +
+      '<p class="pay-msg" data-paymsg="' + fk + '" role="status" aria-live="polite"></p>' +
+    "</div>" +
+    '<p class="pay-note">' + t("pay.note") + "</p>" +
+  "</div>";
+}
+function payRenderLocks(){
+  var i, k, el;
+  for(i = 0; i < PAY_TABS.length; i++){
+    k = PAY_TABS[i];
+    el = document.querySelector('[data-lock="' + k + '"]');
+    if(el) el.innerHTML = payLockHtml(k, false);
+  }
+}
+function payMsg(fk, kind, text){
+  var el = document.querySelector('[data-paymsg="' + fk + '"]');
+  if(!el) return;
+  el.className = "pay-msg" + (kind ? " " + kind : "");
+  el.textContent = text || "";
+}
+function payGate(fk){
+  var body = $("#paySheet");
+  if(!body) return;
+  var box = $("#paySheetBody");
+  if(!box) return;
+  box.innerHTML = payLockHtml(fk, true);
+  body.hidden = false;
+  if(typeof arokkoTrack === "function") arokkoTrack("paywall_view", {feature:fk, where:"sheet"});
+  setTimeout(function(){ var i = box.querySelector("[data-paycode]"); if(i){ try{ i.focus(); }catch(e){} } }, 90);
+}
+function payGateClose(){ var s = $("#paySheet"); if(s) s.hidden = true; }
+function paySubmit(fk){
+  var inp = document.querySelector('[data-paycode="' + fk + '"]');
+  var res = payTry(inp ? inp.value : "");
+  if(!res.ok){
+    if(inp){ inp.classList.add("bad"); try{ inp.focus(); }catch(e){} }
+    payMsg(fk, "bad", t(res.reason === "format" ? "pay.fmt" : "pay.bad"));
+    if(typeof arokkoTrack === "function") arokkoTrack("pay_code_try", {ok:false, feature:fk, reason:res.reason});
+    return;
+  }
+  if(inp) inp.classList.remove("bad");
+  payMsg(fk, "ok", t("pay.ok", {date:payFmt(res.rec.exp)}));
+  if(typeof arokkoTrack === "function") arokkoTrack("unlock_ok", {feature:fk});
+  bkToast(t("pay.ok", {date:payFmt(res.rec.exp)}));
+  payGateClose();
+  applyPaywall();
+  if(mainTab && PAY_TABS.indexOf(mainTab) >= 0) setMainTab(mainTab);
+}
+/* 유료 탭은 잠금 화면만 보이고, 원래 화면(.wrap)은 해제 전까지 감춘다 */
+function applyPaywall(){
+  var on = payOn(), i, k, p, lock, w;
+  document.documentElement.setAttribute("data-pay", on ? "on" : "free");
+  for(i = 0; i < PAY_TABS.length; i++){
+    k = PAY_TABS[i];
+    p = document.getElementById("panel-" + k);
+    if(!p) continue;
+    lock = p.querySelector("[data-lock]");
+    w = p.querySelector(".wrap");
+    if(lock){ if(!lock.innerHTML) lock.innerHTML = payLockHtml(k, false); lock.hidden = on; }
+    if(w) w.hidden = !on;
+  }
+  payRenderStatus();
+  renderDogs();
+  if(current) renderResults();
+}
+function payRenderStatus(){
+  var on = payOn(), r = payRec();
+  var a = $("#planStripT"), b = $("#planStripSub"), c = $("#planStripMore"), st = $("#plStatus");
+  if(on){
+    if(a) a.textContent = t("pay.stripOn");
+    if(b) b.textContent = t("pay.stripOnSub", {date:payFmt(r.exp)});
+    if(c) c.textContent = t("pay.stripOnMore");
+    if(st){ st.hidden = false; st.textContent = t("pay.plansOn", {date:payFmt(r.exp)}); }
+  } else {
+    if(a) a.textContent = t("pay.stripFree");
+    if(b) b.textContent = t("pay.stripFreeSub");
+    if(c) c.textContent = t("pay.stripFreeMore");
+    if(st) st.hidden = true;
+  }
+}
+/* 만료 안내는 한 번만 */
+function payExpiryNotice(){
+  var p = readLS(PAY_KEY, null);
+  if(!p || !p.exp || Date.now() <= p.exp) return;
+  if(p.notified) return;
+  p.notified = true;
+  writeLS(PAY_KEY, p);
+  bkToast(t("pay.expired", {date:payFmt(p.exp)}));
+}
+function payInitEvents(){
+  document.addEventListener("click", function(e){
+    var el = e.target && e.target.closest ? e.target : null;
+    if(!el) return;
+    var b = el.closest("[data-paygo]");
+    if(b){ paySubmit(b.getAttribute("data-paygo")); return; }
+    var g = el.closest("[data-paygate]");
+    if(g){ payGate(g.getAttribute("data-paygate")); return; }
+    var c = el.closest("[data-payclose]");
+    if(c){ payGateClose(); return; }
+    var buy = el.closest("[data-paybuy]");
+    if(buy && typeof arokkoTrack === "function"){
+      arokkoTrack("pass_buy_click", {plan:"kmong6", product:"pass", channel:(buy.getAttribute("data-paybuy") === "gumroad" ? "gumroad" : "kmong"), where:"paywall"});
+    }
+  });
+  document.addEventListener("input", function(e){
+    var i = e.target;
+    if(!i || !i.getAttribute || !i.getAttribute("data-paycode")) return;
+    var v = String(i.value || "").toUpperCase().replace(/[^A-Z0-9-]/g, "");
+    if(v !== i.value) i.value = v;
+    i.classList.remove("bad");
+    payMsg(i.getAttribute("data-paycode"), "", "");
+  });
+  document.addEventListener("keydown", function(e){
+    var i = e.target;
+    if(i && i.getAttribute && i.getAttribute("data-paycode") && e.key === "Enter"){
+      e.preventDefault();
+      paySubmit(i.getAttribute("data-paycode"));
+      return;
+    }
+    var s = $("#paySheet");
+    if(e.key === "Escape" && s && !s.hidden) payGateClose();
+  });
+}
+
 function uid(){
   try{
     if(window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
@@ -3810,6 +4219,14 @@ function dogCardHtml(d, on){
     "</button>" +
   "</div>";
 }
+/* 무료 상태: 둘째 아이부터는 이용권 안내 카드로 (누르면 코드 입력 시트) */
+function dogLockCard(n){
+  return '<button type="button" class="dog-lock" data-paygate="dogs" aria-label="' + esc(t("pay.dogLockT", {n:n})) + '">' +
+    payIconLock() +
+    '<span class="dl-tx"><b>' + esc(t("pay.dogLockT", {n:n})) + "</b>" + esc(t("pay.dogLockD")) + "</span>" +
+    '<span class="dl-go">' + esc(t("pay.dogLockGo")) + "</span>" +
+  "</button>";
+}
 function dogToggle(id){
   selected[id] = !selected[id];
   saveSelection();
@@ -3817,37 +4234,40 @@ function dogToggle(id){
   if(current) renderResults();
 }
 function dogSelectAll(){
-  var allOn = dogs.length > 0 && dogs.every(function(d){ return !!selected[d.id]; }), i;
+  var list = payDogs();
+  var allOn = list.length > 0 && list.every(function(d){ return !!selected[d.id]; }), i;
   selected = {};
-  if(!allOn){ for(i = 0; i < dogs.length; i++) selected[dogs[i].id] = true; }
+  if(!allOn){ for(i = 0; i < list.length; i++) selected[list[i].id] = true; }
   saveSelection();
   renderDogs();
   if(current) renderResults();
 }
 function renderDogs(){
-  var i, j, v, allOn = dogs.length > 0 && dogs.every(function(x){ return !!selected[x.id]; });
+  var i, j, v, list = payDogs(), locked = !payOn();
+  var allOn = list.length > 0 && list.every(function(x){ return !!selected[x.id]; });
   for(i = 0; i < DOG_VIEWS.length; i++){
     v = DOG_VIEWS[i];
     var bar = $(v.bar), html = "";
     if(!bar) continue;
-    if(!dogs.length){
+    if(!list.length){
       bar.innerHTML = '<div class="dog-empty">' + t("t1.noDogs") + "</div>";
     } else {
-      for(j = 0; j < dogs.length; j++) html += dogCardHtml(dogs[j], !!selected[dogs[j].id]);
+      for(j = 0; j < list.length; j++) html += dogCardHtml(list[j], !!selected[list[j].id]);
+      if(locked) html += dogLockCard(dogs.length - list.length);
       bar.innerHTML = html;
     }
     var btn = $(v.all);
     if(btn){
-      btn.textContent = dogs.length ? t("t1.allDogs", {n:dogs.length}) : t("t1.selectAll");
+      btn.textContent = list.length ? t("t1.allDogs", {n:list.length}) : t("t1.selectAll");
       btn.classList.toggle("on", allOn);
       btn.setAttribute("aria-pressed", allOn ? "true" : "false");
     }
     var cnt = $(v.count), minus = $(v.minus), plus = $(v.plus);
-    if(cnt) cnt.textContent = t("t1.dogCount", {n:dogs.length});
-    if(minus) minus.setAttribute("aria-disabled", dogs.length <= 1 ? "true" : "false");
-    if(plus) plus.setAttribute("aria-disabled", dogs.length >= DOG_MAX ? "true" : "false");
+    if(cnt) cnt.textContent = t("t1.dogCount", {n:list.length});
+    if(minus) minus.setAttribute("aria-disabled", list.length <= 1 ? "true" : "false");
+    if(plus) plus.setAttribute("aria-disabled", list.length >= DOG_MAX ? "true" : "false");
     var hint = $(v.hint);
-    if(hint) hint.innerHTML = dogs.length ? t(v.hintKey) : t("t1.hintEmpty");
+    if(hint) hint.innerHTML = list.length ? t(v.hintKey) : t("t1.hintEmpty");
   }
   /* 켜둔 아이가 바뀌면 ① 오늘 루틴의 순서·도장도 따라 바뀌게 */
   if(RT.cfg){ rtResyncDone(); renderRoutine(); }
@@ -3876,6 +4296,11 @@ function flashDogCard(){
   }
 }
 function dogAddQuick(){
+  /* 무료는 1마리까지 — 둘째부터는 이용권 안내 */
+  if(!payOn() && dogs.length >= PAY_FREE_DOGS){
+    payGate("dogs");
+    return;
+  }
   if(dogs.length >= DOG_MAX){
     bkToast(t("dog.max", {n:DOG_MAX}));
     return;
@@ -4019,13 +4444,13 @@ function renderResults(){
   var pv = $("#resPreview");
   if(pv) pv.hidden = true;
   if(!current || !current.items || !current.items.length){ renderEmpty(); return; }
-  var sel = dogs.filter(function(d){ return !!selected[d.id]; });
+  var sel = payDogs().filter(function(d){ return !!selected[d.id]; });
   if(!sel.length){
     empty.hidden = true;
     $("#stampTime").textContent = "";
     current.data = null;
     list.innerHTML = '<div class="card" style="text-align:center;padding:18px 14px;font-size:12.5px;color:var(--ink-soft)">' +
-      (dogs.length ? esc(t("t1.selectPrompt")) : t("t1.addFirst")) + "</div>";
+      (payDogs().length ? esc(t("t1.selectPrompt")) : t("t1.addFirst")) + "</div>";
     scSyncBar();
     return;
   }
@@ -4785,6 +5210,10 @@ function renderAllergyGrid(){
 
 function saveSheet(){
   if(!editing) return;
+  if(editing.isNew && !payOn() && dogs.length >= PAY_FREE_DOGS){
+    payGate("dogs");
+    return;
+  }
   autoAvatarFromBreed();
   var name = $("#fName").value.trim();
   if(!name){
@@ -4915,6 +5344,12 @@ function setMainTab(id){
   }
   writeSS(KEY.mainTab, id);
   try{ window.scrollTo(0, 0); }catch(e){}
+  /* 무료 상태에서 유료 탭을 열면 잠금 화면이 먼저 보인다 */
+  if(!payOn() && PAY_FEATURES[id]){
+    var lk = document.querySelector("#panel-" + id + " [data-lock]");
+    if(lk && !lk.innerHTML) lk.innerHTML = payLockHtml(PAY_FEATURES[id], false);
+    if(typeof arokkoTrack === "function") arokkoTrack("paywall_view", {feature:id, where:"tab"});
+  }
   if(id === "t2") renderLabAll();
   if(id === "t3") renderLocAll();
   if(id === "t4") renderShareAll();
@@ -9269,6 +9704,9 @@ function init(){
   ensureJaFont();
   renderPlans();
   syncMapLinks();
+  payRenderLocks();
+  payRenderStatus();
+  payInitEvents();
   var langSw = $("#langSw");
   if(langSw) langSw.addEventListener("click", function(e){
     var b = e.target && e.target.closest ? e.target.closest("[data-lang]") : null;
@@ -9822,7 +10260,11 @@ function init(){
     /* 폰 알림을 눌러 열면 ?app=1#routine 으로 들어온다 */
     if((location.hash || "").replace("#", "") === "routine") startTab = "t5";
   }catch(e){}
+  /* 무료 상태의 첫 화면은 간식 판독(②) — 잠긴 ① 오늘 루틴 대신 무료 기능으로 연다 */
+  if(!payOn() && startTab !== "t1") startTab = "t1";
+  applyPaywall();
   setMainTab(startTab);
+  payExpiryNotice();
   try{
     window.addEventListener("hashchange", function(){
       if((location.hash || "").replace("#", "") === "routine") setMainTab("t5");
@@ -9868,6 +10310,7 @@ window.__arkHandleBack = function(){
     }
     if(arkOverlayOpen($("#bkSheet"))){ bkClose(); return true; }
     if(arkOverlayOpen($("#scSheet"))){ scClose(); return true; }
+    if(arkOverlayOpen($("#paySheet"))){ payGateClose(); return true; }
     if(arkOverlayOpen($("#sheet"))){ closeSheet(); return true; }
     if(mainTab !== "t5"){ setMainTab("t5"); return true; }
   }catch(e){ return false; }
