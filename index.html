@@ -2676,6 +2676,7 @@ var STR = {
   "t1.honestBody": ["글자를 잘못 읽을 수 있어요. 판독 전에 채워진 글자를 한 번 훑어보고, 이상하면 직접 고쳐 주세요. 인식은 기기 안에서만 하고 사진을 저장하거나 보내지 않아요.", "OCR can misread letters. Look over the filled text before checking and fix anything odd. Recognition runs on this device; the photo is never saved or uploaded.", "文字を誤って読み取ることがあります。判定の前に一度目を通し、おかしければ直してください。認識は端末内だけで行い、写真は保存も送信もしません。", "文字可能辨識錯誤。判讀前先看一遍填入的文字，有問題請自己修改。辨識只在這台裝置進行，照片不會保存或傳送。"],
   "t1.useSample": ["샘플 인식으로 체험하기", "Try a sample scan", "サンプルで試す", "用範例辨識體驗"],
   "t1.hintSeeded": ["지금은 <b>아찌·아로·솔이·꼬멩이</b> 기본 예시예요. 눌러서 실제 정보로 수정할 수 있어요. 켜둔 아이만 판독해요.", "These are sample profiles for <b>Ajji, Aro, Soli and Kkomengi</b>. Tap one to make it yours. Only dogs you switch on are checked.", "今は<b>アッチ・アロ・ソリ・コメンギ</b>のサンプルです。押して実際の情報に変えられます。オンの犬だけを判定します。", "目前是 <b>Achi、Aro、Soli、Kkomengi</b> 的預設範例。點一下就能改成真實資料。只判讀開啟的狗狗。"],
+  "t1.hintFree": ["지금은 <b>예시 프로필</b>이에요. 눌러서 실제 정보로 바꿔 주세요. <b>간식 판독은 1마리까지 무료</b>이고, 2마리 이상 다견은 이용권으로 열립니다.", "These are sample profiles — tap one to make it yours. <b>Treat check is free for one dog</b>; a second dog opens with the pass.", "今は<b>サンプルのプロフィール</b>です。押して実際の情報に変えてください。<b>おやつ判定は1匹まで無料</b>、2匹以上の多頭は利用券で開きます。", "目前是<b>範例資料</b>，點一下就能改成實際資訊。<b>零食判讀 1 隻免費</b>，2 隻以上的多犬要用使用券開啟。"],
   "t1.hintEmpty": ["아이를 등록하면 그 아이 기준으로 성분을 대조해 드려요.", "Add a dog and ingredients are checked against that dog.", "犬を登録すると、その子を基準に原材料を照合します。", "登記狗狗後，就會用那隻狗狗的標準比對成分。"],
   "t1.noDogs": ["아직 등록된 아이가 없어요. 오른쪽 위 <b>+</b> 버튼으로 첫 아이를 추가해 주세요.", "No dogs yet. Use the <b>+</b> button at the top right to add your first one.", "まだ犬が登録されていません。右上の<b>＋</b>ボタンから追加してください。", "還沒有登記狗狗。請用右上角 <b>+</b> 按鈕新增第一隻。"],
   "t1.select": ["선택", "Select", "選択", "選擇"],
@@ -3822,21 +3823,22 @@ function payGumLink(){
   return '<a href="' + GUMROAD_AROKKO_URL + '" target="_blank" rel="noopener" data-paybuy="gumroad">' + esc(t("pay.gum")) + "</a>";
 }
 function payLockHtml(fk, inSheet){
-  var id = "payIn-" + (inSheet ? "sheet-" : "") + fk;
+  var f = PAY_FEATURES[fk] || fk;
+  var id = "payIn-" + (inSheet ? "sheet-" : "") + f;
   return '<div class="pay-card">' +
     '<span class="pay-badge">' + payIconLock() + "<span>" + esc(t("pay.badge")) + "</span></span>" +
-    "<h2" + (inSheet ? ' id="paySheetTitle"' : "") + ">" + esc(t("pay." + fk + ".t")) + "</h2>" +
-    '<p class="pay-desc">' + t("pay." + fk + ".d") + "</p>" +
+    "<h2" + (inSheet ? ' id="paySheetTitle"' : "") + ">" + esc(t("pay." + f + ".t")) + "</h2>" +
+    '<p class="pay-desc">' + t("pay." + f + ".d") + "</p>" +
     '<a class="pay-buy" href="' + KMONG_AROKKO_6M_URL + '" target="_blank" rel="noopener" data-paybuy="kmong">' +
       payIconLock() + "<span>" + esc(t("pay.buy")) + "</span></a>" +
     '<p class="pay-alt">' + t("pay.alt", {link: payGumLink()}) + "</p>" +
     '<div class="pay-codebox">' +
       '<label for="' + id + '">' + esc(t("pay.codeLabel")) + "</label>" +
       '<div class="pay-form">' +
-        '<input id="' + id + '" type="text" data-paycode="' + fk + '" inputmode="text" autocomplete="off" spellcheck="false" maxlength="20" placeholder="AROKKO-XXXX-XXXX" aria-label="' + esc(t("pay.codeLabel")) + '">' +
-        '<button type="button" class="pay-go" data-paygo="' + fk + '">' + esc(t("pay.go")) + "</button>" +
+        '<input id="' + id + '" type="text" data-paycode="' + f + '" inputmode="text" autocomplete="off" spellcheck="false" maxlength="20" placeholder="AROKKO-XXXX-XXXX" aria-label="' + esc(t("pay.codeLabel")) + '">' +
+        '<button type="button" class="pay-go" data-paygo="' + f + '">' + esc(t("pay.go")) + "</button>" +
       "</div>" +
-      '<p class="pay-msg" data-paymsg="' + fk + '" role="status" aria-live="polite"></p>' +
+      '<p class="pay-msg" data-paymsg="' + f + '" role="status" aria-live="polite"></p>' +
     "</div>" +
     '<p class="pay-note">' + t("pay.note") + "</p>" +
   "</div>";
@@ -4267,7 +4269,10 @@ function renderDogs(){
     if(minus) minus.setAttribute("aria-disabled", list.length <= 1 ? "true" : "false");
     if(plus) plus.setAttribute("aria-disabled", list.length >= DOG_MAX ? "true" : "false");
     var hint = $(v.hint);
-    if(hint) hint.innerHTML = list.length ? t(v.hintKey) : t("t1.hintEmpty");
+    if(hint){
+      var hk = (locked && v.bar === "#dogBar") ? "t1.hintFree" : v.hintKey;
+      hint.innerHTML = list.length ? t(hk) : t("t1.hintEmpty");
+    }
   }
   /* 켜둔 아이가 바뀌면 ① 오늘 루틴의 순서·도장도 따라 바뀌게 */
   if(RT.cfg){ rtResyncDone(); renderRoutine(); }
@@ -4403,8 +4408,9 @@ function renderEmpty(){
 function renderResultPreview(){
   var body = $("#pvBody");
   if(!body) return;
-  var sel = dogs.filter(function(d){ return !!selected[d.id]; });
-  if(!sel.length) sel = dogs.slice();
+  var pool = payDogs();
+  var sel = pool.filter(function(d){ return !!selected[d.id]; });
+  if(!sel.length) sel = pool.slice();
   var data = analyze(splitIngredients(tri(PREVIEW_SNACK.text)), sel.slice(0, PREVIEW_MAX_CARDS));
   var html = "", i;
   for(i = 0; i < data.perDog.length; i++) html += resultCard(data.perDog[i], i);
