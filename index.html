@@ -1502,7 +1502,7 @@
     word-break:keep-all;overflow-wrap:anywhere}
   .pl-ch li::before{content:"\2713";position:absolute;left:0;top:0;font-size:8.5px;color:var(--ink);opacity:.55}
   .pl-ch .pl-buy,.pl-ch .pl-buy2{width:100%;flex:0 0 auto;margin-top:auto;padding:0 4px;height:34px;display:flex;align-items:center;justify-content:center;font-size:11px;white-space:nowrap}
-  .pl-ch .pl-fee{margin:0;font-size:9px;line-height:1.45;color:var(--ink-soft);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+  .pl-ch .pl-fee{margin:0;font-size:9px;line-height:1.45;min-height:2.9em;color:var(--ink-soft);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
   .pl-note{margin:11px 0 0;padding-top:10px;border-top:1px solid var(--line)}
   .pl-note b{display:block;font-family:var(--display);font-weight:400;font-size:12px;margin-bottom:4px}
   .pl-note ul{margin:0;padding:0 0 0 13px;display:grid;gap:2px}
@@ -2277,6 +2277,7 @@
                 <li data-i18n="opt.gd3">결제 후 바로 안내 파일 받기</li>
               </ul>
               <button type="button" class="pl-buy2" data-plan="gumroad6" data-i18n="plan.buyGumroad">$9 결제</button>
+              <p class="pl-fee" data-i18n="plan.gumFee">달러 청구 · 카드사 환율 적용</p>
             </div>
             <p class="pl-soon" data-plan-soon="six" data-i18n="plan.soon">판매 준비 중</p>
           </div>
@@ -3135,6 +3136,7 @@ var STR = {
   "plan.incSup": ["구매한 판매처 메시지로 문의·지원", "Questions and support through the marketplace you bought from", "購入先のメッセージでお問い合わせ・サポート", "透過購買處的訊息詢問·支援"],
   "plan.buyKmong6": ["5,900원 결제", "Pay ₩5,900", "5,900ウォンで決済", "付款 5,900 韓元"],
   "plan.buyGumroad": ["$9 결제", "Pay $9", "$9で決済", "付款 $9"],
+  "plan.gumFee": ["달러 청구 · 카드사 환율 적용", "Billed in USD · card rate applies", "ドル請求・カード会社レート適用", "以美元扣款 · 依發卡行匯率"],
   "opt.kr": ["크몽", "Kmong", "Kmong", "Kmong"],
   "opt.gd": ["검로드", "Gumroad", "Gumroad", "Gumroad"],
   "opt.kr1": ["한국어 결제 화면", "Checkout in Korean", "韓国語の決済画面", "韓文結帳頁面（需韓國付款方式）"],
@@ -3376,7 +3378,7 @@ function renderPlans(){
   }
   /* 번체 화면은 해외 결제(Gumroad $9) 기준으로 가격을 보여 준다 */
   var pv = document.querySelector(".pl-card .pl-price");
-  if(pv) pv.textContent = zhIs() ? "$9" : "5,900원";
+  if(pv) pv.textContent = zhIs() ? "$9" : (AROKKO_LANG === "en" ? "₩5,900" : (AROKKO_LANG === "ja" ? "5,900ウォン" : "5,900원"));
   var s6 = document.querySelector('[data-plan-soon="six"]');
   if(s6) s6.hidden = !!(planUrl("kmong6") || planUrl("gumroad6"));
   /* 보이는 채널 카드가 하나뿐이면 한 열로 넓게 */
