@@ -829,6 +829,13 @@
   .about .tagline{color:var(--ink)}
   @media (max-width:640px){ .about{font-size:11.5px;line-height:1.75} .about h2{font-size:13px} }
 
+  /* 런치 디렉토리 크레딧 — 맨 아래 작은 글씨 한 줄, 앱 화면을 해치지 않게 */
+  .gs-credit{max-width:1180px;margin:2px auto 0;padding:0 16px calc(14px + env(safe-area-inset-bottom));
+    font-size:10px;letter-spacing:.05em;color:var(--ink-soft);text-align:center}
+  .gs-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px;
+    text-decoration-color:var(--line-2)}
+  .gs-credit a:hover{color:var(--ink)}
+
 
   .tabbar{
     display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;
@@ -2312,6 +2319,8 @@
     <h3>English</h3>
     <p class="en">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first.</p>
   </section>
+
+  <p class="gs-credit"><a href="https://greateststartups.com/products/arokko" target="_blank" rel="noopener">Launched on GreatestStartups</a></p>
 
 </main>
 
