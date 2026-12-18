@@ -2220,7 +2220,7 @@
       <section class="card" id="labAskCard" aria-labelledby="h-lab4">
         <div class="sec-head">
           <h2 id="h-lab4"><span class="dot"></span><span data-i18n="lab.ask">수의사에게 물어볼 것</span></h2>
-          <button type="button" class="btn-ghost" id="copyQuestions" data-i18n="lab.copyQ">질문 복사</button>
+          <button type="button" class="btn-ghost" id="copyQuestions" data-i18n="lab.copyQ">병원 질문 리스트 복사</button>
         </div>
         <ol class="qlist" id="labQuestions"></ol>
         <div class="advice" id="labAdvice"></div>
@@ -2882,7 +2882,13 @@ var STR = {
   "lab.rangeHint": ["정상 범위는 일반 성견 기준이에요. 나이·검사 장비에 따라 다를 수 있어, 수의사 설명이 항상 우선입니다.", "Normal ranges are for an average adult dog. They differ by age and equipment — your vet's explanation always comes first.", "正常範囲は一般的な成犬の基準です。年齢や検査機器によって異なるため、獣医師の説明が常に優先です。", "正常範圍以一般成犬為準。會隨年齡·檢驗設備不同，獸醫的說明永遠優先。"],
   "lab.plain": ["쉬운 말 풀이", "In plain words", "やさしい解説", "白話說明"],
   "lab.ask": ["수의사에게 물어볼 것", "Ask your vet", "獣医師に聞くこと", "可以問獸醫的事"],
-  "lab.copyQ": ["질문 복사", "Copy questions", "質問をコピー", "複製問題"],
+  "lab.copyQ": ["병원 질문 리스트 복사", "Copy vet question list", "病院の質問リストをコピー", "複製醫院問題清單"],
+  "lab.qlCopied": ["질문 리스트를 복사했어요", "Copied the question list", "質問リストをコピーしました", "已複製問題清單"],
+  "lab.qlTitle": ["{name} · 병원 질문 리스트", "{name} · vet question list", "{name}・病院での質問リスト", "{name} · 醫院問題清單"],
+  "lab.qlDate": ["검사일 {date}", "Test date {date}", "検査日 {date}", "檢驗日 {date}"],
+  "lab.qlSummary": ["검사 요약", "Test summary", "検査のまとめ", "檢驗摘要"],
+  "lab.qlNormalAll": ["모든 수치가 정상 범위예요.", "All values are within the normal range.", "すべての数値が正常範囲です。", "所有數值都在正常範圍。"],
+  "lab.qlRef": ["정상 범위 {range}", "normal range {range}", "正常範囲 {range}", "正常範圍 {range}"],
   "lab.disclaimer": ["<b>참고용 정보예요.</b> 이 화면은 수치를 쉬운 말로 바꿔 보여줄 뿐, 진단·치료·약에 대해 안내하지 않아요. 아이 상태에 대한 판단은 <b>수의사 상담이 우선</b>입니다.", "<b>For reference only.</b> This screen turns numbers into plain words; it doesn't advise on diagnosis, treatment or medicine. For your dog's condition, <b>your vet's advice comes first</b>.", "<b>参考情報です。</b>この画面は数値をやさしい言葉に置き換えるだけで、診断・治療・薬の案内はしません。愛犬の状態は<b>獣医師の診察が優先</b>です。", "<b>僅供參考。</b>這個畫面只把數值換成白話，不提供診斷·治療·藥物的建議。狗狗狀況的判斷請<b>以獸醫諮詢為優先</b>。"],
   "lab.savedRounds": ["저장된 회차 {n}개", "{n} rounds saved", "保存済み{n}回", "已存 {n} 次"],
   "lab.noSaved": ["저장된 회차 없음", "No saved rounds", "保存された回はありません", "沒有已存的紀錄"],
@@ -3281,6 +3287,7 @@ var STR = {
   "pay.bad": ["코드가 맞지 않아요. 구매하신 메시지의 코드를 한 번 더 확인해 주세요.", "That code doesn't match. Please check the code in your purchase message.", "コードが一致しません。購入時のメッセージのコードをもう一度ご確認ください。", "代碼不符。請再確認購買訊息裡的代碼。"],
   "pay.fmt": ["코드 형식이 아니에요. 예) AROKKO-7K2M-9QPD", "That isn't a code. Example: AROKKO-7K2M-9QPD", "コードの形式ではありません。例）AROKKO-7K2M-9QPD", "不是代碼格式。例）AROKKO-7K2M-9QPD"],
   "pay.ok": ["이용권이 열렸어요 · {date}까지", "Pass unlocked · valid until {date}", "利用券が開きました・{date}まで", "使用券已開啟 · 有效至 {date}"],
+  "pay.autoOk": ["이용권이 자동 등록되었어요 · 6개월 사용 가능 ({date}까지)", "Pass applied automatically · valid for 6 months (until {date})", "利用券が自動で登録されました・6か月利用可能（{date}まで）", "使用券已自動登錄 · 可使用 6 個月（至 {date}）"],
   "pay.expired": ["이용 기간({date})이 끝나 다시 잠겼어요. 새 코드로 이어서 열 수 있어요.", "Your pass ended on {date}, so the paid features are locked again. A new code reopens them.", "利用期間（{date}）が終わり、再びロックされました。新しいコードで続けて開けます。", "使用期間（{date}）結束，已重新鎖定。可用新代碼繼續開啟。"],
   "pay.note": ["간식 판독은 코드 없이 계속 무료예요. 코드는 이 브라우저에만 저장되고 서버로 보내지 않아요.", "Treat check stays free without a code. The code is stored only in this browser and never sent to a server.", "おやつ判定はコードなしで無料のままです。コードはこのブラウザにのみ保存され、サーバーには送信しません。", "零食判讀不需代碼，永久免費。代碼只存在這個瀏覽器，不會傳到伺服器。"],
   "pay.close": ["닫기", "Close", "閉じる", "關閉"],
@@ -4325,6 +4332,37 @@ function payInitEvents(){
     var s = $("#paySheet");
     if(e.key === "Escape" && s && !s.hidden) payGateClose();
   });
+}
+
+/* ---- ?code= 원클릭 자동 등록 ----
+   크몽·검로드 주문 메시지의 https://…/arokko/?code=AROKKO-XXXX-XXXX 링크를 누르면
+   코드를 복사·입력하지 않아도 페이지를 여는 순간 payTry()로 검증해 이용권을 연다.
+   성공하면 주소에서 code 파라미터만 빼고(app=1·lang= 등 다른 값과 해시는 유지) 토스트로 알린다. */
+function payAutoUrlCode(){
+  var q = null, raw = "";
+  try{ q = new URLSearchParams(location.search); raw = String(q.get("code") || "").trim(); }catch(e){ return false; }
+  if(!raw) return false;
+  var res = payTry(raw);
+  if(!res.ok){
+    var why = t(res.reason === "format" ? "pay.fmt" : "pay.bad");
+    setTimeout(function(){ bkToast(why); }, 180);
+    if(typeof arokkoTrack === "function") arokkoTrack("pay_code_try", {ok:false, feature:"auto", reason:res.reason});
+    return false;
+  }
+  /* 주소창 정리: code만 제거하고 나머지 쿼리·해시는 그대로 둔다 */
+  try{
+    var sp = new URLSearchParams(location.search);
+    sp.delete("code");
+    var qs = sp.toString();
+    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + (location.hash || ""));
+  }catch(e){}
+  var msg = t("pay.autoOk", {date:payFmt(res.rec.exp)});
+  setTimeout(function(){ bkToast(msg); }, 180);
+  if(typeof arokkoTrack === "function"){
+    arokkoTrack("pay_code_try", {ok:true, feature:"auto"});
+    arokkoTrack("unlock_ok", {feature:"auto"});
+  }
+  return true;
 }
 
 function uid(){
@@ -6501,11 +6539,55 @@ function loadVirtualLab(dogId){
   labTrialUse("virtual");
 }
 
+/* 병원 질문 리스트 복사: 검사 요약(정상 범위를 벗어난 수치)과 ‘수의사에게 물어볼 것’ 질문을
+   한 번에 깔끔한 글로 복사한다. 화면의 질문 목록(buildQuestions)을 그대로 써서 언어를 바꾸면 함께 번역된다. */
+function labQuestionListText(){
+  var dog = labDog(), res = collectFindings(), f = res.findings, cur = res.cur;
+  if(!dog || !cur || !f.length) return "";
+  var out = [], i, x, range, cnt = {normal:0, border:0, high:0, low:0}, parts = [];
+  out.push("🐾 " + t("lab.qlTitle", {name:dog.name}));
+  out.push(t("lab.qlDate", {date:fmtFullDate(cur.date)}));
+  out.push("");
+  out.push("[" + t("lab.qlSummary") + "]");
+  for(i = 0; i < f.length; i++){ if(cnt[f[i].st.level] !== undefined) cnt[f[i].st.level]++; }
+  if(cnt.normal) parts.push(t("lab.cntNormal", {n:cnt.normal}));
+  if(cnt.border) parts.push(t("lab.cntBorder", {n:cnt.border}));
+  if(cnt.high) parts.push(t("lab.cntHigh", {n:cnt.high}));
+  if(cnt.low) parts.push(t("lab.cntLow", {n:cnt.low}));
+  if(parts.length) out.push(parts.join(" · "));
+  for(i = 0; i < f.length; i++){
+    x = f[i];
+    if(x.st.level === "normal" || x.st.level === "plain") continue;
+    range = (x.m.low != null && x.m.high != null)
+      ? fmtNum(Math.min(x.m.low, x.m.high), x.m.dec) + "–" + fmtNum(Math.max(x.m.low, x.m.high), x.m.dec) + " " + x.m.unit
+      : "";
+    out.push("- " + x.m.name + " " + fmtNum(x.v, x.m.dec) + " " + x.m.unit + " · " + t("lab.st." + x.st.level) + (range ? " (" + t("lab.qlRef", {range:range}) + ")" : ""));
+  }
+  if(!cnt.border && !cnt.high && !cnt.low) out.push(t("lab.qlNormalAll"));
+  out.push("");
+  out.push("[" + t("lab.ask") + "]");
+  var q = buildQuestions(f);
+  for(i = 0; i < q.length; i++) out.push((i + 1) + ". " + q[i]);
+  out.push("");
+  out.push(t("lab.repDisclaimerPlain"));
+  return out.join("\n");
+}
 function copyQuestions(){
-  var q = labCurQuestions(), lines = [], i;
-  for(i = 0; i < q.length; i++) lines.push((i + 1) + ". " + q[i]);
-  var msg = $("#questionsMsg");
-  copyOrReveal(lines.join("\n"), $("#labAdvice"), "questionsRaw", msg);
+  var text = labQuestionListText();
+  if(!text) return;
+  var msg = $("#questionsMsg"), adv = $("#labAdvice");
+  if(msg) msg.textContent = "";
+  clipWrite(text).then(function(ok){
+    if(ok){
+      bkToast(t("lab.qlCopied"));
+      if(typeof arokkoTrack === "function") arokkoTrack("vet_questions_copy", {ok:true});
+    } else {
+      /* 클립보드가 막힌 화면(인앱·미니앱)에서는 길게 눌러 복사할 수 있는 글로 펼친다 */
+      revealSelectable(adv, text, "questionsRaw");
+      if(msg) msg.textContent = t("lab.copied");
+      if(typeof arokkoTrack === "function") arokkoTrack("vet_questions_copy", {ok:false});
+    }
+  });
 }
 
 /* ========================= ④ 병원 · 위치 ========================= */
@@ -10651,6 +10733,8 @@ function init(){
   $("#rtSteps").addEventListener("change", rtEditInput);
 
   /* ---- 시작 탭 ---- */
+  /* ?code= 링크로 들어왔으면 이용권을 먼저 자동 등록한다 — 유료 탭 잠금을 풀고 시작 탭을 정하기 전에 */
+  payAutoUrlCode();
   rtInit();
   ensureLabDog();
   ensureShareDog();
