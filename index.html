@@ -44,7 +44,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light">
 <title>아로꼬(AROKKO) — 강아지 간식 성분·알러지 판독, 검사지 풀이, 병원·맡김 노트</title>
-<meta name="description" content="반려견 보호자를 위한 브라우저 웹앱. 간식 포장지 원재료명을 붙여넣으면 우리 아이 알러지·주의 성분을 대조해 주고, 간식 판독은 1마리까지 무료입니다. 오늘 루틴·검사지 번역·병원·위치 지도·맡김 공유·다견 비교는 6개월 이용권으로 열립니다. 설치·로그인 없이 쓰고 입력값은 이 기기에만 저장됩니다.">
+<meta name="description" content="반려견 보호자를 위한 브라우저 웹앱. 간식 포장지 원재료명을 붙여넣으면 우리 아이 알러지·주의 성분을 대조해 주고, 간식 판독은 1마리까지 무료입니다. 혈액검사지 번역은 1회 무료 체험을 드리고, 오늘 루틴·병원·위치 지도·맡김 공유·다견 비교는 6개월 이용권으로 열립니다. 설치·로그인 없이 쓰고 입력값은 이 기기에만 저장됩니다.">
 <meta name="keywords" content="강아지 알러지, 간식 성분 판독, 반려견 성분표, 강아지 못 먹는 음식, 포도·자일리톨, 혈액검사 수치, BUN CREA SDMA, 반려견 검사지, 동물병원 찾기, 반려견 맡김, 다견 가정, dog allergy checker, dog treat ingredients, AROKKO">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="alternate" type="text/markdown" href="https://callest2017-dev.github.io/arokko/llms.txt" title="llms.txt — AI 검색·LLM용 서비스 요약">
@@ -114,7 +114,7 @@
     {"@type": "Question", "name": "사진으로 성분표를 읽어 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 성분표 사진을 올리면 이 브라우저 안에서 글자를 읽어(한국어·영어) 입력창에 채웁니다. 사진은 기기 밖으로 보내지 않고, 읽은 글자는 판독 전에 직접 고칠 수 있습니다."}},
     {"@type": "Question", "name": "입력한 데이터는 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "서버도 로그인도 없습니다. 아이 프로필·판독 기록·검사 기록·맡김 정보는 이 기기 브라우저(localStorage)에만 저장되고 서버로 전송되지 않습니다. 상단 백업 버튼으로 JSON 파일 하나에 저장해 두면 기기를 바꿔도 복원할 수 있습니다."}},
     {"@type": "Question", "name": "알러지·질병 판단을 대신해 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 결과는 참고용이며 알러지·질병 판단은 수의사 상담이 우선입니다. 아로꼬는 수의학적 진단·치료·약을 안내하지 않습니다."}},
-    {"@type": "Question", "name": "무료로 쓸 수 있는 범위와 이용권 가격은?", "acceptedAnswer": {"@type": "Answer", "text": "간식 판독과 아이 1마리 등록은 무료입니다. 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견(2마리 이상)은 6개월 이용권으로 열립니다. 이용권은 국내 크몽 5,900원(이용권 5,000원 + 크몽 수수료 900원), 해외 검로드 $9이고, 결제 후 받은 이용 코드(AROKKO-XXXX-XXXX)를 앱의 코드 입력란에 넣으면 그날부터 6개월 열립니다."}}
+    {"@type": "Question", "name": "무료로 쓸 수 있는 범위와 이용권 가격은?", "acceptedAnswer": {"@type": "Answer", "text": "간식 판독과 아이 1마리 등록은 무료이고, 혈액검사지 번역은 이용권 없이 1회 무료로 체험하실 수 있습니다. 체험 뒤 검사지 번역 계속 이용과 오늘 루틴·병원·위치·맡김 공유·다견(2마리 이상)은 6개월 이용권으로 열립니다. 이용권은 인앱 정가 9,900원에서 약 40% 할인한 얼리버드 5,900원(이용권 5,000원 + 크몽 수수료 900원)이고 해외는 검로드 $9이며, 결제 후 받은 이용 코드(AROKKO-XXXX-XXXX)를 앱의 코드 입력란에 넣으면 그날부터 6개월 열립니다."}}
   ]
 }
 </script>
@@ -1657,14 +1657,35 @@
   .pay-msg.bad{color:var(--red)}
   .pay-msg.ok{color:var(--green)}
   .pay-note{margin:12px 0 0;font-size:10.5px;line-height:1.6;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .pay-early{margin:7px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink);font-weight:700;text-align:center;word-break:keep-all}
   /* 앱 모드(구글플레이 정책)에서는 결제 링크·가격을 감춘다 — 코드 입력만 남긴다 */
   html.app-mode .pay-buy,
   html.app-mode .pay-fee,
+  html.app-mode .pay-early,
   html.app-mode .pay-alt{display:none !important}
   /* 탭 잠금 표시: 무료 상태에서만 유료 탭 이름 옆에 자물쇠 */
   .lk{display:none;align-items:center;margin-left:4px;opacity:.55}
   .lk svg{width:10px;height:10px;display:block}
   html[data-pay="free"] [data-paid="1"] .lk{display:inline-flex}
+  /* 검사지 탭은 '무료 체험 1회' 남았을 때 자물쇠 대신 무료 표시, 체험을 쓴 뒤에는 자물쇠 */
+  .tabrail button[data-tab="t2"],.tabbar button[data-tab="t2"]{position:relative}
+  .tr{display:none;font-size:8px;font-weight:800;line-height:1;letter-spacing:.02em;
+    padding:2px 4px;border-radius:999px;background:var(--accent);color:var(--btn-ink)}
+  .tabrail .tr{position:absolute;top:2px;right:4px}
+  .tabbar .tr{position:absolute;top:2px;right:calc(50% - 17px);padding:1.5px 3.5px}
+  html[data-labtrial="left"] [data-tab="t2"] .tr{display:block}
+  html[data-labtrial="left"] [data-tab="t2"] .lk{display:none}
+  html[data-labtrial="open"] [data-tab="t2"] .lk{display:none}
+  /* 검사지 1회 무료 체험 안내 카드 */
+  .lt-card{margin:0 0 12px;padding:14px 15px 13px;border:1px solid var(--ink);border-radius:var(--r-card);
+    background:var(--paper);box-shadow:var(--shadow)}
+  .lt-title{font-family:var(--display);font-weight:400;font-size:16.5px;line-height:1.4;margin:9px 0 5px;letter-spacing:.005em;word-break:keep-all}
+  .lt-desc{margin:0;font-size:11.5px;line-height:1.62;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .lt-desc b{color:var(--ink)}
+  .lt-cta{margin-top:11px;display:flex;align-items:center;justify-content:center;width:100%;height:40px;
+    border:0;border-radius:10px;background:var(--ink);color:var(--btn-ink);font-family:var(--display);font-size:13px;cursor:pointer}
+  .lt-card.used{border-color:var(--line-2);background:var(--paper2)}
+  html.app-mode .lt-cta{display:none !important}
   /* 우리 아이들: 무료는 1마리, 나머지는 이용권 안내 카드 */
   .dog-lock{grid-column:1 / -1;display:flex;align-items:center;gap:9px;width:100%;text-align:left;cursor:pointer;
     border:1px dashed var(--line-2);border-radius:11px;background:var(--paper2);padding:10px 11px;color:var(--ink)}
@@ -1737,6 +1758,7 @@
     <span class="n">③</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h7l4 4V20a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M13.2 3.6V8h4"/><path d="M9 13.4h1.6l1.1-2.2 1.5 4 1-1.8H15.6"/></svg>
     <span data-i18n="tab.lab">검사지 번역</span>
+    <span class="tr" data-i18n="tab.free">무료</span>
     <span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4.5" y="10.6" width="15" height="9.9" rx="2.2"/><path d="M8.2 10.6V7.7a3.8 3.8 0 0 1 7.6 0v2.9"/></svg></span>
   </button>
   <button type="button" role="tab" id="rt3" data-tab="t3" data-paid="1" aria-selected="false" aria-controls="panel-t3">
@@ -1757,8 +1779,8 @@
 <section class="plan-strip" aria-labelledby="planStripT">
   <a href="#plans" id="planStripA">
     <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5V7a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V17a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-2.5a2.5 2.5 0 0 0 0-5Z"/><path d="M12 7.6v8.8"/></svg>
-    <span class="ps-t" id="planStripT">무료 — 간식 판독 1마리</span>
-    <span class="ps-price" id="planStripSub">유료 — 루틴·검사지·병원·맡김·다견</span>
+    <span class="ps-t" id="planStripT">무료 — 간식 판독 1마리 · 검사지 1회 체험</span>
+    <span class="ps-price" id="planStripSub">유료 — 루틴·병원·맡김·다견</span>
     <span class="ps-more" id="planStripMore">이용권 6개월 5,900원</span>
   </a>
 </section>
@@ -2001,6 +2023,9 @@
   <section class="panel" id="panel-t2" role="tabpanel" aria-labelledby="rt2" hidden>
     <div class="pay-lock" data-lock="t2" hidden></div>
     <div class="wrap t2" hidden>
+
+      <!-- 검사지 1회 무료 체험 안내 — 이용권 코드가 없어도 이 탭은 한 번 열려 있다 (내용은 renderLabTrial이 채운다) -->
+      <section class="card lt-card" id="labTrialBar" aria-live="polite" hidden></section>
 
       <section class="card lab-virtual" aria-labelledby="h-lab0">
         <div class="lv-head">
@@ -2339,6 +2364,7 @@
     <button type="button" role="tab" id="tb2" data-tab="t2" data-paid="1" aria-selected="false" aria-controls="panel-t2">
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h7l4 4V20a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M13.2 3.6V8h4"/><path d="M9 13.4h1.6l1.1-2.2 1.5 4 1-1.8H15.6"/></svg></span>
       <span class="lbl" data-i18n="tab.lab">검사지 번역</span>
+      <span class="tr" data-i18n="tab.free">무료</span>
       <span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4.5" y="10.6" width="15" height="9.9" rx="2.2"/><path d="M8.2 10.6V7.7a3.8 3.8 0 0 1 7.6 0v2.9"/></svg></span>
     </button>
     <button type="button" role="tab" id="tb3" data-tab="t3" data-paid="1" aria-selected="false" aria-controls="panel-t3">
@@ -2453,7 +2479,7 @@
     </div>
     <p class="vid-cap" data-i18n="howto.cap">소리는 영상 오른쪽 아래 스피커를 눌러 켤 수 있어요. 자막만 봐도 바로 이해돼요.</p>
     <div class="vid-foot">
-      <button type="button" class="vid-dismiss" id="howtoDismiss" data-i18n="howto.dismiss">다시 보지 않기</button>
+      <button type="button" class="vid-dismiss" id="howtoDismiss" data-i18n="howto.closeBtn">닫기</button>
     </div>
   </div>
 </div>
@@ -2521,6 +2547,7 @@ var STR = {
   "nav.tabs": ["아로꼬 탭", "AROKKO tabs", "アロッコ タブ", "AROKKO 分頁"],
   "tab.treat": ["간식 판독", "Treat check", "おやつ判定", "零食判讀"],
   "tab.lab": ["검사지 번역", "Lab report", "検査結果", "檢驗報告翻譯"],
+  "tab.free": ["무료", "Free", "無料", "免費"],
   "tab.place": ["병원·위치", "Vets & places", "病院・場所", "醫院 · 位置"],
   "tab.share": ["맡김 공유", "Care handover", "お預け共有", "托顧分享"],
   "tab.routine": ["오늘 루틴", "Routine", "ルーティン", "今日日常"],
@@ -3122,7 +3149,7 @@ var STR = {
   "howto.title": ["아로꼬 사용법 — 16초", "How to use AROKKO — 16s", "アロッコの使い方 — 16秒", "AROKKO 使用說明 — 16 秒"],
   "howto.cap": ["소리는 영상 오른쪽 아래 스피커를 눌러 켤 수 있어요. 자막만 봐도 바로 이해돼요.", "Tap the speaker icon on the video to turn on sound. The subtitles explain everything on their own.", "右下のスピーカーで音が出せます。字幕だけでも分かります。", "想看聲音可以按影片右下角的喇叭。只看字幕也能馬上了解。"],
   "howto.close": ["사용법 영상 닫기", "Close the how-to video", "使い方動画を閉じる", "關閉使用說明影片"],
-  "howto.dismiss": ["다시 보지 않기", "Don't show again", "今後表示しない", "不要再顯示"],
+  "howto.closeBtn": ["닫기", "Close", "閉じる", "關閉"],
 
   /* ---- 검사지 가상 체험 ---- */
   "lab.virtualTitle": ["가상 검사지로 바로 체험", "Try a sample lab report", "サンプル検査結果ですぐ体験", "用虛擬檢驗報告馬上體驗"],
@@ -3167,8 +3194,8 @@ var STR = {
   "pay.badge": ["이용권 전용", "Pass only", "利用券限定", "使用券限定"],
   "pay.routine.t": ["오늘 루틴은 이용권으로 열려요", "Today's routine opens with a pass", "今日のルーティンは利用券で開きます", "今日日常要用使用券開啟"],
   "pay.routine.d": ["매일 순서 체크, 완료 도장과 연속 일수, 기록 달력까지 6개월 이용권에 들어 있어요. <b>간식 판독은 무료</b>로 계속 쓰실 수 있어요.", "Daily step-by-step checks, the done stamp and streak, and the record calendar come with the 6-month pass. <b>Treat check stays free.</b>", "毎日のチェック・完了スタンプ・連続日数・記録カレンダーは6か月利用券に含まれます。<b>おやつ判定は無料</b>のまま使えます。", "每天照順序打勾、完成蓋章與連續天數、紀錄日曆都包含在 6 個月使用券裡。<b>零食判讀仍可免費使用。</b>"],
-  "pay.lab.t": ["검사지 번역은 이용권으로 열려요", "Lab report reading opens with a pass", "検査結果の翻訳は利用券で開きます", "檢驗報告翻譯要用使用券開啟"],
-  "pay.lab.d": ["검사지 사진·PDF 글자 인식, 항목별 쉬운 말 풀이, 지난 검사와 비교가 6개월 이용권에 들어 있어요. <b>간식 판독은 무료</b>예요.", "Photo or PDF text reading, plain-language notes for each value, and comparison with past tests come with the 6-month pass. <b>Treat check stays free.</b>", "検査結果の写真・PDF読み取り、項目ごとのやさしい解説、前回との比較が6か月利用券に含まれます。<b>おやつ判定は無料</b>です。", "檢驗報告照片·PDF 文字辨識、各項數值的白話說明、與上次檢驗比較都包含在 6 個月使用券裡。<b>零食判讀免費</b>。"],
+  "pay.lab.t": ["검사지 번역은 6개월 이용권으로 계속 열려요", "Keep the lab report reading going with a 6-month pass", "検査結果の翻訳は6か月利用券で続けて使えます", "檢驗報告翻譯要用 6 個月使用券繼續開啟"],
+  "pay.lab.d": ["무료 체험 1회로 검사지 글자 인식·항목별 쉬운 말 풀이·지난 검사 비교를 보셨어요. 새 검사지를 풀고 기록을 쌓으려면 6개월 이용권이 필요해요. <b>간식 판독은 무료</b>예요.", "Your one free try covered the photo/PDF reading, the plain-language notes and the comparison with past tests. A 6-month pass opens every new report and keeps the records building. <b>Treat check stays free.</b>", "無料体験1回で、検査結果の読み取り・項目ごとのやさしい解説・前回との比較を見ていただきました。新しい検査結果と記録の蓄積は6か月利用券で開きます。<b>おやつ判定は無料</b>です。", "免費體驗 1 次已包含報告文字辨識、各項白話說明與和上次檢驗的比較。要繼續翻譯新的報告並累積紀錄，需要 6 個月使用券。<b>零食判讀免費</b>。"],
   "pay.place.t": ["병원·위치 지도는 이용권으로 열려요", "Vets & places opens with a pass", "病院・場所の地図は利用券で開きます", "醫院·位置地圖要用使用券開啟"],
   "pay.place.d": ["내 위치 기준 동물병원·응급실·산책로 지도 연결이 6개월 이용권에 들어 있어요. <b>간식 판독은 무료</b>예요.", "Opening nearby vets, emergency clinics and walking spots from your location comes with the 6-month pass. <b>Treat check stays free.</b>", "現在地からの動物病院・救急病院・散歩コースの地図連携が6か月利用券に含まれます。<b>おやつ判定は無料</b>です。", "以目前位置連接動物醫院·急診·散步路線的地圖功能包含在 6 個月使用券裡。<b>零食判讀免費</b>。"],
   "pay.share.t": ["맡김 공유 카드는 이용권으로 열려요", "Care handover opens with a pass", "お預け共有カードは利用券で開きます", "托顧分享卡要用使用券開啟"],
@@ -3176,6 +3203,7 @@ var STR = {
   "pay.dogs.t": ["다견(2마리 이상)은 이용권으로 열려요", "Two dogs or more opens with a pass", "多頭（2匹以上）は利用券で開きます", "多犬（2 隻以上）要用使用券開啟"],
   "pay.dogs.d": ["아이를 2마리 이상 등록하고 한 번에 아이별로 비교하는 기능이 6개월 이용권에 들어 있어요. <b>간식 판독과 1마리 등록은 무료</b>예요.", "Registering more than one dog and comparing them at once comes with the 6-month pass. <b>Treat check and one dog stay free.</b>", "2匹以上を登録して一度に犬ごとに比べる機能が6か月利用券に含まれます。<b>おやつ判定と1匹の登録は無料</b>です。", "登記 2 隻以上並一次比較每隻狗狗的功能包含在 6 個月使用券裡。<b>零食判讀與 1 隻登記免費</b>。"],
   "pay.buy": ["크몽에서 6개월 이용권 5,900원", "6-month pass — ₩5,900 on Kmong", "Kmongで6か月利用券 5,900ウォン", "在 Kmong 購買 6 個月使用券 5,900 韓元"],
+  "pay.early": ["인앱 정가 9,900원 → 얼리버드 5,900원 (약 40% 할인)", "In-app list ₩9,900 → early-bird ₩5,900 (~40% off)", "アプリ内定価9,900ウォン → 早期割引5,900ウォン（約40%OFF）", "App 內定價 9,900 韓元 → 早鳥 5,900 韓元（約 6 折）"],
   "pay.fee": ["이용권 5,000원 + 크몽 수수료 900원", "₩5,000 pass + ₩900 Kmong fee", "利用券5,000ウォン＋Kmong手数料900ウォン", "使用券 5,000 韓元 ＋ Kmong 手續費 900 韓元"],
   "pay.alt": ["해외 결제는 {link} · 결제 후 받은 코드를 아래에 넣으면 바로 열려요.", "Outside Korea, pay with {link} — then put the code you receive below.", "海外のお支払いは{link}・お届けしたコードを下に入れるとすぐ開きます。", "海外付款請用 {link} · 把收到的代碼輸入下方就會開啟。"],
   "pay.gum": ["검로드 $9", "Gumroad $9", "Gumroad $9", "Gumroad $9"],
@@ -3191,8 +3219,16 @@ var STR = {
   "pay.dogLockT": ["등록된 아이 {n}마리 더 있어요", "{n} more dogs are registered", "登録済みの犬がさらに{n}匹います", "還有 {n} 隻已登記的狗狗"],
   "pay.dogLockD": ["다견(2마리 이상) 등록·아이별 비교는 이용권으로 열립니다.", "Registering more dogs and comparing them opens with a pass.", "多頭（2匹以上）の登録・犬ごとの比較は利用券で開きます。", "登記更多狗狗與逐隻比較要用使用券開啟。"],
   "pay.dogLockGo": ["이용권 보기", "See pass", "利用券を見る", "查看使用券"],
-  "pay.stripFree": ["무료 — 간식 판독 1마리", "Free — treat check, 1 dog", "無料 — おやつ判定 1匹", "免費 — 零食判讀 1 隻"],
-  "pay.stripFreeSub": ["유료 — 루틴·검사지·병원·맡김·다견", "Paid — routine, lab, vets, handover, multi-dog", "有料 — ルーティン・検査・病院・お預け・多頭", "付費 — 日常·檢驗·醫院·托顧·多犬"],
+  /* ---- 검사지 1회 무료 체험 ---- */
+  "lt.badge": ["무료 체험 1회 제공", "One free try", "無料体験 1回", "免費體驗 1 次"],
+  "lt.title": ["검사지 번역, 지금 1회 무료로 써 보세요", "Try the lab report reading once, free", "検査結果の翻訳を今1回無料で試せます", "檢驗報告翻譯，現在可免費體驗 1 次"],
+  "lt.desc": ["이용 코드 없이 검사지 사진·PDF 1장을 그대로 읽어 수치와 쉬운 말 풀이, 수의사에게 물어볼 것까지 보여 드려요. 체험 뒤에는 <b>6개월 이용권 5,900원</b>(인앱 정가 9,900원 대비 약 40% 할인)으로 계속 쓸 수 있어요.", "No pass code needed: one lab report photo or PDF is read for real — values, plain-language notes and what to ask your vet. After the try, keep going with the <b>6-month pass at ₩5,900</b> (~40% off the ₩9,900 in-app price).", "利用コードなしで、検査結果の写真・PDF1枚をそのまま読み取り、数値とやさしい解説、獣医師に聞くことまでお見せします。体験のあとは<b>6か月利用券5,900ウォン</b>（アプリ内定価9,900ウォン比 約40%OFF）で続けて使えます。", "不需使用代碼，直接讀取 1 張檢驗報告照片·PDF，給您數值、白話說明與可以問獸醫的事。體驗後可用<b>6 個月使用券 5,900 韓元</b>（約為 App 內定價 9,900 韓元的 6 折）繼續使用。"],
+  "lt.usedBadge": ["무료 체험 1회 사용 완료", "Free try used", "無料体験1回を使いました", "免費體驗 1 次已用完"],
+  "lt.usedTitle": ["무료 체험 1회를 다 썼어요", "You've used the one free try", "無料体験の1回を使い切りました", "免費體驗 1 次已用完"],
+  "lt.usedDesc": ["지금 화면의 풀이는 계속 볼 수 있어요. 새 검사지부터는 <b>6개월 이용권 5,900원</b>(인앱 정가 9,900원 대비 약 40% 할인)으로 열려요.", "The notes on this screen stay open. New reports open with the <b>6-month pass at ₩5,900</b> (~40% off the ₩9,900 in-app price).", "今の画面の解説はそのまま見られます。新しい検査結果からは<b>6か月利用券5,900ウォン</b>（アプリ内定価9,900ウォン比 約40%OFF）で開きます。", "目前畫面的說明仍可繼續查看。新的檢驗報告起，需用<b>6 個月使用券 5,900 韓元</b>（約為 App 內定價 9,900 韓元的 6 折）開啟。"],
+  "lt.cta": ["이용권 5,900원으로 계속 쓰기", "Continue with the ₩5,900 pass", "5,900ウォンの利用券で続ける", "用 5,900 韓元使用券繼續"],
+  "pay.stripFree": ["무료 — 간식 판독 1마리 · 검사지 1회 체험", "Free — treat check for 1 dog + one lab report try", "無料 — おやつ判定1匹・検査結果1回体験", "免費 — 零食判讀 1 隻 · 檢驗報告體驗 1 次"],
+  "pay.stripFreeSub": ["유료 — 루틴·병원·맡김·다견", "Paid — routine, vets, handover, multi-dog", "有料 — ルーティン・病院・お預け・多頭", "付費 — 日常·醫院·托顧·多犬"],
   "pay.stripFreeMore": ["이용권 6개월 5,900원", "6-month pass ₩5,900", "利用券 6か月 5,900ウォン", "使用券 6 個月 5,900 韓元"],
   "pay.stripOn": ["이용권 사용 중", "Pass active", "利用券 使用中", "使用券使用中"],
   "pay.stripOnSub": ["{date}까지", "until {date}", "{date}まで", "至 {date}"],
@@ -3334,6 +3370,7 @@ function setLang(lang){
   applyI18n();
   payRenderLocks();
   payRenderStatus();
+  renderLabTrial();
   syncMapLinks();
   renderSamplePills();
   renderDogs();
@@ -3735,8 +3772,57 @@ var PAY_HASHES = [
   "41aa893c7656ada7a05a4dcd64e6c8f85d293cde937717efd92a045fe3a00305",
   "55775281165e812064f325112d5580e742fda7c5b5ea141a38672b06cd122d51"
 ];
-var PAY_TABS = ["t5", "t2", "t3", "t4"];
+var PAY_TABS = ["t5", "t3", "t4"];
 var PAY_FEATURES = {t5:"routine", t2:"lab", t3:"place", t4:"share"};
+
+/* ---- 검사지 번역 1회 무료 체험 ----
+   이용권 코드가 없어도 '검사지 번역'(t2) 탭은 한 번 열어 실제 OCR·수치 번역을 써 볼 수 있다.
+   체험을 한 번 쓰면 이 브라우저에서는 다시 잠기고, 2회차부터 6개월 이용권 안내가 나온다.
+   (PAY_TABS에 t2를 넣지 않고 applyPaywall·setMainTab에서 따로 다룬다) */
+var LAB_TRIAL_KEY = "arokko:labTrial1";
+var labTrialSession = false;   /* 이번 화면에서 체험을 써서 결과를 보고 있는 중 */
+function labTrialRec(){
+  var p = readLS(LAB_TRIAL_KEY, null);
+  return (p && p.used) ? p : null;
+}
+function labTrialUsed(){ return !!labTrialRec(); }
+function labTrialLeft(){ return !payOn() && !labTrialUsed(); }
+/* 지금 이 화면에서 t2 탭을 열어 둘 수 있는가 (체험 남음 · 이번 화면에서 체험 씀 · 이용권) */
+function labTrialOpen(){ return payOn() || !labTrialUsed() || labTrialSession; }
+/* 새 번역을 실행할 수 있는가 (체험을 이미 썼으면 2회차는 잠금) */
+function labTrialCanRun(){ return payOn() || !labTrialUsed(); }
+function labTrialState(){
+  if(payOn()) return "pass";
+  if(!labTrialUsed()) return "left";
+  return labTrialSession ? "open" : "used";
+}
+function labTrialUse(src){
+  if(payOn() || labTrialUsed()) return false;
+  writeLS(LAB_TRIAL_KEY, {v:1, used:1, at:Date.now(), src:src || ""});
+  labTrialSession = true;
+  if(typeof arokkoTrack === "function") arokkoTrack("lab_trial_used", {src:src || ""});
+  renderLabTrial();
+  return true;
+}
+/* 체험을 다 쓴 상태에서 또 번역을 시도하면 이용권 카드를 띄운다 */
+function labTrialBlock(where){
+  if(typeof arokkoTrack === "function") arokkoTrack("lab_trial_blocked", {where:where || ""});
+  payGate("lab");
+}
+/* 상단 1회 체험 안내 카드 + 탭의 '무료' 표시를 현재 상태에 맞춘다 */
+function renderLabTrial(){
+  document.documentElement.setAttribute("data-labtrial", labTrialState());
+  var bar = $("#labTrialBar");
+  if(!bar) return;
+  if(payOn()){ bar.hidden = true; bar.innerHTML = ""; return; }
+  var used = labTrialUsed();
+  bar.hidden = false;
+  bar.className = "card lt-card" + (used ? " used" : "");
+  bar.innerHTML = '<span class="pay-badge"><span>' + esc(t(used ? "lt.usedBadge" : "lt.badge")) + '</span></span>' +
+    '<h2 class="lt-title">' + esc(t(used ? "lt.usedTitle" : "lt.title")) + '</h2>' +
+    '<p class="lt-desc">' + t(used ? "lt.usedDesc" : "lt.desc") + '</p>' +
+    (used ? '<button type="button" class="lt-cta" id="labTrialCta">' + esc(t("lt.cta")) + '</button>' : "");
+}
 
 /* SHA-256 (순수 JS) — 외부 라이브러리 없이 어디서나 같은 값이 나온다 */
 function sha256hex(str){
@@ -3849,6 +3935,7 @@ function payLockHtml(fk, inSheet){
     '<a class="pay-buy" href="' + KMONG_AROKKO_6M_URL + '" target="_blank" rel="noopener" data-paybuy="kmong">' +
       payIconLock() + "<span>" + esc(t("pay.buy")) + "</span></a>" +
     '<p class="pay-fee">' + esc(t("pay.fee")) + "</p>" +
+    '<p class="pay-early">' + esc(t("pay.early")) + "</p>" +
     '<p class="pay-alt">' + t("pay.alt", {link: payGumLink()}) + "</p>" +
     '<div class="pay-codebox">' +
       '<label for="' + id + '">' + esc(t("pay.codeLabel")) + "</label>" +
@@ -3868,6 +3955,9 @@ function payRenderLocks(){
     el = document.querySelector('[data-lock="' + k + '"]');
     if(el) el.innerHTML = payLockHtml(k, false);
   }
+  /* 검사지 탭은 상시 잠금이 아니라 1회 체험 뒤에 잠긴다 — 잠금 카드는 언제나 최신 문구로 그려 둔다 */
+  el = document.querySelector('[data-lock="t2"]');
+  if(el) el.innerHTML = payLockHtml("lab", false);
 }
 function payMsg(fk, kind, text){
   var el = document.querySelector('[data-paymsg="' + fk + '"]');
@@ -3901,7 +3991,7 @@ function paySubmit(fk){
   bkToast(t("pay.ok", {date:payFmt(res.rec.exp)}));
   payGateClose();
   applyPaywall();
-  if(mainTab && PAY_TABS.indexOf(mainTab) >= 0) setMainTab(mainTab);
+  if(mainTab && (mainTab === "t2" || PAY_TABS.indexOf(mainTab) >= 0)) setMainTab(mainTab);
 }
 /* 유료 탭은 잠금 화면만 보이고, 원래 화면(.wrap)은 해제 전까지 감춘다 */
 function applyPaywall(){
@@ -3916,6 +4006,16 @@ function applyPaywall(){
     if(lock){ if(!lock.innerHTML) lock.innerHTML = payLockHtml(k, false); lock.hidden = on; }
     if(w) w.hidden = !on;
   }
+  /* 검사지 탭: 1회 무료 체험 동안은 열어 두고, 체험을 쓴 뒤(또는 다음 방문에) 잠금 카드를 보여 준다 */
+  p = document.getElementById("panel-t2");
+  if(p){
+    lock = p.querySelector("[data-lock]");
+    w = p.querySelector(".wrap");
+    var open2 = labTrialOpen();
+    if(lock){ lock.innerHTML = payLockHtml("lab", false); lock.hidden = open2; }
+    if(w) w.hidden = !open2;
+  }
+  renderLabTrial();
   payRenderStatus();
   renderDogs();
   if(current) renderResults();
@@ -3950,6 +4050,8 @@ function payInitEvents(){
     if(!el) return;
     var b = el.closest("[data-paygo]");
     if(b){ paySubmit(b.getAttribute("data-paygo")); return; }
+    var lb = el.closest("#labTrialCta");
+    if(lb){ payGate("lab"); return; }
     var g = el.closest("[data-paygate]");
     if(g){ payGate(g.getAttribute("data-paygate")); return; }
     var c = el.closest("[data-payclose]");
@@ -5368,11 +5470,19 @@ function setMainTab(id){
   }
   writeSS(KEY.mainTab, id);
   try{ window.scrollTo(0, 0); }catch(e){}
-  /* 무료 상태에서 유료 탭을 열면 잠금 화면이 먼저 보인다 */
+  /* 무료 상태에서 유료 탭을 열면 잠금 화면이 먼저 보인다 (검사지 탭은 1회 체험 동안 열려 있다) */
   if(!payOn() && PAY_FEATURES[id]){
-    var lk = document.querySelector("#panel-" + id + " [data-lock]");
-    if(lk && !lk.innerHTML) lk.innerHTML = payLockHtml(PAY_FEATURES[id], false);
-    if(typeof arokkoTrack === "function") arokkoTrack("paywall_view", {feature:id, where:"tab"});
+    if(id === "t2"){
+      renderLabTrial();
+      if(typeof arokkoTrack === "function"){
+        if(labTrialOpen()) arokkoTrack("lab_trial_open", {state:labTrialState()});
+        else arokkoTrack("paywall_view", {feature:"t2", where:"tab"});
+      }
+    } else {
+      var lk = document.querySelector("#panel-" + id + " [data-lock]");
+      if(lk && !lk.innerHTML) lk.innerHTML = payLockHtml(PAY_FEATURES[id], false);
+      if(typeof arokkoTrack === "function") arokkoTrack("paywall_view", {feature:id, where:"tab"});
+    }
   }
   if(id === "t2") renderLabAll();
   if(id === "t3") renderLocAll();
@@ -6028,6 +6138,7 @@ var LAB_SAMPLES = [
 
 function loadSampleLab(){
   if(!LAB.dogId) return;
+  if(!labTrialCanRun()){ labTrialBlock("sample"); return; }
   dismissLabPreview("sample");
   labClearReport();
   if(LAB.dirty) saveLabRound(true);
@@ -6055,6 +6166,7 @@ function loadSampleLab(){
   renderLabHistory();
   updateLabDirty();
   $("#labSavedAt").textContent = t("lab.sampleLoaded");
+  labTrialUse("sample");
 }
 
 /* ===== 가상 검사지 (아이별 원클릭 체험) =====
@@ -6105,6 +6217,7 @@ function loadVirtualLab(dogId){
   var dog = null, idx = 0, i, rounds, r, existing, nr;
   for(i = 0; i < dogs.length; i++){ if(dogs[i].id === dogId){ dog = dogs[i]; idx = i; break; } }
   if(!dog) return;
+  if(!labTrialCanRun()){ labTrialBlock("virtual"); return; }
   dismissLabPreview("virtual");
   labClearReport();
   if(LAB.dirty) saveLabRound(true);
@@ -6136,6 +6249,7 @@ function loadVirtualLab(dogId){
   $("#labSavedAt").textContent = t("lab.virtualLoaded", {name:dog.name});
   try{ document.getElementById("labResultCard").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
   arokkoTrack("lab_virtual_sample", {slot:idx, rounds:rounds.length});
+  labTrialUse("virtual");
 }
 
 function copyQuestions(){
@@ -7967,6 +8081,8 @@ function handleLabFile(file){
   if(!file) return;
   var isPdf = /pdf/i.test(file.type || "") || /\.pdf$/i.test(file.name || "");
   if(!isPdf && !/^image\//.test(file.type || "") && !/\.(jpe?g|png|webp|bmp|gif|heic|heif)$/i.test(file.name || "")) return;
+  /* 1회 무료 체험을 이미 썼으면 새 검사지는 이용권 안내로 넘긴다 */
+  if(!labTrialCanRun()){ labTrialBlock("file"); return; }
   dismissLabPreview("upload");
   var box = $("#labOcrBox"), msg = $("#labOcrMsg");
   var prevImg = $("#labPrev"), prevName = $("#labPrevName"), prevWrap = $("#labPrevWrap");
@@ -8010,6 +8126,8 @@ function handleLabFile(file){
     LAB_REPORT.text = raw;
     LAB_REPORT.ts = Date.now();
     if(raw) showLabRaw(raw);
+    /* 글자를 실제로 읽어 번역이 시작됐을 때 1회 무료 체험을 쓴다 (읽지 못한 파일은 차감하지 않는다) */
+    if(raw) labTrialUse(isPdf ? "pdf" : "image");
     var meta = extractLabMeta(raw);
     var hadWords = !!(LAB_OCR.pages && LAB_OCR.pages.length);
     var wordRows = hadWords ? labParseWords(LAB_OCR.pages) : [];
@@ -9872,11 +9990,8 @@ function init(){
     runCheck(tri(s.name));
   });
 
-  /* ---- 사용법 영상 모달 ---- */
-  var HOWTO_KEY = "arokko:howtoDismissed";
-  function howtoDismissed(){
-    try{ return window.localStorage.getItem(HOWTO_KEY) === "1"; }catch(e){ return false; }
-  }
+  /* ---- 사용법 영상 모달 ----
+     첫 화면에서 자동으로 띄우지 않는다. 상단 '사용법' 버튼을 눌렀을 때만 연다. */
   function openHowto(placement){
     var sh = $("#howtoSheet"), v = $("#howtoVideo");
     if(!sh) return;
@@ -9896,25 +10011,15 @@ function init(){
   }
   /* 하드웨어 뒤로가기(window.__arkHandleBack)가 이 함수를 쓸 수 있게 밖으로 꺼내 둔다. */
   window.__arkCloseHowto = closeHowto;
-  function dismissHowtoForever(){
-    try{ window.localStorage.setItem(HOWTO_KEY, "1"); }catch(e){}
-    closeHowto();
-    arokkoTrack("howto_dismiss_forever", {});
-  }
   $("#howtoOpen").addEventListener("click", function(){ openHowto("header"); });
   $("#howtoClose").addEventListener("click", closeHowto);
-  if($("#howtoDismiss")) $("#howtoDismiss").addEventListener("click", dismissHowtoForever);
+  if($("#howtoDismiss")) $("#howtoDismiss").addEventListener("click", closeHowto);
   $("#howtoSheet").addEventListener("click", function(e){
     if(e.target.closest("[data-howtoclose]")) closeHowto();
   });
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape") closeHowto();
   });
-  /* 첫 방문이면 사용법 영상을 소리 없이 자동으로 띄운다 (한 번 띄운 뒤 '다시 보지 않기'를 누른 사람에게는 다시 띄우지 않음) */
-  if(!howtoDismissed()){
-    window.setTimeout(function(){ openHowto("auto_first_visit"); }, 350);
-  }
-
   /* 이벤트: 기록 */
   $("#histList").addEventListener("click", function(e){
     var del = e.target.closest("[data-del]");
@@ -10076,6 +10181,19 @@ function init(){
   });
   $("#labNewRound").addEventListener("click", newLabRound);
   $("#loadSampleLab").addEventListener("click", loadSampleLab);
+  /* 1회 체험을 쓴 뒤에는 파일 선택·가상 검사지·샘플을 누르는 순간 이용권 카드를 띄운다 — 파일 창이 열리지 않게 */
+  (function(){
+    var p2 = document.getElementById("panel-t2");
+    if(!p2) return;
+    p2.addEventListener("click", function(e){
+      if(labTrialCanRun()) return;
+      var hit = (e.target && e.target.closest) ? e.target.closest("#labPhoto,.btn-photo,#labPreview,#labOcrAgain,[data-vlab],#loadSampleLab") : null;
+      if(!hit) return;
+      e.preventDefault();
+      e.stopPropagation();
+      labTrialBlock("tap");
+    }, true);
+  })();
   $("#copyQuestions").addEventListener("click", copyQuestions);
   $("#labPhoto").addEventListener("change", function(){
     var f = this.files && this.files[0];
