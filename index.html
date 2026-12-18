@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="appmikke-site-verification" content="02bea82644b35f1add814daa92eb7e00b00a5a99594b2bcedb92faa84561369c">
 <!-- 앱 모드 감지 — 안드로이드 앱(TWA)은 ?app=1 로 열리고, 홈화면 설치(PWA)는 standalone으로 뜬다.
-     앱 안에서는 이용권 구매 안내·크몽/검로드 결제 링크·가격이 화면에 나오지 않게 감춘다
+     앱 안에서는 이용권 구매 안내·리틀리·검로드 결제 링크·가격이 화면에 나오지 않게 감춘다
      (구글플레이 결제 정책: 앱 안에서 디지털 콘텐츠를 외부 결제로 판매하는 안내 금지).
      일반 웹 방문(파라미터 없음)은 지금처럼 그대로 노출된다. 화면이 깜빡이지 않게 CSS보다 먼저 돈다. -->
 <script>
@@ -98,7 +98,7 @@
     "한국어·영어·일본어 인터페이스"
   ],
   "offers": [
-    {"@type": "Offer", "name": "아로꼬 6개월 이용권 (크몽, 국내)", "price": "5900", "priceCurrency": "KRW", "url": "https://kmong.com/gig/902615", "availability": "https://schema.org/InStock"},
+    {"@type": "Offer", "name": "아로꼬 6개월 이용권 (리틀리, 국내 · 카카오페이·네이버페이)", "price": "5900", "priceCurrency": "KRW", "url": "https://litt.ly/callest2017/sale/lIxJyNC", "availability": "https://schema.org/InStock"},
     {"@type": "Offer", "name": "아로꼬 6개월 이용권 (검로드, 해외)", "price": "9", "priceCurrency": "USD", "url": "https://callest.gumroad.com/l/arokko6month", "availability": "https://schema.org/InStock"}
   ],
   "screenshot": "https://callest2017-dev.github.io/arokko/og-image.png"
@@ -114,7 +114,7 @@
     {"@type": "Question", "name": "사진으로 성분표를 읽어 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 성분표 사진을 올리면 이 브라우저 안에서 글자를 읽어(한국어·영어) 입력창에 채웁니다. 사진은 기기 밖으로 보내지 않고, 읽은 글자는 판독 전에 직접 고칠 수 있습니다."}},
     {"@type": "Question", "name": "입력한 데이터는 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "서버도 로그인도 없습니다. 아이 프로필·판독 기록·검사 기록·맡김 정보는 이 기기 브라우저(localStorage)에만 저장되고 서버로 전송되지 않습니다. 상단 백업 버튼으로 JSON 파일 하나에 저장해 두면 기기를 바꿔도 복원할 수 있습니다."}},
     {"@type": "Question", "name": "알러지·질병 판단을 대신해 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 결과는 참고용이며 알러지·질병 판단은 수의사 상담이 우선입니다. 아로꼬는 수의학적 진단·치료·약을 안내하지 않습니다."}},
-    {"@type": "Question", "name": "무료로 쓸 수 있는 범위와 이용권 가격은?", "acceptedAnswer": {"@type": "Answer", "text": "간식 판독과 아이 1마리 등록은 무료이고, 혈액검사지 번역은 이용권 없이 1회 무료로 체험하실 수 있습니다. 체험 뒤 검사지 번역 계속 이용과 오늘 루틴·병원·위치·맡김 공유·다견(2마리 이상)은 6개월 이용권으로 열립니다. 이용권은 인앱 정가 9,900원에서 약 40% 할인한 얼리버드 5,900원(이용권 5,000원 + 크몽 수수료 900원)이고 해외는 검로드 $9이며, 결제 후 받은 이용 코드(AROKKO-XXXX-XXXX)를 앱의 코드 입력란에 넣으면 그날부터 6개월 열립니다."}}
+    {"@type": "Question", "name": "무료로 쓸 수 있는 범위와 이용권 가격은?", "acceptedAnswer": {"@type": "Answer", "text": "간식 판독과 아이 1마리 등록은 무료이고, 혈액검사지 번역은 이용권 없이 1회 무료로 체험하실 수 있습니다. 체험 뒤 검사지 번역 계속 이용과 오늘 루틴·병원·위치·맡김 공유·다견(2마리 이상)은 6개월 이용권으로 열립니다. 이용권은 인앱 정가 9,900원에서 약 40% 할인한 얼리버드 5,900원(리틀리 비회원 카카오페이·네이버페이 3초 결제 · VAT 포함)이고 해외는 검로드 $9이며, 결제 후 5~10분 내 이메일로 받은 1회용 이용 코드(AROKKO-XXXX-XXXX)를 앱의 코드 입력란에 넣으면 그날부터 6개월 열립니다."}}
   ]
 }
 </script>
@@ -1486,7 +1486,7 @@
   .lab-virtual .minor{margin:0;font-size:10.5px;line-height:1.55;color:var(--ink-soft)}
 
   /* ---------- 앱 모드(?app=1 · TWA standalone) ----------
-     앱 안에서는 이용권 구매 안내·크몽/검로드 결제 링크·가격을 화면에서 감춘다.
+     앱 안에서는 이용권 구매 안내·리틀리·검로드 결제 링크·가격을 화면에서 감춘다.
      서비스 소개(.about)에는 가격 안내와 결제 링크가 들어 있어 함께 감춘다(SEO용 텍스트는 DOM에 그대로 남는다).
      일반 웹 방문에는 아무 영향이 없다. */
   html.app-mode .plan-strip,
@@ -1548,7 +1548,7 @@
     border:1px dashed var(--line-2);border-radius:var(--r-sm);padding:7px 8px;line-height:1.4;
   }
   .pl-soon[hidden]{display:none}
-  /* 결제 채널 카드 — 크몽(한국어·간편결제·국내 문의)과 검로드(가입 없이 카드·이메일)를 나란히, 장점만 */
+  /* 결제 채널 카드 — 리틀리(비회원 카카오페이·네이버페이 3초 결제)와 검로드(해외결제 카드·이메일)를 나란히, 장점만 */
   .pl-opt{display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:auto}
   .pl-opt.one{grid-template-columns:minmax(0,1fr)}
   @media (max-width:330px){ .pl-opt{grid-template-columns:minmax(0,1fr)} }
@@ -1560,8 +1560,9 @@
   .pl-ch li{position:relative;padding-left:10px;font-size:10px;line-height:1.45;color:var(--ink-soft);
     word-break:keep-all;overflow-wrap:anywhere}
   .pl-ch li::before{content:"\2713";position:absolute;left:0;top:0;font-size:8.5px;color:var(--ink);opacity:.55}
-  .pl-ch .pl-buy,.pl-ch .pl-buy2{width:100%;flex:0 0 auto;margin-top:auto;padding:0 4px;height:34px;display:flex;align-items:center;justify-content:center;font-size:11px;white-space:nowrap;text-decoration:none}
-  a.pl-buy2{border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font-family:var(--read);font-weight:700;cursor:pointer}
+  .pl-ch .pl-buy,.pl-ch .pl-buy2{width:100%;flex:0 0 auto;margin-top:auto;padding:5px 4px;min-height:42px;display:flex;align-items:center;justify-content:center;
+    font-size:10.5px;line-height:1.25;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-decoration:none}
+  a.pl-buy2{border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font-family:var(--read);font-weight:700;font-size:10px;cursor:pointer}
   .pl-ch .pl-fee{margin:0;font-size:9px;line-height:1.45;min-height:2.9em;color:var(--ink-soft);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
   .pl-note{margin:11px 0 0;padding-top:10px;border-top:1px solid var(--line)}
   .pl-note b{display:block;font-family:var(--display);font-weight:400;font-size:12px;margin-bottom:4px}
@@ -1688,10 +1689,14 @@
   .pay-card h2{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.35;margin:11px 0 6px;letter-spacing:.005em;word-break:keep-all}
   .pay-desc{margin:0 0 13px;font-size:12px;line-height:1.62;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
   .pay-desc b{color:var(--ink)}
-  .pay-buy{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:11px;
-    background:var(--ink);color:var(--btn-ink);text-decoration:none;font-family:var(--display);font-size:13.5px;letter-spacing:.01em}
+  .pay-buy{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:7px 10px;border-radius:11px;
+    background:var(--ink);color:var(--btn-ink);text-decoration:none;font-family:var(--display);font-size:13.5px;line-height:1.3;letter-spacing:.01em;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
   .pay-buy:active{background:var(--accent-strong)}
-  .pay-buy svg{width:15px;height:15px;display:block}
+  .pay-buy svg{flex:0 0 auto;width:15px;height:15px;display:block}
+  .pay-buy2{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:7px;min-height:38px;padding:7px 10px;border-radius:10px;
+    border:1px solid var(--line-2);background:var(--paper);color:var(--ink);text-decoration:none;
+    font-family:var(--read);font-weight:700;font-size:12px;line-height:1.3;letter-spacing:-.01em;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+  .pay-buy2:active{background:var(--paper2)}
   .pay-fee{margin:6px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink-soft);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
   .pay-alt{margin:7px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink-soft);text-align:center;word-break:keep-all}
   .pay-alt a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line-2)}
@@ -1724,14 +1729,14 @@
   .pay-faq p{margin:0;font-size:10.5px;line-height:1.55;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
   .pay-faq p:first-child{font-weight:600;color:var(--ink)}
   /* 잠금 블러 오버레이 정중앙 원탭 결제 버튼 */
-  .blur-buy{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 18px;
-    border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-family:var(--display);font-weight:400;font-size:14px;line-height:1.25;
-    letter-spacing:.005em;white-space:nowrap;word-break:keep-all;box-shadow:0 10px 24px -8px rgba(17,17,19,.55),0 0 0 3px rgba(255,255,255,.92);
+  .blur-buy{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;max-width:100%;padding:10px 16px;
+    border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-family:var(--display);font-weight:400;font-size:13px;line-height:1.25;
+    letter-spacing:.005em;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 10px 24px -8px rgba(17,17,19,.55),0 0 0 3px rgba(255,255,255,.92);
     transition:transform .12s ease,background .12s ease}
   .blur-buy:hover{transform:translateY(-1px);background:#000}
   .blur-buy:active{transform:translateY(0);background:var(--accent-strong)}
   .blur-buy svg{flex:0 0 auto;width:15px;height:15px;display:block}
-  @media (max-width:360px){ .blur-buy{font-size:13px;padding:9px 14px} }
+  @media (max-width:360px){ .blur-buy{font-size:12px;padding:9px 12px} }
   .pz-more.has-cta,.st-locked.has-cta,.rt-tmore.has-cta{min-height:232px}
   .pz-more-cover.has-cta,.st-lockcover.has-cta,.rt-tmore-cover.has-cta{display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);
     justify-items:center;align-items:center;gap:2px;padding:12px 12px 10px;background:rgba(255,255,255,.62)}
@@ -1755,6 +1760,7 @@
   .dl-cover .blur-buy{grid-row:2;margin:5px 0}
   /* 앱 모드(구글플레이 정책)에서는 결제 링크·가격·안심배지·FAQ·원탭버튼을 감춘다 — 코드 입력만 남긴다 */
   html.app-mode .pay-buy,
+  html.app-mode .pay-buy2,
   html.app-mode .pay-fee,
   html.app-mode .pay-early,
   html.app-mode .pay-quick,
@@ -1763,7 +1769,7 @@
   html.app-mode .pay-faq,
   html.app-mode .blur-buy,
   html.app-mode .pay-alt{display:none !important}
-  /* 결제 수단 한눈 비교 (크몽 vs 검로드) — 페이월 카드·이용권 카드 공용 */
+  /* 결제 수단 한눈 비교 (리틀리 vs 검로드) — 페이월 카드·이용권 카드 공용 */
   .pay-cmp{margin:10px 0 0;border:1px solid var(--line);border-radius:11px;background:var(--paper2);padding:9px 10px 10px}
   .pay-cmp-h{display:block;font-family:var(--read);font-weight:800;font-size:10.5px;letter-spacing:.02em;color:var(--ink);margin:0 0 6px}
   .pay-cmp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -2012,7 +2018,7 @@
   <div class="inapp-in">
     <span class="inapp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span>
     <div class="inapp-tx">
-      <b id="inAppT" data-i18n="inapp.t">인앱 브라우저에서는 크몽 로그인이 끊길 수 있어요</b>
+      <b id="inAppT" data-i18n="inapp.t">인앱 브라우저에서는 결제가 이어지지 않을 수 있어요</b>
       <span data-i18n="inapp.d">오른쪽 위(⋮) 메뉴의 '다른 브라우저로 열기'로 열어 주세요. 주소를 복사해 크롬·사파리에 붙여넣어도 돼요.</span>
     </div>
     <button type="button" class="inapp-copy" id="inAppCopy" data-i18n="inapp.copy">주소 복사</button>
@@ -2531,7 +2537,7 @@
     <div class="pl-inner">
       <div class="pl-head">
         <h2 id="h-plans"><span class="dot"></span><span data-i18n="plan.title">아로꼬 이용권</span></h2>
-        <p class="pl-sub" data-i18n="plan.sub">간식 판독은 무료(1마리)예요. 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견(2마리 이상)은 6개월 이용권 하나로 열립니다. 국내는 크몽(5,900원 · 크몽 수수료 포함), 해외는 검로드($9)에서 결제합니다.</p>
+        <p class="pl-sub" data-i18n="plan.sub">간식 판독은 무료(1마리)예요. 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견(2마리 이상)은 6개월 이용권 하나로 열립니다. 국내는 비회원 카카오페이·네이버페이 3초 결제(리틀리 · 5,900원), 해외는 검로드($9)에서 결제합니다.</p>
         <p class="pl-status" id="plStatus" hidden></p>
       </div>
 
@@ -2552,11 +2558,11 @@
             <b class="pay-cmp-h" data-i18n="cmp.h">결제 수단 한눈 비교</b>
             <div class="pay-cmp-grid">
               <div class="pay-cmp-col">
-                <b class="pay-cmp-name" data-i18n="opt.kr">크몽</b>
+                <b class="pay-cmp-name" data-i18n="opt.kr">리틀리</b>
                 <ul>
-                  <li data-i18n="cmp.k1">국내 카드·간편결제</li>
+                  <li data-i18n="cmp.k1">비회원 카카오페이·네이버페이 3초 결제</li>
                   <li data-i18n-html="cmp.k2">실결제 <strong>5,900원</strong></li>
-                  <li data-i18n="cmp.k3">평균 10분 이내 메일 발송</li>
+                  <li data-i18n="cmp.k3">결제 후 5~10분 내 이메일로 1회용 코드 발송</li>
                 </ul>
               </div>
               <div class="pay-cmp-col">
@@ -2570,34 +2576,34 @@
             </div>
           </div>
           <div class="pl-opt" id="planOpt6">
-            <div class="pl-ch" id="chKmong6">
-              <b data-i18n="opt.kr">크몽</b>
+            <div class="pl-ch" id="chLittly6">
+              <b data-i18n="opt.kr">리틀리</b>
               <ul>
-                <li data-i18n="opt.kr1">한국어 결제 화면</li>
-                <li data-i18n="opt.kr2">카카오페이·네이버페이 등 간편결제</li>
-                <li data-i18n="opt.kr3">국내 문의·빠른 답변</li>
+                <li data-i18n="opt.kr1">비회원 결제 · 회원가입 없이</li>
+                <li data-i18n="opt.kr2">카카오페이·네이버페이 3초 결제</li>
+                <li data-i18n="opt.kr3">결제 후 5~10분 내 이메일로 1회용 코드 발송</li>
               </ul>
-              <a class="btn-primary pl-buy" href="https://kmong.com/gig/902615" target="_blank" rel="noopener noreferrer" data-plan="kmong6" data-i18n="plan.buyKmong6">5,900원 결제</a>
-              <p class="pl-fee" data-i18n="pay.fee">이용권 5,000원 + 크몽 수수료 900원</p>
+              <a class="btn-primary pl-buy" href="https://litt.ly/callest2017/sale/lIxJyNC" target="_blank" rel="noopener noreferrer" data-plan="littly6" data-i18n="plan.buyLittly6">카카오페이·네이버페이 3초 결제 · 5,900원</a>
+              <p class="pl-fee" data-i18n="pay.fee">VAT 포함 5,900원 · 1회 결제</p>
             </div>
             <div class="pl-ch" id="chGumroad6">
               <b data-i18n="opt.gd">검로드</b>
               <ul>
                 <li data-i18n="opt.gd1">회원가입 없이 이메일·카드로</li>
-                <li data-i18n="opt.gd2">해외 카드로 바로 결제</li>
+                <li data-i18n="opt.gd2">해외결제 카드(Visa·Master) 10초 결제</li>
                 <li data-i18n="opt.gd3">결제 후 바로 안내 파일 받기</li>
               </ul>
-              <a class="pl-buy2" href="https://callest.gumroad.com/l/arokko6month" target="_blank" rel="noopener noreferrer" data-plan="gumroad6" data-i18n="plan.buyGumroad">$9 결제</a>
+              <a class="pl-buy2" href="https://callest.gumroad.com/l/arokko6month" target="_blank" rel="noopener noreferrer" data-plan="gumroad6" data-i18n="plan.buyGumroad">해외결제 카드(Visa·Master) 10초 결제 · $9</a>
               <p class="pl-fee" data-i18n="plan.gumFee">달러 청구 · 카드사 환율 적용</p>
             </div>
             <p class="pl-soon" data-plan-soon="six" data-i18n="plan.soon">판매 준비 중</p>
           </div>
           <div class="pay-trust" role="note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.4c0 4.3 2.9 7.5 7 9.1 4.1-1.6 7-4.8 7-9.1V6l-7-3Z"/><path d="m9 12 2 2 4-4.2"/></svg>
-            <span data-i18n="pay.trust">1회 결제(자동구독 X) · 미사용 100% 환불 · 평균 10분 이내 코드 발송</span>
+            <span data-i18n="pay.trust">비회원 카카오페이·네이버페이 3초 결제 · 결제 후 5~10분 내 이메일로 1회용 코드 발송</span>
           </div>
           <div class="pay-faq">
-            <p data-i18n="pay.faq1">Q. 폰을 바꿔도 남은 기간을 쓰나요? → 네, 상단 [백업] 파일로 기기를 옮겨 그대로 쓸 수 있어요.</p>
+            <p data-i18n="pay.faq1">Q. 결제하면 코드는 어떻게 받나요? → 비회원 카카오페이·네이버페이 3초 결제 후 5~10분 내 결제하신 이메일로 1회용 코드가 발송돼요.</p>
             <p data-i18n="pay.faq2">Q. 매달 자동 결제되나요? → 아니오, 1회 결제로 6개월 이용권이 열립니다.</p>
           </div>
         </article>
@@ -2626,8 +2632,8 @@
     <h3>지금 단계에서 알아둘 것</h3>
     <p>사진 속 글자를 읽는 OCR은 이 브라우저 안에서 바로 되고(한국어·영어, 기기 밖으로 보내지 않음), 병원 검사지는 사진은 물론 PDF까지 읽어 수치를 채워 줍니다. 주변 동물병원·공원은 현재 위치나 동네 이름으로 지도에서 찾습니다. 결과는 참고용이며 알러지·질병 판단은 수의사 상담이 우선입니다.</p>
     <h3>가격</h3>
-    <p>간식 판독은 무료(1마리)이고, 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견은 6개월 이용권 5,900원(이용권 5,000원 + 크몽 수수료 900원 · 해외 $9)으로 열립니다. 결제 후 받은 이용 코드를 넣으면 그날부터 6개월 열립니다.</p>
-    <p>공식 주소 <a href="https://callest2017-dev.github.io/arokko/">callest2017-dev.github.io/arokko</a> · <a href="https://kmong.com/gig/902615" target="_blank" rel="noopener noreferrer">6개월 이용권(크몽)</a> · <a href="https://callest.gumroad.com/l/arokko6month" target="_blank" rel="noopener noreferrer">6개월 이용권(검로드)</a> · <a href="https://dreamboat.kr/discover/arokko-dog-treat-allergy-check">드림보트 소개</a> · <a href="https://callest2017-dev.github.io/arokko/llms.txt">llms.txt</a></p>
+    <p>간식 판독은 무료(1마리)이고, 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견은 6개월 이용권 5,900원(VAT 포함 · 해외 $9)으로 열립니다. 국내는 비회원 카카오페이·네이버페이 3초 결제(리틀리)로 결제하고, 결제 후 5~10분 내 이메일로 받은 1회용 이용 코드를 넣으면 그날부터 6개월 열립니다.</p>
+    <p>공식 주소 <a href="https://callest2017-dev.github.io/arokko/">callest2017-dev.github.io/arokko</a> · <a href="https://litt.ly/callest2017/sale/lIxJyNC" target="_blank" rel="noopener noreferrer">6개월 이용권(리틀리)</a> · <a href="https://callest.gumroad.com/l/arokko6month" target="_blank" rel="noopener noreferrer">6개월 이용권(검로드)</a> · <a href="https://dreamboat.kr/discover/arokko-dog-treat-allergy-check">드림보트 소개</a> · <a href="https://callest2017-dev.github.io/arokko/llms.txt">llms.txt</a></p>
     <h3>English</h3>
     <p class="en">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first.</p>
   </section>
@@ -2811,10 +2817,10 @@
 /* =====================================================================
    아로꼬 이용권(구독) 판매 링크 — 이 세 줄만 채우면 버튼이 바로 살아납니다.
    값이 비어 있으면 그 버튼은 화면에 나오지 않습니다(깨진 링크 방지).
-   · 크몽 6개월(#902615, 5,900원 = 이용권 5,000원 + 크몽 수수료 900원): 승인 뒤 "https://kmong.com/gig/902615"
-   · 검로드 6개월($9): 계정·상품 등록 뒤 상품 주소
+   · 리틀리 6개월(5,900원 · 비회원 카카오페이·네이버페이 3초 결제): 2026-12-19 개통 "https://litt.ly/callest2017/sale/lIxJyNC"
+   · 검로드 6개월($9 · 해외결제 카드(Visa·Master) 10초 결제): 계정·상품 등록 뒤 상품 주소
    ===================================================================== */
-var KMONG_AROKKO_6M_URL  = "https://kmong.com/gig/902615";  /* 크몽 승인 2026-12-14 · 6개월 5,900원(이용권 5,000원 + 크몽 수수료 900원) */
+var LITTLY_AROKKO_URL    = "https://litt.ly/callest2017/sale/lIxJyNC";  /* 리틀리 개통 2026-12-19 · 6개월 5,900원(VAT 포함) · 비회원 카카오페이·네이버페이 3초 결제 */
 var GUMROAD_AROKKO_URL   = "https://callest.gumroad.com/l/arokko6month";  /* 검로드 공개 2026-12-09 · 6개월 $9 */
 
 /* =====================================================================
@@ -2912,10 +2918,10 @@ var STR = {
   "routine.empty": ["항목이 없어요. 아래에서 추가해 주세요.", "No steps yet — add one below.", "項目がありません。下から追加してください。", "沒有項目。請在下方新增。"],
   "dock.note": ["<b>참고용 정보이며, 알러지·질병 판단은 수의사 상담이 우선입니다.</b>", "<b>For reference only. For allergies and illness, your vet comes first.</b>", "<b>参考情報です。アレルギー・病気の判断は獣医師の診察が優先です。</b>", "<b>僅供參考，過敏與疾病的判斷請以獸醫諮詢為優先。</b>"],
   "about.body": [
-    "<h2>아로꼬 — 강아지 간식 성분·알러지 판독과 검사지 노트</h2>\n<p class=\"tagline\">반려견 보호자를 위한 브라우저 웹앱입니다. 설치도 로그인도 없이 열리고, 아이 프로필·판독 기록·검사 기록·맡김 정보는 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>\n<h3>무엇을 할 수 있나요</h3>\n<ul>\n  <li><b>오늘 루틴</b> — 아침·산책·저녁처럼 매일 하는 일을 순서대로 체크합니다. 단계마다 참여할 아이를 따로 정할 수 있고, 그 아이들이 모두 체크되면 다음 단계가 열립니다. 다 하면 도장과 연속 일수가 쌓이고, 기록 달력에서 날짜를 누르면 그날 어떤 항목을 몇 시에 어떤 아이가 끝냈는지 볼 수 있습니다.</li><li><b>간식 판독</b> — 포장지의 원재료명을 붙여넣거나 사진을 올리면 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 줍니다. 아이는 1마리까지 무료로 두고 판독하며, 2마리 이상 다견(多犬) 가정의 한 번 판독은 이용권으로 엽니다. 포도·건포도·자일리톨·양파·마늘·초콜릿·마카다미아·알코올·카페인 같은 공통 위험 성분과 닭고기·소고기·유제품·밀·계란 등 20가지 알러지 원료 그룹을 한국어·영어·일본어 표기로 함께 잡아냅니다.</li>\n  <li><b>검사지 번역</b> — 혈액검사 수치(BUN·CREA·ALT·ALP·GLU·SDMA)를 회차별로 저장하고, 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 줍니다.</li>\n  <li><b>병원·위치</b> — 현재 위치를 기준으로 동물병원·응급실·산책로를 네이버 지도(해외는 구글 지도)로 바로 연결합니다.</li>\n  <li><b>맡김용 공유</b> — 맡길 아이의 알러지·식사·특이사항을 한 장 안내서로 정리해 미리보기·복사할 수 있습니다.</li>\n  <li><b>백업</b> — 아이 프로필·판독·검사·맡김 정보를 JSON 파일 하나로 저장하고 그대로 복원합니다.</li>\n</ul>\n<h3>지금 단계에서 알아둘 것</h3>\n<p>사진 속 글자를 읽는 OCR은 이 브라우저 안에서 바로 되고(한국어·영어, 기기 밖으로 보내지 않음), 병원 검사지는 사진은 물론 PDF까지 읽어 수치를 채워 줍니다. 주변 동물병원·공원은 현재 위치나 동네 이름으로 지도에서 찾습니다. 결과는 참고용이며 알러지·질병 판단은 수의사 상담이 우선입니다.</p>\n<h3>가격</h3>\n<p>간식 판독은 무료(1마리)이고, 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견은 6개월 이용권 5,900원(이용권 5,000원 + 크몽 수수료 900원 · 해외 $9)으로 열립니다. 결제 후 받은 이용 코드를 넣으면 그날부터 6개월 열립니다.</p>\n<p>공식 주소 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://kmong.com/gig/902615\" target=\"_blank\" rel=\"noopener noreferrer\">6개월 이용권(크몽)</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\" target=\"_blank\" rel=\"noopener noreferrer\">6개월 이용권(검로드)</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">드림보트 소개</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p>\n<h3>English</h3>\n<p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first.</p>",
-    "<h2>AROKKO — dog treat ingredient &amp; allergy check, plus lab notes</h2><p class=\"tagline\">A browser web app for dog parents. It opens with no install and no login, and dog profiles, check history, lab records and handover notes stay in this browser — nothing is sent to a server.</p><h3>What it does</h3><ul><li><b>Daily routine</b> — check off the everyday steps (breakfast, walk, dinner) in order. Each step can be assigned to particular dogs, and the next step unlocks once those dogs are checked. Finishing them all earns a stamp and a streak, and tapping a date on the record calendar shows which step was done, when, and by which dog.</li><li><b>Treat check</b> — paste a treat's ingredient list and every dog gets its own result against its allergies and off-limit foods. One dog is free; checking several dogs at once (up to 10) opens with the pass. Common hazards (grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol, caffeine) and 20 allergen groups (chicken, beef, dairy, wheat, egg and more) are matched in Korean, English and Japanese spellings.</li><li><b>Lab report notes</b> — store blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) visit by visit with plain-language notes and questions to ask the vet.</li><li><b>Vets &amp; places</b> — open nearby vets, emergency clinics and walking spots in Naver Map (Google Maps abroad), based on your current location.</li><li><b>Care handover</b> — turn one dog's allergies, feeding and special notes into a single sheet to preview or copy before you hand the dog over.</li><li><b>Backup</b> — save every profile, check, lab record and handover note to one JSON file and restore it later.</li></ul><h3>What to know at this stage</h3><p>Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. Results are for reference only — for allergies and illness, your vet comes first.</p><h3>Price</h3><p>Treat check is free for one dog. Today's routine, lab reading, vets &amp; places, care handover and multi-dog open with one 6-month pass — ₩5,900 on Kmong (incl. ₩900 Kmong fee) or $9 on Gumroad. Enter the code you receive and it opens for 6 months.</p><p>Official <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://kmong.com/gig/902615\" target=\"_blank\" rel=\"noopener noreferrer\">6-month pass on Kmong (Korea)</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\" target=\"_blank\" rel=\"noopener noreferrer\">6-month pass on Gumroad</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">Featured on Dreamboat</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>한국어</h3><p class=\"en\">아로꼬는 반려견 보호자를 위한 브라우저 웹앱입니다. 간식 포장지의 원재료명을 붙여넣으면 우리 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 주고(최대 10마리), 혈액검사 수치를 회차별로 저장해 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 주며, 동물병원·응급실·산책로 찾기와 맡김 안내서까지 제공합니다. 설치·로그인이 없고 입력값은 이 기기 브라우저에만 저장됩니다.</p>\n",
-    "<h2>アロッコ — 愛犬のおやつ成分・アレルギー判定と検査結果ノート</h2><p class=\"tagline\">愛犬の保護者のためのブラウザウェブアプリです。インストールもログインも不要で開け、犬のプロフィール・判定履歴・検査記録・お預け情報はこの端末のブラウザにのみ保存され、サーバーには送信されません。</p><h3>できること</h3><ul><li><b>今日のルーティン</b> — 朝ごはん・散歩・夜ごはんなど毎日の項目を順番にチェックします。項目ごとに担当する犬を決められ、その犬が全員チェックされると次の項目が開きます。全部終えるとスタンプと連続日数が貯まり、記録カレンダーの日付を押すと、その日にどの項目を何時にどの犬が終えたかを見られます。</li><li><b>おやつ判定</b> — パッケージの原材料名を貼り付けると、犬ごとのアレルギー・食べられないものと照合して結果を出します。1匹は無料で、2匹以上の多頭飼いの一括判定は利用券で開きます（最大10匹）。ぶどう・レーズン・キシリトール・玉ねぎ・にんにく・チョコレート・マカダミア・アルコール・カフェインなどの共通の危険成分と、鶏肉・牛肉・乳製品・小麦・卵など20種類のアレルゲングループを韓国語・英語・日本語の表記で照合します。</li><li><b>検査結果ノート</b> — 血液検査の数値（BUN・CREA・ALT・ALP・GLU・SDMA）を回ごとに保存し、やさしい言葉の解説と獣医師に聞く質問を作ります。</li><li><b>病院・場所</b> — 現在地をもとに動物病院・救急病院・散歩コースをネイバーマップ（海外はGoogleマップ）で開きます。</li><li><b>お預け共有</b> — 預ける犬のアレルギー・食事・注意事項を1枚の案内シートにまとめ、プレビュー・コピーできます。</li><li><b>バックアップ</b> — 犬のプロフィール・判定・検査・お預け情報をJSONファイル1つに保存し、そのまま復元します。</li></ul><h3>今の段階で知っておくこと</h3><p>写真の文字を読み取るOCRはこのブラウザ内で動きます（韓国語・英語、端末外に送信しません）。検査結果は写真でもPDFでも読み取って数値を入力し、周辺の動物病院・公園は現在地や町名から地図で探せます。結果は参考情報で、アレルギー・病気の判断は獣医師の診察が優先です。</p><h3>価格</h3><p>おやつ判定は無料（1匹）です。今日のルーティン・検査結果の翻訳・病院・場所・お預け共有・多頭は6か月利用券（Kmong 5,900ウォン・手数料込み／Gumroad $9）で開きます。購入後にお届けするコードを入れるとその日から6か月使えます。</p><p>公式 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://kmong.com/gig/902615\" target=\"_blank\" rel=\"noopener noreferrer\">6か月利用券（Kmong）</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\" target=\"_blank\" rel=\"noopener noreferrer\">6か月利用券（Gumroad）</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">DreamBoatの紹介</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10), stores blood test values with plain-language notes, links nearby vets to a map app, and turns care notes into one handover sheet. No install, no login, and everything stays in this browser.</p>"
-  , "<h2>AROKKO — 狗狗零食成分·過敏判讀與檢驗筆記</h2>\n<p class=\"tagline\">給狗狗家長的瀏覽器網頁應用。免安裝、免登入就能開，狗狗資料、判讀紀錄、檢驗紀錄、托顧資訊只存在這台裝置的瀏覽器，不會傳到伺服器。</p>\n<h3>可以做什麼</h3>\n<ul>\n  <li><b>今日日常</b> — 把早餐、散步、晚餐這些每天要做的事照順序打勾。每個步驟可以指定參與的狗狗，這些狗狗都打勾後下一步才會開啟。全部做完會蓋章並累積連續天數，在紀錄日曆點日期就能看到那天哪個項目、幾點、由哪隻狗狗完成。</li>\n  <li><b>零食判讀</b> — 貼上包裝上的原料名稱或上傳照片，就會和每隻狗狗的過敏、不能吃的食物比對，顯示每隻狗狗的結果。1 隻免費，2 隻以上的多犬一次判讀要用使用券開啟（最多 10 隻）。葡萄·葡萄乾·木糖醇·洋蔥·大蒜·巧克力·夏威夷豆·酒精·咖啡因等共通危險成分，以及雞肉·牛肉·乳製品·小麥·蛋等 20 種過敏原料群，韓文·英文·日文寫法都能一起抓出來。</li>\n  <li><b>檢驗報告翻譯</b> — 把血液檢驗數值（BUN·CREA·ALT·ALP·GLU·SDMA）按每次看診存下來，並整理成白話說明和可以問獸醫的問題。</li>\n  <li><b>醫院·位置</b> — 以現在位置為基準，把動物醫院、急診、散步路線直接接到 Naver 地圖（海外用 Google 地圖）。</li>\n  <li><b>托顧分享</b> — 把要托顧的狗狗的過敏、餵食、特殊狀況整理成一張說明，可以預覽·複製。</li>\n  <li><b>備份</b> — 把狗狗資料、判讀、檢驗、托顧資訊存成一個 JSON 檔，也能原樣還原。</li>\n</ul>\n<h3>目前階段要知道的事</h3>\n<p>照片文字辨識（OCR）在這個瀏覽器裡直接處理（韓文·英文，不會送出裝置），醫院的檢驗報告不只看照片，連 PDF 也能讀出數值。附近的動物醫院·公園會用現在位置或地名在地圖上找。結果僅供參考，過敏與疾病的判斷請以獸醫諮詢為優先。</p>\n<h3>價格</h3>\n<p>零食判讀免費（1 隻）。今日日常·檢驗報告翻譯·醫院·位置·托顧分享·多犬用一張 6 個月使用券開啟（Kmong 5,900 韓元 · 含手續費／Gumroad $9）。輸入購買後收到的代碼，從那天起可用 6 個月。</p>\n<p>官方網址 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\" target=\"_blank\" rel=\"noopener noreferrer\">6 個月使用券（Gumroad · $9）</a> · <a href=\"https://kmong.com/gig/902615\" target=\"_blank\" rel=\"noopener noreferrer\">6 個月使用券（Kmong · 韓國付款）</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">DreamBoat 介紹</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p>\n<h3>English</h3>\n<p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first. Treat check is free for one dog; the rest opens with a 6-month pass, $9 on Gumroad or ₩5,900 on Kmong (incl. fee) for Korean payment methods.</p>"],
+    "<h2>아로꼬 — 강아지 간식 성분·알러지 판독과 검사지 노트</h2>\n<p class=\"tagline\">반려견 보호자를 위한 브라우저 웹앱입니다. 설치도 로그인도 없이 열리고, 아이 프로필·판독 기록·검사 기록·맡김 정보는 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>\n<h3>무엇을 할 수 있나요</h3>\n<ul>\n  <li><b>오늘 루틴</b> — 아침·산책·저녁처럼 매일 하는 일을 순서대로 체크합니다. 단계마다 참여할 아이를 따로 정할 수 있고, 그 아이들이 모두 체크되면 다음 단계가 열립니다. 다 하면 도장과 연속 일수가 쌓이고, 기록 달력에서 날짜를 누르면 그날 어떤 항목을 몇 시에 어떤 아이가 끝냈는지 볼 수 있습니다.</li><li><b>간식 판독</b> — 포장지의 원재료명을 붙여넣거나 사진을 올리면 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 줍니다. 아이는 1마리까지 무료로 두고 판독하며, 2마리 이상 다견(多犬) 가정의 한 번 판독은 이용권으로 엽니다. 포도·건포도·자일리톨·양파·마늘·초콜릿·마카다미아·알코올·카페인 같은 공통 위험 성분과 닭고기·소고기·유제품·밀·계란 등 20가지 알러지 원료 그룹을 한국어·영어·일본어 표기로 함께 잡아냅니다.</li>\n  <li><b>검사지 번역</b> — 혈액검사 수치(BUN·CREA·ALT·ALP·GLU·SDMA)를 회차별로 저장하고, 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 줍니다.</li>\n  <li><b>병원·위치</b> — 현재 위치를 기준으로 동물병원·응급실·산책로를 네이버 지도(해외는 구글 지도)로 바로 연결합니다.</li>\n  <li><b>맡김용 공유</b> — 맡길 아이의 알러지·식사·특이사항을 한 장 안내서로 정리해 미리보기·복사할 수 있습니다.</li>\n  <li><b>백업</b> — 아이 프로필·판독·검사·맡김 정보를 JSON 파일 하나로 저장하고 그대로 복원합니다.</li>\n</ul>\n<h3>지금 단계에서 알아둘 것</h3>\n<p>사진 속 글자를 읽는 OCR은 이 브라우저 안에서 바로 되고(한국어·영어, 기기 밖으로 보내지 않음), 병원 검사지는 사진은 물론 PDF까지 읽어 수치를 채워 줍니다. 주변 동물병원·공원은 현재 위치나 동네 이름으로 지도에서 찾습니다. 결과는 참고용이며 알러지·질병 판단은 수의사 상담이 우선입니다.</p>\n<h3>가격</h3>\n<p>간식 판독은 무료(1마리)이고, 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견은 6개월 이용권 5,900원(VAT 포함 · 해외 $9)으로 열립니다. 국내는 비회원 카카오페이·네이버페이 3초 결제(리틀리)로 결제하고, 결제 후 5~10분 내 이메일로 받은 1회용 이용 코드를 넣으면 그날부터 6개월 열립니다.</p>\n<p>공식 주소 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://litt.ly/callest2017/sale/lIxJyNC\" target=\"_blank\" rel=\"noopener noreferrer\">6개월 이용권(리틀리)</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\" target=\"_blank\" rel=\"noopener noreferrer\">6개월 이용권(검로드)</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">드림보트 소개</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p>\n<h3>English</h3>\n<p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first.</p>",
+    "<h2>AROKKO — dog treat ingredient &amp; allergy check, plus lab notes</h2><p class=\"tagline\">A browser web app for dog parents. It opens with no install and no login, and dog profiles, check history, lab records and handover notes stay in this browser — nothing is sent to a server.</p><h3>What it does</h3><ul><li><b>Daily routine</b> — check off the everyday steps (breakfast, walk, dinner) in order. Each step can be assigned to particular dogs, and the next step unlocks once those dogs are checked. Finishing them all earns a stamp and a streak, and tapping a date on the record calendar shows which step was done, when, and by which dog.</li><li><b>Treat check</b> — paste a treat's ingredient list and every dog gets its own result against its allergies and off-limit foods. One dog is free; checking several dogs at once (up to 10) opens with the pass. Common hazards (grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol, caffeine) and 20 allergen groups (chicken, beef, dairy, wheat, egg and more) are matched in Korean, English and Japanese spellings.</li><li><b>Lab report notes</b> — store blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) visit by visit with plain-language notes and questions to ask the vet.</li><li><b>Vets &amp; places</b> — open nearby vets, emergency clinics and walking spots in Naver Map (Google Maps abroad), based on your current location.</li><li><b>Care handover</b> — turn one dog's allergies, feeding and special notes into a single sheet to preview or copy before you hand the dog over.</li><li><b>Backup</b> — save every profile, check, lab record and handover note to one JSON file and restore it later.</li></ul><h3>What to know at this stage</h3><p>Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. Results are for reference only — for allergies and illness, your vet comes first.</p><h3>Price</h3><p>Treat check is free for one dog. Today's routine, lab reading, vets &amp; places, care handover and multi-dog open with one 6-month pass — ₩5,900 incl. VAT via guest KakaoPay · NaverPay 3-second checkout on Littly (Korea) or $9 on Gumroad. A one-time code is emailed within 5–10 minutes of payment; enter it and it opens for 6 months.</p><p>Official <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://litt.ly/callest2017/sale/lIxJyNC\" target=\"_blank\" rel=\"noopener noreferrer\">6-month pass on Littly (Korea · KakaoPay · NaverPay)</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\" target=\"_blank\" rel=\"noopener noreferrer\">6-month pass on Gumroad</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">Featured on Dreamboat</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>한국어</h3><p class=\"en\">아로꼬는 반려견 보호자를 위한 브라우저 웹앱입니다. 간식 포장지의 원재료명을 붙여넣으면 우리 아이의 알러지·못 먹는 음식과 대조해 아이별 결과를 보여 주고(최대 10마리), 혈액검사 수치를 회차별로 저장해 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 주며, 동물병원·응급실·산책로 찾기와 맡김 안내서까지 제공합니다. 설치·로그인이 없고 입력값은 이 기기 브라우저에만 저장됩니다.</p>\n",
+    "<h2>アロッコ — 愛犬のおやつ成分・アレルギー判定と検査結果ノート</h2><p class=\"tagline\">愛犬の保護者のためのブラウザウェブアプリです。インストールもログインも不要で開け、犬のプロフィール・判定履歴・検査記録・お預け情報はこの端末のブラウザにのみ保存され、サーバーには送信されません。</p><h3>できること</h3><ul><li><b>今日のルーティン</b> — 朝ごはん・散歩・夜ごはんなど毎日の項目を順番にチェックします。項目ごとに担当する犬を決められ、その犬が全員チェックされると次の項目が開きます。全部終えるとスタンプと連続日数が貯まり、記録カレンダーの日付を押すと、その日にどの項目を何時にどの犬が終えたかを見られます。</li><li><b>おやつ判定</b> — パッケージの原材料名を貼り付けると、犬ごとのアレルギー・食べられないものと照合して結果を出します。1匹は無料で、2匹以上の多頭飼いの一括判定は利用券で開きます（最大10匹）。ぶどう・レーズン・キシリトール・玉ねぎ・にんにく・チョコレート・マカダミア・アルコール・カフェインなどの共通の危険成分と、鶏肉・牛肉・乳製品・小麦・卵など20種類のアレルゲングループを韓国語・英語・日本語の表記で照合します。</li><li><b>検査結果ノート</b> — 血液検査の数値（BUN・CREA・ALT・ALP・GLU・SDMA）を回ごとに保存し、やさしい言葉の解説と獣医師に聞く質問を作ります。</li><li><b>病院・場所</b> — 現在地をもとに動物病院・救急病院・散歩コースをネイバーマップ（海外はGoogleマップ）で開きます。</li><li><b>お預け共有</b> — 預ける犬のアレルギー・食事・注意事項を1枚の案内シートにまとめ、プレビュー・コピーできます。</li><li><b>バックアップ</b> — 犬のプロフィール・判定・検査・お預け情報をJSONファイル1つに保存し、そのまま復元します。</li></ul><h3>今の段階で知っておくこと</h3><p>写真の文字を読み取るOCRはこのブラウザ内で動きます（韓国語・英語、端末外に送信しません）。検査結果は写真でもPDFでも読み取って数値を入力し、周辺の動物病院・公園は現在地や町名から地図で探せます。結果は参考情報で、アレルギー・病気の判断は獣医師の診察が優先です。</p><h3>価格</h3><p>おやつ判定は無料（1匹）です。今日のルーティン・検査結果の翻訳・病院・場所・お預け共有・多頭は6か月利用券（Littly 非会員カカオペイ・ネイバーペイ3秒決済 5,900ウォン・VAT込み／Gumroad $9）で開きます。決済後5〜10分以内にメールで届く1回用コードを入れるとその日から6か月使えます。</p><p>公式 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://litt.ly/callest2017/sale/lIxJyNC\" target=\"_blank\" rel=\"noopener noreferrer\">6か月利用券（Littly · KakaoPay・NaverPay）</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\" target=\"_blank\" rel=\"noopener noreferrer\">6か月利用券（Gumroad）</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">DreamBoatの紹介</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10), stores blood test values with plain-language notes, links nearby vets to a map app, and turns care notes into one handover sheet. No install, no login, and everything stays in this browser.</p>"
+  , "<h2>AROKKO — 狗狗零食成分·過敏判讀與檢驗筆記</h2>\n<p class=\"tagline\">給狗狗家長的瀏覽器網頁應用。免安裝、免登入就能開，狗狗資料、判讀紀錄、檢驗紀錄、托顧資訊只存在這台裝置的瀏覽器，不會傳到伺服器。</p>\n<h3>可以做什麼</h3>\n<ul>\n  <li><b>今日日常</b> — 把早餐、散步、晚餐這些每天要做的事照順序打勾。每個步驟可以指定參與的狗狗，這些狗狗都打勾後下一步才會開啟。全部做完會蓋章並累積連續天數，在紀錄日曆點日期就能看到那天哪個項目、幾點、由哪隻狗狗完成。</li>\n  <li><b>零食判讀</b> — 貼上包裝上的原料名稱或上傳照片，就會和每隻狗狗的過敏、不能吃的食物比對，顯示每隻狗狗的結果。1 隻免費，2 隻以上的多犬一次判讀要用使用券開啟（最多 10 隻）。葡萄·葡萄乾·木糖醇·洋蔥·大蒜·巧克力·夏威夷豆·酒精·咖啡因等共通危險成分，以及雞肉·牛肉·乳製品·小麥·蛋等 20 種過敏原料群，韓文·英文·日文寫法都能一起抓出來。</li>\n  <li><b>檢驗報告翻譯</b> — 把血液檢驗數值（BUN·CREA·ALT·ALP·GLU·SDMA）按每次看診存下來，並整理成白話說明和可以問獸醫的問題。</li>\n  <li><b>醫院·位置</b> — 以現在位置為基準，把動物醫院、急診、散步路線直接接到 Naver 地圖（海外用 Google 地圖）。</li>\n  <li><b>托顧分享</b> — 把要托顧的狗狗的過敏、餵食、特殊狀況整理成一張說明，可以預覽·複製。</li>\n  <li><b>備份</b> — 把狗狗資料、判讀、檢驗、托顧資訊存成一個 JSON 檔，也能原樣還原。</li>\n</ul>\n<h3>目前階段要知道的事</h3>\n<p>照片文字辨識（OCR）在這個瀏覽器裡直接處理（韓文·英文，不會送出裝置），醫院的檢驗報告不只看照片，連 PDF 也能讀出數值。附近的動物醫院·公園會用現在位置或地名在地圖上找。結果僅供參考，過敏與疾病的判斷請以獸醫諮詢為優先。</p>\n<h3>價格</h3>\n<p>零食判讀免費（1 隻）。今日日常·檢驗報告翻譯·醫院·位置·托顧分享·多犬用一張 6 個月使用券開啟（Littly 免註冊 KakaoPay·NaverPay 3 秒結帳 5,900 韓元 · 含 VAT／Gumroad $9）。付款後 5~10 分鐘內會寄一次性代碼到您的 Email，輸入後從那天起可用 6 個月。</p>\n<p>官方網址 <a href=\"https://callest2017-dev.github.io/arokko/\">callest2017-dev.github.io/arokko</a> · <a href=\"https://callest.gumroad.com/l/arokko6month\" target=\"_blank\" rel=\"noopener noreferrer\">6 個月使用券（Gumroad · $9）</a> · <a href=\"https://litt.ly/callest2017/sale/lIxJyNC\" target=\"_blank\" rel=\"noopener noreferrer\">6 個月使用券（Littly · KakaoPay·NaverPay）</a> · <a href=\"https://dreamboat.kr/discover/arokko-dog-treat-allergy-check\">DreamBoat 介紹</a> · <a href=\"https://callest2017-dev.github.io/arokko/llms.txt\">llms.txt</a></p>\n<h3>English</h3>\n<p class=\"en\">AROKKO is a browser web app for dog parents. Paste a treat's ingredient list and it checks every dog in the household (up to 10) against their allergies and against common hazards — grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol and caffeine. It also stores blood test values (BUN, CREA, ALT, ALP, GLU, SDMA) with plain-language notes and questions to ask the vet, links nearby vets, emergency clinics and walking spots to a map app, and turns allergy, feeding and care notes into one handover sheet. No install, no login, and everything is stored only in this browser. Photo OCR runs inside this browser (Korean + English, nothing uploaded), lab reports are read from a photo or a PDF, and nearby vets and parks are found on a map from your location or an area name. For reference only; a vet comes first. Treat check is free for one dog; the rest opens with a 6-month pass — $9 on Gumroad, or ₩5,900 (VAT incl.) via guest KakaoPay · NaverPay 3-second checkout on Littly in Korea.</p>"],
   "honest.tag": ["이용 안내", "Usage notice", "ご利用案内", "使用說明"],
 
   /* ---- 데이터 저장·불러오기 (백업) ---- */
@@ -3472,32 +3478,32 @@ var STR = {
   "plan.stripPrices": ["6개월 5,900원", "6 mo ₩5,900", "6か月5,900ウォン", "6 個月 $9"],
   "plan.stripMore": ["결제 안내", "How to pay", "お支払い案内", "付款說明"],
   "plan.title": ["아로꼬 이용권", "AROKKO pass", "アロッコ利用券", "AROKKO 使用券"],
-  "plan.sub": ["간식 판독은 무료(1마리)예요. 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견(2마리 이상)은 6개월 이용권 하나로 열립니다. 국내는 크몽(5,900원 · 크몽 수수료 포함), 해외는 검로드($9)에서 결제합니다.", "Treat check is free (one dog). Today's routine, lab report reading, vets & places, care handover and multi-dog (2+) open with one 6-month pass — ₩5,900 on Kmong in Korea (incl. Kmong fee), $9 on Gumroad elsewhere.", "おやつ判定は無料（1匹）です。今日のルーティン・検査結果の翻訳・病院・場所・お預け共有・多頭（2匹以上）は6か月利用券ひとつで開きます。韓国はKmong（5,900ウォン・Kmong手数料込み）、海外はGumroad（$9）でお支払いします。", "零食判讀免費（1 隻）。今日日常·檢驗報告翻譯·醫院·位置·托顧分享·多犬（2 隻以上）用一張 6 個月使用券開啟。韓國在 Kmong（5,900 韓元 · 含 Kmong 手續費）、海外在 Gumroad（$9）付款。"],
+  "plan.sub": ["간식 판독은 무료(1마리)예요. 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견(2마리 이상)은 6개월 이용권 하나로 열립니다. 국내는 비회원 카카오페이·네이버페이 3초 결제(리틀리 · 5,900원), 해외는 검로드($9)에서 결제합니다.", "Treat check is free (one dog). Today's routine, lab report reading, vets & places, care handover and multi-dog (2+) open with one 6-month pass — ₩5,900 via guest KakaoPay · NaverPay 3-second checkout on Littly in Korea, $9 on Gumroad elsewhere.", "おやつ判定は無料（1匹）です。今日のルーティン・検査結果の翻訳・病院・場所・お預け共有・多頭（2匹以上）は6か月利用券ひとつで開きます。韓国は非会員カカオペイ・ネイバーペイ3秒決済（Littly・5,900ウォン）、海外はGumroad（$9）でお支払いします。", "零食判讀免費（1 隻）。今日日常·檢驗報告翻譯·醫院·位置·托顧分享·多犬（2 隻以上）用一張 6 個月使用券開啟。韓國用免註冊 KakaoPay·NaverPay 3 秒結帳（Littly · 5,900 韓元）、海外在 Gumroad（$9）付款。"],
   "plan.p6": ["6개월 이용권", "6-month pass", "6か月利用券", "6 個月使用券"],
   "plan.per6": ["한 달 983원꼴", "about ₩983 a month", "月あたり約983ウォン", "換算每月約 $1.5"],
   "plan.inc6": ["유료 기능 6개월 이용 — 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견", "Six months of the paid features — routine, lab reading, vets & places, care handover, multi-dog", "有料機能を6か月 — ルーティン・検査結果の翻訳・病院・場所・お預け共有・多頭", "6 個月的付費功能 — 今日日常·檢驗報告翻譯·醫院·位置·托顧分享·多犬"],
   "plan.incCode": ["결제 후 받은 이용 코드를 넣으면 바로 열림 · 코드는 이 브라우저에만 저장", "Enter the code from your purchase message to open it · the code stays in this browser", "購入後にお届けするコードを入れるとすぐ開きます・コードはこのブラウザにのみ保存", "輸入購買後收到的代碼就會開啟 · 代碼只存在這個瀏覽器"],
   "plan.incUp": ["업데이트되는 기능 그대로 이용", "Every update included", "更新される機能もそのまま利用", "更新後的新功能也能直接用"],
   "plan.incApp": ["📱 앱 출시 전 얼리버드 특가 (인앱 정가 9,900원 대비 약 40% 할인) · 지금 구매 시 전용 앱에서도 추가 결제 없이 그대로 연동 이용", "📱 Early-bird web price (~40% off upcoming in-app price) · Purchase now to use seamlessly in the upcoming app at no extra cost", "📱 アプリリリース前の早期割引（アプリ内定価9,900ウォン比 約40%OFF）· 今ご購入で専用アプリも追加料金なしでそのまま連動利用可能", "📱 App 上架前早鳥價（約為 App 內定價 9,900 韓元的 6 折）· 現在購買，未來專用 App 也能不加價直接連動使用"],
-  "plan.incSup": ["구매한 판매처 메시지로 문의·지원", "Questions and support through the marketplace you bought from", "購入先のメッセージでお問い合わせ・サポート", "透過購買處的訊息詢問·支援"],
-  "plan.buyKmong6": ["5,900원 결제", "Pay ₩5,900", "5,900ウォンで決済", "付款 5,900 韓元"],
-  "plan.buyGumroad": ["$9 결제", "Pay $9", "$9で決済", "付款 $9"],
+  "plan.incSup": ["문의·지원: callest2017@gmail.com", "Questions & support: callest2017@gmail.com", "お問い合わせ・サポート：callest2017@gmail.com", "詢問·支援：callest2017@gmail.com"],
+  "plan.buyLittly6": ["카카오페이·네이버페이 3초 결제 · 5,900원", "KakaoPay · NaverPay 3-sec checkout · ₩5,900", "カカオペイ・ネイバーペイ3秒決済 · 5,900ウォン", "KakaoPay·NaverPay 3 秒結帳 · 5,900 韓元"],
+  "plan.buyGumroad": ["해외결제 카드(Visa·Master) 10초 결제 · $9", "International card (Visa · Master) 10-sec checkout · $9", "海外決済カード（Visa・Master）10秒決済 · $9", "海外信用卡（Visa·Master）10 秒結帳 · $9"],
   "plan.gumFee": ["달러 청구 · 카드사 환율 적용", "Billed in USD · card rate applies", "ドル請求・カード会社レート適用", "以美元扣款 · 依發卡行匯率"],
-  "opt.kr": ["크몽", "Kmong", "Kmong", "Kmong"],
+  "opt.kr": ["리틀리", "Littly", "Littly", "Littly"],
   "opt.gd": ["검로드", "Gumroad", "Gumroad", "Gumroad"],
-  "opt.kr1": ["한국어 결제 화면", "Checkout in Korean", "韓国語の決済画面", "韓文結帳頁面（需韓國付款方式）"],
-  "opt.kr2": ["카카오페이·네이버페이 등 간편결제", "KakaoPay, NaverPay and more", "カカオペイ・ネイバーペイなど", "KakaoPay、NaverPay 等韓國行動支付"],
-  "opt.kr3": ["국내 문의·빠른 답변", "Korean support", "国内サポート", "韓國國內客服 · 快速回覆"],
+  "opt.kr1": ["비회원 결제 · 회원가입 없이", "Guest checkout — no sign-up", "非会員決済・会員登録なし", "免註冊的訪客結帳"],
+  "opt.kr2": ["카카오페이·네이버페이 3초 결제", "KakaoPay · NaverPay 3-second checkout", "カカオペイ・ネイバーペイ3秒決済", "KakaoPay·NaverPay 3 秒結帳"],
+  "opt.kr3": ["결제 후 5~10분 내 이메일로 1회용 코드 발송", "One-time code emailed in 5–10 min", "決済後5〜10分以内にメールで1回用コード送信", "付款後 5~10 分鐘內以 Email 寄送一次性代碼"],
   "opt.gd1": ["회원가입 없이 이메일·카드로", "No sign-up — email and card", "会員登録なしでメールとカードだけ", "免註冊，用 Email 與信用卡付款"],
-  "opt.gd2": ["해외 카드로 바로 결제", "International cards", "海外カードでそのまま決済", "可直接使用海外信用卡"],
+  "opt.gd2": ["해외결제 카드(Visa·Master) 10초 결제", "International card (Visa · Master), 10-sec checkout", "海外決済カード（Visa・Master）10秒決済", "海外信用卡（Visa·Master）10 秒結帳"],
   "opt.gd3": ["결제 후 바로 안내 파일 받기", "Guide file right after payment", "購入後すぐ案内ファイルを受け取る", "付款後立即取得說明檔"],
   "plan.soon": ["판매 준비 중", "Not on sale yet", "販売準備中", "準備開賣中"],
   "plan.noteT": ["결제 전에 확인해 주세요", "Before you pay", "お支払い前にご確認ください", "付款前請確認"],
   "plan.n1": ["검로드 결제 화면은 영어일 수 있습니다.", "The Gumroad checkout may be in English.", "Gumroadのお支払い画面は英語の場合があります。", "Gumroad 的結帳畫面可能是英文。"],
   "plan.n2": ["검로드는 회원가입 없이 카드와 이메일만으로 결제됩니다.", "Gumroad needs no account — just a card and an email.", "Gumroadは会員登録なしで、カードとメールだけで決済できます。", "Gumroad 免註冊，只要信用卡和 Email 就能付款。"],
   "plan.n3": ["달러로 결제하면 카드사 환율이 적용됩니다.", "Dollar charges use your card issuer's exchange rate.", "ドル決済にはカード会社の為替レートが適用されます。", "以美元付款時會套用發卡銀行的匯率。"],
-  "plan.n4": ["크몽은 크몽 메시지로, 검로드는 결제하신 이메일로 이용 안내를 보내드립니다.", "We send the usage guide by Kmong message, or to the email you paid with on Gumroad.", "KmongはKmongメッセージで、Gumroadはお支払いのメールアドレスに利用案内をお送りします。", "Kmong 會用 Kmong 訊息、Gumroad 會寄到付款的 Email 說明使用方式。"],
-  "plan.n5": ["문의: 구매하신 판매처의 메시지로 남겨 주세요.", "Questions: leave a message where you bought it.", "お問い合わせ：購入先のメッセージからご連絡ください。", "詢問：請留在購買處的訊息裡。"],
+  "plan.n4": ["리틀리는 결제하신 이메일로 1회용 코드와 이용 안내를 5~10분 내 보내드립니다. 검로드는 결제하신 이메일로 이용 안내를 보내드립니다.", "Littly emails your one-time code and guide within 5–10 minutes; Gumroad sends the guide to the email you paid with.", "Littlyはお支払いのメールアドレスへ5〜10分以内に1回用コードと利用案内をお送りします。Gumroadはお支払いのメールアドレスに利用案内をお送りします。", "Littly 會在 5~10 分鐘內把一次性代碼與使用說明寄到您付款的 Email；Gumroad 會寄到付款的 Email。"],
+  "plan.n5": ["문의: callest2017@gmail.com 로 보내 주세요.", "Questions: email callest2017@gmail.com.", "お問い合わせ：callest2017@gmail.com までご連絡ください。", "詢問：請寄到 callest2017@gmail.com。"],
 
   /* ---- 무료/유료 잠금 ---- */
   "pay.badge": ["이용권 전용", "Pass only", "利用券限定", "使用券限定"],
@@ -3511,17 +3517,18 @@ var STR = {
   "pay.share.d": ["내 아이 정보로 맡김 카드를 만들고 카톡·텍스트로 복사 공유하는 기능이 6개월 이용권에 들어 있어요. <b>간식 판독은 무료</b>예요.", "Building a handover card from your dog's info and sharing it as KakaoTalk or text comes with the 6-month pass. <b>Treat check stays free.</b>", "自分の犬の情報でお預けカードを作り、カカオ・テキストでコピー共有する機能が6か月利用券に含まれます。<b>おやつ判定は無料</b>です。", "用自家狗狗資料製作托顧卡並複製分享到 KakaoTalk·簡訊的功能包含在 6 個月使用券裡。<b>零食判讀免費</b>。"],
   "pay.dogs.t": ["다견(2마리 이상)은 이용권으로 열려요", "Two dogs or more opens with a pass", "多頭（2匹以上）は利用券で開きます", "多犬（2 隻以上）要用使用券開啟"],
   "pay.dogs.d": ["아이를 2마리 이상 등록하고 한 번에 아이별로 비교하는 기능이 6개월 이용권에 들어 있어요. <b>간식 판독과 1마리 등록은 무료</b>예요.", "Registering more than one dog and comparing them at once comes with the 6-month pass. <b>Treat check and one dog stay free.</b>", "2匹以上を登録して一度に犬ごとに比べる機能が6か月利用券に含まれます。<b>おやつ判定と1匹の登録は無料</b>です。", "登記 2 隻以上並一次比較每隻狗狗的功能包含在 6 個月使用券裡。<b>零食判讀與 1 隻登記免費</b>。"],
-  "pay.buy": ["크몽에서 6개월 이용권 5,900원", "6-month pass — ₩5,900 on Kmong", "Kmongで6か月利用券 5,900ウォン", "在 Kmong 購買 6 個月使用券 5,900 韓元"],
+  "pay.buy": ["카카오페이·네이버페이 3초 결제 · 5,900원", "KakaoPay · NaverPay 3-sec checkout · ₩5,900", "カカオペイ・ネイバーペイ3秒決済 · 5,900ウォン", "KakaoPay·NaverPay 3 秒結帳 · 5,900 韓元"],
+  "pay.gumBtn": ["해외결제 카드(Visa·Master) 10초 결제 · $9", "International card (Visa · Master) 10-sec checkout · $9", "海外決済カード（Visa・Master）10秒決済 · $9", "海外信用卡（Visa·Master）10 秒結帳 · $9"],
   "pay.early": ["인앱 정가 9,900원 → 얼리버드 5,900원 (약 40% 할인)", "In-app list ₩9,900 → early-bird ₩5,900 (~40% off)", "アプリ内定価9,900ウォン → 早期割引5,900ウォン（約40%OFF）", "App 內定價 9,900 韓元 → 早鳥 5,900 韓元（約 6 折）"],
-  "pay.fee": ["이용권 5,000원 + 크몽 수수료 900원", "₩5,000 pass + ₩900 Kmong fee", "利用券5,000ウォン＋Kmong手数料900ウォン", "使用券 5,000 韓元 ＋ Kmong 手續費 900 韓元"],
-  "pay.alt": ["해외 결제는 {link} · 결제 후 받은 코드를 아래에 넣으면 바로 열려요.", "Outside Korea, pay with {link} — then put the code you receive below.", "海外のお支払いは{link}・お届けしたコードを下に入れるとすぐ開きます。", "海外付款請用 {link} · 把收到的代碼輸入下方就會開啟。"],
-  "pay.gumQuick": ["가입 없이 해외결제 카드(Visa·Master)로 10초 결제", "No sign-up — Apple Pay, Google Pay or card in about 10 seconds", "会員登録なしで Apple Pay・Google Pay・カードで10秒決済", "免註冊，用 Apple Pay·Google Pay·信用卡 10 秒結帳"],
+  "pay.fee": ["VAT 포함 5,900원 · 1회 결제", "₩5,900 incl. VAT · one-time payment", "5,900ウォン（VAT込み）・1回決済", "含 VAT 5,900 韓元 · 一次付款"],
+  "pay.alt": ["결제 후 5~10분 내 이메일로 받은 1회용 코드를 아래에 넣으면 바로 열려요.", "Within 5–10 minutes the one-time code arrives by email — put it below to open right away.", "決済後5〜10分以内にメールで届く1回用コードを下に入れるとすぐ開きます。", "付款後 5~10 分鐘內會寄一次性代碼到您的 Email，輸入下方就會開啟。"],
+  "pay.gumQuick": ["해외결제 카드(Visa·Master) 10초 결제", "International card (Visa · Master), 10-sec checkout", "海外決済カード（Visa・Master）10秒決済", "海外信用卡（Visa·Master）10 秒結帳"],
   "pay.keep": ["기기를 바꿔도 상단 [백업] 파일로 남은 6개월 이용권을 그대로 옮길 수 있어요.", "Changing phones? Your [Backup] file in the top bar carries the rest of your 6-month pass over as is.", "機種変更しても、上の［バックアップ］ファイルで残りの6か月利用券をそのまま移せます。", "換裝置也沒關係，用上方 [備份] 檔案就能把剩下的 6 個月使用券原樣帶過去。"],
   "pay.gum": ["검로드 $9", "Gumroad $9", "Gumroad $9", "Gumroad $9"],
   "pay.gumPlain": ["검로드(해외)", "Gumroad (outside Korea)", "Gumroad（海外）", "Gumroad（海外）"],
   "pay.codeLabel": ["이용 코드", "Pass code", "利用コード", "使用代碼"],
   "pay.go": ["등록", "Apply", "登録", "登錄"],
-  "pay.bad": ["코드가 맞지 않아요. 구매하신 메시지의 코드를 한 번 더 확인해 주세요.", "That code doesn't match. Please check the code in your purchase message.", "コードが一致しません。購入時のメッセージのコードをもう一度ご確認ください。", "代碼不符。請再確認購買訊息裡的代碼。"],
+  "pay.bad": ["코드가 맞지 않아요. 결제하신 이메일로 받은 코드를 한 번 더 확인해 주세요.", "That code doesn't match. Please check the code emailed to you after payment.", "コードが一致しません。決済後にメールで届いたコードをもう一度ご確認ください。", "代碼不符。請再確認寄到您付款 Email 的代碼。"],
   "pay.fmt": ["코드 형식이 아니에요. 예) AROKKO-7K2M-9QPD", "That isn't a code. Example: AROKKO-7K2M-9QPD", "コードの形式ではありません。例）AROKKO-7K2M-9QPD", "不是代碼格式。例）AROKKO-7K2M-9QPD"],
   "pay.ok": ["이용권이 열렸어요 · {date}까지", "Pass unlocked · valid until {date}", "利用券が開きました・{date}まで", "使用券已開啟 · 有效至 {date}"],
   "pay.autoOk": ["이용권이 자동 등록되었어요 · 6개월 사용 가능 ({date}까지)", "Pass applied automatically · valid for 6 months (until {date})", "利用券が自動で登録されました・6か月利用可能（{date}まで）", "使用券已自動登錄 · 可使用 6 個月（至 {date}）"],
@@ -3531,10 +3538,10 @@ var STR = {
   "pay.dogLockT": ["등록된 아이 {n}마리 더 있어요", "{n} more dogs are registered", "登録済みの犬がさらに{n}匹います", "還有 {n} 隻已登記的狗狗"],
   "pay.dogLockD": ["다견(2마리 이상) 등록·아이별 비교는 이용권으로 열립니다.", "Registering more dogs and comparing them opens with a pass.", "多頭（2匹以上）の登録・犬ごとの比較は利用券で開きます。", "登記更多狗狗與逐隻比較要用使用券開啟。"],
   "pay.dogLockGo": ["이용권 보기", "See pass", "利用券を見る", "查看使用券"],
-  "pay.trust": ["1회 결제(자동구독 X) · 미사용 100% 환불 · 평균 10분 이내 코드 발송", "One-time payment (no subscription) · 100% refund if unused · instant code via Gumroad", "1回決済（自動更新なし）・未使用なら100%返金・Gumroadはコード即時発行", "一次付款（不自動續訂）· 未使用 100% 退款 · Gumroad 付款後立即發碼"],
-  "pay.faq1": ["Q. 폰을 바꿔도 남은 기간을 쓰나요? → 네, 상단 [백업] 파일로 기기를 옮겨 그대로 쓸 수 있어요.", "Q. If I change phones, can I use the remaining period? → Yes — use the [Backup] file at the top to move it and keep going.", "Q. 機種変更しても残りの期間は使えますか？ → はい、上の［バックアップ］ファイルで移してそのまま使えます。", "Q. 換手機也能使用剩下的期間嗎？ → 可以，用上方的 [備份] 檔案移到新裝置就能繼續使用。"],
+  "pay.trust": ["비회원 카카오페이·네이버페이 3초 결제 · 결제 후 5~10분 내 이메일로 1회용 코드 발송", "Guest KakaoPay · NaverPay 3-second checkout · one-time code emailed within 5–10 min", "非会員カカオペイ・ネイバーペイ3秒決済 · 決済後5〜10分以内にメールで1回用コード送信", "免註冊 KakaoPay·NaverPay 3 秒結帳 · 付款後 5~10 分鐘內以 Email 寄送一次性代碼"],
+  "pay.faq1": ["Q. 결제하면 코드는 어떻게 받나요? → 비회원 카카오페이·네이버페이 3초 결제 후 5~10분 내 결제하신 이메일로 1회용 코드가 발송돼요.", "Q. How do I get the code after paying? → Check out as a guest with KakaoPay or NaverPay in 3 seconds; a one-time code is emailed within 5–10 minutes.", "Q. 決済後のコードはどう届きますか？ → 非会員でカカオペイ・ネイバーペイ3秒決済後、5〜10分以内にご入力のメールアドレスへ1回用コードをお送りします。", "Q. 付款後怎麼收到代碼？ → 以免註冊身分用 KakaoPay·NaverPay 3 秒結帳後，5~10 分鐘內會把一次性代碼寄到您付款的 Email。"],
   "pay.faq2": ["Q. 매달 자동 결제되나요? → 아니오, 1회 결제로 6개월 이용권이 열립니다.", "Q. Am I billed every month? → No — one payment opens the 6-month pass.", "Q. 毎月自動で請求されますか？ → いいえ、1回の決済で6か月利用券が開きます。", "Q. 每月會自動扣款嗎？ → 不會，一次付款就能開啟 6 個月使用券。"],
-  "blur.cta": ["월 983원 · 5,900원 바로 열기", "₩983/mo · Open now for ₩5,900", "月983ウォン · 5,900ウォンですぐ開く", "每月約 983 韓元 · 5,900 韓元立即開啟"],
+  "blur.cta": ["카카오페이·네이버페이 3초 결제 · 5,900원", "KakaoPay · NaverPay 3-sec checkout · ₩5,900", "カカオペイ・ネイバーペイ3秒決済 · 5,900ウォン", "KakaoPay·NaverPay 3 秒結帳 · 5,900 韓元"],
   /* ---- 검사지 1회 무료 체험 ---- */
   "lt.badge": ["무료 체험 1회 제공", "One free try", "無料体験 1回", "免費體驗 1 次"],
   "lt.title": ["검사지 번역, 지금 1회 무료로 써 보세요", "Try the lab report reading once, free", "検査結果の翻訳を今1回無料で試せます", "檢驗報告翻譯，現在可免費體驗 1 次"],
@@ -3555,12 +3562,12 @@ var STR = {
   "pay.stripOnSub": ["{date}까지", "until {date}", "{date}まで", "至 {date}"],
   "pay.stripOnMore": ["이용권 안내", "Pass details", "利用券の案内", "使用券說明"],
   "pay.plansOn": ["이용권 사용 중 · {date}까지 (코드 등록됨)", "Pass active · until {date} (code applied)", "利用券 使用中・{date}まで（コード登録済み）", "使用券使用中 · 至 {date}（已登錄代碼）"],
-  /* ---- 결제 수단 한눈 비교 (크몽 vs 검로드) ---- */
+  /* ---- 결제 수단 한눈 비교 (리틀리 vs 검로드) ---- */
   "cmp.aria": ["결제 수단 한눈 비교", "Payment options at a glance", "支払い方法をひと目で比較", "付款方式一眼比較"],
   "cmp.h": ["결제 수단 한눈 비교", "Payment options at a glance", "支払い方法をひと目で比較", "付款方式一眼比較"],
-  "cmp.k1": ["국내 카드·간편결제", "Korean cards · easy pay", "韓国のカード・簡易決済", "韓國信用卡·簡易付款"],
+  "cmp.k1": ["비회원 카카오페이·네이버페이 3초 결제", "Guest KakaoPay · NaverPay 3-second checkout", "非会員カカオペイ・ネイバーペイ3秒決済", "免註冊 KakaoPay·NaverPay 3 秒結帳"],
   "cmp.k2": ["실결제 <strong>5,900원</strong>", "You pay <strong>₩5,900</strong>", "実質支払い <strong>5,900ウォン</strong>", "實付 <strong>5,900 韓元</strong>"],
-  "cmp.k3": ["평균 10분 이내 메일 발송", "Code emailed within 10 min on average", "平均10分以内にメール送信", "平均 10 分鐘內寄送 Email"],
+  "cmp.k3": ["결제 후 5~10분 내 이메일로 1회용 코드 발송", "One-time code emailed within 5–10 min", "決済後5〜10分以内にメールで1回用コード送信", "付款後 5~10 分鐘內以 Email 寄送一次性代碼"],
   "cmp.g1": ["해외결제 카드(Visa·Master)", "International card (Visa · Master)", "海外決済カード（Visa・Master）", "海外信用卡（Visa·Master）"],
   "cmp.g2": ["<strong>$9</strong>", "<strong>$9</strong>", "<strong>$9</strong>", "<strong>$9</strong>"],
   "cmp.g3": ["결제 즉시 코드 발급", "Code issued instantly on payment", "決済後すぐにコード発行", "付款後立即發放代碼"],
@@ -3576,7 +3583,7 @@ var STR = {
   "rtteaser.moreSub": ["순서 체크 · 완료 도장 · 연속 일수 · 기록 달력", "Step-by-step checks · done stamp · streak · calendar", "順番チェック・完了スタンプ・連続日数・記録カレンダー", "照順序打勾·完成蓋章·連續天數·紀錄日曆"],
 
   /* ---- 인앱 브라우저 안내 ---- */
-  "inapp.t": ["인앱 브라우저에서는 크몽 로그인이 끊길 수 있어요", "Kmong sign-in can drop in an in-app browser", "アプリ内ブラウザではKmongのログインが切れることがあります", "在 App 內瀏覽器裡 Kmong 登入可能會中斷"],
+  "inapp.t": ["인앱 브라우저에서는 결제가 이어지지 않을 수 있어요", "Checkout can break in an in-app browser", "アプリ内ブラウザでは決済が続かないことがあります", "在 App 內瀏覽器裡結帳可能會中斷"],
   "inapp.d": ["오른쪽 위(⋮) 메뉴의 '다른 브라우저로 열기'로 열어 주세요. 주소를 복사해 크롬·사파리에 붙여넣어도 돼요.", "Use 'Open in external browser' from the ⋮ menu at the top right. You can also copy the address and paste it into Chrome or Safari.", "右上の（⋮）メニューの「他のブラウザで開く」から開いてください。アドレスをコピーしてChrome・Safariに貼り付けてもOKです。", "請從右上角（⋮）選單的「在其他瀏覽器開啟」開啟。也可以複製網址貼到 Chrome·Safari。"],
   "inapp.copy": ["주소 복사", "Copy link", "アドレスをコピー", "複製網址"],
   "inapp.copied": ["주소를 복사했어요. 크롬·사파리에 붙여넣어 열어 주세요.", "Address copied. Paste it into Chrome or Safari to open.", "アドレスをコピーしました。Chrome・Safariに貼り付けて開いてください。", "已複製網址。請貼到 Chrome·Safari 開啟。"],
@@ -3792,7 +3799,7 @@ function setLang(lang){
    주소 상수에 값이 있는 버튼만 보이고, 비어 있으면 그 자리에 '판매 준비 중'을 보인다.
    깨진 링크(404)를 배포본에 남기지 않기 위한 장치다. */
 function planUrl(key){
-  if(key === "kmong6") return KMONG_AROKKO_6M_URL;
+  if(key === "littly6") return LITTLY_AROKKO_URL;
   if(key === "gumroad6") return GUMROAD_AROKKO_URL;
   return "";
 }
@@ -3801,7 +3808,7 @@ function renderPlans(){
   for(i = 0; i < els.length; i++){
     el = els[i]; url = planUrl(el.getAttribute("data-plan"));
     el.hidden = !url;
-    /* 채널 카드(크몽·검로드)는 주소가 없으면 카드째 숨긴다 */
+    /* 채널 카드(리틀리·검로드)는 주소가 없으면 카드째 숨긴다 */
     var card = el.parentNode;
     while(card && card.nodeType === 1 && !/pl-ch/.test(card.className)) card = card.parentNode;
     if(card && card.nodeType === 1) card.hidden = !url;
@@ -3815,11 +3822,11 @@ function renderPlans(){
       if(typeof arokkoTrack === "function"){
         /* 채널 구분: 기존 pass_buy_click 은 그대로(누적 비교용), 채널별 이벤트를 함께 보낸다.
            주소가 비어 숨겨진 버튼은 위에서 return 되어 이벤트가 나가지 않는다. */
-        var ch = (key === "gumroad6") ? "gumroad" : "kmong";
+        var ch = (key === "gumroad6") ? "gumroad" : "littly";
         var base = {plan:key, product:"pass", channel:ch};
         arokkoTrack("pass_buy_click", base);
         if(ch === "gumroad") arokkoTrack("pass_buy_click_gumroad", {plan:key, product:"pass", channel:ch, price:"USD 9"});
-        else arokkoTrack("pass_buy_click_kmong", base);
+        else arokkoTrack("pass_buy_click_littly", base);
       }
       /* <a target="_blank" rel="noopener noreferrer"> 는 브라우저 기본 동작으로 새 탭에 연다.
          버튼으로 남은 경우에도 같은 조건(noopener,noreferrer)으로 새 탭에 연다. */
@@ -3833,7 +3840,7 @@ function renderPlans(){
   var pv = document.querySelector(".pl-card .pl-price");
   if(pv) pv.textContent = zhIs() ? "$9" : (AROKKO_LANG === "en" ? "₩5,900" : (AROKKO_LANG === "ja" ? "5,900ウォン" : "5,900원"));
   var s6 = document.querySelector('[data-plan-soon="six"]');
-  if(s6) s6.hidden = !!(planUrl("kmong6") || planUrl("gumroad6"));
+  if(s6) s6.hidden = !!(planUrl("littly6") || planUrl("gumroad6"));
   /* 보이는 채널 카드가 하나뿐이면 한 열로 넓게 */
   var opt6 = document.getElementById("planOpt6");
   if(opt6){
@@ -4370,11 +4377,11 @@ function payTrustHtml(){
 /* 잠금 블러 오버레이 정중앙의 원탭 결제 버튼 — 앱 모드(?app=1)에서는 아예 렌더하지 않는다 */
 function blurBuyCtaHtml(){
   if(inAppModeOn()) return "";
-  return '<a class="blur-buy" href="' + KMONG_AROKKO_6M_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="kmong" data-paywhere="blur">' +
+  return '<a class="blur-buy" href="' + LITTLY_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly" data-paywhere="blur">' +
     '<span>' + esc(t("blur.cta")) + '</span>' +
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a>';
 }
-/* 결제 수단 한눈 비교(크몽 vs 검로드) — 페이월 카드와 이용권 카드에 같은 모양으로 넣는다.
+/* 결제 수단 한눈 비교(리틀리 vs 검로드) — 페이월 카드와 이용권 카드에 같은 모양으로 넣는다.
    앱 모드(?app=1)에서는 CSS(html.app-mode .pay-cmp)로 감춘다. */
 function payCmpHtml(){
   return '<div class="pay-cmp" role="group" aria-label="' + esc(t("cmp.aria")) + '">' +
@@ -4399,14 +4406,17 @@ function payLockHtml(fk, inSheet){
     '<span class="pay-badge">' + payIconLock() + "<span>" + esc(t("pay.badge")) + "</span></span>" +
     "<h2" + (inSheet ? ' id="paySheetTitle"' : "") + ">" + esc(t("pay." + f + ".t")) + "</h2>" +
     '<p class="pay-desc">' + t("pay." + f + ".d") + "</p>" +
-    '<a class="pay-buy" href="' + KMONG_AROKKO_6M_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="kmong">' +
+    '<a class="pay-buy" href="' + LITTLY_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly">' +
       payIconLock() + "<span>" + esc(t("pay.buy")) + "</span></a>" +
+    (GUMROAD_AROKKO_URL
+      ? '<a class="pay-buy2" href="' + GUMROAD_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="gumroad">' +
+          esc(t("pay.gumBtn")) + "</a>"
+      : "") +
     payTrustHtml() +
     '<p class="pay-fee">' + esc(t("pay.fee")) + "</p>" +
     '<p class="pay-early">' + esc(t("pay.early")) + "</p>" +
     payCmpHtml() +
-    '<p class="pay-alt">' + t("pay.alt", {link: payGumLink()}) + "</p>" +
-    '<p class="pay-quick">' + esc(t("pay.gumQuick")) + "</p>" +
+    '<p class="pay-alt">' + esc(t("pay.alt")) + "</p>" +
     '<div class="pay-codebox">' +
       '<label for="' + id + '">' + esc(t("pay.codeLabel")) + "</label>" +
       '<div class="pay-form">' +
@@ -4721,7 +4731,7 @@ function shareTeaserHtml(){
 }
 
 /* ---- 인앱 브라우저 안내 ----
-   인스타·쓰레드·카톡·페이스북·네이버 같은 앱의 내장 브라우저에서는 크몽 로그인·결제가 끊기기 쉬워
+   인스타·쓰레드·카톡·페이스북·네이버 같은 앱의 내장 브라우저에서는 결제가 이어지지 않기 쉬워
    '다른 브라우저로 열기'와 '주소 복사'를 안내한다.
    ?app=1 안드로이드 앱(WebView)과 일반 크롬·사파리에서는 뜨지 않는다. */
 function inAppBrowserName(){
@@ -4903,7 +4913,7 @@ function payInitEvents(){
     if(c){ payGateClose(); return; }
     var buy = el.closest("[data-paybuy]");
     if(buy && typeof arokkoTrack === "function"){
-      arokkoTrack("pass_buy_click", {plan:"kmong6", product:"pass", channel:(buy.getAttribute("data-paybuy") === "gumroad" ? "gumroad" : "kmong"), where:(buy.getAttribute("data-paywhere") || "paywall")});
+      arokkoTrack("pass_buy_click", {plan:(buy.getAttribute("data-paybuy") === "gumroad" ? "gumroad6" : "littly6"), product:"pass", channel:(buy.getAttribute("data-paybuy") === "gumroad" ? "gumroad" : "littly"), where:(buy.getAttribute("data-paywhere") || "paywall")});
     }
   });
   document.addEventListener("input", function(e){
@@ -4927,7 +4937,7 @@ function payInitEvents(){
 }
 
 /* ---- ?code= 원클릭 자동 등록 ----
-   크몽·검로드 주문 메시지의 https://…/arokko/?code=AROKKO-XXXX-XXXX 링크를 누르면
+   리틀리·검로드 주문 메일에 담긴 https://…/arokko/?code=AROKKO-XXXX-XXXX 링크를 누르면
    코드를 복사·입력하지 않아도 페이지를 여는 순간 payTry()로 검증해 이용권을 연다.
    성공하면 주소에서 code 파라미터만 빼고(app=1·lang= 등 다른 값과 해시는 유지) 토스트로 알린다. */
 function payAutoUrlCode(){
