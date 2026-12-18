@@ -1700,6 +1700,56 @@
     border:1px solid rgba(21,128,61,.22);border-radius:9px;padding:7px 10px;line-height:1.5;word-break:keep-all}
   .pl-status[hidden]{display:none}
 
+  /* ---------- ① 오늘 루틴 맛보기(무료 1개 체험 → 이용권 잠금) ---------- */
+  .rt-teaser{display:grid;gap:11px}
+  .rt-tcard{padding:15px 15px 14px;border-color:var(--line-2)}
+  .rt-tbadge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.02em;
+    color:var(--ink);background:var(--paper2);border:1px solid var(--line-2);border-radius:999px;padding:3px 9px}
+  .rt-tcard h2{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.35;margin:9px 0 4px;letter-spacing:.005em;word-break:keep-all}
+  .rt-tdesc{margin:0 0 11px;font-size:11.5px;line-height:1.62;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .rt-titem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--accent);border-radius:var(--r-mid);
+    background:var(--paper);padding:11px 12px;cursor:pointer;box-shadow:0 0 0 3px var(--accent-soft)}
+  .rt-titem:active{background:var(--paper2)}
+  .rt-titem[aria-checked="true"]{border-color:var(--green);background:var(--green-soft);box-shadow:none}
+  .rt-tcheck{flex:0 0 auto;width:27px;height:27px;border-radius:50%;border:2px solid var(--line-2);display:grid;place-items:center;background:var(--paper);color:transparent}
+  .rt-tcheck svg{width:14px;height:14px;display:block}
+  .rt-titem[aria-checked="true"] .rt-tcheck{background:var(--green);border-color:var(--green);color:#fff}
+  .rt-tmain{min-width:0;flex:1 1 auto;display:grid;gap:1px}
+  .rt-tname{font-size:13px;font-weight:700;line-height:1.35;word-break:keep-all}
+  .rt-titem[aria-checked="true"] .rt-tname{color:var(--green);text-decoration:line-through;text-decoration-color:rgba(21,128,61,.4)}
+  .rt-ttime{font-size:10.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .rt-tdog{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;max-width:104px;font-size:11px;font-weight:700;
+    border:1px solid var(--line);border-radius:999px;padding:3px 8px 3px 3px;background:var(--paper)}
+  .rt-tdog img{width:20px;height:20px;border-radius:50%;display:block;flex:0 0 auto}
+  .rt-tdog b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rt-tdone{display:none;margin:9px 0 0;font-size:11px;line-height:1.55;font-weight:700;color:var(--green);word-break:keep-all}
+  .rt-tcard.is-done .rt-tdone{display:block}
+  .rt-tmore{position:relative;border:1px solid var(--line);border-radius:var(--r-card);background:var(--paper);padding:12px 13px;overflow:hidden;box-shadow:var(--shadow)}
+  .rt-tmore-t{margin:0 0 8px;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--ink-soft)}
+  .rt-tmore-list{display:grid;gap:7px;filter:blur(2px);opacity:.9;pointer-events:none;user-select:none}
+  .rt-tmore-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--paper2);padding:9px 10px;font-size:12px;font-weight:600;min-width:0}
+  .rt-tmore-row .t{flex:0 0 auto;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
+  .rt-tmore-row .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rt-tmore-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    text-align:center;padding:16px 14px 12px;background:rgba(255,255,255,.36)}
+  .rt-tmore-cover .lk2{width:30px;height:30px;border-radius:50%;background:var(--paper);border:1px solid var(--line-2);display:grid;place-items:center;color:var(--ink)}
+  .rt-tmore-cover .lk2 svg{width:14px;height:14px;display:block}
+  .rt-tmore-cover b{font-family:var(--display);font-weight:400;font-size:13px;line-height:1.4;color:var(--ink);word-break:keep-all}
+  .rt-tmore-cover .sub{font-size:10.5px;line-height:1.45;color:var(--ink-soft);word-break:keep-all}
+  /* ---------- 인앱 브라우저 안내 배너(인스타·쓰레드·카톡·페이스북·네이버 등) ---------- */
+  .inapp-bar{max-width:1180px;margin:0 auto;padding:8px 14px 0;position:relative;z-index:1}
+  .inapp-in{display:flex;align-items:flex-start;gap:9px;border:1px solid rgba(180,83,9,.35);background:var(--amber-soft);border-radius:12px;padding:10px 11px}
+  .inapp-ic{flex:0 0 auto;width:17px;height:17px;margin-top:1px;color:var(--amber)}
+  .inapp-ic svg{width:17px;height:17px;display:block}
+  .inapp-tx{min-width:0;flex:1 1 auto;display:grid;gap:2px}
+  .inapp-tx b{font-family:var(--display);font-weight:400;font-size:12.5px;line-height:1.4;color:var(--ink);word-break:keep-all}
+  .inapp-tx span{font-size:10.5px;line-height:1.5;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .inapp-copy{flex:0 0 auto;align-self:center;height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--ink);background:var(--ink);color:var(--btn-ink);font-family:var(--display);font-size:11px;white-space:nowrap;cursor:pointer}
+  .inapp-copy:active{background:var(--accent-strong)}
+  /* 앱 모드(?app=1)에서는 인앱 안내 배너를 절대 띄우지 않는다 */
+  html.app-mode .inapp-bar{display:none !important}
+  @media (min-width:900px){ .inapp-bar{padding:8px 20px 0} }
+
 </style>
 </head>
 <body>
@@ -1776,6 +1826,19 @@
     <span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4.5" y="10.6" width="15" height="9.9" rx="2.2"/><path d="M8.2 10.6V7.7a3.8 3.8 0 0 1 7.6 0v2.9"/></svg></span>
   </button>
 </nav>
+
+<!-- ===== 인앱 브라우저 안내 — 인스타·쓰레드·카톡·페이스북·네이버 등에서 열었을 때만 JS가 보여 준다.
+     ?app=1 안드로이드 앱(WebView)과 일반 크롬·사파리에서는 뜨지 않는다. ===== -->
+<section class="inapp-bar" id="inAppBar" hidden aria-labelledby="inAppT">
+  <div class="inapp-in">
+    <span class="inapp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span>
+    <div class="inapp-tx">
+      <b id="inAppT" data-i18n="inapp.t">인앱 브라우저에서는 크몽 로그인이 끊길 수 있어요</b>
+      <span data-i18n="inapp.d">오른쪽 위(⋮) 메뉴의 '다른 브라우저로 열기'로 열어 주세요. 주소를 복사해 크롬·사파리에 붙여넣어도 돼요.</span>
+    </div>
+    <button type="button" class="inapp-copy" id="inAppCopy" data-i18n="inapp.copy">주소 복사</button>
+  </div>
+</section>
 
 <!-- ===== 무료/유료 경계 안내 · 누르면 아래 이용권 안내로 이동 ===== -->
 <section class="plan-strip" aria-labelledby="planStripT">
@@ -3197,7 +3260,7 @@ var STR = {
 
   /* ---- 무료/유료 잠금 ---- */
   "pay.badge": ["이용권 전용", "Pass only", "利用券限定", "使用券限定"],
-  "pay.routine.t": ["오늘 루틴은 이용권으로 열려요", "Today's routine opens with a pass", "今日のルーティンは利用券で開きます", "今日日常要用使用券開啟"],
+  "pay.routine.t": ["나머지 루틴과 기록은 이용권으로 열려요", "The rest of the routine and your records open with a pass", "残りのルーティンと記録は利用券で開きます", "其他日常與紀錄要用使用券開啟"],
   "pay.routine.d": ["매일 순서 체크, 완료 도장과 연속 일수, 기록 달력까지 6개월 이용권에 들어 있어요. <b>간식 판독은 무료</b>로 계속 쓰실 수 있어요.", "Daily step-by-step checks, the done stamp and streak, and the record calendar come with the 6-month pass. <b>Treat check stays free.</b>", "毎日のチェック・完了スタンプ・連続日数・記録カレンダーは6か月利用券に含まれます。<b>おやつ判定は無料</b>のまま使えます。", "每天照順序打勾、完成蓋章與連續天數、紀錄日曆都包含在 6 個月使用券裡。<b>零食判讀仍可免費使用。</b>"],
   "pay.lab.t": ["검사지 번역은 6개월 이용권으로 계속 열려요", "Keep the lab report reading going with a 6-month pass", "検査結果の翻訳は6か月利用券で続けて使えます", "檢驗報告翻譯要用 6 個月使用券繼續開啟"],
   "pay.lab.d": ["무료 체험 1회로 검사지 글자 인식·항목별 쉬운 말 풀이·지난 검사 비교를 보셨어요. 새 검사지를 풀고 기록을 쌓으려면 6개월 이용권이 필요해요. <b>간식 판독은 무료</b>예요.", "Your one free try covered the photo/PDF reading, the plain-language notes and the comparison with past tests. A 6-month pass opens every new report and keeps the records building. <b>Treat check stays free.</b>", "無料体験1回で、検査結果の読み取り・項目ごとのやさしい解説・前回との比較を見ていただきました。新しい検査結果と記録の蓄積は6か月利用券で開きます。<b>おやつ判定は無料</b>です。", "免費體驗 1 次已包含報告文字辨識、各項白話說明與和上次檢驗的比較。要繼續翻譯新的報告並累積紀錄，需要 6 個月使用券。<b>零食判讀免費</b>。"],
@@ -3244,6 +3307,23 @@ var STR = {
   "pay.stripOnSub": ["{date}까지", "until {date}", "{date}まで", "至 {date}"],
   "pay.stripOnMore": ["이용권 안내", "Pass details", "利用券の案内", "使用券說明"],
   "pay.plansOn": ["이용권 사용 중 · {date}까지 (코드 등록됨)", "Pass active · until {date} (code applied)", "利用券 使用中・{date}まで（コード登録済み）", "使用券使用中 · 至 {date}（已登錄代碼）"],
+
+  /* ---- ① 오늘 루틴 맛보기(무료 1개 체험) ---- */
+  "rtteaser.badge": ["오늘 루틴 맛보기", "Routine preview", "ルーティンお試し", "今日日常搶先體驗"],
+  "rtteaser.title": ["{name}의 오늘 루틴", "{name}'s routine for today", "{name}の今日のルーティン", "{name} 的今日日常"],
+  "rtteaser.desc": ["오늘 챙길 루틴 1개를 먼저 체크해 보세요. 체크하면 오늘 기록에도 바로 남아요.", "Try checking off one of today's steps. It's saved to today's record right away.", "今日やる項目を1つ、先にチェックしてみてください。チェックすると今日の記録にもすぐ残ります。", "先打勾看看今天要做的其中 1 項。打勾後會馬上記到今天紀錄裡。"],
+  "rtteaser.checkAria": ["{name} — {step} 체크하기", "Check off {step} for {name}", "{name}の{step}をチェック", "幫 {name} 勾選 {step}"],
+  "rtteaser.done": ["{name}의 '{step}' 체크 완료! 기록도 이 기기에 저장됐어요. 이용권을 열면 나머지 루틴과 연속 일수·기록 달력까지 이어져요.", "Checked off '{step}' for {name}! It's saved on this device. With a pass, the rest of the routine, the streak and the calendar continue from here.", "{name}の「{step}」をチェック完了！記録もこの端末に保存されました。利用券を開くと、残りのルーティンと連続日数・カレンダーまで続きます。", "{name} 的「{step}」已打勾！紀錄也存到這台裝置了。開啟使用券後，其他日常與連續天數·紀錄日曆都會接著來。"],
+  "rtteaser.moreT": ["나머지 오늘의 루틴", "The rest of today's routine", "残りの今日のルーティン", "今天其他的日常"],
+  "rtteaser.moreCover": ["나머지 루틴 {n}개는 이용권으로 열려요", "The other {n} steps open with a pass", "残りの{n}項目は利用券で開きます", "其他 {n} 個項目用使用券開啟"],
+  "rtteaser.moreSub": ["순서 체크 · 완료 도장 · 연속 일수 · 기록 달력", "Step-by-step checks · done stamp · streak · calendar", "順番チェック・完了スタンプ・連続日数・記録カレンダー", "照順序打勾·完成蓋章·連續天數·紀錄日曆"],
+
+  /* ---- 인앱 브라우저 안내 ---- */
+  "inapp.t": ["인앱 브라우저에서는 크몽 로그인이 끊길 수 있어요", "Kmong sign-in can drop in an in-app browser", "アプリ内ブラウザではKmongのログインが切れることがあります", "在 App 內瀏覽器裡 Kmong 登入可能會中斷"],
+  "inapp.d": ["오른쪽 위(⋮) 메뉴의 '다른 브라우저로 열기'로 열어 주세요. 주소를 복사해 크롬·사파리에 붙여넣어도 돼요.", "Use 'Open in external browser' from the ⋮ menu at the top right. You can also copy the address and paste it into Chrome or Safari.", "右上の（⋮）メニューの「他のブラウザで開く」から開いてください。アドレスをコピーしてChrome・Safariに貼り付けてもOKです。", "請從右上角（⋮）選單的「在其他瀏覽器開啟」開啟。也可以複製網址貼到 Chrome·Safari。"],
+  "inapp.copy": ["주소 복사", "Copy link", "アドレスをコピー", "複製網址"],
+  "inapp.copied": ["주소를 복사했어요. 크롬·사파리에 붙여넣어 열어 주세요.", "Address copied. Paste it into Chrome or Safari to open.", "アドレスをコピーしました。Chrome・Safariに貼り付けて開いてください。", "已複製網址。請貼到 Chrome·Safari 開啟。"],
+  "inapp.copyFail": ["주소를 복사하지 못했어요. 주소창의 주소를 길게 눌러 복사해 주세요.", "Couldn't copy automatically. Long-press the address bar to copy the address.", "コピーできませんでした。アドレスバーのURLを長押ししてコピーしてください。", "無法自動複製。請長按網址列的網址來複製。"],
 };
 
 /* =====================================================================
@@ -3967,12 +4047,155 @@ function payLockHtml(fk, inSheet){
     '<p class="pay-note">' + t("pay.note") + "</p>" +
   "</div>";
 }
+
+/* ---- ① 오늘 루틴 맛보기(무료 방문자가 오늘의 루틴 1개를 실제로 체크해 보게 한다) ----
+   무료 상태에서 ① 탭을 열면 '맛보기 카드 → 나머지 단계 블러 미리보기 → 이용권 잠금 카드' 순으로 보여 준다.
+   맛보기 체크는 실제 오늘 기록(routine:log)에 저장되어 이용권을 연 뒤에도 그대로 이어진다. */
+function rtTeaserPick(){
+  var list = payDogs(), dog = null, i;
+  for(i = 0; i < list.length; i++){ if(selected[list[i].id]){ dog = list[i]; break; } }
+  if(!dog) dog = list[0] || dogs[0] || null;
+  var steps = (RT.cfg && RT.cfg.steps) ? RT.cfg.steps : [];
+  var step = steps.length ? steps[0] : {id:"rt-morning", key:"morning", name:"", time:"08:00", alarm:true, dogs:[], none:false};
+  return {dog:dog, step:step, rest:steps.slice(1)};
+}
+function rtTeaserOn(s, dogId){
+  var day = RT.log && RT.log[(RT.day || todayStr())];
+  var st = day && day.steps ? day.steps[s.id] : null;
+  return !!(st && st.dogs && st.dogs[dogId]);
+}
+function rtTeaserCheckSvg(){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 12.6 9.4 17.4 19.4 6.8"/></svg>';
+}
+function rtTeaserHtml(){
+  if(!RT.cfg) return payLockHtml("routine", false);
+  var pick = rtTeaserPick(), d = pick.dog, s = pick.step, html, rows = "", i, r;
+  if(!d) return payLockHtml("routine", false);
+  var on = rtTeaserOn(s, d.id), nm = rtStepName(s);
+  var av = dogAV(AVATARS[d.avatar % AVATARS.length], 20);
+  html = '<div class="rt-teaser">' +
+    '<section class="card rt-tcard' + (on ? " is-done" : "") + '" aria-labelledby="rtTeaserT">' +
+      '<span class="rt-tbadge">' + esc(t("rtteaser.badge")) + '</span>' +
+      '<h2 id="rtTeaserT">' + esc(t("rtteaser.title", {name:d.name})) + '</h2>' +
+      '<p class="rt-tdesc">' + esc(t("rtteaser.desc")) + '</p>' +
+      '<button type="button" class="rt-titem" role="checkbox" aria-checked="' + (on ? "true" : "false") + '" data-rtteaser="' + esc(s.id) + '" data-dog="' + esc(d.id) + '" aria-label="' + esc(t("rtteaser.checkAria", {name:d.name, step:nm})) + '">' +
+        '<span class="rt-tcheck" aria-hidden="true">' + rtTeaserCheckSvg() + '</span>' +
+        '<span class="rt-tmain"><b class="rt-tname">' + esc(nm) + '</b><span class="rt-ttime">' + esc(s.time) + '</span></span>' +
+        '<span class="rt-tdog">' + av + '<b>' + esc(d.name) + '</b></span>' +
+      '</button>' +
+      '<p class="rt-tdone">' + esc(t("rtteaser.done", {name:d.name, step:nm})) + '</p>' +
+    '</section>';
+  if(pick.rest.length){
+    for(i = 0; i < pick.rest.length; i++){
+      r = pick.rest[i];
+      rows += '<div class="rt-tmore-row"><span class="t">' + esc(r.time) + '</span><span class="n">' + esc(rtStepName(r)) + '</span></div>';
+    }
+    html += '<section class="rt-tmore" aria-label="' + esc(t("rtteaser.moreT")) + '">' +
+      '<p class="rt-tmore-t">' + esc(t("rtteaser.moreT")) + '</p>' +
+      '<div class="rt-tmore-list" aria-hidden="true">' + rows + '</div>' +
+      '<div class="rt-tmore-cover">' +
+        '<span class="lk2" aria-hidden="true">' + rtLockSvg() + '</span>' +
+        '<b>' + esc(t("rtteaser.moreCover", {n:pick.rest.length})) + '</b>' +
+        '<span class="sub">' + esc(t("rtteaser.moreSub")) + '</span>' +
+      '</div>' +
+    '</section>';
+  }
+  html += payLockHtml("routine", false) + '</div>';
+  return html;
+}
+function rtTeaserRender(){
+  var lock = document.querySelector("#panel-t5 [data-lock]");
+  if(!lock) return;
+  if(payOn()){ lock.hidden = true; return; }
+  lock.innerHTML = rtTeaserHtml();
+  lock.hidden = false;
+}
+function rtTeaserToggle(sid, dogId){
+  if(payOn()) return;
+  var pick = rtTeaserPick();
+  if(!pick.dog || !pick.step || pick.step.id !== sid || pick.dog.id !== dogId) return;
+  var s = pick.step, day = rtMakeDay(RT.day || todayStr()), st = rtSt(day, s.id);
+  st.dogs = rtNormTimes(st.dogs);
+  rtSnapStep(st, s);
+  st.skip = false;
+  if(st.dogs[dogId]) delete st.dogs[dogId];
+  else st.dogs[dogId] = clockNow();
+  if(rtFind(s.id)) rtSync(s); else rtSaveLog();
+  rtTeaserRender();
+  if(typeof arokkoTrack === "function") arokkoTrack("routine_teaser_check", {on:!!st.dogs[dogId]});
+}
+
+/* ---- 인앱 브라우저 안내 ----
+   인스타·쓰레드·카톡·페이스북·네이버 같은 앱의 내장 브라우저에서는 크몽 로그인·결제가 끊기기 쉬워
+   '다른 브라우저로 열기'와 '주소 복사'를 안내한다.
+   ?app=1 안드로이드 앱(WebView)과 일반 크롬·사파리에서는 뜨지 않는다. */
+function inAppBrowserName(){
+  var ua = "";
+  try{ ua = String(navigator.userAgent || ""); }catch(e){}
+  if(/\bInstagram\b/i.test(ua)) return "instagram";
+  if(/Barcelona/i.test(ua) || /\bThreads\b/i.test(ua)) return "threads";
+  if(/KAKAOTALK/i.test(ua)) return "kakaotalk";
+  if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua)) return "facebook";
+  if(/\bNAVER\b/i.test(ua)) return "naver";
+  if(/\bLine\//i.test(ua)) return "line";
+  if(/DaumApps/i.test(ua)) return "daum";
+  return "";
+}
+function inAppModeOn(){
+  if(document.documentElement.classList.contains("app-mode")) return true;
+  try{
+    if(new URLSearchParams(location.search).get("app") === "1") return true;
+    if((location.hash || "").indexOf("app=1") >= 0) return true;
+  }catch(e){}
+  return false;
+}
+function inAppCopyLink(){
+  var url = String(location.href || "");
+  function ok(){ bkToast(t("inapp.copied")); arokkoTrack("inapp_copy", {ok:true}); }
+  function fail(){ bkToast(t("inapp.copyFail")); arokkoTrack("inapp_copy", {ok:false}); }
+  function legacy(){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var done = false;
+      try{ done = document.execCommand("copy"); }catch(e){ done = false; }
+      document.body.removeChild(ta);
+      if(done) ok(); else fail();
+    }catch(e){ fail(); }
+  }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false){
+      navigator.clipboard.writeText(url).then(ok, legacy);
+      return;
+    }
+  }catch(e){}
+  legacy();
+}
+function inAppBannerInit(){
+  var bar = $("#inAppBar");
+  if(!bar) return;
+  var name = inAppBrowserName();
+  if(inAppModeOn() || !name){ bar.hidden = true; return; }
+  bar.hidden = false;
+  document.documentElement.setAttribute("data-inapp", name);
+  var cp = $("#inAppCopy");
+  if(cp) cp.addEventListener("click", inAppCopyLink);
+  if(typeof arokkoTrack === "function") arokkoTrack("inapp_browser_view", {browser:name});
+}
+
 function payRenderLocks(){
   var i, k, el;
   for(i = 0; i < PAY_TABS.length; i++){
     k = PAY_TABS[i];
     el = document.querySelector('[data-lock="' + k + '"]');
-    if(el) el.innerHTML = payLockHtml(k, false);
+    if(el){
+      if(k === "t5" && typeof rtTeaserHtml === "function") el.innerHTML = rtTeaserHtml();
+      else el.innerHTML = payLockHtml(k, false);
+    }
   }
   /* 검사지 탭은 상시 잠금이 아니라 1회 체험 뒤에 잠긴다 — 잠금 카드는 언제나 최신 문구로 그려 둔다 */
   el = document.querySelector('[data-lock="t2"]');
@@ -4022,7 +4245,11 @@ function applyPaywall(){
     if(!p) continue;
     lock = p.querySelector("[data-lock]");
     w = p.querySelector(".wrap");
-    if(lock){ if(!lock.innerHTML) lock.innerHTML = payLockHtml(k, false); lock.hidden = on; }
+    if(lock){
+      if(k === "t5" && typeof rtTeaserHtml === "function"){ if(!on) lock.innerHTML = rtTeaserHtml(); }
+      else if(!lock.innerHTML) lock.innerHTML = payLockHtml(k, false);
+      lock.hidden = on;
+    }
     if(w) w.hidden = !on;
   }
   /* 검사지 탭: 1회 무료 체험 동안은 열어 두고, 체험을 쓴 뒤(또는 다음 방문에) 잠금 카드를 보여 준다 */
@@ -5499,7 +5726,10 @@ function setMainTab(id){
       }
     } else {
       var lk = document.querySelector("#panel-" + id + " [data-lock]");
-      if(lk && !lk.innerHTML) lk.innerHTML = payLockHtml(PAY_FEATURES[id], false);
+      if(id === "t5" && typeof rtTeaserHtml === "function"){
+        if(lk) lk.innerHTML = rtTeaserHtml();
+        if(typeof arokkoTrack === "function") arokkoTrack("routine_teaser_view", {where:"tab"});
+      } else if(lk && !lk.innerHTML) lk.innerHTML = payLockHtml(PAY_FEATURES[id], false);
       if(typeof arokkoTrack === "function") arokkoTrack("paywall_view", {feature:id, where:"tab"});
     }
   }
@@ -9246,6 +9476,7 @@ function renderRoutine(){
   /* 편집을 끝내면 열려 있던 ‘새 항목’ 폼도 접는다 */
   if(!RT.editing && RT.nf) RT.nf = null;
   rtAddFormRender();
+  if(!payOn() && typeof rtTeaserRender === "function") rtTeaserRender();
 }
 /* 켜둔 아이가 바뀌면 그날 단계의 완료 여부·완료 시각도 지금 참여 아이 기준으로 맞춘다.
    아이가 있는 단계만 손대고, '아이 없음'으로 정한 단계의 수동 완료는 건드리지 않는다. */
@@ -9870,6 +10101,7 @@ function init(){
   payRenderLocks();
   payRenderStatus();
   payInitEvents();
+  inAppBannerInit();
   var langSw = $("#langSw");
   if(langSw) langSw.addEventListener("click", function(e){
     var b = e.target && e.target.closest ? e.target.closest("[data-lang]") : null;
@@ -10359,6 +10591,12 @@ function init(){
   bkRestoredNotice();
 
   /* ---- ① 오늘 루틴 ---- */
+  /* 무료 상태 ① 탭의 맛보기 카드 — 체크 항목을 누르면 실제 오늘 기록에 저장한다 */
+  var rtLockBox = document.querySelector("#panel-t5 [data-lock]");
+  if(rtLockBox) rtLockBox.addEventListener("click", function(e){
+    var tb = e.target && e.target.closest ? e.target.closest("[data-rtteaser]") : null;
+    if(tb) rtTeaserToggle(tb.getAttribute("data-rtteaser"), tb.getAttribute("data-dog"));
+  });
   $("#rtEditToggle").addEventListener("click", function(){
     RT.editing = !RT.editing;
     renderRoutine();
