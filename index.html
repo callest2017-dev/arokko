@@ -1670,9 +1670,9 @@
   /* 검사지 탭은 '무료 체험 1회' 남았을 때 자물쇠 대신 무료 표시, 체험을 쓴 뒤에는 자물쇠 */
   .tabrail button[data-tab="t2"],.tabbar button[data-tab="t2"]{position:relative}
   .tr{display:none;font-size:8px;font-weight:800;line-height:1;letter-spacing:.02em;
-    padding:2px 4px;border-radius:999px;background:var(--accent);color:var(--btn-ink)}
-  .tabrail .tr{position:absolute;top:2px;right:4px}
-  .tabbar .tr{position:absolute;top:2px;right:calc(50% - 17px);padding:1.5px 3.5px}
+    padding:2px 4px;border-radius:999px;background:var(--paper);color:var(--ink);border:1px solid var(--line-2)}
+  .tabrail .tr{position:absolute;top:1px;right:4px}
+  .tabbar .tr{position:absolute;top:0;right:calc(50% - 21px);padding:1.5px 3.5px}
   html[data-labtrial="left"] [data-tab="t2"] .tr{display:block}
   html[data-labtrial="left"] [data-tab="t2"] .lk{display:none}
   html[data-labtrial="open"] [data-tab="t2"] .lk{display:none}
@@ -1685,6 +1685,8 @@
   .lt-cta{margin-top:11px;display:flex;align-items:center;justify-content:center;width:100%;height:40px;
     border:0;border-radius:10px;background:var(--ink);color:var(--btn-ink);font-family:var(--display);font-size:13px;cursor:pointer}
   .lt-card.used{border-color:var(--line-2);background:var(--paper2)}
+  .lt-card-foot{margin:14px 0 0;padding:13px 14px}
+  .lt-foot-t{font-family:var(--display);font-weight:400;font-size:14.5px;line-height:1.4;margin:7px 0 4px;word-break:keep-all}
   html.app-mode .lt-cta{display:none !important}
   /* 우리 아이들: 무료는 1마리, 나머지는 이용권 안내 카드 */
   .dog-lock{grid-column:1 / -1;display:flex;align-items:center;gap:9px;width:100%;text-align:left;cursor:pointer;
@@ -2162,6 +2164,9 @@
         <p class="saved-note" id="questionsMsg"></p>
         <p class="disclaimer" data-i18n-html="lab.disclaimer"><b>참고용 정보예요.</b> 이 화면은 수치를 쉬운 말로 바꿔 보여줄 뿐, 진단·치료·약에 대해 안내하지 않아요. 아이 상태에 대한 판단은 <b>수의사 상담이 우선</b>입니다.</p>
       </section>
+
+      <!-- 결과 아래에 붙는 1회 체험 종료 안내 (내용은 renderLabTrial이 채운다) -->
+      <section class="card lt-card lt-card-foot" id="labTrialFoot" aria-live="polite" hidden></section>
 
     </div>
   </section>
@@ -3227,6 +3232,7 @@ var STR = {
   "lt.usedTitle": ["무료 체험 1회를 다 썼어요", "You've used the one free try", "無料体験の1回を使い切りました", "免費體驗 1 次已用完"],
   "lt.usedDesc": ["지금 화면의 풀이는 계속 볼 수 있어요. 새 검사지부터는 <b>6개월 이용권 5,900원</b>(인앱 정가 9,900원 대비 약 40% 할인)으로 열려요.", "The notes on this screen stay open. New reports open with the <b>6-month pass at ₩5,900</b> (~40% off the ₩9,900 in-app price).", "今の画面の解説はそのまま見られます。新しい検査結果からは<b>6か月利用券5,900ウォン</b>（アプリ内定価9,900ウォン比 約40%OFF）で開きます。", "目前畫面的說明仍可繼續查看。新的檢驗報告起，需用<b>6 個月使用券 5,900 韓元</b>（約為 App 內定價 9,900 韓元的 6 折）開啟。"],
   "lt.cta": ["이용권 5,900원으로 계속 쓰기", "Continue with the ₩5,900 pass", "5,900ウォンの利用券で続ける", "用 5,900 韓元使用券繼續"],
+  "lt.footDesc": ["새 검사지부터는 6개월 이용권 5,900원(정가 9,900원)으로 열려요. 간식 판독은 무료예요.", "New reports open with the 6-month pass at ₩5,900 (list ₩9,900). Treat check stays free.", "新しい検査結果からは6か月利用券5,900ウォン（定価9,900ウォン）で開きます。おやつ判定は無料です。", "新的檢驗報告起需用 6 個月使用券 5,900 韓元（定價 9,900 韓元）開啟。零食判讀免費。"],
   "pay.stripFree": ["무료 — 간식 판독 1마리 · 검사지 1회 체험", "Free — treat check for 1 dog + one lab report try", "無料 — おやつ判定1匹・検査結果1回体験", "免費 — 零食判讀 1 隻 · 檢驗報告體驗 1 次"],
   "pay.stripFreeSub": ["유료 — 루틴·병원·맡김·다견", "Paid — routine, vets, handover, multi-dog", "有料 — ルーティン・病院・お預け・多頭", "付費 — 日常·醫院·托顧·多犬"],
   "pay.stripFreeMore": ["이용권 6개월 5,900원", "6-month pass ₩5,900", "利用券 6か月 5,900ウォン", "使用券 6 個月 5,900 韓元"],
@@ -3809,19 +3815,26 @@ function labTrialBlock(where){
   if(typeof arokkoTrack === "function") arokkoTrack("lab_trial_blocked", {where:where || ""});
   payGate("lab");
 }
-/* 상단 1회 체험 안내 카드 + 탭의 '무료' 표시를 현재 상태에 맞춘다 */
+/* 상단 1회 체험 안내 카드와 결과 아래 안내를 현재 상태에 맞춘다 */
 function renderLabTrial(){
   document.documentElement.setAttribute("data-labtrial", labTrialState());
-  var bar = $("#labTrialBar");
-  if(!bar) return;
-  if(payOn()){ bar.hidden = true; bar.innerHTML = ""; return; }
-  var used = labTrialUsed();
-  bar.hidden = false;
-  bar.className = "card lt-card" + (used ? " used" : "");
-  bar.innerHTML = '<span class="pay-badge"><span>' + esc(t(used ? "lt.usedBadge" : "lt.badge")) + '</span></span>' +
-    '<h2 class="lt-title">' + esc(t(used ? "lt.usedTitle" : "lt.title")) + '</h2>' +
-    '<p class="lt-desc">' + t(used ? "lt.usedDesc" : "lt.desc") + '</p>' +
-    (used ? '<button type="button" class="lt-cta" id="labTrialCta">' + esc(t("lt.cta")) + '</button>' : "");
+  var bar = $("#labTrialBar"), foot = $("#labTrialFoot");
+  var used = labTrialUsed(), on = payOn();
+  var head = "";
+  if(!on){
+    head = '<span class="pay-badge"><span>' + esc(t(used ? "lt.usedBadge" : "lt.badge")) + '</span></span>' +
+      '<h2 class="lt-title">' + esc(t(used ? "lt.usedTitle" : "lt.title")) + '</h2>' +
+      '<p class="lt-desc">' + t(used ? "lt.usedDesc" : "lt.desc") + '</p>' +
+      (used ? '<button type="button" class="lt-cta">' + esc(t("lt.cta")) + '</button>' : "");
+  }
+  if(bar){ bar.hidden = on; bar.className = "card lt-card" + (used ? " used" : ""); bar.innerHTML = head; }
+  if(foot){
+    foot.hidden = !(used && !on);
+    foot.innerHTML = foot.hidden ? "" :
+      '<p class="lt-foot-t">' + esc(t("lt.usedTitle")) + '</p>' +
+      '<p class="lt-desc">' + t("lt.footDesc") + '</p>' +
+      '<button type="button" class="lt-cta">' + esc(t("lt.cta")) + '</button>';
+  }
 }
 
 /* SHA-256 (순수 JS) — 외부 라이브러리 없이 어디서나 같은 값이 나온다 */
@@ -4050,7 +4063,7 @@ function payInitEvents(){
     if(!el) return;
     var b = el.closest("[data-paygo]");
     if(b){ paySubmit(b.getAttribute("data-paygo")); return; }
-    var lb = el.closest("#labTrialCta");
+    var lb = el.closest(".lt-cta");
     if(lb){ payGate("lab"); return; }
     var g = el.closest("[data-paygate]");
     if(g){ payGate(g.getAttribute("data-paygate")); return; }
@@ -8126,8 +8139,7 @@ function handleLabFile(file){
     LAB_REPORT.text = raw;
     LAB_REPORT.ts = Date.now();
     if(raw) showLabRaw(raw);
-    /* 글자를 실제로 읽어 번역이 시작됐을 때 1회 무료 체험을 쓴다 (읽지 못한 파일은 차감하지 않는다) */
-    if(raw) labTrialUse(isPdf ? "pdf" : "image");
+    var trialSrc = isPdf ? "pdf" : "image";
     var meta = extractLabMeta(raw);
     var hadWords = !!(LAB_OCR.pages && LAB_OCR.pages.length);
     var wordRows = hadWords ? labParseWords(LAB_OCR.pages) : [];
@@ -8180,6 +8192,7 @@ function handleLabFile(file){
         try{ $("#labReportCard").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
       }
       arokkoTrack("lab_ocr", {type: isPdf ? "pdf" : "image", result: table.empty ? "empty" : "table", markers:n});
+      if(!table.empty) labTrialUse(trialSrc);   /* 결과가 나온 번역만 1회 체험으로 센다 */
       return;
     }
     var narrative = isNarrativeReport(raw);
@@ -8195,6 +8208,7 @@ function handleLabFile(file){
       if(msg) msg.className = "ocr-msg ok";
       try{ $("#labReportCard").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
       arokkoTrack("lab_ocr", {type: isPdf ? "pdf" : "image", result:"report", markers:n});
+      labTrialUse(trialSrc);
       return;
     }
     if(!raw){
@@ -8214,6 +8228,7 @@ function handleLabFile(file){
     if(msg) msg.className = "ocr-msg ok";
     try{ $("#labRows").scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
     arokkoTrack("lab_ocr", {type: isPdf ? "pdf" : "image", result:"ok", markers:n});
+    labTrialUse(trialSrc);
   }).catch(function(e){
     var lib = /no-lib|ext-load-fail/.test(String((e && e.message) || ""));
     prog(0, "lab.ocrDone", t(lib ? "lab.ocrNoLib" : "lab.ocrFail"));
