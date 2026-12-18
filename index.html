@@ -439,6 +439,19 @@
     cursor:pointer;color:var(--ink);
   }
   .pill:active{background:var(--accent-soft);border-color:var(--accent)}
+  /* 샘플 간식 1초 판독 버튼 — 입력 카드 맨 위, 성분표 없이 바로 체험 */
+  .quick-sample{
+    display:flex;align-items:center;gap:9px;width:100%;margin:0 0 11px;padding:10px 12px;
+    border:1px solid var(--accent);border-radius:var(--r-mid);background:var(--accent-soft);
+    color:var(--ink);text-align:left;cursor:pointer;font-family:var(--read);
+  }
+  .quick-sample:active{transform:translateY(1px)}
+  .quick-sample .qs-ic{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--btn-ink);
+    display:grid;place-items:center;font-size:13px;line-height:1}
+  .quick-sample .qs-tx{min-width:0;flex:1 1 auto;display:grid;gap:1px}
+  .quick-sample .qs-tx b{font-family:var(--display);font-weight:700;font-size:13.5px;line-height:1.35;letter-spacing:-.005em;word-break:keep-all}
+  .quick-sample .qs-tx i{font-style:normal;font-size:10.5px;line-height:1.4;color:var(--ink-soft);word-break:keep-all}
+  .quick-sample .qs-ar{flex:0 0 auto;font-size:16px;opacity:.6}
 
   .photo-drop{
     border:1px solid var(--line);border-radius:var(--r-mid);background:var(--paper2);
@@ -575,6 +588,35 @@
   .chip{font-size:10.5px;line-height:1.5;padding:2px 6px;border-radius:6px;border:1px solid var(--line);background:var(--paper2);color:var(--ink-soft)}
   .chip.d{border-color:var(--red);background:var(--red-soft);color:var(--red);font-weight:600}
   .chip.w{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
+
+  /* ---------- 샘플 간식 1초 판독 결과 ---------- */
+  .qs-card{padding:11px 12px 12px}
+  .qs-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+  .qs-tag{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;letter-spacing:.02em;
+    color:var(--ink);background:var(--paper2);border:1px solid var(--line-2);border-radius:999px;padding:2px 8px}
+  .qs-src{font-size:10px;color:var(--ink-soft);line-height:1.4}
+  .qs-snack{margin:8px 0 0;font-size:11px;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
+  .qs-snack b{color:var(--ink);font-weight:700;margin-right:3px}
+  .qs-bands{display:grid;gap:6px;margin-top:9px}
+  .qs-band{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--paper2)}
+  .qs-band.ok{background:var(--green-soft);border-color:rgba(21,128,61,.22)}
+  .qs-band.warn{background:var(--amber-soft);border-color:rgba(180,83,9,.22)}
+  .qs-band.no{background:var(--red-soft);border-color:rgba(220,38,38,.22)}
+  .qs-band .qs-k{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;line-height:1.5;white-space:nowrap}
+  .qs-band.ok .qs-k{color:var(--green)}
+  .qs-band.warn .qs-k{color:var(--amber)}
+  .qs-band.no .qs-k{color:var(--red)}
+  .qs-band .qs-v{min-width:0;flex:1 1 auto;font-size:11px;line-height:1.55;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+  .qs-band .qs-v ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .qs-band .qs-v li b{font-weight:700}
+  .qs-band .qs-v li span{display:block;font-size:10.5px;color:var(--ink-soft);line-height:1.45;margin-top:1px}
+  .qs-band .qs-v .qs-none{color:var(--ink-soft);font-size:10.5px}
+  .qs-note{margin:9px 0 0;font-size:10px;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
+  .qs-cta{margin:0 0 11px;border:1px solid var(--accent);border-radius:var(--r-card);background:var(--paper);
+    padding:12px 13px 13px;box-shadow:var(--shadow)}
+  .qs-cta b{display:block;font-family:var(--display);font-weight:700;font-size:14px;line-height:1.4;margin:0 0 3px;word-break:keep-all}
+  .qs-cta p{margin:0 0 10px;font-size:11px;line-height:1.55;color:var(--ink-soft);word-break:keep-all}
+  .qs-cta .btn-primary{width:100%;display:flex;align-items:center;justify-content:center;gap:6px}
 
   /* ---------- 공유 카드 (판독 결과 한눈에 캡처) ---------- */
   .sc-bar{margin:11px 0 3px}
@@ -1464,8 +1506,17 @@
   .plan-strip .ico{flex:0 0 auto;width:12px;height:12px;display:block;margin-top:1px;opacity:.8}
   .plan-strip .ps-t{font-family:var(--display);font-weight:400;font-size:12.5px;white-space:nowrap}
   .plan-strip .ps-price{color:var(--ink-soft);min-width:0;font-variant-numeric:tabular-nums}
-  .plan-strip .ps-more{margin-left:auto;font-weight:700;white-space:nowrap;border-bottom:1px solid var(--ink);padding-bottom:1px}
-  @media (min-width:900px){ .plan-strip{padding:8px 20px 0} }
+  /* 가격 앵커링 — 정가 취소선 → 얼리버드 가격 · 6개월 · 앱 출시 시 무료 연동 */
+  .plan-strip .ps-more{
+    flex:1 1 100%;min-width:0;margin-left:0;font-weight:700;white-space:normal;
+    border-bottom:0;padding-bottom:0;color:var(--ink);font-variant-numeric:tabular-nums;word-break:keep-all;
+  }
+  .plan-strip .ps-more del{color:var(--ink-soft);font-weight:600;text-decoration-thickness:1px}
+  .plan-strip .ps-more .ps-sub2{color:var(--ink-soft);font-weight:600}
+  @media (min-width:900px){
+    .plan-strip{padding:8px 20px 0}
+    .plan-strip .ps-more{flex:0 1 auto;margin-left:auto;border-bottom:1px solid var(--ink);padding-bottom:1px}
+  }
 
   /* ---------- 이용권(구독) 카드 ---------- */
   .plans{max-width:1180px;margin:0 auto;padding:0 14px 24px;position:relative;z-index:1}
@@ -1669,7 +1720,20 @@
   html.app-mode .pay-fee,
   html.app-mode .pay-early,
   html.app-mode .pay-quick,
+  html.app-mode .pay-cmp,
   html.app-mode .pay-alt{display:none !important}
+  /* 결제 수단 한눈 비교 (크몽 vs 검로드) — 페이월 카드·이용권 카드 공용 */
+  .pay-cmp{margin:10px 0 0;border:1px solid var(--line);border-radius:11px;background:var(--paper2);padding:9px 10px 10px}
+  .pay-cmp-h{display:block;font-family:var(--read);font-weight:800;font-size:10.5px;letter-spacing:.02em;color:var(--ink);margin:0 0 6px}
+  .pay-cmp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  @media (max-width:330px){ .pay-cmp-grid{grid-template-columns:minmax(0,1fr)} }
+  .pay-cmp-col{min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:7px 8px 8px}
+  .pay-cmp-name{display:block;font-family:var(--read);font-weight:800;font-size:11px;letter-spacing:.02em;margin:0 0 3px}
+  .pay-cmp-col ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  .pay-cmp-col li{position:relative;padding-left:9px;font-size:9.8px;line-height:1.45;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .pay-cmp-col li::before{content:"·";position:absolute;left:1px;top:0;font-weight:800;color:var(--ink-soft);opacity:.7}
+  .pay-cmp-col li strong{color:var(--ink);font-weight:800}
+  .pl-card .pay-cmp{margin-top:0}
   /* 탭 잠금 표시: 무료 상태에서만 유료 탭 이름 옆에 자물쇠 */
   .lk{display:none;align-items:center;margin-left:4px;opacity:.55}
   .lk svg{width:10px;height:10px;display:block}
@@ -1920,7 +1984,7 @@
     <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5V7a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V17a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-2.5a2.5 2.5 0 0 0 0-5Z"/><path d="M12 7.6v8.8"/></svg>
     <span class="ps-t" id="planStripT">무료 — 간식 판독 1마리 · 검사지 1회 체험</span>
     <span class="ps-price" id="planStripSub">유료 — 루틴·병원·맡김·다견</span>
-    <span class="ps-more" id="planStripMore">이용권 6개월 5,900원</span>
+    <span class="ps-more" id="planStripMore">정가 <del>9,900원</del> → 얼리버드 5,900원 <span class="ps-sub2">(6개월 · 앱 출시 시 무료 연동)</span></span>
   </a>
 </section>
 
@@ -2052,6 +2116,16 @@
               <button type="button" role="tab" id="tabPhoto" aria-selected="false" aria-controls="panelPhoto"><span data-i18n="t1.photo">사진 올리기</span><span class="new" data-i18n="t1.photoNew">사진 인식</span></button>
             </div>
           </div>
+
+          <!-- 샘플 간식 1초 판독 — 성분표 없이 버튼 한 번으로 예시 간식 결과를 바로 본다 -->
+          <button type="button" class="quick-sample" id="quickSample">
+            <span class="qs-ic" aria-hidden="true">⚡</span>
+            <span class="qs-tx">
+              <b data-i18n="t1.quickSample">샘플 간식 1초 판독해 보기</b>
+              <i data-i18n="t1.quickSampleSub">성분표 없어도 눌러서 바로 결과를 볼 수 있어요</i>
+            </span>
+            <span class="qs-ar" aria-hidden="true">›</span>
+          </button>
 
           <div id="panelText" role="tabpanel" aria-labelledby="tabText">
             <label class="flabel" for="ing" data-i18n="t1.ingLabel">원재료명</label>
@@ -2433,6 +2507,27 @@
             <li data-i18n="plan.incApp">📱 앱 출시 전 얼리버드 특가 (인앱 정가 9,900원 대비 약 40% 할인) · 지금 구매 시 전용 앱에서도 추가 결제 없이 그대로 연동 이용</li>
             <li data-i18n="plan.incSup">구매한 판매처 메시지로 문의·지원</li>
           </ul>
+          <div class="pay-cmp" role="group" aria-label="결제 수단 한눈 비교" data-i18n-aria="cmp.aria">
+            <b class="pay-cmp-h" data-i18n="cmp.h">결제 수단 한눈 비교</b>
+            <div class="pay-cmp-grid">
+              <div class="pay-cmp-col">
+                <b class="pay-cmp-name" data-i18n="opt.kr">크몽</b>
+                <ul>
+                  <li data-i18n="cmp.k1">국내 카드·간편결제</li>
+                  <li data-i18n-html="cmp.k2">실결제 <strong>5,900원</strong></li>
+                  <li data-i18n="cmp.k3">평균 10분 이내 메일 발송</li>
+                </ul>
+              </div>
+              <div class="pay-cmp-col">
+                <b class="pay-cmp-name" data-i18n="opt.gd">검로드</b>
+                <ul>
+                  <li data-i18n="cmp.g1">해외결제 카드(Visa·Master)</li>
+                  <li data-i18n-html="cmp.g2"><strong>$9</strong></li>
+                  <li data-i18n="cmp.g3">결제 즉시 코드 발급</li>
+                </ul>
+              </div>
+            </div>
+          </div>
           <div class="pl-opt" id="planOpt6">
             <div class="pl-ch" id="chKmong6">
               <b data-i18n="opt.kr">크몽</b>
@@ -2860,6 +2955,8 @@ var STR = {
   "t1.localOnly": ["(이 기기 안에서만 처리)", "(processed on this device only)", "（この端末内だけで処理）", "（只在這台裝置處理）"],
   "t1.honestBody": ["글자를 잘못 읽을 수 있어요. 판독 전에 채워진 글자를 한 번 훑어보고, 이상하면 직접 고쳐 주세요. 인식은 기기 안에서만 하고 사진을 저장하거나 보내지 않아요.", "OCR can misread letters. Look over the filled text before checking and fix anything odd. Recognition runs on this device; the photo is never saved or uploaded.", "文字を誤って読み取ることがあります。判定の前に一度目を通し、おかしければ直してください。認識は端末内だけで行い、写真は保存も送信もしません。", "文字可能辨識錯誤。判讀前先看一遍填入的文字，有問題請自己修改。辨識只在這台裝置進行，照片不會保存或傳送。"],
   "t1.useSample": ["샘플 인식으로 체험하기", "Try a sample scan", "サンプルで試す", "用範例辨識體驗"],
+  "t1.quickSample": ["샘플 간식 1초 판독해 보기", "Check a sample treat in 1 second", "サンプルおやつを1秒判定", "1 秒判讀範例零食"],
+  "t1.quickSampleSub": ["성분표 없어도 눌러서 바로 결과를 볼 수 있어요", "No label needed — tap to see a result right away", "原材料なしで、タップするだけで結果が見られます", "不用成分表，點一下就看結果"],
   "t1.hintSeeded": ["지금은 <b>아찌·아로·솔이·꼬멩이</b> 기본 예시예요. 눌러서 실제 정보로 수정할 수 있어요. 켜둔 아이만 판독해요.", "These are sample profiles for <b>Ajji, Aro, Soli and Kkomengi</b>. Tap one to make it yours. Only dogs you switch on are checked.", "今は<b>アッチ・アロ・ソリ・コメンギ</b>のサンプルです。押して実際の情報に変えられます。オンの犬だけを判定します。", "目前是 <b>Achi、Aro、Soli、Kkomengi</b> 的預設範例。點一下就能改成真實資料。只判讀開啟的狗狗。"],
   "t1.hintFree": ["지금은 <b>예시 프로필</b>이에요. 눌러서 실제 정보로 바꿔 주세요. <b>간식 판독은 1마리까지 무료</b>이고, 2마리 이상 다견은 이용권으로 열립니다.", "These are sample profiles — tap one to make it yours. <b>Treat check is free for one dog</b>; a second dog opens with the pass.", "今は<b>サンプルのプロフィール</b>です。押して実際の情報に変えてください。<b>おやつ判定は1匹まで無料</b>、2匹以上の多頭は利用券で開きます。", "目前是<b>範例資料</b>，點一下就能改成實際資訊。<b>零食判讀 1 隻免費</b>，2 隻以上的多犬要用使用券開啟。"],
   "t1.hintEmpty": ["아이를 등록하면 그 아이 기준으로 성분을 대조해 드려요.", "Add a dog and ingredients are checked against that dog.", "犬を登録すると、その子を基準に原材料を照合します。", "登記狗狗後，就會用那隻狗狗的標準比對成分。"],
@@ -2890,6 +2987,20 @@ var STR = {
   "verdict.ok": ["급여 가능", "OK to give", "与えてOK", "可以餵食"],
   "verdict.warn": ["불확실", "Unclear", "要注意", "不確定"],
   "verdict.no": ["급여 주의·금지", "Avoid", "与えないで", "注意 · 禁止餵食"],
+
+  /* ---- 샘플 간식 1초 판독 ---- */
+  "qs.tag": ["샘플 간식 1초 판독", "Sample treat · 1-second check", "サンプルおやつ 1秒判定", "範例零食 1 秒判讀"],
+  "qs.src": ["원료 {n}개 · 실제 판독 기록에는 남지 않아요", "{n} ingredients · not saved to your history", "原料{n}個・判定履歴には残りません", "原料 {n} 項 · 不會存進判讀紀錄"],
+  "qs.sampleDog": ["샘플 반려견", "sample dog", "サンプルの犬", "範例狗狗"],
+  "qs.snackLabel": ["샘플 간식", "Sample treat", "サンプルおやつ", "範例零食"],
+  "qs.lvOk": ["안전", "Safe", "安全", "安全"],
+  "qs.lvWarn": ["주의", "Caution", "注意", "注意"],
+  "qs.lvNo": ["금지", "Avoid", "禁止", "禁止"],
+  "qs.none": ["해당 없음", "None", "該当なし", "沒有"],
+  "qs.note": ["예시 성분으로 계산한 결과예요 · 참고용이며 알러지·질병 판단은 수의사 상담이 우선이에요.", "Calculated from example ingredients · for reference only; your vet comes first for allergies and illness.", "サンプルの原材料で計算した結果です・参考情報で、アレルギー・病気の判断は獣医師の診察が優先です。", "用範例原料計算的結果 · 僅供參考，過敏與疾病的判斷請以獸醫諮詢為優先。"],
+  "qs.ctaT": ["내 아이 등록해서 직접 판독하기", "Register your own dog and check for real", "うちの子を登録して自分で判定する", "登記自己的狗狗並直接判讀"],
+  "qs.ctaD": ["우리 아이 이름·알러지를 넣고 저장하면 지금 이 샘플 간식부터 바로 다시 판독해 드려요.", "Save your dog's name and allergies and we'll re-check this sample treat for your dog right away.", "うちの子の名前・アレルギーを入れて保存すると、このサンプルおやつからすぐ判定し直します。", "填入自家狗狗的名字·過敏並儲存後，會馬上用這款範例零食重新判讀。"],
+  "qs.ctaBtn": ["내 아이 등록하고 다시 판독하기", "Register my dog and check again", "うちの子を登録して判定し直す", "登記我的狗狗並重新判讀"],
 
   /* ---- 공유 카드 ---- */
   "sc.btn": ["우리 애들 금지 성분 한눈에 캡처하기", "Save my dogs' avoid-list card", "うちの子のNG成分を1枚に", "把我們家狗狗的禁止成分存成一張"],
@@ -3386,11 +3497,20 @@ var STR = {
   "lt.footDescApp": ["새 검사지부터는 이용 코드를 넣으면 열려요. 간식 판독은 무료예요.", "New reports open with your pass code. Treat check stays free.", "新しい検査結果は利用コードを入れると開きます。おやつ判定は無料です。", "新的檢驗報告起，輸入使用代碼即可開啟。零食判讀免費。"],
   "pay.stripFree": ["무료 — 간식 판독 1마리 · 검사지 1회 체험", "Free — treat check for 1 dog + one lab report try", "無料 — おやつ判定1匹・検査結果1回体験", "免費 — 零食判讀 1 隻 · 檢驗報告體驗 1 次"],
   "pay.stripFreeSub": ["유료 — 루틴·병원·맡김·다견", "Paid — routine, vets, handover, multi-dog", "有料 — ルーティン・病院・お預け・多頭", "付費 — 日常·醫院·托顧·多犬"],
-  "pay.stripFreeMore": ["이용권 6개월 5,900원", "6-month pass ₩5,900", "利用券 6か月 5,900ウォン", "使用券 6 個月 5,900 韓元"],
+  "pay.stripFreeMore": ["정가 <del>9,900원</del> → 얼리버드 5,900원 <span class=\"ps-sub2\">(6개월 · 앱 출시 시 무료 연동)</span>", "List <del>₩9,900</del> → early-bird ₩5,900 <span class=\"ps-sub2\">(6 months · free app sync at launch)</span>", "定価 <del>9,900ウォン</del> → 早期割引 5,900ウォン <span class=\"ps-sub2\">（6か月・アプリ公開時に無料連携）</span>", "原價 <del>9,900 韓元</del> → 早鳥 5,900 韓元 <span class=\"ps-sub2\">（6 個月 · App 上架後免費連動）</span>"],
   "pay.stripOn": ["이용권 사용 중", "Pass active", "利用券 使用中", "使用券使用中"],
   "pay.stripOnSub": ["{date}까지", "until {date}", "{date}まで", "至 {date}"],
   "pay.stripOnMore": ["이용권 안내", "Pass details", "利用券の案内", "使用券說明"],
   "pay.plansOn": ["이용권 사용 중 · {date}까지 (코드 등록됨)", "Pass active · until {date} (code applied)", "利用券 使用中・{date}まで（コード登録済み）", "使用券使用中 · 至 {date}（已登錄代碼）"],
+  /* ---- 결제 수단 한눈 비교 (크몽 vs 검로드) ---- */
+  "cmp.aria": ["결제 수단 한눈 비교", "Payment options at a glance", "支払い方法をひと目で比較", "付款方式一眼比較"],
+  "cmp.h": ["결제 수단 한눈 비교", "Payment options at a glance", "支払い方法をひと目で比較", "付款方式一眼比較"],
+  "cmp.k1": ["국내 카드·간편결제", "Korean cards · easy pay", "韓国のカード・簡易決済", "韓國信用卡·簡易付款"],
+  "cmp.k2": ["실결제 <strong>5,900원</strong>", "You pay <strong>₩5,900</strong>", "実質支払い <strong>5,900ウォン</strong>", "實付 <strong>5,900 韓元</strong>"],
+  "cmp.k3": ["평균 10분 이내 메일 발송", "Code emailed within 10 min on average", "平均10分以内にメール送信", "平均 10 分鐘內寄送 Email"],
+  "cmp.g1": ["해외결제 카드(Visa·Master)", "International card (Visa · Master)", "海外決済カード（Visa・Master）", "海外信用卡（Visa·Master）"],
+  "cmp.g2": ["<strong>$9</strong>", "<strong>$9</strong>", "<strong>$9</strong>", "<strong>$9</strong>"],
+  "cmp.g3": ["결제 즉시 코드 발급", "Code issued instantly on payment", "決済後すぐにコード発行", "付款後立即發放代碼"],
 
   /* ---- ① 오늘 루틴 맛보기(무료 1개 체험) ---- */
   "rtteaser.badge": ["오늘 루틴 맛보기", "Routine preview", "ルーティンお試し", "今日日常搶先體驗"],
@@ -3717,7 +3837,7 @@ var HAZARDS = [
   {level:"warn", label:"표기 모호 · 동물성유지", labelEn:"Vague label · animal fat", labelJa:"表示が曖昧・動物性油脂", aliases:["동물성유지","동물성지방","우지방","돈지","animal fat","tallow","動物性油脂","動物性脂肪","牛脂","豚脂"], why:"어떤 동물의 지방인지 표기되지 않아 알러지 확인이 안 돼요.", whyEn:"The animal source isn't stated, so allergies can't be checked.", whyJa:"どの動物の脂質か表示がなく、アレルギーの確認ができません。"},
   {level:"warn", label:"표기 모호 · 조미료", labelEn:"Vague label · seasoning", labelJa:"表示が曖昧・調味料", aliases:["조미료","향미료","착향료","합성향료","천연향료","seasoning","flavoring","flavouring","flavour","flavor","調味料","香料","天然香料"], why:"구성 성분이 공개되지 않아 무엇이 들었는지 알 수 없어요.", whyEn:"The composition isn't disclosed, so you can't tell what's inside.", whyJa:"成分が公開されておらず、何が入っているか分かりません。"},
   {level:"warn", label:"표기 모호 · 착색료·발색제", labelEn:"Vague label · colouring", labelJa:"表示が曖昧・着色料・発色剤", aliases:["착색료","발색제","아질산","coloring","colouring","colorant","nitrite","着色料","発色剤","亜硝酸"], why:"인공 첨가물은 민감한 아이에게 부담이 될 수 있어요.", whyEn:"Artificial additives can bother sensitive dogs.", whyJa:"人工添加物は敏感な子に負担になることがあります。"},
-  {level:"warn", label:"표기 모호 · 방부제·산화방지제", labelEn:"Vague label · preservatives", labelJa:"表示が曖昧・防腐剤・酸化防止剤", aliases:["방부제","산화방지제","bha","bht","preservative","antioxidant","防腐剤","酸化防止剤","保存料"], why:"어떤 첨가물인지 표기되지 않았어요.", whyEn:"The specific additive isn't stated.", whyJa:"どの添加物か表示されていません。"},
+  {level:"warn", label:"표기 모호 · 방부제·산화방지제", labelEn:"Vague label · preservatives", labelJa:"表示が曖昧・防腐剤・酸化防止剤", aliases:["방부제","보존료","산화방지제","bha","bht","preservative","antioxidant","防腐剤","酸化防止剤","保存料"], why:"어떤 첨가물인지 표기되지 않았어요.", whyEn:"The specific additive isn't stated.", whyJa:"どの添加物か表示されていません。"},
   {level:"warn", label:"효모추출물", labelEn:"Yeast extract", labelJa:"酵母エキス", aliases:["효모추출물","효모엑기스","yeast extract","酵母エキス"], why:"감칠맛 성분이라 나트륨과 민감 반응을 확인하세요.", whyEn:"A savoury base — check sodium and sensitivity.", whyJa:"うま味成分なので、ナトリウムと敏感な反応を確認してください。"},
   {level:"warn", label:"표기 모호 · 감미료", labelEn:"Vague label · sweetener", labelJa:"表示が曖昧・甘味料", aliases:["감미료","sweetener","甘味料"], why:"어떤 감미료인지 표기되지 않아 안전을 확신할 수 없어요.", whyEn:"The sweetener isn't named, so safety can't be confirmed.", whyJa:"どの甘味料か表示がなく、安全を確かめられません。"},
   {level:"warn", label:"표기 모호 · 부형제·결착제", labelEn:"Vague label · excipients", labelJa:"表示が曖昧・賦形剤・結合剤", aliases:["부형제","결착제","excipient","binder","賦形剤","結合剤"], why:"구성 성분이 공개되지 않은 첨가물이에요.", whyEn:"An additive whose composition isn't disclosed.", whyJa:"成分が公開されていない添加物です。"}
@@ -3757,6 +3877,23 @@ var SAMPLE_SNACKS = [
     ]
   }
 ];
+
+/* 샘플 간식 1초 판독 — 성분표 없이 버튼 한 번으로 보여 주는 예시 간식과 샘플 반려견(닭고기·유제품 알러지).
+   실제 판독 기록·공유 카드에는 남기지 않는다(current.isSample). */
+var SAMPLE_QUICK = {
+  name: ["닭고기 가수분해물·고구마 간식 (예시)", "Hydrolysed chicken & sweet potato treat (sample)", "鶏肉加水分解物・さつまいものおやつ（例）", "雞肉水解物·地瓜零食（範例）"],
+  text: [
+    "닭고기, 닭고기 가수분해물, 고구마, 정제수, 타피오카 전분, 포도당, 식물성 글리세린, 보존료",
+    "Chicken, hydrolysed chicken, sweet potato, purified water, tapioca starch, glucose, vegetable glycerin, preservative",
+    "鶏肉、鶏肉加水分解物、さつまいも、精製水、タピオカ澱粉、ぶどう糖、植物性グリセリン、保存料"
+  ],
+  dog: {
+    name: ["아찌", "Ajji", "アッチ", "Achi"],
+    breed: "말티즈 · 5살",
+    avatar: 2,
+    groups: ["chicken", "dairy"]
+  }
+};
 
 /* 첫 화면 예시 미리보기용 간식 — 특정 브랜드 없이 시중에서 흔한 유형·원료만 쓴다.
    analyze() 결과를 흐릿하게 보여 줄 뿐, 판독 기록·snack_check 이벤트에는 남기지 않는다. */
@@ -4167,6 +4304,24 @@ function payGumLink(){
   if(!GUMROAD_AROKKO_URL) return esc(t("pay.gumPlain"));
   return '<a href="' + GUMROAD_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="gumroad">' + esc(t("pay.gum")) + "</a>";
 }
+/* 결제 수단 한눈 비교(크몽 vs 검로드) — 페이월 카드와 이용권 카드에 같은 모양으로 넣는다.
+   앱 모드(?app=1)에서는 CSS(html.app-mode .pay-cmp)로 감춘다. */
+function payCmpHtml(){
+  return '<div class="pay-cmp" role="group" aria-label="' + esc(t("cmp.aria")) + '">' +
+    '<b class="pay-cmp-h">' + esc(t("cmp.h")) + "</b>" +
+    '<div class="pay-cmp-grid">' +
+      '<div class="pay-cmp-col"><b class="pay-cmp-name">' + esc(t("opt.kr")) + "</b><ul>" +
+        "<li>" + esc(t("cmp.k1")) + "</li>" +
+        "<li>" + t("cmp.k2") + "</li>" +
+        "<li>" + esc(t("cmp.k3")) + "</li>" +
+      "</ul></div>" +
+      '<div class="pay-cmp-col"><b class="pay-cmp-name">' + esc(t("opt.gd")) + "</b><ul>" +
+        "<li>" + esc(t("cmp.g1")) + "</li>" +
+        "<li>" + t("cmp.g2") + "</li>" +
+        "<li>" + esc(t("cmp.g3")) + "</li>" +
+      "</ul></div>" +
+    "</div></div>";
+}
 function payLockHtml(fk, inSheet){
   var f = PAY_FEATURES[fk] || fk;
   var id = "payIn-" + (inSheet ? "sheet-" : "") + f;
@@ -4178,6 +4333,7 @@ function payLockHtml(fk, inSheet){
       payIconLock() + "<span>" + esc(t("pay.buy")) + "</span></a>" +
     '<p class="pay-fee">' + esc(t("pay.fee")) + "</p>" +
     '<p class="pay-early">' + esc(t("pay.early")) + "</p>" +
+    payCmpHtml() +
     '<p class="pay-alt">' + t("pay.alt", {link: payGumLink()}) + "</p>" +
     '<p class="pay-quick">' + esc(t("pay.gumQuick")) + "</p>" +
     '<div class="pay-codebox">' +
@@ -4637,7 +4793,7 @@ function payRenderStatus(){
   } else {
     if(a) a.textContent = t("pay.stripFree");
     if(b) b.textContent = t("pay.stripFreeSub");
-    if(c) c.textContent = t("pay.stripFreeMore");
+    if(c) c.innerHTML = t("pay.stripFreeMore");   /* 정가 <del> 취소선이 들어간 앵커링 문구 */
     if(st) st.hidden = true;
   }
 }
@@ -5202,11 +5358,113 @@ function focusIngredientInput(){
   }
 }
 
+/* ---------- 샘플 간식 1초 판독 ---------- */
+function quickSampleDog(){
+  var d = SAMPLE_QUICK.dog;
+  return {id:"qs-sample", name:tri(d.name), breed:d.breed, avatar:d.avatar, groups:d.groups.slice(), extra:[], memo:""};
+}
+/* 샘플 버튼: 입력 없이 샘플 성분을 채우고 샘플 반려견 기준으로 바로 판독한다.
+   실제 기록(addHistory)·공유 카드에는 남기지 않는다. */
+function runQuickSample(){
+  var text = tri(SAMPLE_QUICK.text);
+  var items = splitIngredients(text);
+  if(!items.length) return;
+  pvDismissed = true;
+  setTab("text");
+  var ta = $("#ing");
+  if(ta){ ta.value = text; writeSS(KEY.draft, text); updateCount(); }
+  current = {items:items, text:text, ts:Date.now(), data:null, sourceName:tri(SAMPLE_QUICK.name), isSample:true};
+  renderResults();
+  if(typeof arokkoTrack === "function") arokkoTrack("quick_sample_click", {ingredients:items.length});
+  if(typeof arokkoFunnel === "function") arokkoFunnel(3, "arokko_funnel_step3_first_scan", {item_count:items.length, source:"quick_sample"});
+  var box = $("#resList");
+  if(window.innerWidth < 940 && box && box.scrollIntoView){
+    try{ box.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+  }
+}
+/* 샘플 판독 결과: 안전/주의/금지 3단계로 나눠 이유와 함께 보여 주고, 결과 아래에 내 아이 등록 CTA를 붙인다 */
+function renderQuickSampleResult(){
+  var list = $("#resList"), empty = $("#resEmpty");
+  if(!list) return;
+  if(empty) empty.hidden = true;
+  var sd = quickSampleDog();
+  var data = analyze(current.items, [sd]);
+  current.data = null;
+  var pd = data.perDog[0] || {dog:sd, verdict:"ok", marks:[]};
+  var okList = [], warnList = [], noList = [], i, j;
+  for(i = 0; i < pd.marks.length; i++){
+    var m = pd.marks[i], rs = [];
+    if(m.allergen && m.allergen.length){
+      rs.push(t("res.allergySuffix", {list:m.allergen.join(" · ")}) + " · " + t("res.allergyWhy"));
+    }
+    if(m.haz){
+      for(j = 0; j < m.haz.length; j++) rs.push(hLabel(m.haz[j]) + " · " + hWhy(m.haz[j]));
+    }
+    if(m.level === "danger") noList.push({text:m.text, rs:rs});
+    else if(m.level === "warn") warnList.push({text:m.text, rs:rs});
+    else okList.push(m.text);
+  }
+  var cls = (VERDICT[pd.verdict] || VERDICT.ok).cls;
+  function band(k, label, rows){
+    var h = '<div class="qs-band ' + k + '"><span class="qs-k">' + vIcon(k, 11) + "<span>" + esc(label) + '</span></span><div class="qs-v">';
+    if(k === "ok"){
+      h += rows.length ? esc(rows.join(" · ")) : '<span class="qs-none">' + esc(t("qs.none")) + "</span>";
+    } else if(!rows.length){
+      h += '<span class="qs-none">' + esc(t("qs.none")) + "</span>";
+    } else {
+      h += "<ul>";
+      for(var r = 0; r < rows.length; r++){
+        h += "<li><b>" + esc(rows[r].text) + "</b>";
+        if(rows[r].rs && rows[r].rs.length) h += "<span>" + esc(rows[r].rs.join(" / ")) + "</span>";
+        h += "</li>";
+      }
+      h += "</ul>";
+    }
+    return h + "</div></div>";
+  }
+  var html = '<article class="rc ' + cls + ' qs-card">' +
+      '<div class="qs-head"><span class="qs-tag">⚡ ' + esc(t("qs.tag")) + "</span>" +
+        '<span class="qs-src">' + esc(t("qs.src", {n:current.items.length})) + "</span></div>" +
+      '<div class="rc-top">' +
+        '<span class="dog-av">' + dogAV(AVATARS[sd.avatar % AVATARS.length], 40) + "</span>" +
+        '<span class="rc-who"><span class="rc-name">' + esc(sd.name) + "</span>" +
+          '<span class="rc-sub">' + esc(seedText(sd.breed)) + " · " + esc(t("qs.sampleDog")) + "</span></span>" +
+        '<span class="stamp">' + vIcon(pd.verdict, 12) + '<span class="stamp-tx">' + esc(verdictLabel(pd.verdict)) + "</span></span>" +
+      "</div>" +
+      '<p class="qs-snack"><b>' + esc(t("qs.snackLabel")) + "</b>" + esc(tri(SAMPLE_QUICK.name)) + "</p>" +
+      '<div class="qs-bands">' +
+        band("ok", t("qs.lvOk"), okList) +
+        band("warn", t("qs.lvWarn"), warnList) +
+        band("no", t("qs.lvNo"), noList) +
+      "</div>" +
+      '<p class="qs-note">' + esc(t("qs.note")) + "</p>" +
+    "</article>" +
+    '<div class="qs-cta">' +
+      "<b>" + esc(t("qs.ctaT")) + "</b>" +
+      "<p>" + esc(t("qs.ctaD")) + "</p>" +
+      '<button type="button" class="btn-primary" data-qscta="1">' + esc(t("qs.ctaBtn")) + "</button>" +
+    "</div>";
+  list.innerHTML = html;
+  var st = $("#stampTime");
+  if(st) st.textContent = "";
+  scSyncBar();
+}
+/* 샘플 결과의 CTA — 첫 아이(없으면 새 아이) 프로필을 열어 실제 정보로 바꾸게 하고,
+   저장하면 같은 샘플 성분을 내 아이 기준으로 바로 다시 판독한다. */
+var sampleCtaPending = false;
+function quickSampleCta(){
+  var list = payDogs();
+  sampleCtaPending = true;
+  openSheet(list[0] ? list[0].id : null);
+  if(typeof arokkoTrack === "function") arokkoTrack("quick_sample_cta_click", {dogs:(dogs || []).length});
+}
+
 function renderResults(){
   var list = $("#resList"), empty = $("#resEmpty"), i;
   var pv = $("#resPreview");
   if(pv) pv.hidden = true;
   if(!current || !current.items || !current.items.length){ renderEmpty(); return; }
+  if(current.isSample){ renderQuickSampleResult(); return; }
   var sel = payDogs().filter(function(d){ return !!selected[d.id]; });
   if(!sel.length){
     empty.hidden = true;
@@ -5916,7 +6174,7 @@ function openSheet(dogId){
   /* 퍼널 칸 2: 프로필 화면을 열어 이름·알러지를 넣어 보는 순간 */
   arokkoFunnel(2, "arokko_funnel_step2_pet_ready", {via: "profile_open"});
 }
-function closeSheet(){ $("#sheet").hidden = true; editing = null; }
+function closeSheet(){ $("#sheet").hidden = true; editing = null; sampleCtaPending = false; }
 
 function renderAvatarRow(){
   var html = "", i, on, nm;
@@ -6004,9 +6262,16 @@ function saveSheet(){
     selected[dog.id] = true;
     saveSelection();
   }
+  var fromSample = sampleCtaPending;
   closeSheet();
   renderDogs();
-  if(current) renderResults();
+  if(fromSample && current && current.isSample){
+    /* 샘플 CTA → 내 아이를 등록했으니 같은 샘플 성분을 내 아이 기준으로 바로 다시 판독 */
+    var ta2 = $("#ing");
+    if(ta2){ ta2.value = tri(SAMPLE_QUICK.text); writeSS(KEY.draft, ta2.value); updateCount(); }
+    setTab("text");
+    runCheck(tri(SAMPLE_QUICK.name));
+  } else if(current) renderResults();
 }
 
 function deleteSheetDog(){
@@ -10655,6 +10920,13 @@ function init(){
     if((e.metaKey || e.ctrlKey) && e.key === "Enter"){ e.preventDefault(); runCheck(); }
   });
   $("#run").addEventListener("click", function(){ runCheck(); });
+
+  /* 샘플 간식 1초 판독 버튼 + 결과 아래 '내 아이 등록' CTA */
+  var qsBtn = $("#quickSample");
+  if(qsBtn) qsBtn.addEventListener("click", function(){ runQuickSample(); });
+  $("#resList").addEventListener("click", function(e){
+    if(e.target.closest("[data-qscta]")) quickSampleCta();
+  });
 
   $("#samplePills").addEventListener("click", function(e){
     var b = e.target.closest("[data-sample]");
