@@ -3233,6 +3233,10 @@ var STR = {
   "lt.usedDesc": ["지금 화면의 풀이는 계속 볼 수 있어요. 새 검사지부터는 <b>6개월 이용권 5,900원</b>(인앱 정가 9,900원 대비 약 40% 할인)으로 열려요.", "The notes on this screen stay open. New reports open with the <b>6-month pass at ₩5,900</b> (~40% off the ₩9,900 in-app price).", "今の画面の解説はそのまま見られます。新しい検査結果からは<b>6か月利用券5,900ウォン</b>（アプリ内定価9,900ウォン比 約40%OFF）で開きます。", "目前畫面的說明仍可繼續查看。新的檢驗報告起，需用<b>6 個月使用券 5,900 韓元</b>（約為 App 內定價 9,900 韓元的 6 折）開啟。"],
   "lt.cta": ["이용권 5,900원으로 계속 쓰기", "Continue with the ₩5,900 pass", "5,900ウォンの利用券で続ける", "用 5,900 韓元使用券繼續"],
   "lt.footDesc": ["새 검사지부터는 6개월 이용권 5,900원(정가 9,900원)으로 열려요. 간식 판독은 무료예요.", "New reports open with the 6-month pass at ₩5,900 (list ₩9,900). Treat check stays free.", "新しい検査結果からは6か月利用券5,900ウォン（定価9,900ウォン）で開きます。おやつ判定は無料です。", "新的檢驗報告起需用 6 個月使用券 5,900 韓元（定價 9,900 韓元）開啟。零食判讀免費。"],
+  /* 앱 모드(구글플레이 정책)용 — 가격·결제 링크 없이 */
+  "lt.descApp": ["이용 코드 없이 검사지 사진·PDF 1장을 그대로 읽어 수치와 쉬운 말 풀이, 수의사에게 물어볼 것까지 보여 드려요. 체험을 마친 뒤에는 받으신 이용 코드를 넣으면 이어서 쓸 수 있어요.", "No pass code needed: one lab report photo or PDF is read for real — values, plain-language notes and what to ask your vet. After the try, enter the pass code you received to keep going.", "利用コードなしで、検査結果の写真・PDF1枚をそのまま読み取り、数値とやさしい解説、獣医師に聞くことまでお見せします。体験のあとは受け取った利用コードを入れると続けて使えます。", "不需使用代碼，直接讀取 1 張檢驗報告照片·PDF，給您數值、白話說明與可以問獸醫的事。體驗後輸入您收到的使用代碼即可繼續使用。"],
+  "lt.usedDescApp": ["지금 화면의 풀이는 계속 볼 수 있어요. 새 검사지부터는 받으신 이용 코드를 넣으면 열려요.", "The notes on this screen stay open. New reports open when you enter the pass code you received.", "今の画面の解説はそのまま見られます。新しい検査結果は、受け取った利用コードを入れると開きます。", "目前畫面的說明仍可繼續查看。新的檢驗報告起，輸入您收到的使用代碼即可開啟。"],
+  "lt.footDescApp": ["새 검사지부터는 이용 코드를 넣으면 열려요. 간식 판독은 무료예요.", "New reports open with your pass code. Treat check stays free.", "新しい検査結果は利用コードを入れると開きます。おやつ判定は無料です。", "新的檢驗報告起，輸入使用代碼即可開啟。零食判讀免費。"],
   "pay.stripFree": ["무료 — 간식 판독 1마리 · 검사지 1회 체험", "Free — treat check for 1 dog + one lab report try", "無料 — おやつ判定1匹・検査結果1回体験", "免費 — 零食判讀 1 隻 · 檢驗報告體驗 1 次"],
   "pay.stripFreeSub": ["유료 — 루틴·병원·맡김·다견", "Paid — routine, vets, handover, multi-dog", "有料 — ルーティン・病院・お預け・多頭", "付費 — 日常·醫院·托顧·多犬"],
   "pay.stripFreeMore": ["이용권 6개월 5,900원", "6-month pass ₩5,900", "利用券 6か月 5,900ウォン", "使用券 6 個月 5,900 韓元"],
@@ -3820,20 +3824,22 @@ function renderLabTrial(){
   document.documentElement.setAttribute("data-labtrial", labTrialState());
   var bar = $("#labTrialBar"), foot = $("#labTrialFoot");
   var used = labTrialUsed(), on = payOn();
+  /* 앱 모드(구글플레이 정책)에서는 가격·결제 안내를 싣지 않는다 — 이용 코드 안내만 */
+  var appMode = document.documentElement.classList.contains("app-mode");
   var head = "";
   if(!on){
     head = '<span class="pay-badge"><span>' + esc(t(used ? "lt.usedBadge" : "lt.badge")) + '</span></span>' +
       '<h2 class="lt-title">' + esc(t(used ? "lt.usedTitle" : "lt.title")) + '</h2>' +
-      '<p class="lt-desc">' + t(used ? "lt.usedDesc" : "lt.desc") + '</p>' +
-      (used ? '<button type="button" class="lt-cta">' + esc(t("lt.cta")) + '</button>' : "");
+      '<p class="lt-desc">' + t(appMode ? (used ? "lt.usedDescApp" : "lt.descApp") : (used ? "lt.usedDesc" : "lt.desc")) + '</p>' +
+      ((used && !appMode) ? '<button type="button" class="lt-cta">' + esc(t("lt.cta")) + '</button>' : "");
   }
   if(bar){ bar.hidden = on; bar.className = "card lt-card" + (used ? " used" : ""); bar.innerHTML = head; }
   if(foot){
     foot.hidden = !(used && !on);
     foot.innerHTML = foot.hidden ? "" :
       '<p class="lt-foot-t">' + esc(t("lt.usedTitle")) + '</p>' +
-      '<p class="lt-desc">' + t("lt.footDesc") + '</p>' +
-      '<button type="button" class="lt-cta">' + esc(t("lt.cta")) + '</button>';
+      '<p class="lt-desc">' + t(appMode ? "lt.footDescApp" : "lt.footDesc") + '</p>' +
+      (appMode ? "" : '<button type="button" class="lt-cta">' + esc(t("lt.cta")) + '</button>');
   }
 }
 
