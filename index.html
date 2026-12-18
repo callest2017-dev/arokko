@@ -1658,10 +1658,16 @@
   .pay-msg.ok{color:var(--green)}
   .pay-note{margin:12px 0 0;font-size:10.5px;line-height:1.6;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
   .pay-early{margin:7px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink);font-weight:700;text-align:center;word-break:keep-all}
+  .pay-quick{margin:5px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink);text-align:center;font-weight:700;word-break:keep-all}
+  .pay-quick:before{content:"⚡ ";font-weight:400}
+  .pay-keep{margin:9px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--paper2);
+    font-size:10.5px;line-height:1.55;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+  .pay-keep:before{content:"✓ ";font-weight:800;color:var(--green)}
   /* 앱 모드(구글플레이 정책)에서는 결제 링크·가격을 감춘다 — 코드 입력만 남긴다 */
   html.app-mode .pay-buy,
   html.app-mode .pay-fee,
   html.app-mode .pay-early,
+  html.app-mode .pay-quick,
   html.app-mode .pay-alt{display:none !important}
   /* 탭 잠금 표시: 무료 상태에서만 유료 탭 이름 옆에 자물쇠 */
   .lk{display:none;align-items:center;margin-left:4px;opacity:.55}
@@ -1736,6 +1742,73 @@
   .rt-tmore-cover .lk2 svg{width:14px;height:14px;display:block}
   .rt-tmore-cover b{font-family:var(--display);font-weight:400;font-size:13px;line-height:1.4;color:var(--ink);word-break:keep-all}
   .rt-tmore-cover .sub{font-size:10.5px;line-height:1.45;color:var(--ink-soft);word-break:keep-all}
+
+  /* ---------- ④ 병원·위치 맛보기(무료: 주변 동물병원 2곳 → 나머지·지도·응급 필터·전화 잠금) ---------- */
+  .pz-teaser{display:grid;gap:11px}
+  .pz-tcard{padding:15px 15px 14px;border-color:var(--line-2)}
+  .pz-tcard h2{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.35;margin:9px 0 4px;letter-spacing:.005em;word-break:keep-all}
+  .pz-desc{margin:0 0 11px;font-size:11.5px;line-height:1.62;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .pz-actions{display:flex;gap:7px;flex-wrap:wrap}
+  .pz-actions .btn-primary{flex:1 1 150px;padding:11px 12px;font-size:13px;border-radius:10px}
+  .pz-actions .btn-ghost{flex:1 1 140px;padding:10px 12px;font-size:12px;border-radius:10px;border-color:var(--line-2);background:var(--paper2);color:var(--ink);white-space:normal;line-height:1.35}
+  .pz-status{margin:9px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .pz-status.warn{color:var(--amber);font-weight:600}
+  .pz-status.ok{color:var(--green);font-weight:700}
+  .pz-list{list-style:none;margin:11px 0 0;padding:0;display:grid;gap:7px}
+  .pz-vet{border:1px solid var(--line);border-radius:var(--r-mid);background:var(--paper2);padding:10px 11px}
+  .pz-vet-top{display:flex;align-items:baseline;gap:8px}
+  .pz-vet-name{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .pz-dist{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .pz-vet-addr{margin:3px 0 0;font-size:11px;line-height:1.55;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .pz-vet-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:6px 0 0}
+  .pz-open{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;color:var(--green);background:var(--green-soft);border-radius:999px;padding:2px 7px}
+  .pz-open i{width:5px;height:5px;border-radius:50%;background:var(--green);display:block}
+  .pz-tag24{display:inline-flex;font-size:9.5px;font-weight:800;color:#fff;background:var(--amber);border-radius:999px;padding:2px 7px}
+  .pz-hours{font-size:10px;color:var(--ink-soft)}
+  .pz-more{position:relative;border:1px solid var(--line);border-radius:var(--r-card);background:var(--paper);padding:12px 13px;overflow:hidden;box-shadow:var(--shadow)}
+  .pz-more-t{margin:0 0 8px;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--ink-soft);word-break:keep-all}
+  .pz-more-list{display:grid;gap:7px;filter:blur(2px);opacity:.9;pointer-events:none;user-select:none}
+  .pz-more-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--paper2);padding:9px 10px;font-size:12px;font-weight:600;min-width:0}
+  .pz-more-row .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pz-more-row .d{margin-left:auto;flex:0 0 auto;font-size:11px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .pz-feats{display:flex;flex-wrap:wrap;gap:6px;filter:blur(2px);opacity:.9;pointer-events:none;user-select:none;margin-top:8px}
+  .pz-feat{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-2);border-radius:999px;background:var(--paper2);padding:5px 10px;font-size:11px;font-weight:700}
+  .pz-feat svg{width:11px;height:11px;display:block}
+  .pz-more-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    text-align:center;padding:16px 14px 12px;background:rgba(255,255,255,.64)}
+  .pz-more-cover .lk2{width:30px;height:30px;border-radius:50%;background:var(--paper);border:1px solid var(--line-2);display:grid;place-items:center;color:var(--ink)}
+  .pz-more-cover .lk2 svg{width:14px;height:14px;display:block}
+  .pz-more-cover b{font-family:var(--display);font-weight:400;font-size:13px;line-height:1.4;color:var(--ink);word-break:keep-all}
+  .pz-more-cover .sub{font-size:10.5px;line-height:1.45;color:var(--ink-soft);word-break:keep-all}
+  .pz-src{margin:0;font-size:9.5px;line-height:1.5;color:var(--ink-soft);text-align:center;word-break:keep-all}
+
+  /* ---------- ⑤ 맡김 공유 맛보기(무료: 아찌 맡김 카드 예시 → 만들기·복사 공유 잠금) ---------- */
+  .st-teaser{display:grid;gap:11px}
+  .st-tcard{padding:15px 15px 14px;border-color:var(--line-2)}
+  .st-tcard h2{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.35;margin:9px 0 4px;letter-spacing:.005em;word-break:keep-all}
+  .st-desc{margin:0 0 11px;font-size:11.5px;line-height:1.62;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .st-sample{position:relative;margin-top:11px;border-color:var(--line-2);box-shadow:none;background:var(--paper2)}
+  .st-sample .ro-head{padding-right:52px}
+  .st-sample .ro-head .nm{font-family:var(--display);font-size:15.5px;line-height:1.3}
+  .st-sample-tag{position:absolute;top:12px;right:12px;font-size:9px;font-weight:800;letter-spacing:.03em;
+    color:var(--ink);background:var(--paper);border:1px solid var(--line-2);border-radius:999px;padding:2px 7px}
+  .st-sample .ro-sec{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;align-items:baseline;border-top:1px solid var(--line);margin-top:8px;padding-top:7px}
+  .st-sample .ro-sec h4{margin:0;font-family:var(--display);font-weight:400;font-size:11px;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
+  .st-sample .ro-sec p{font-size:11.5px;line-height:1.55;color:var(--ink);white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+  .st-sample .ro-foot{margin-top:9px}
+  .st-locked{position:relative;border:1px solid var(--line);border-radius:var(--r-card);background:var(--paper);padding:13px 13px 12px;overflow:hidden;box-shadow:var(--shadow)}
+  .st-locklist{display:flex;flex-direction:column;gap:7px;filter:blur(1.4px);opacity:.8;pointer-events:none;user-select:none}
+  .st-lockbtn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:10px;padding:9px 12px;font-family:var(--display);font-size:12.5px;line-height:1.35;text-align:center}
+  .st-lockbtn.a{background:var(--ink);color:var(--btn-ink)}
+  .st-lockbtn.b{border:1px solid var(--line-2);background:var(--paper2);color:var(--ink)}
+  .st-lockbtn svg{width:13px;height:13px;display:block;flex:0 0 auto}
+  .st-lockcover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    text-align:center;padding:16px 14px 12px;background:rgba(255,255,255,.58)}
+  .st-lockcover .lk2{width:30px;height:30px;border-radius:50%;background:var(--paper);border:1px solid var(--line-2);display:grid;place-items:center;color:var(--ink)}
+  .st-lockcover .lk2 svg{width:14px;height:14px;display:block}
+  .st-lockcover b{font-family:var(--display);font-weight:400;font-size:13px;line-height:1.4;color:var(--ink);word-break:keep-all}
+  .st-lockcover .sub{font-size:10.5px;line-height:1.45;color:var(--ink-soft);word-break:keep-all}
+
   /* ---------- 인앱 브라우저 안내 배너(인스타·쓰레드·카톡·페이스북·네이버 등) ---------- */
   .inapp-bar{max-width:1180px;margin:0 auto;padding:8px 14px 0;position:relative;z-index:1}
   .inapp-in{display:flex;align-items:flex-start;gap:9px;border:1px solid rgba(180,83,9,.35);background:var(--amber-soft);border-radius:12px;padding:10px 11px}
@@ -2747,6 +2820,7 @@ var STR = {
   "bk.emptyPaste": ["붙여넣은 내용이 비어 있어요.", "Nothing was pasted.", "貼り付けた内容が空です。", "貼上的內容是空的。"],
   "bk.summary": ["아이 {dogs}마리 · 판독 기록 {history}건 · 검사 기록 {lab}회 · 맡김 정보 {care}건", "{dogs} dogs · {history} checks · {lab} lab rounds · {care} care notes", "犬{dogs}匹 ・判定履歴{history}件 ・検査記録{lab}回 ・お預け情報{care}件", "{dogs} 隻狗狗 · 判讀紀錄 {history} 筆 · 檢驗紀錄 {lab} 次 · 托顧資訊 {care} 筆"],
   "bk.summaryRoutine": [" · 루틴 완료일 {routine}일", " · {routine} routine days", " ・ルーティン完了{routine}日", " · 日常完成 {routine} 天"],
+  "bk.summaryPass": [" · 이용권 포함", " · pass included", " ・利用券含む", " · 含使用券"],
 
   /* ---- 아이 수 스테퍼 ---- */
   "t1.countAria": ["아이 수 조절", "Adjust the number of dogs", "犬の数の調整", "調整狗狗數量"],
@@ -3270,16 +3344,18 @@ var STR = {
   "pay.routine.d": ["매일 순서 체크, 완료 도장과 연속 일수, 기록 달력까지 6개월 이용권에 들어 있어요. <b>간식 판독은 무료</b>로 계속 쓰실 수 있어요.", "Daily step-by-step checks, the done stamp and streak, and the record calendar come with the 6-month pass. <b>Treat check stays free.</b>", "毎日のチェック・完了スタンプ・連続日数・記録カレンダーは6か月利用券に含まれます。<b>おやつ判定は無料</b>のまま使えます。", "每天照順序打勾、完成蓋章與連續天數、紀錄日曆都包含在 6 個月使用券裡。<b>零食判讀仍可免費使用。</b>"],
   "pay.lab.t": ["검사지 번역은 6개월 이용권으로 계속 열려요", "Keep the lab report reading going with a 6-month pass", "検査結果の翻訳は6か月利用券で続けて使えます", "檢驗報告翻譯要用 6 個月使用券繼續開啟"],
   "pay.lab.d": ["무료 체험 1회로 검사지 글자 인식·항목별 쉬운 말 풀이·지난 검사 비교를 보셨어요. 새 검사지를 풀고 기록을 쌓으려면 6개월 이용권이 필요해요. <b>간식 판독은 무료</b>예요.", "Your one free try covered the photo/PDF reading, the plain-language notes and the comparison with past tests. A 6-month pass opens every new report and keeps the records building. <b>Treat check stays free.</b>", "無料体験1回で、検査結果の読み取り・項目ごとのやさしい解説・前回との比較を見ていただきました。新しい検査結果と記録の蓄積は6か月利用券で開きます。<b>おやつ判定は無料</b>です。", "免費體驗 1 次已包含報告文字辨識、各項白話說明與和上次檢驗的比較。要繼續翻譯新的報告並累積紀錄，需要 6 個月使用券。<b>零食判讀免費</b>。"],
-  "pay.place.t": ["병원·위치 지도는 이용권으로 열려요", "Vets & places opens with a pass", "病院・場所の地図は利用券で開きます", "醫院·位置地圖要用使用券開啟"],
-  "pay.place.d": ["내 위치 기준 동물병원·응급실·산책로 지도 연결이 6개월 이용권에 들어 있어요. <b>간식 판독은 무료</b>예요.", "Opening nearby vets, emergency clinics and walking spots from your location comes with the 6-month pass. <b>Treat check stays free.</b>", "現在地からの動物病院・救急病院・散歩コースの地図連携が6か月利用券に含まれます。<b>おやつ判定は無料</b>です。", "以目前位置連接動物醫院·急診·散步路線的地圖功能包含在 6 個月使用券裡。<b>零食判讀免費</b>。"],
-  "pay.share.t": ["맡김 공유 카드는 이용권으로 열려요", "Care handover opens with a pass", "お預け共有カードは利用券で開きます", "托顧分享卡要用使用券開啟"],
-  "pay.share.d": ["알러지·식사·특이사항을 한 장 안내서로 만들고 이미지·텍스트로 저장하는 기능이 6개월 이용권에 들어 있어요. <b>간식 판독은 무료</b>예요.", "Turning allergies, feeding and special notes into one sheet, saved as an image or text, comes with the 6-month pass. <b>Treat check stays free.</b>", "アレルギー・ごはん・注意点を1枚の案内シートにして画像・テキストで保存する機能が6か月利用券に含まれます。<b>おやつ判定は無料</b>です。", "把過敏·餵食·特殊狀況整理成一張說明，存成圖片或文字的功能包含在 6 個月使用券裡。<b>零食判讀免費</b>。"],
+  "pay.place.t": ["전체 목록·지도·전화 걸기는 이용권으로 열려요", "The full list, map and calling open with a pass", "全リスト・地図・電話は利用券で開きます", "完整清單·地圖·撥電話要用使用券開啟"],
+  "pay.place.d": ["3번째 병원부터의 전체 목록, 지도 보기, 야간·응급 필터, 전화 걸기가 6개월 이용권에 들어 있어요. <b>간식 판독은 무료</b>예요.", "Clinics from #3, the map view, the night/emergency filter and call buttons come with the 6-month pass. <b>Treat check stays free.</b>", "3件目からの全リスト・地図表示・夜間・救急フィルター・電話発信が6か月利用券に含まれます。<b>おやつ判定は無料</b>です。", "第 3 家起的完整清單、看地圖、夜間·急診篩選、撥電話都包含在 6 個月使用券裡。<b>零食判讀免費</b>。"],
+  "pay.share.t": ["맡김 카드 만들기·복사 공유는 이용권으로 열려요", "Making your handover card and copy-share open with a pass", "お預けカード作成・コピー共有は利用券で開きます", "製作托顧卡·複製分享要用使用券開啟"],
+  "pay.share.d": ["내 아이 정보로 맡김 카드를 만들고 카톡·텍스트로 복사 공유하는 기능이 6개월 이용권에 들어 있어요. <b>간식 판독은 무료</b>예요.", "Building a handover card from your dog's info and sharing it as KakaoTalk or text comes with the 6-month pass. <b>Treat check stays free.</b>", "自分の犬の情報でお預けカードを作り、カカオ・テキストでコピー共有する機能が6か月利用券に含まれます。<b>おやつ判定は無料</b>です。", "用自家狗狗資料製作托顧卡並複製分享到 KakaoTalk·簡訊的功能包含在 6 個月使用券裡。<b>零食判讀免費</b>。"],
   "pay.dogs.t": ["다견(2마리 이상)은 이용권으로 열려요", "Two dogs or more opens with a pass", "多頭（2匹以上）は利用券で開きます", "多犬（2 隻以上）要用使用券開啟"],
   "pay.dogs.d": ["아이를 2마리 이상 등록하고 한 번에 아이별로 비교하는 기능이 6개월 이용권에 들어 있어요. <b>간식 판독과 1마리 등록은 무료</b>예요.", "Registering more than one dog and comparing them at once comes with the 6-month pass. <b>Treat check and one dog stay free.</b>", "2匹以上を登録して一度に犬ごとに比べる機能が6か月利用券に含まれます。<b>おやつ判定と1匹の登録は無料</b>です。", "登記 2 隻以上並一次比較每隻狗狗的功能包含在 6 個月使用券裡。<b>零食判讀與 1 隻登記免費</b>。"],
   "pay.buy": ["크몽에서 6개월 이용권 5,900원", "6-month pass — ₩5,900 on Kmong", "Kmongで6か月利用券 5,900ウォン", "在 Kmong 購買 6 個月使用券 5,900 韓元"],
   "pay.early": ["인앱 정가 9,900원 → 얼리버드 5,900원 (약 40% 할인)", "In-app list ₩9,900 → early-bird ₩5,900 (~40% off)", "アプリ内定価9,900ウォン → 早期割引5,900ウォン（約40%OFF）", "App 內定價 9,900 韓元 → 早鳥 5,900 韓元（約 6 折）"],
   "pay.fee": ["이용권 5,000원 + 크몽 수수료 900원", "₩5,000 pass + ₩900 Kmong fee", "利用券5,000ウォン＋Kmong手数料900ウォン", "使用券 5,000 韓元 ＋ Kmong 手續費 900 韓元"],
   "pay.alt": ["해외 결제는 {link} · 결제 후 받은 코드를 아래에 넣으면 바로 열려요.", "Outside Korea, pay with {link} — then put the code you receive below.", "海外のお支払いは{link}・お届けしたコードを下に入れるとすぐ開きます。", "海外付款請用 {link} · 把收到的代碼輸入下方就會開啟。"],
+  "pay.gumQuick": ["가입 없이 해외결제 카드(Visa·Master)로 10초 결제", "No sign-up — Apple Pay, Google Pay or card in about 10 seconds", "会員登録なしで Apple Pay・Google Pay・カードで10秒決済", "免註冊，用 Apple Pay·Google Pay·信用卡 10 秒結帳"],
+  "pay.keep": ["기기를 바꿔도 상단 [백업] 파일로 남은 6개월 이용권을 그대로 옮길 수 있어요.", "Changing phones? Your [Backup] file in the top bar carries the rest of your 6-month pass over as is.", "機種変更しても、上の［バックアップ］ファイルで残りの6か月利用券をそのまま移せます。", "換裝置也沒關係，用上方 [備份] 檔案就能把剩下的 6 個月使用券原樣帶過去。"],
   "pay.gum": ["검로드 $9", "Gumroad $9", "Gumroad $9", "Gumroad $9"],
   "pay.gumPlain": ["검로드(해외)", "Gumroad (outside Korea)", "Gumroad（海外）", "Gumroad（海外）"],
   "pay.codeLabel": ["이용 코드", "Pass code", "利用コード", "使用代碼"],
@@ -3331,6 +3407,56 @@ var STR = {
   "inapp.copy": ["주소 복사", "Copy link", "アドレスをコピー", "複製網址"],
   "inapp.copied": ["주소를 복사했어요. 크롬·사파리에 붙여넣어 열어 주세요.", "Address copied. Paste it into Chrome or Safari to open.", "アドレスをコピーしました。Chrome・Safariに貼り付けて開いてください。", "已複製網址。請貼到 Chrome·Safari 開啟。"],
   "inapp.copyFail": ["주소를 복사하지 못했어요. 주소창의 주소를 길게 눌러 복사해 주세요.", "Couldn't copy automatically. Long-press the address bar to copy the address.", "コピーできませんでした。アドレスバーのURLを長押ししてコピーしてください。", "無法自動複製。請長按網址列的網址來複製。"],
+
+  /* ---- ④ 병원·위치 맛보기(무료: 주변 동물병원 2곳 → 나머지 잠금) ---- */
+  "pzv.badge": ["병원·위치 맛보기", "Vets & places preview", "病院・場所お試し", "醫院·位置搶先體驗"],
+  "pzv.title": ["내 주변 동물병원 미리보기", "Nearby vet clinics preview", "近くの動物病院プレビュー", "附近動物醫院預覽"],
+  "pzv.desc": ["위치를 허용하거나 예시 위치를 고르면 가까운 동물병원 2곳의 이름·거리·주소·진료 정보를 먼저 보여 드려요. 3번째 병원부터는 이용권으로 열려요.", "Allow your location or pick the example spot to see the two nearest vet clinics first — name, distance, address and status. From the third clinic on it opens with a pass.", "位置を許可するか例の場所を選ぶと、近い動物病院2件の名前・距離・住所・診療情報を先に表示します。3件目からは利用券で開きます。", "允許位置或選擇範例地點，先顯示最近的 2 家動物醫院的名稱·距離·地址·看診資訊。第 3 家起要用使用券開啟。"],
+  "pzv.geo": ["내 위치 허용하기", "Allow my location", "現在地を許可", "允許我的位置"],
+  "pzv.geoBusy": ["위치 확인 중…", "Getting your location…", "現在地を確認中…", "正在確認位置…"],
+  "pzv.sample": ["위치 예시로 보기 (평택역)", "Use example location (Pyeongtaek Stn.)", "例の場所で見る（平沢駅）", "用範例位置查看（平澤站）"],
+  "pzv.sampleName": ["예시 위치(평택역)", "Example location (Pyeongtaek Stn.)", "例の場所（平沢駅）", "範例位置（平澤站）"],
+  "pzv.idle": ["위치를 허용하거나 ‘위치 예시로 보기’를 누르면 가까운 동물병원 2곳을 먼저 보여 드려요.", "Allow your location or tap ‘Use example location’ to see the two nearest clinics first.", "位置を許可するか「例の場所で見る」を押すと、近い動物病院2件を先に表示します。", "允許位置或按「用範例位置查看」，會先顯示最近的 2 家動物醫院。"],
+  "pzv.loading": ["주변 동물병원을 찾는 중…", "Looking for nearby vet clinics…", "近くの動物病院を探しています…", "正在尋找附近動物醫院…"],
+  "pzv.geoErr": ["위치를 받지 못했어요. 위치 권한을 허용하거나 ‘위치 예시로 보기’를 눌러 주세요.", "Couldn't get your location. Allow location access or tap ‘Use example location’.", "位置を取得できませんでした。位置情報を許可するか「例の場所で見る」を押してください。", "拿不到位置。請允許位置權限，或按「用範例位置查看」。"],
+  "pzv.noGeoLib": ["이 브라우저에서는 위치를 쓸 수 없어요. ‘위치 예시로 보기’를 눌러 주세요.", "This browser can't use location. Tap ‘Use example location’ instead.", "このブラウザでは位置情報を使えません。「例の場所で見る」を押してください。", "這個瀏覽器無法使用位置。請按「用範例位置查看」。"],
+  "pzv.loadErr": ["동물병원 목록을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.", "Couldn't load the clinic list. Please try again shortly.", "動物病院リストを読み込めませんでした。しばらくして再度お試しください。", "無法載入動物醫院清單。請稍後再試。"],
+  "pzv.none": ["등록된 동물병원을 찾지 못했어요. 잠시 뒤 다시 시도하거나 ‘위치 예시로 보기’를 눌러 주세요.", "No registered vet clinic was found. Try again shortly or tap ‘Use example location’.", "登録された動物病院が見つかりませんでした。しばらくして再度試すか「例の場所で見る」を押してください。", "找不到登記的動物醫院。請稍後再試，或按「用範例位置查看」。"],
+  "pzv.nearGeo": ["내 위치 기준 가까운 동물병원 2곳이에요. (동물병원 등록정보 기준)", "The two nearest clinics to your location (from the clinic registry).", "現在地から近い動物病院2件です（動物病院の登録情報に基づく）。", "以我的位置為準最近的 2 家動物醫院（依動物醫院登記資料）。"],
+  "pzv.nearSample": ["{place} 기준 가까운 동물병원 2곳이에요. (동물병원 등록정보 기준)", "The two nearest clinics to {place} (from the clinic registry).", "{place}から近い動物病院2件です（動物病院の登録情報に基づく）。", "以 {place} 為準最近的 2 家動物醫院（依動物醫院登記資料）。"],
+  "pzv.open": ["영업 중", "Registered", "営業中", "營業中"],
+  "pzv.h24": ["24시 진료", "24h", "24時間診療", "24 小時看診"],
+  "pzv.hoursNote": ["진료시간은 전화로 확인", "Call to confirm hours", "診療時間は電話で確認", "看診時間請電話確認"],
+  "pzv.moreT": ["3번째 병원부터 · 지도 · 응급 필터 · 전화 걸기", "From clinic #3 · map · night/ER filter · call", "3件目から・地図・夜間救急フィルター・電話", "第 3 家起 · 地圖 · 夜間急診篩選 · 撥電話"],
+  "pzv.moreCover": ["병원 {n}곳 더 · 지도 보기 · 야간/응급 필터 · 전화 걸기는 이용권으로 열려요", "The other {n} clinics, map view, night/emergency filter and calling open with a pass", "他{n}件の病院・地図表示・夜間救急フィルター・電話発信は利用券で開きます", "其他 {n} 家醫院·看地圖·夜間急診篩選·撥電話要用使用券開啟"],
+  "pzv.moreSub": ["전체 목록 · 지도 보기 · 야간/응급 필터 · 전화 걸기", "Full list · map view · night/ER filter · calling", "全リスト・地図表示・夜間救急フィルター・電話発信", "完整清單 · 看地圖 · 夜間急診篩選 · 撥電話"],
+  "pzv.featMap": ["지도 보기", "Map view", "地図で見る", "看地圖"],
+  "pzv.featFilter": ["야간/응급 필터", "Night/ER filter", "夜間・救急フィルター", "夜間·急診篩選"],
+  "pzv.featCall": ["전화 걸기", "Call", "電話をかける", "撥電話"],
+  "pzv.src": ["동물병원 정보: 행정안전부 지방행정 인허가 데이터 ({date} 기준) · 진료시간·응급 여부는 병원에 전화로 확인하세요.", "Clinic data: Ministry of the Interior and Safety local licensing data (as of {date}) · Call the clinic to confirm hours and emergency care.", "動物病院情報：行政安全部の地方行政許認可データ（{date}基準）・診療時間・救急対応は病院に電話でご確認ください。", "動物醫院資料：行政安全部地方行政許可資料（{date} 基準）· 看診時間·急診請打電話向醫院確認。"],
+
+  /* ---- ⑤ 맡김 공유 맛보기(아찌 카드 예시 → 만들기·복사 공유 잠금) ---- */
+  "stv.badge": ["맡김 카드 맛보기", "Handover card preview", "お預けカードお試し", "托顧卡搶先體驗"],
+  "stv.title": ["아찌 맡김 카드 예시 미리보기", "Ajji handover card — sample preview", "アッチのお預けカード 見本プレビュー", "Achi 托顧卡範例預覽"],
+  "stv.desc": ["맡기는 사람이 한눈에 볼 수 있게 급여·알러지 주의·약·산책·비상연락을 한 장으로 정리한 예시예요.", "A sample one-pager for the sitter — feeding, allergy watch, medication, walks and emergency contact at a glance.", "預かる人がひと目で分かるように、ごはん・アレルギー注意・薬・散歩・緊急連絡先を1枚にまとめた見本です。", "讓托顧者一眼看懂的一頁範例：餵食·過敏注意·用藥·散步·緊急聯絡。"],
+  "stv.sampleTag": ["예시", "Sample", "見本", "範例"],
+  "stv.name": ["아찌", "Ajji", "アッチ", "Achi"],
+  "stv.sub": ["말티즈 · 5살", "Maltese · 5 yrs", "マルチーズ・5歳", "馬爾濟斯 · 5 歲"],
+  "stv.foodT": ["급여", "Feeding", "ごはん", "餵食"],
+  "stv.foodV": ["하루 2번 · 아침 7시 40g, 저녁 7시 40g", "Twice a day · 40 g at 7:00 and 19:00", "1日2回・朝7時40g、夜7時40g", "一天 2 次 · 早上 7 點 40g、晚上 7 點 40g"],
+  "stv.alT": ["알러지 주의", "Allergy watch", "アレルギー注意", "過敏注意"],
+  "stv.alV": ["닭고기 · 유제품 (간식은 성분표 확인)", "Chicken · dairy (check treat labels)", "鶏肉・乳製品（おやつは原材料を確認）", "雞肉 · 乳製品（零食要看成分標示）"],
+  "stv.medT": ["약", "Medication", "薬", "用藥"],
+  "stv.medV": ["심장사상충 예방약 · 매월 1일 1정 (식후)", "Heartworm preventive · 1 tablet on the 1st, after a meal", "フィラリア予防薬・毎月1日1錠（食後）", "心絲蟲預防藥 · 每月 1 日 1 顆（飯後）"],
+  "stv.walkT": ["산책", "Walks", "散歩", "散步"],
+  "stv.walkV": ["아침 7시 30분 · 저녁 8시 각 20분", "7:30 am · 8:00 pm, 20 minutes each", "朝7時30分・夜8時 各20分", "早上 7:30 · 晚上 8 點各 20 分鐘"],
+  "stv.emT": ["비상연락", "Emergency contact", "緊急連絡先", "緊急聯絡"],
+  "stv.emV": ["보호자 010-0000-0000 · 평택 OO동물병원 031-000-0000", "Guardian 010-0000-0000 · Pyeongtaek OO Animal Clinic 031-000-0000", "保護者 010-0000-0000・平沢OO動物病院 031-000-0000", "飼主 010-0000-0000 · 平澤 OO 動物醫院 031-000-0000"],
+  "stv.foot": ["예시 카드예요 · 실제 맡김 카드는 내 아이 정보로 만들어져요.", "This is a sample — your own card is built from your dog's info.", "見本カードです・実際のお預けカードは自分の犬の情報で作られます。", "這是範例卡 · 實際托顧卡會用你的狗狗資料製作。"],
+  "stv.make": ["내 아이 정보로 맡김 카드 만들기", "Make a handover card from my dog's info", "自分の犬の情報でお預けカードを作る", "用我的狗狗資料製作托顧卡"],
+  "stv.share": ["카톡/텍스트 복사 공유", "Copy & share via KakaoTalk / text", "カカオ・テキストでコピー共有", "複製分享到 KakaoTalk／簡訊"],
+  "stv.cover": ["맡김 카드 만들기 · 복사 공유는 이용권으로 열려요", "Making your card and copy-share open with a pass", "お預けカード作成・コピー共有は利用券で開きます", "製作托顧卡·複製分享要用使用券開啟"],
+  "stv.coverSub": ["내 아이 알러지는 ② 간식 판독 탭에서 자동으로 넘어와요", "Your dog's allergies carry over from tab ② Treat check", "愛犬のアレルギーは②おやつ判定タブから自動で反映されます", "狗狗的過敏會從 ② 零食判讀分頁自動帶入"],
 };
 
 /* =====================================================================
@@ -4043,6 +4169,7 @@ function payLockHtml(fk, inSheet){
     '<p class="pay-fee">' + esc(t("pay.fee")) + "</p>" +
     '<p class="pay-early">' + esc(t("pay.early")) + "</p>" +
     '<p class="pay-alt">' + t("pay.alt", {link: payGumLink()}) + "</p>" +
+    '<p class="pay-quick">' + esc(t("pay.gumQuick")) + "</p>" +
     '<div class="pay-codebox">' +
       '<label for="' + id + '">' + esc(t("pay.codeLabel")) + "</label>" +
       '<div class="pay-form">' +
@@ -4052,6 +4179,7 @@ function payLockHtml(fk, inSheet){
       '<p class="pay-msg" data-paymsg="' + f + '" role="status" aria-live="polite"></p>' +
     "</div>" +
     '<p class="pay-note">' + t("pay.note") + "</p>" +
+    '<p class="pay-keep">' + esc(t("pay.keep")) + "</p>" +
   "</div>";
 }
 
@@ -4132,6 +4260,217 @@ function rtTeaserToggle(sid, dogId){
   if(typeof arokkoTrack === "function") arokkoTrack("routine_teaser_check", {on:!!st.dogs[dogId]});
 }
 
+/* ---- ④ 병원·위치 맛보기(무료 방문자가 주변 동물병원 2곳을 먼저 본다) ----
+   위치를 허용하거나 '위치 예시'(평택역)를 누르면 사이트가 함께 내려받는 공공데이터(vets.json)에서
+   가장 가까운 동물병원을 골라 상위 2곳의 이름·거리·주소·영업 상태를 먼저 보여 주고,
+   3번째 병원부터의 목록·지도 보기·야간/응급 필터·전화 걸기는 블러/잠금 처리한 뒤 이용권 잠금 카드를 붙인다.
+   데이터: 행정안전부 지방행정 인허가 동물병원 (vets.json, 사이트와 같은 곳에서 내려받는다). */
+var PZ_SAMPLE = {lat:36.99158, lng:127.08626};
+var PZ = {busy:false, geoBusy:false, seq:0, loc:null, from:"", items:null, error:""};
+var VETS = {items:null, meta:null, loading:null};
+function vetsLoad(){
+  if(VETS.items) return Promise.resolve(VETS.items);
+  if(VETS.loading) return VETS.loading;
+  var ctl = null, timer = null;
+  try{ ctl = new AbortController(); }catch(e){ ctl = null; }
+  if(ctl) timer = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 15000);
+  VETS.loading = fetch("vets.json", {headers:{"Accept":"application/json"}, signal:ctl ? ctl.signal : undefined})
+    .then(function(r){
+      if(timer) clearTimeout(timer);
+      if(!r.ok) throw new Error("http-" + r.status);
+      return r.json();
+    }).then(function(d){
+      var arr = (d && d.items) ? d.items : [];
+      VETS.items = arr; VETS.meta = {f:(d && d.f) || "", s:(d && d.s) || ""};
+      VETS.loading = null;
+      return arr;
+    }).catch(function(e){
+      if(timer) clearTimeout(timer);
+      VETS.loading = null;
+      throw e;
+    });
+  return VETS.loading;
+}
+function pzHav(lat1, lng1, lat2, lng2){
+  var R = 6371000, dLat = (lat2 - lat1) * Math.PI / 180, dLng = (lng2 - lng1) * Math.PI / 180;
+  var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+function pzFmtDist(m){
+  if(!isFinite(m)) return "";
+  if(m < 1000) return Math.round(m / 10) * 10 + "m";
+  if(m < 10000) return (m / 1000).toFixed(1) + "km";
+  return Math.round(m / 1000) + "km";
+}
+function pzNear(lat, lng){
+  var src = VETS.items || [], out = [], i, it, d, near = [];
+  for(i = 0; i < src.length; i++){
+    it = src[i];
+    if(!it || it.length < 5) continue;
+    d = pzHav(lat, lng, it[3], it[4]);
+    out.push({name:it[0], addr:it[1] || "", phone:it[2] || "", lat:it[3], lng:it[4], dist:d, h24:/24\s*시|24\s*시간|응급/.test(String(it[0] || ""))});
+  }
+  out.sort(function(a, b){ return a.dist - b.dist; });
+  /* 주변 20km 안의 병원을 가까운 순으로 — 한 곳도 없으면 가까운 3곳만이라도 보여 준다 */
+  for(i = 0; i < out.length; i++){ if(out[i].dist <= 20000) near.push(out[i]); }
+  if(!near.length) near = out.slice(0, 3);
+  return near;
+}
+function pzSrcDate(){ return (VETS.meta && VETS.meta.f) ? VETS.meta.f : "2026-12-18"; }
+function pzUseCoords(lat, lng, from){
+  if(!isFinite(lat) || !isFinite(lng)) return;
+  var seq = ++PZ.seq;
+  PZ.loc = {lat:lat, lng:lng}; PZ.from = from; PZ.busy = true; PZ.error = ""; PZ.items = null;
+  pzRender();
+  vetsLoad().then(function(){
+    if(seq !== PZ.seq) return;
+    PZ.busy = false;
+    PZ.items = pzNear(PZ.loc.lat, PZ.loc.lng);
+    if(!PZ.items.length) PZ.error = "none";
+    pzRender();
+    if(typeof arokkoTrack === "function") arokkoTrack("place_teaser_loaded", {from:from, count:PZ.items.length});
+  }).catch(function(){
+    if(seq !== PZ.seq) return;
+    PZ.busy = false; PZ.error = "load"; pzRender();
+  });
+}
+function pzGeo(){
+  if(PZ.geoBusy) return;
+  if(!navigator.geolocation){ PZ.error = "nogeo"; PZ.busy = false; pzRender(); return; }
+  PZ.geoBusy = true; PZ.error = ""; PZ.busy = true; PZ.items = null; PZ.from = "geo"; PZ.loc = null;
+  pzRender();
+  if(typeof arokkoTrack === "function") arokkoTrack("place_teaser_geo", {step:"request"});
+  navigator.geolocation.getCurrentPosition(function(pos){
+    PZ.geoBusy = false;
+    if(typeof arokkoTrack === "function") arokkoTrack("place_teaser_geo", {step:"ok"});
+    pzUseCoords(pos.coords.latitude, pos.coords.longitude, "geo");
+  }, function(err){
+    PZ.geoBusy = false; PZ.busy = false; PZ.error = "geo"; pzRender();
+    if(typeof arokkoTrack === "function") arokkoTrack("place_teaser_geo", {step:"fail", code:(err && err.code) || 0});
+  }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
+}
+function pzSample(){
+  if(typeof arokkoTrack === "function") arokkoTrack("place_teaser_sample", {});
+  pzUseCoords(PZ_SAMPLE.lat, PZ_SAMPLE.lng, "sample");
+}
+function pzStatusHtml(){
+  var cls = "", msg = "";
+  if(PZ.busy){ msg = t("pzv.loading"); }
+  else if(PZ.error === "geo"){ cls = " warn"; msg = t("pzv.geoErr"); }
+  else if(PZ.error === "nogeo"){ cls = " warn"; msg = t("pzv.noGeoLib"); }
+  else if(PZ.error === "load"){ cls = " warn"; msg = t("pzv.loadErr"); }
+  else if(PZ.error === "none"){ cls = " warn"; msg = t("pzv.none"); }
+  else if(PZ.items && PZ.items.length){
+    cls = " ok";
+    msg = PZ.from === "geo" ? t("pzv.nearGeo") : t("pzv.nearSample", {place:t("pzv.sampleName")});
+  } else { msg = t("pzv.idle"); }
+  return '<p class="pz-status' + cls + '" id="pzStatus" role="status" aria-live="polite">' + esc(msg) + '</p>';
+}
+function placeTeaserHtml(){
+  var busy = PZ.busy || PZ.geoBusy;
+  var btnLabel = PZ.geoBusy ? t("pzv.geoBusy") : t("pzv.geo");
+  var items = PZ.items || [], i, it, rows = "", feats = "", lockSvg = payIconLock();
+  var html = '<div class="pz-teaser">' +
+    '<section class="card pz-tcard" aria-labelledby="pzT">' +
+      '<span class="rt-tbadge">' + esc(t("pzv.badge")) + '</span>' +
+      '<h2 id="pzT">' + esc(t("pzv.title")) + '</h2>' +
+      '<p class="pz-desc">' + esc(t("pzv.desc")) + '</p>' +
+      '<div class="pz-actions">' +
+        '<button type="button" class="btn-primary" data-pzgeo="1"' + (busy ? " disabled" : "") + '>' + esc(btnLabel) + '</button>' +
+        '<button type="button" class="btn-ghost" data-pzsample="1"' + (busy ? " disabled" : "") + '>' + esc(t("pzv.sample")) + '</button>' +
+      '</div>' +
+      pzStatusHtml();
+  if(items.length){
+    var top = items.slice(0, 2);
+    html += '<ul class="pz-list">';
+    for(i = 0; i < top.length; i++){
+      it = top[i];
+      html += '<li class="pz-vet">' +
+        '<div class="pz-vet-top"><b class="pz-vet-name">' + esc(it.name) + '</b><span class="pz-dist">' + esc(pzFmtDist(it.dist)) + '</span></div>' +
+        (it.addr ? '<p class="pz-vet-addr">' + esc(it.addr) + '</p>' : '') +
+        '<p class="pz-vet-meta"><span class="pz-open"><i aria-hidden="true"></i>' + esc(t("pzv.open")) + '</span>' +
+          (it.h24 ? '<span class="pz-tag24">' + esc(t("pzv.h24")) + '</span>' : '') +
+          '<span class="pz-hours">' + esc(t("pzv.hoursNote")) + '</span></p>' +
+      '</li>';
+    }
+    html += '</ul>';
+  }
+  html += '</section>';
+  if(items.length > 2){
+    var rest = items.slice(2, 6);
+    for(i = 0; i < rest.length; i++){
+      it = rest[i];
+      rows += '<div class="pz-more-row"><span class="n">' + esc(it.name) + '</span><span class="d">' + esc(pzFmtDist(it.dist)) + '</span></div>';
+    }
+    feats = '<div class="pz-feats" aria-hidden="true">' +
+      '<span class="pz-feat">' + lockSvg + esc(t("pzv.featMap")) + '</span>' +
+      '<span class="pz-feat">' + lockSvg + esc(t("pzv.featFilter")) + '</span>' +
+      '<span class="pz-feat">' + lockSvg + esc(t("pzv.featCall")) + '</span></div>';
+    html += '<section class="pz-more" aria-label="' + esc(t("pzv.moreT")) + '">' +
+      '<p class="pz-more-t">' + esc(t("pzv.moreT")) + '</p>' +
+      '<div class="pz-more-list" aria-hidden="true">' + rows + '</div>' + feats +
+      '<div class="pz-more-cover">' +
+        '<span class="lk2" aria-hidden="true">' + lockSvg + '</span>' +
+        '<b>' + esc(t("pzv.moreCover", {n:items.length - 2})) + '</b>' +
+        '<span class="sub">' + esc(t("pzv.moreSub")) + '</span>' +
+      '</div>' +
+    '</section>';
+  }
+  if(items.length) html += '<p class="pz-src">' + esc(t("pzv.src", {date:pzSrcDate()})) + '</p>';
+  html += payLockHtml("place", false) + '</div>';
+  return html;
+}
+function pzRender(){
+  if(payOn()) return;
+  var lock = document.querySelector("#panel-t3 [data-lock]");
+  if(!lock) return;
+  lock.innerHTML = placeTeaserHtml();
+  lock.hidden = false;
+}
+
+/* ---- ⑤ 맡김 공유 맛보기(무료 방문자가 아찌 맡김 카드 예시를 먼저 본다) ----
+   예시 카드(급여·알러지 주의·약·산책·비상연락)를 보여 주고, '내 아이 정보로 맡김 카드 만들기'와
+   '카톡/텍스트 복사 공유'는 블러/잠금 처리한 뒤 이용권 잠금 카드를 붙인다. */
+function stvRow(labelKey, valKey){
+  return '<div class="ro-sec"><h4>' + esc(t(labelKey)) + '</h4><p>' + esc(t(valKey)) + '</p></div>';
+}
+function shareTeaserHtml(){
+  var av = dogAV(AVATARS[2 % AVATARS.length], 42);
+  var lockSvg = payIconLock();
+  return '<div class="st-teaser">' +
+    '<section class="card st-tcard" aria-labelledby="stT">' +
+      '<span class="rt-tbadge">' + esc(t("stv.badge")) + '</span>' +
+      '<h2 id="stT">' + esc(t("stv.title")) + '</h2>' +
+      '<p class="st-desc">' + esc(t("stv.desc")) + '</p>' +
+      '<article class="ro-card st-sample" aria-label="' + esc(t("stv.title")) + '">' +
+        '<span class="st-sample-tag">' + esc(t("stv.sampleTag")) + '</span>' +
+        '<div class="ro-head"><span class="dog-av">' + av + '</span>' +
+          '<div><div class="nm">' + esc(t("stv.name")) + '</div><div class="sub">' + esc(t("stv.sub")) + '</div></div></div>' +
+        stvRow("stv.foodT", "stv.foodV") +
+        stvRow("stv.alT", "stv.alV") +
+        stvRow("stv.medT", "stv.medV") +
+        stvRow("stv.walkT", "stv.walkV") +
+        stvRow("stv.emT", "stv.emV") +
+        '<p class="ro-foot">' + esc(t("stv.foot")) + '</p>' +
+      '</article>' +
+    '</section>' +
+    '<section class="st-locked" aria-label="' + esc(t("stv.cover")) + '">' +
+      '<div class="st-locklist" aria-hidden="true">' +
+        '<span class="st-lockbtn a">' + lockSvg + esc(t("stv.make")) + '</span>' +
+        '<span class="st-lockbtn b">' + lockSvg + esc(t("stv.share")) + '</span>' +
+      '</div>' +
+      '<div class="st-lockcover">' +
+        '<span class="lk2" aria-hidden="true">' + lockSvg + '</span>' +
+        '<b>' + esc(t("stv.cover")) + '</b>' +
+        '<span class="sub">' + esc(t("stv.coverSub")) + '</span>' +
+      '</div>' +
+    '</section>' +
+    payLockHtml("share", false) +
+  '</div>';
+}
+
 /* ---- 인앱 브라우저 안내 ----
    인스타·쓰레드·카톡·페이스북·네이버 같은 앱의 내장 브라우저에서는 크몽 로그인·결제가 끊기기 쉬워
    '다른 브라우저로 열기'와 '주소 복사'를 안내한다.
@@ -4201,6 +4540,8 @@ function payRenderLocks(){
     el = document.querySelector('[data-lock="' + k + '"]');
     if(el){
       if(k === "t5" && typeof rtTeaserHtml === "function") el.innerHTML = rtTeaserHtml();
+      else if(k === "t3" && typeof placeTeaserHtml === "function") el.innerHTML = placeTeaserHtml();
+      else if(k === "t4" && typeof shareTeaserHtml === "function") el.innerHTML = shareTeaserHtml();
       else el.innerHTML = payLockHtml(k, false);
     }
   }
@@ -4254,6 +4595,8 @@ function applyPaywall(){
     w = p.querySelector(".wrap");
     if(lock){
       if(k === "t5" && typeof rtTeaserHtml === "function"){ if(!on) lock.innerHTML = rtTeaserHtml(); }
+      else if(k === "t3" && typeof placeTeaserHtml === "function"){ if(!on) lock.innerHTML = placeTeaserHtml(); }
+      else if(k === "t4" && typeof shareTeaserHtml === "function"){ if(!on) lock.innerHTML = shareTeaserHtml(); }
       else if(!lock.innerHTML) lock.innerHTML = payLockHtml(k, false);
       lock.hidden = on;
     }
@@ -5767,6 +6110,12 @@ function setMainTab(id){
       if(id === "t5" && typeof rtTeaserHtml === "function"){
         if(lk) lk.innerHTML = rtTeaserHtml();
         if(typeof arokkoTrack === "function") arokkoTrack("routine_teaser_view", {where:"tab"});
+      } else if(id === "t3" && typeof placeTeaserHtml === "function"){
+        if(lk) lk.innerHTML = placeTeaserHtml();
+        if(typeof arokkoTrack === "function") arokkoTrack("place_teaser_view", {where:"tab"});
+      } else if(id === "t4" && typeof shareTeaserHtml === "function"){
+        if(lk) lk.innerHTML = shareTeaserHtml();
+        if(typeof arokkoTrack === "function") arokkoTrack("share_teaser_view", {where:"tab"});
       } else if(lk && !lk.innerHTML) lk.innerHTML = payLockHtml(PAY_FEATURES[id], false);
       if(typeof arokkoTrack === "function") arokkoTrack("paywall_view", {feature:id, where:"tab"});
     }
@@ -9775,6 +10124,7 @@ var BK_PREFIXES = ["dog:", "hist:", "lab:idx:", "lab:r:", "lab:custom:", "lab:hi
 function bkHas(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
 function bkIsKey(k){
   if(!k) return false;
+  if(k === PAY_KEY) return true;   /* 남은 6개월 이용권도 백업에 함께 담아 기기를 바꿔도 이어 쓴다 */
   if(BK_INDEX_KEYS[k]) return true;
   for(var i = 0; i < BK_PREFIXES.length; i++){ if(k.indexOf(BK_PREFIXES[i]) === 0) return true; }
   return false;
@@ -9803,12 +10153,14 @@ function bkCounts(data){
         if(bkHas(data[k], dk) && data[k][dk] && data[k][dk].stamp) c.routine++;
       }
     }
+    else if(k === PAY_KEY) c.pass = 1;
   }
   return c;
 }
 function bkSummary(c){
   var s = t("bk.summary", {dogs:c.dogs, history:c.history, lab:c.lab, care:c.care});
   if(c.routine) s += t("bk.summaryRoutine", {routine:c.routine});
+  if(c.pass) s += t("bk.summaryPass");
   return s;
 }
 function bk2(n){ return (n < 10 ? "0" : "") + n; }
@@ -9918,6 +10270,15 @@ function bkReadFile(f){
 }
 function bkCleanValue(k, v){
   var id, d, arr, i, kk, out, exp;
+  if(k === PAY_KEY){
+    /* 이용권 기록: 남은 기간이 있는 것만 옮긴다 */
+    if(!v || typeof v !== "object" || Array.isArray(v)) return undefined;
+    var pst = Number(v.start), pex = Number(v.exp);
+    if(!isFinite(pst) || !isFinite(pex) || pex <= pst || pex <= Date.now()) return undefined;
+    var pout = {v:1, start:pst, exp:pex};
+    if(typeof v.tag === "string" && v.tag) pout.tag = v.tag.replace(/[^a-zA-Z0-9]/g, "").slice(0, 16);
+    return pout;
+  }
   if(k === "dogs:index" || k === "hist:index" || k.indexOf("lab:idx:") === 0){
     if(!Array.isArray(v)) return undefined;
     arr = [];
@@ -10085,6 +10446,10 @@ function bkApply(){
   }
   var old = bkLiveKeys(), snapshot = [], keepRoutine = [], hasRoutine = false, kk;
   for(k in data){ if(bkHas(data, k) && k.indexOf("routine:") === 0){ hasRoutine = true; break; } }
+  /* 이용권이 없는 예전 백업을 불러올 때는 지금 기기의 이용권 기록을 그대로 둔다 */
+  var hasPass = false, keepPass = null;
+  for(k in data){ if(bkHas(data, k) && k === PAY_KEY){ hasPass = true; break; } }
+  if(!hasPass){ try{ keepPass = LS.getItem(PAY_KEY); }catch(e){ keepPass = null; } }
   for(i = 0; i < old.length; i++){
     /* 루틴이 없던 예전 백업을 불러올 때는 지금 기기의 루틴 설정·기록을 그대로 둔다 */
     if(!hasRoutine && old[i].indexOf("routine:") === 0) keepRoutine.push([old[i], LS.getItem(old[i])]);
@@ -10096,6 +10461,7 @@ function bkApply(){
     for(kk = 0; kk < keepRoutine.length; kk++){
       if(keepRoutine[kk][1] !== null) LS.setItem(keepRoutine[kk][0], keepRoutine[kk][1]);
     }
+    if(keepPass !== null) LS.setItem(PAY_KEY, keepPass);
   }catch(e){
     try{
       var now = bkLiveKeys(), j;
@@ -10678,6 +11044,13 @@ function init(){
   if(rtLockBox) rtLockBox.addEventListener("click", function(e){
     var tb = e.target && e.target.closest ? e.target.closest("[data-rtteaser]") : null;
     if(tb) rtTeaserToggle(tb.getAttribute("data-rtteaser"), tb.getAttribute("data-dog"));
+  });
+  /* 무료 상태 ④ 병원·위치 맛보기 — '내 위치 허용' 또는 '위치 예시로 보기' 버튼 */
+  var pzLockBox = document.querySelector("#panel-t3 [data-lock]");
+  if(pzLockBox) pzLockBox.addEventListener("click", function(e){
+    var tg = e.target && e.target.closest ? e.target.closest("[data-pzgeo],[data-pzsample]") : null;
+    if(!tg || tg.disabled) return;
+    if(tg.hasAttribute("data-pzgeo")) pzGeo(); else pzSample();
   });
   $("#rtEditToggle").addEventListener("click", function(){
     RT.editing = !RT.editing;
