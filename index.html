@@ -1715,12 +1715,53 @@
   .pay-keep{margin:9px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--paper2);
     font-size:10.5px;line-height:1.55;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
   .pay-keep:before{content:"✓ ";font-weight:800;color:var(--green)}
-  /* 앱 모드(구글플레이 정책)에서는 결제 링크·가격을 감춘다 — 코드 입력만 남긴다 */
+  /* 안심 배지 + 2줄 FAQ (페이월 카드·이용권 카드 결제 버튼 바로 아래) */
+  .pay-trust{display:flex;align-items:flex-start;justify-content:center;gap:6px;margin:9px 0 0;padding:8px 10px;border-radius:10px;
+    background:var(--green-soft);border:1px solid rgba(21,128,61,.22);color:var(--ink);font-size:11px;font-weight:700;line-height:1.45;
+    text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+  .pay-trust svg{flex:0 0 auto;width:14px;height:14px;margin-top:1px;color:var(--green);display:block}
+  .pay-faq{display:grid;gap:5px;margin:7px 0 0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper2);text-align:left}
+  .pay-faq p{margin:0;font-size:10.5px;line-height:1.55;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .pay-faq p:first-child{font-weight:600;color:var(--ink)}
+  /* 잠금 블러 오버레이 정중앙 원탭 결제 버튼 */
+  .blur-buy{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 18px;
+    border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-family:var(--display);font-weight:400;font-size:14px;line-height:1.25;
+    letter-spacing:.005em;white-space:nowrap;word-break:keep-all;box-shadow:0 10px 24px -8px rgba(17,17,19,.55),0 0 0 3px rgba(255,255,255,.92);
+    transition:transform .12s ease,background .12s ease}
+  .blur-buy:hover{transform:translateY(-1px);background:#000}
+  .blur-buy:active{transform:translateY(0);background:var(--accent-strong)}
+  .blur-buy svg{flex:0 0 auto;width:15px;height:15px;display:block}
+  @media (max-width:360px){ .blur-buy{font-size:13px;padding:9px 14px} }
+  .pz-more.has-cta,.st-locked.has-cta,.rt-tmore.has-cta{min-height:232px}
+  .pz-more-cover.has-cta,.st-lockcover.has-cta,.rt-tmore-cover.has-cta{display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);
+    justify-items:center;align-items:center;gap:2px;padding:12px 12px 10px;background:rgba(255,255,255,.62)}
+  .pz-more-cover.has-cta .cover-top,.st-lockcover.has-cta .cover-top,.rt-tmore-cover.has-cta .cover-top{grid-row:1;align-self:end;
+    display:flex;flex-direction:column;align-items:center;gap:2px;max-width:100%}
+  .pz-more-cover.has-cta .blur-buy,.st-lockcover.has-cta .blur-buy,.rt-tmore-cover.has-cta .blur-buy{grid-row:2;margin:5px 0}
+  .pz-more-cover.has-cta .sub,.st-lockcover.has-cta .sub,.rt-tmore-cover.has-cta .sub{grid-row:3;align-self:start}
+  /* 다견 비교 잠금 카드(웹): 흐린 아이 미리보기 + 정중앙 원탭 버튼 */
+  .dog-lock-blur{grid-column:1 / -1;position:relative;width:100%;border:1px solid var(--line-2);border-radius:12px;background:var(--paper2);overflow:hidden;min-height:132px}
+  .dl-blurlist{display:grid;gap:6px;padding:10px 11px;filter:blur(2px);opacity:.55;pointer-events:none;user-select:none}
+  .dl-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:7px 9px;font-size:11.5px;font-weight:700;min-width:0}
+  .dl-row .dl-av{flex:0 0 auto;width:28px;height:28px;border-radius:50%;overflow:hidden;display:block}
+  .dl-row .dl-av img{width:28px;height:28px;display:block}
+  .dl-row .dl-nm{flex:0 0 auto;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dl-row .dl-br{flex:1 1 auto;min-width:0;font-weight:500;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px}
+  .dl-cover{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);justify-items:center;align-items:center;gap:2px;
+    padding:10px 12px;text-align:center;background:rgba(255,255,255,.6)}
+  .dl-cover .dl-tt{grid-row:1;align-self:end;display:flex;flex-direction:column;gap:2px;max-width:100%}
+  .dl-cover .dl-tt b{font-family:var(--display);font-weight:400;font-size:12.5px;line-height:1.35;color:var(--ink);word-break:keep-all}
+  .dl-cover .dl-tt span{font-size:10px;line-height:1.4;color:var(--ink-soft);word-break:keep-all}
+  .dl-cover .blur-buy{grid-row:2;margin:5px 0}
+  /* 앱 모드(구글플레이 정책)에서는 결제 링크·가격·안심배지·FAQ·원탭버튼을 감춘다 — 코드 입력만 남긴다 */
   html.app-mode .pay-buy,
   html.app-mode .pay-fee,
   html.app-mode .pay-early,
   html.app-mode .pay-quick,
   html.app-mode .pay-cmp,
+  html.app-mode .pay-trust,
+  html.app-mode .pay-faq,
+  html.app-mode .blur-buy,
   html.app-mode .pay-alt{display:none !important}
   /* 결제 수단 한눈 비교 (크몽 vs 검로드) — 페이월 카드·이용권 카드 공용 */
   .pay-cmp{margin:10px 0 0;border:1px solid var(--line);border-radius:11px;background:var(--paper2);padding:9px 10px 10px}
@@ -2550,6 +2591,14 @@
               <p class="pl-fee" data-i18n="plan.gumFee">달러 청구 · 카드사 환율 적용</p>
             </div>
             <p class="pl-soon" data-plan-soon="six" data-i18n="plan.soon">판매 준비 중</p>
+          </div>
+          <div class="pay-trust" role="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.4c0 4.3 2.9 7.5 7 9.1 4.1-1.6 7-4.8 7-9.1V6l-7-3Z"/><path d="m9 12 2 2 4-4.2"/></svg>
+            <span data-i18n="pay.trust">1회 결제(자동구독 X) · 미사용 100% 환불 · 평균 10분 이내 코드 발송</span>
+          </div>
+          <div class="pay-faq">
+            <p data-i18n="pay.faq1">Q. 폰을 바꿔도 남은 기간을 쓰나요? → 네, 상단 [백업] 파일로 기기를 옮겨 그대로 쓸 수 있어요.</p>
+            <p data-i18n="pay.faq2">Q. 매달 자동 결제되나요? → 아니오, 1회 결제로 6개월 이용권이 열립니다.</p>
           </div>
         </article>
       </div>
@@ -3482,6 +3531,10 @@ var STR = {
   "pay.dogLockT": ["등록된 아이 {n}마리 더 있어요", "{n} more dogs are registered", "登録済みの犬がさらに{n}匹います", "還有 {n} 隻已登記的狗狗"],
   "pay.dogLockD": ["다견(2마리 이상) 등록·아이별 비교는 이용권으로 열립니다.", "Registering more dogs and comparing them opens with a pass.", "多頭（2匹以上）の登録・犬ごとの比較は利用券で開きます。", "登記更多狗狗與逐隻比較要用使用券開啟。"],
   "pay.dogLockGo": ["이용권 보기", "See pass", "利用券を見る", "查看使用券"],
+  "pay.trust": ["1회 결제(자동구독 X) · 미사용 100% 환불 · 평균 10분 이내 코드 발송", "One-time payment (no subscription) · 100% refund if unused · instant code via Gumroad", "1回決済（自動更新なし）・未使用なら100%返金・Gumroadはコード即時発行", "一次付款（不自動續訂）· 未使用 100% 退款 · Gumroad 付款後立即發碼"],
+  "pay.faq1": ["Q. 폰을 바꿔도 남은 기간을 쓰나요? → 네, 상단 [백업] 파일로 기기를 옮겨 그대로 쓸 수 있어요.", "Q. If I change phones, can I use the remaining period? → Yes — use the [Backup] file at the top to move it and keep going.", "Q. 機種変更しても残りの期間は使えますか？ → はい、上の［バックアップ］ファイルで移してそのまま使えます。", "Q. 換手機也能使用剩下的期間嗎？ → 可以，用上方的 [備份] 檔案移到新裝置就能繼續使用。"],
+  "pay.faq2": ["Q. 매달 자동 결제되나요? → 아니오, 1회 결제로 6개월 이용권이 열립니다.", "Q. Am I billed every month? → No — one payment opens the 6-month pass.", "Q. 毎月自動で請求されますか？ → いいえ、1回の決済で6か月利用券が開きます。", "Q. 每月會自動扣款嗎？ → 不會，一次付款就能開啟 6 個月使用券。"],
+  "blur.cta": ["월 983원 · 5,900원 바로 열기", "₩983/mo · Open now for ₩5,900", "月983ウォン · 5,900ウォンですぐ開く", "每月約 983 韓元 · 5,900 韓元立即開啟"],
   /* ---- 검사지 1회 무료 체험 ---- */
   "lt.badge": ["무료 체험 1회 제공", "One free try", "無料体験 1回", "免費體驗 1 次"],
   "lt.title": ["검사지 번역, 지금 1회 무료로 써 보세요", "Try the lab report reading once, free", "検査結果の翻訳を今1回無料で試せます", "檢驗報告翻譯，現在可免費體驗 1 次"],
@@ -4304,6 +4357,23 @@ function payGumLink(){
   if(!GUMROAD_AROKKO_URL) return esc(t("pay.gumPlain"));
   return '<a href="' + GUMROAD_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="gumroad">' + esc(t("pay.gum")) + "</a>";
 }
+function payShieldSvg(){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.4c0 4.3 2.9 7.5 7 9.1 4.1-1.6 7-4.8 7-9.1V6l-7-3Z"/><path d="m9 12 2 2 4-4.2"/></svg>';
+}
+function payTrustHtml(){
+  return '<div class="pay-trust" role="note">' + payShieldSvg() + '<span>' + esc(t("pay.trust")) + '</span></div>' +
+    '<div class="pay-faq">' +
+      '<p>' + esc(t("pay.faq1")) + '</p>' +
+      '<p>' + esc(t("pay.faq2")) + '</p>' +
+    '</div>';
+}
+/* 잠금 블러 오버레이 정중앙의 원탭 결제 버튼 — 앱 모드(?app=1)에서는 아예 렌더하지 않는다 */
+function blurBuyCtaHtml(){
+  if(inAppModeOn()) return "";
+  return '<a class="blur-buy" href="' + KMONG_AROKKO_6M_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="kmong" data-paywhere="blur">' +
+    '<span>' + esc(t("blur.cta")) + '</span>' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a>';
+}
 /* 결제 수단 한눈 비교(크몽 vs 검로드) — 페이월 카드와 이용권 카드에 같은 모양으로 넣는다.
    앱 모드(?app=1)에서는 CSS(html.app-mode .pay-cmp)로 감춘다. */
 function payCmpHtml(){
@@ -4331,6 +4401,7 @@ function payLockHtml(fk, inSheet){
     '<p class="pay-desc">' + t("pay." + f + ".d") + "</p>" +
     '<a class="pay-buy" href="' + KMONG_AROKKO_6M_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="kmong">' +
       payIconLock() + "<span>" + esc(t("pay.buy")) + "</span></a>" +
+    payTrustHtml() +
     '<p class="pay-fee">' + esc(t("pay.fee")) + "</p>" +
     '<p class="pay-early">' + esc(t("pay.early")) + "</p>" +
     payCmpHtml() +
@@ -4370,7 +4441,7 @@ function rtTeaserCheckSvg(){
 }
 function rtTeaserHtml(){
   if(!RT.cfg) return payLockHtml("routine", false);
-  var pick = rtTeaserPick(), d = pick.dog, s = pick.step, html, rows = "", i, r;
+  var pick = rtTeaserPick(), d = pick.dog, s = pick.step, html, rows = "", i, r, cta = blurBuyCtaHtml();
   if(!d) return payLockHtml("routine", false);
   var on = rtTeaserOn(s, d.id), nm = rtStepName(s);
   var av = dogAV(AVATARS[d.avatar % AVATARS.length], 20);
@@ -4391,13 +4462,17 @@ function rtTeaserHtml(){
       r = pick.rest[i];
       rows += '<div class="rt-tmore-row"><span class="t">' + esc(r.time) + '</span><span class="n">' + esc(rtStepName(r)) + '</span></div>';
     }
-    html += '<section class="rt-tmore" aria-label="' + esc(t("rtteaser.moreT")) + '">' +
+    html += '<section class="rt-tmore' + (cta ? " has-cta" : "") + '" aria-label="' + esc(t("rtteaser.moreT")) + '">' +
       '<p class="rt-tmore-t">' + esc(t("rtteaser.moreT")) + '</p>' +
       '<div class="rt-tmore-list" aria-hidden="true">' + rows + '</div>' +
-      '<div class="rt-tmore-cover">' +
-        '<span class="lk2" aria-hidden="true">' + rtLockSvg() + '</span>' +
-        '<b>' + esc(t("rtteaser.moreCover", {n:pick.rest.length})) + '</b>' +
-        '<span class="sub">' + esc(t("rtteaser.moreSub")) + '</span>' +
+      '<div class="rt-tmore-cover' + (cta ? " has-cta" : "") + '">' +
+        (cta
+          ? '<div class="cover-top"><span class="lk2" aria-hidden="true">' + rtLockSvg() + '</span>' +
+              '<b>' + esc(t("rtteaser.moreCover", {n:pick.rest.length})) + '</b></div>' + cta +
+            '<span class="sub">' + esc(t("rtteaser.moreSub")) + '</span>'
+          : '<span class="lk2" aria-hidden="true">' + rtLockSvg() + '</span>' +
+            '<b>' + esc(t("rtteaser.moreCover", {n:pick.rest.length})) + '</b>' +
+            '<span class="sub">' + esc(t("rtteaser.moreSub")) + '</span>') +
       '</div>' +
     '</section>';
   }
@@ -4537,7 +4612,7 @@ function pzStatusHtml(){
 function placeTeaserHtml(){
   var busy = PZ.busy || PZ.geoBusy;
   var btnLabel = PZ.geoBusy ? t("pzv.geoBusy") : t("pzv.geo");
-  var items = PZ.items || [], i, it, rows = "", feats = "", lockSvg = payIconLock();
+  var items = PZ.items || [], i, it, rows = "", feats = "", lockSvg = payIconLock(), cta = blurBuyCtaHtml();
   var html = '<div class="pz-teaser">' +
     '<section class="card pz-tcard" aria-labelledby="pzT">' +
       '<span class="rt-tbadge">' + esc(t("pzv.badge")) + '</span>' +
@@ -4574,13 +4649,17 @@ function placeTeaserHtml(){
       '<span class="pz-feat">' + lockSvg + esc(t("pzv.featMap")) + '</span>' +
       '<span class="pz-feat">' + lockSvg + esc(t("pzv.featFilter")) + '</span>' +
       '<span class="pz-feat">' + lockSvg + esc(t("pzv.featCall")) + '</span></div>';
-    html += '<section class="pz-more" aria-label="' + esc(t("pzv.moreT")) + '">' +
+    html += '<section class="pz-more' + (cta ? " has-cta" : "") + '" aria-label="' + esc(t("pzv.moreT")) + '">' +
       '<p class="pz-more-t">' + esc(t("pzv.moreT")) + '</p>' +
       '<div class="pz-more-list" aria-hidden="true">' + rows + '</div>' + feats +
-      '<div class="pz-more-cover">' +
-        '<span class="lk2" aria-hidden="true">' + lockSvg + '</span>' +
-        '<b>' + esc(t("pzv.moreCover", {n:items.length - 2})) + '</b>' +
-        '<span class="sub">' + esc(t("pzv.moreSub")) + '</span>' +
+      '<div class="pz-more-cover' + (cta ? " has-cta" : "") + '">' +
+        (cta
+          ? '<div class="cover-top"><span class="lk2" aria-hidden="true">' + lockSvg + '</span>' +
+              '<b>' + esc(t("pzv.moreCover", {n:items.length - 2})) + '</b></div>' + cta +
+            '<span class="sub">' + esc(t("pzv.moreSub")) + '</span>'
+          : '<span class="lk2" aria-hidden="true">' + lockSvg + '</span>' +
+            '<b>' + esc(t("pzv.moreCover", {n:items.length - 2})) + '</b>' +
+            '<span class="sub">' + esc(t("pzv.moreSub")) + '</span>') +
       '</div>' +
     '</section>';
   }
@@ -4604,7 +4683,7 @@ function stvRow(labelKey, valKey){
 }
 function shareTeaserHtml(){
   var av = dogAV(AVATARS[2 % AVATARS.length], 42);
-  var lockSvg = payIconLock();
+  var lockSvg = payIconLock(), cta = blurBuyCtaHtml();
   return '<div class="st-teaser">' +
     '<section class="card st-tcard" aria-labelledby="stT">' +
       '<span class="rt-tbadge">' + esc(t("stv.badge")) + '</span>' +
@@ -4622,15 +4701,19 @@ function shareTeaserHtml(){
         '<p class="ro-foot">' + esc(t("stv.foot")) + '</p>' +
       '</article>' +
     '</section>' +
-    '<section class="st-locked" aria-label="' + esc(t("stv.cover")) + '">' +
+    '<section class="st-locked' + (cta ? " has-cta" : "") + '" aria-label="' + esc(t("stv.cover")) + '">' +
       '<div class="st-locklist" aria-hidden="true">' +
         '<span class="st-lockbtn a">' + lockSvg + esc(t("stv.make")) + '</span>' +
         '<span class="st-lockbtn b">' + lockSvg + esc(t("stv.share")) + '</span>' +
       '</div>' +
-      '<div class="st-lockcover">' +
-        '<span class="lk2" aria-hidden="true">' + lockSvg + '</span>' +
-        '<b>' + esc(t("stv.cover")) + '</b>' +
-        '<span class="sub">' + esc(t("stv.coverSub")) + '</span>' +
+      '<div class="st-lockcover' + (cta ? " has-cta" : "") + '">' +
+        (cta
+          ? '<div class="cover-top"><span class="lk2" aria-hidden="true">' + lockSvg + '</span>' +
+              '<b>' + esc(t("stv.cover")) + '</b></div>' + cta +
+            '<span class="sub">' + esc(t("stv.coverSub")) + '</span>'
+          : '<span class="lk2" aria-hidden="true">' + lockSvg + '</span>' +
+            '<b>' + esc(t("stv.cover")) + '</b>' +
+            '<span class="sub">' + esc(t("stv.coverSub")) + '</span>') +
       '</div>' +
     '</section>' +
     payLockHtml("share", false) +
@@ -4820,7 +4903,7 @@ function payInitEvents(){
     if(c){ payGateClose(); return; }
     var buy = el.closest("[data-paybuy]");
     if(buy && typeof arokkoTrack === "function"){
-      arokkoTrack("pass_buy_click", {plan:"kmong6", product:"pass", channel:(buy.getAttribute("data-paybuy") === "gumroad" ? "gumroad" : "kmong"), where:"paywall"});
+      arokkoTrack("pass_buy_click", {plan:"kmong6", product:"pass", channel:(buy.getAttribute("data-paybuy") === "gumroad" ? "gumroad" : "kmong"), where:(buy.getAttribute("data-paywhere") || "paywall")});
     }
   });
   document.addEventListener("input", function(e){
@@ -5134,13 +5217,30 @@ function dogCardHtml(d, on){
     "</button>" +
   "</div>";
 }
-/* 무료 상태: 둘째 아이부터는 이용권 안내 카드로 (누르면 코드 입력 시트) */
+/* 무료 상태: 둘째 아이부터는 이용권 안내 카드로
+   웹은 흐린 아이 미리보기 정중앙에 원탭 결제 버튼, 앱 모드(?app=1)는 기존 코드 입력 유도 버튼 유지 */
 function dogLockCard(n){
-  return '<button type="button" class="dog-lock" data-paygate="dogs" aria-label="' + esc(t("pay.dogLockT", {n:n})) + '">' +
-    payIconLock() +
-    '<span class="dl-tx"><b>' + esc(t("pay.dogLockT", {n:n})) + "</b>" + esc(t("pay.dogLockD")) + "</span>" +
-    '<span class="dl-go">' + esc(t("pay.dogLockGo")) + "</span>" +
-  "</button>";
+  if(inAppModeOn()){
+    return '<button type="button" class="dog-lock" data-paygate="dogs" aria-label="' + esc(t("pay.dogLockT", {n:n})) + '">' +
+      payIconLock() +
+      '<span class="dl-tx"><b>' + esc(t("pay.dogLockT", {n:n})) + "</b>" + esc(t("pay.dogLockD")) + "</span>" +
+      '<span class="dl-go">' + esc(t("pay.dogLockGo")) + "</span>" +
+    "</button>";
+  }
+  var rest = dogs.slice(PAY_FREE_DOGS), rows = "", i, d;
+  for(i = 0; i < rest.length && i < 3; i++){
+    d = rest[i];
+    rows += '<div class="dl-row"><span class="dl-av">' + dogAV(AVATARS[d.avatar % AVATARS.length], 28) + '</span>' +
+      '<span class="dl-nm">' + esc(d.name) + '</span>' +
+      '<span class="dl-br">' + esc(seedText(d.breed) || t("t1.breedNone")) + '</span></div>';
+  }
+  return '<div class="dog-lock-blur">' +
+    '<div class="dl-blurlist" aria-hidden="true">' + rows + '</div>' +
+    '<div class="dl-cover">' +
+      '<span class="dl-tt"><b>' + esc(t("pay.dogLockT", {n:n})) + '</b><span>' + esc(t("pay.dogLockD")) + '</span></span>' +
+      blurBuyCtaHtml() +
+    '</div>' +
+  '</div>';
 }
 function dogToggle(id){
   selected[id] = !selected[id];
