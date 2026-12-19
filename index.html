@@ -43,8 +43,8 @@
 <!-- 안드로이드·삼성 인터넷·크롬의 강제 다크 모드 자동 반전 방지: 라이트 전용 선언 -->
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light">
-<title>아로꼬(AROKKO) — 강아지 간식 성분·알러지 판독 | 강아지 혈액검사 수치 해석·동물병원 찾기·맡김 노트</title>
-<meta name="description" content="강아지 간식 성분·알러지 판독과 강아지 혈액검사지 수치 해석(BUN·CREA·ALT·ALP·GLU·SDMA), 동물병원 찾기, 맡김 안내서, 오늘 루틴까지 한 곳에서. 간식 판독은 무료(1마리), 설치·로그인 없이 쓰고 입력값은 이 기기에만 저장됩니다.">
+<title>아로꼬 (AROKKO) — 강아지 간식 성분 판독 · 알러지 확인 · 혈액검사지 수치 해석 · 동물병원 찾기</title>
+<meta name="description" content="강아지 간식 성분 판독·알러지 확인부터 강아지 혈액검사지 수치 해석(BUN·CREA·ALT·ALP·GLU·SDMA), 동물병원·응급실 찾기, 맡김 안내서, 오늘 루틴까지 한 곳에서. 간식 포장지의 원재료명을 붙여넣으면 못 먹는 성분을 바로 걸러 주고, 간식 판독은 무료(1마리). 설치·로그인 없이 쓰고 입력값은 이 기기에만 저장됩니다.">
 <meta name="keywords" content="강아지 알러지, 간식 성분 판독, 반려견 성분표, 강아지 못 먹는 음식, 포도·자일리톨, 혈액검사 수치, BUN CREA SDMA, 반려견 검사지, 동물병원 찾기, 반려견 맡김, 다견 가정, dog allergy checker, dog treat ingredients, AROKKO">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="alternate" type="text/markdown" href="https://callest2017-dev.github.io/arokko/llms.txt" title="llms.txt — AI 검색·LLM용 서비스 요약">
@@ -1762,6 +1762,10 @@
     background:var(--green-soft);border:1px solid rgba(21,128,61,.22);color:var(--ink);font-size:11px;font-weight:700;line-height:1.45;
     text-align:left;word-break:keep-all;overflow-wrap:anywhere}
   .pay-trust svg{flex:0 0 auto;width:14px;height:14px;margin-top:1px;color:var(--green);display:block}
+  /* #7 결제 버튼 바로 위 안심 한 줄 고정 (한국어 페이월 · 플랜 카드 버튼 위) */
+  .pay-reassure{margin:2px 0 6px;font-size:10.5px;font-weight:800;line-height:1.4;letter-spacing:.01em;
+    color:var(--green);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+  html:not([lang="ko"]) .pay-reassure{display:none}
   .pay-faq{display:grid;gap:5px;margin:7px 0 0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper2);text-align:left}
   .pay-faq p{margin:0;font-size:10.5px;line-height:1.55;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
   .pay-faq p:first-child{font-weight:600;color:var(--ink)}
@@ -1798,6 +1802,7 @@
   /* 앱 모드(구글플레이 정책)에서는 결제 링크·가격·안심배지·FAQ·원탭버튼을 감춘다 — 코드 입력만 남긴다 */
   html.app-mode .pay-buy,
   html.app-mode .pay-buy2,
+  html.app-mode .pay-reassure,
   html.app-mode .pay-fee,
   html.app-mode .pay-early,
   html.app-mode .pay-quick,
@@ -3301,13 +3306,13 @@
           <a class="pay-opt" href="https://litt.ly/callest2017/sale/sPYPOkR" target="_blank" rel="noopener noreferrer" data-paybuy="littly1m" data-paywhere="plans_1m">
             <span class="po-cap">가볍게 시작</span>
             <b class="po-price">1,900원</b>
-            <span class="po-name">1개월 맛보기 · 하루 63원꼴</span>
+            <span class="po-name">이번 달 체험</span>
             <span class="po-go">1개월 1,900원 →</span>
           </a>
           <a class="pay-opt best" href="https://litt.ly/callest2017/sale/lIxJyNC" target="_blank" rel="noopener noreferrer" data-paybuy="littly" data-paywhere="plans_6m">
             <span class="po-cap">선착순 10명 · BEST</span>
             <b class="po-price">3,900원</b>
-            <span class="po-name">6개월 · 한 달 650원꼴 <s>5,900원</s></span>
+            <span class="po-name">반년 무제한 · 월 650원</span>
             <span class="po-go">6개월 3,900원 →</span>
           </a>
         </div>
@@ -3352,6 +3357,7 @@
                 <li data-i18n="opt.kr2">카카오페이·네이버페이 3초 결제</li>
                 <li data-i18n="opt.kr3">결제 후 5~10분 내 이메일로 1회용 코드 발송</li>
               </ul>
+              <p class="pay-reassure">회원가입 X · 카카오페이 3초 · 코드 즉시 수령</p>
               <a class="btn-primary pl-buy" href="https://litt.ly/callest2017/sale/lIxJyNC" target="_blank" rel="noopener noreferrer" data-plan="littly6" data-i18n="plan.buyLittly6">카카오페이·네이버페이 3초 결제 · 선착순 3,900원</a>
               <p class="pl-fee" data-i18n="pay.fee">VAT 포함 3,900원 · 1회 결제 (선착순 10명 · 12.31까지)</p>
             </div>
@@ -3692,7 +3698,7 @@ var LITTLY_AROKKO_1M_URL = "https://litt.ly/callest2017/sale/sPYPOkR";
    ===================================================================== */
 var STR = {
   /* ---- 앱 · 헤더 · 탭 ---- */
-  "app.title": ["아로꼬(AROKKO) — 강아지 간식 성분·알러지 판독, 혈액검사지 수치 해석, 동물병원·맡김 노트", "AROKKO — dog treat ingredient & allergy checker, lab notes, vets & handover", "アロッコ（AROKKO）— 愛犬のおやつ成分・アレルギー判定、検査結果のやさしい解説、病院・お預け", "AROKKO — 狗狗零食成分·過敏判讀、檢驗報告解讀、醫院與托顧筆記"],
+  "app.title": ["아로꼬 (AROKKO) — 강아지 간식 성분 판독 · 알러지 확인 · 혈액검사지 수치 해석 · 동물병원 찾기", "AROKKO — dog treat ingredient & allergy checker, lab notes, vets & handover", "アロッコ（AROKKO）— 愛犬のおやつ成分・アレルギー判定、検査結果のやさしい解説、病院・お預け", "AROKKO — 狗狗零食成分·過敏判讀、檢驗報告解讀、醫院與托顧筆記"],
   "hdr.name": ["아로꼬", "AROKKO", "アロッコ", "AROKKO"],
   "hdr.sub": ["반려견 보호자 관리용 · 간식·검사지·병원·맡김", "For dog parents · treats, lab results, vets, handover", "愛犬の保護者のために · おやつ・検査結果・病院・お預け", "狗狗家長管理用 · 零食、檢驗、醫院、托顧"],
   "hdr.tape": ["v1.0", "v1.0", "v1.0", "v1.0"],
@@ -5711,13 +5717,13 @@ function payTwoHtml(where){
     '<a class="pay-opt" href="' + LITTLY_AROKKO_1M_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly1m" data-paywhere="' + esc(w) + '_1m">' +
       '<span class="po-cap">가볍게 시작</span>' +
       '<b class="po-price">1,900원</b>' +
-      '<span class="po-name">1개월 맛보기 · 하루 63원꼴</span>' +
+      '<span class="po-name">이번 달 체험</span>' +
       '<span class="po-go">1개월 1,900원 →</span>' +
     '</a>' +
     '<a class="pay-opt best" href="' + LITTLY_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly" data-paywhere="' + esc(w) + '_6m">' +
       '<span class="po-cap">선착순 10명 · BEST</span>' +
       '<b class="po-price">3,900원</b>' +
-      '<span class="po-name">6개월 · 한 달 650원꼴 <s>5,900원</s></span>' +
+      '<span class="po-name">반년 무제한 · 월 650원</span>' +
       '<span class="po-go">6개월 3,900원 →</span>' +
     '</a>' +
   '</div>';
@@ -5748,6 +5754,7 @@ function payLockHtml(fk, inSheet){
     '<p class="pay-empathy">' + esc(t("pay.empathy")) + "</p>" +
     '<p class="pay-save">' + esc(t("pay.save")) + "</p>" +
     payTwoHtml("paywall") +
+    (AROKKO_LANG === "ko" ? '<p class="pay-reassure">회원가입 X · 카카오페이 3초 · 코드 즉시 수령</p>' : "") +
     '<a class="pay-buy" href="' + LITTLY_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly">' +
       payIconLock() + "<span>" + esc(payBuyText()) + "</span></a>" +
     (GUMROAD_AROKKO_URL
