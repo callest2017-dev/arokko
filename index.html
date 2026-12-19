@@ -6224,7 +6224,7 @@ function payGate(fk){
   if(!box) return;
   box.innerHTML = payLockHtml(fk, true);
   body.hidden = false;
-  if(typeof arokkoTrack === "function") arokkoTrack("paywall_view", {feature:fk, where:"sheet"});
+  if(typeof arokkoTrack === "function") arokkoTrack("paywall_view", {feature:fk, where:"sheet", page:arokkoPage()});
   setTimeout(function(){ var i = box.querySelector("[data-paycode]"); if(i){ try{ i.focus(); }catch(e){} } }, 90);
 }
 /* ---- 페이월 시트를 닫고 나간 유저: 5초 플로팅 배너(#8) + 1회 '1,900원 맛보기' 팝업(#33) ---- */
@@ -8850,7 +8850,7 @@ function setMainTab(id){
       renderLabTrial();
       if(typeof arokkoTrack === "function"){
         if(labTrialOpen()) arokkoTrack("lab_trial_open", {state:labTrialState()});
-        else arokkoTrack("paywall_view", {feature:"t2", where:"tab"});
+        else arokkoTrack("paywall_view", {feature:"t2", where:"tab", page:arokkoPage()});
       }
     } else {
       var lk = document.querySelector("#panel-" + id + " [data-lock]");
@@ -8864,7 +8864,7 @@ function setMainTab(id){
         if(lk) lk.innerHTML = shareTeaserHtml();
         if(typeof arokkoTrack === "function") arokkoTrack("share_teaser_view", {where:"tab"});
       } else if(lk && !lk.innerHTML) lk.innerHTML = payLockHtml(PAY_FEATURES[id], false);
-      if(typeof arokkoTrack === "function") arokkoTrack("paywall_view", {feature:id, where:"tab"});
+      if(typeof arokkoTrack === "function") arokkoTrack("paywall_view", {feature:id, where:"tab", page:arokkoPage()});
     }
   }
   if(id === "t2") renderLabAll();
@@ -14969,6 +14969,68 @@ function init(){
     width: window.innerWidth,
     source: document.referrer ? "referral" : "direct"
   });
+  /* GA4 참여도 이벤트(스크롤 깊이·체류 시간·이용권 섹션 노출) — 페이지 준비 뒤 한 번만 건다 */
+  bindArokkoEngagement();
+}
+
+/* GA4 참여도 이벤트 — 방문자가 어느 탭에서 어디까지 보고 얼마나 머물다 나가는지.
+   · scroll_depth: 페이지의 25·50·75·100% 지점에 닿을 때 각 1회 (percent)
+   · dwell_time:   체류 15·30·60초에 각 1회 (seconds)
+   · paywall_view(where:plans): 이용권 섹션(#plans)이 화면에 실제로 들어왔을 때 1회
+   · page:         그 시점의 화면/탭 이름 (routine·treat·lab·place·share·plans)
+   내부(검증) 트래픽(?internal=1)은 arokkoTrack 안의 gaInternal 가드에서 그대로 걸러진다. */
+function arokkoPage(){
+  var map = { t1:"treat", t2:"lab", t3:"place", t4:"share", t5:"routine" };
+  try{ return map[mainTab] || "routine"; }catch(e){ return "routine"; }
+}
+function bindArokkoEngagement(){
+  var marks = [25, 50, 75, 100], hit = {}, ticking = false;
+  function depthPercent(){
+    var de = document.documentElement, b = document.body;
+    var docH = Math.max(de.scrollHeight, b ? b.scrollHeight : 0);
+    var vh = window.innerHeight || de.clientHeight || 0;
+    var top = window.pageYOffset || de.scrollTop || 0;
+    if(docH <= vh + 1) return 100;
+    return Math.min(100, Math.round((top + vh) * 100 / docH));
+  }
+  function checkScroll(){
+    var p = depthPercent(), i;
+    for(i = 0; i < marks.length; i++){
+      if(!hit[marks[i]] && p >= marks[i]){
+        hit[marks[i]] = true;
+        arokkoTrack("scroll_depth", {percent: marks[i], page: arokkoPage()});
+      }
+    }
+  }
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    var run = function(){ ticking = false; try{ checkScroll(); }catch(e){} };
+    if(window.requestAnimationFrame) requestAnimationFrame(run); else setTimeout(run, 60);
+  }
+  window.addEventListener("scroll", onScroll, {passive: true});
+  window.addEventListener("resize", onScroll, {passive: true});
+  [15, 30, 60].forEach(function(sec){
+    setTimeout(function(){ arokkoTrack("dwell_time", {seconds: sec, page: arokkoPage()}); }, sec * 1000);
+  });
+  setTimeout(checkScroll, 0);
+  /* 이용권 섹션(#plans) 노출 — 화면에 실제로 들어온 순간 1회만 paywall_view(where:plans) */
+  try{
+    var plans = document.getElementById("plans");
+    if(plans && typeof IntersectionObserver === "function"){
+      var seen = false;
+      var io = new IntersectionObserver(function(entries){
+        for(var i = 0; i < entries.length; i++){
+          if(entries[i].isIntersecting && !seen){
+            seen = true;
+            arokkoTrack("paywall_view", {where:"plans", page:"plans"});
+            try{ io.disconnect(); }catch(e){}
+          }
+        }
+      }, {threshold: 0.1});
+      io.observe(plans);
+    }
+  }catch(e){}
 }
 
 function updateCount(){
