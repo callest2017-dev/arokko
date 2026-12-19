@@ -118,13 +118,28 @@
   ]
 }
 </script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-N8C7VV0TPE"></script>
+<!-- Google tag (gtag.js) — 내부(검증) 트래픽 분리: 주소에 ?internal=1 로 한 번 들어오면 이 브라우저는 GA4 집계에서 빠진다.
+     ?internal=0 으로 해제. 내부일 때는 gtag.js 를 아예 내려받지 않고 config·이벤트도 보내지 않는다. -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = gtag;
+  window.gaInternal = (function () {
+    try {
+      var f = new URLSearchParams(location.search).get('internal');
+      if (f === '1') localStorage.setItem('ga_internal', '1');
+      else if (f === '0') localStorage.removeItem('ga_internal');
+      return localStorage.getItem('ga_internal') === '1';
+    } catch (e) { return window.gaInternal === true; }
+  })();
   gtag('js', new Date());
-  gtag('config', 'G-N8C7VV0TPE');
+  if (!window.gaInternal) {
+    var gaS = document.createElement('script');
+    gaS.async = true;
+    gaS.src = 'https://www.googletagmanager.com/gtag/js?id=G-N8C7VV0TPE';
+    document.head.appendChild(gaS);
+    gtag('config', 'G-N8C7VV0TPE');
+  }
 </script>
 <script>
   /* 웹 배포판 전용: GA4 이벤트 헬퍼. 실패해도 화면 동작에는 영향이 없어야 한다.
@@ -142,6 +157,7 @@
     try{
       var p = params || {}, u = arkUtmSource();
       if(u && p.utm_source == null) p.utm_source = u;
+      if(window.gaInternal === true) return;
       if(typeof gtag === "function"){ gtag("event", name, p); }
     }catch(e){}
   }
@@ -1787,6 +1803,8 @@
   html.app-mode .pay-bestline,
   html.app-mode .pay-best,
   html.app-mode .pay-save,
+  html.app-mode .pay-two,
+  html.app-mode .pl-two,
   html.app-mode .pay-refund,
   html.app-mode .pay-night,
   html.app-mode .pay-coupon,
@@ -1997,6 +2015,23 @@
   .ps-best{display:inline-block;margin-left:4px;font-size:9px;font-weight:800;color:#fff;background:var(--green);border-radius:999px;padding:1px 5px;vertical-align:1px}
   .pay-save{margin:0 0 10px;padding:7px 9px;border-radius:9px;background:var(--amber-soft);border:1px solid rgba(180,83,9,.22);
     font-size:10.5px;font-weight:700;line-height:1.5;color:var(--ink);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+  /* 페이월 상단 — 1,900원 1개월 맛보기 vs 선착순 10명 3,900원 6개월 한눈 비교 (한국어) */
+  .pay-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 10px}
+  @media (max-width:330px){ .pay-two{grid-template-columns:minmax(0,1fr)} }
+  .pay-opt{display:flex;flex-direction:column;gap:1px;min-width:0;border:1px solid var(--line-2);border-radius:11px;background:var(--paper);padding:8px 9px 9px;text-decoration:none;color:var(--ink);text-align:left}
+  .pay-opt:active{background:var(--paper2)}
+  .pay-opt.best{border-color:var(--ink);background:var(--ink);color:var(--btn-ink)}
+  .pay-opt.best:active{background:var(--accent-strong)}
+  .pay-opt .po-cap{font-size:9px;font-weight:800;letter-spacing:.02em;color:var(--ink-soft)}
+  .pay-opt.best .po-cap{color:#F5C26B}
+  .pay-opt .po-price{font-family:var(--display);font-size:18px;font-weight:400;line-height:1.15}
+  .pay-opt .po-name{font-size:10px;line-height:1.4;color:var(--ink-soft);word-break:keep-all}
+  .pay-opt.best .po-name{color:rgba(255,255,255,.82)}
+  .pay-opt .po-name s{opacity:.6}
+  .pay-opt .po-go{margin-top:5px;display:block;text-align:center;padding:5px 4px;border-radius:7px;font-family:var(--read);font-weight:800;font-size:10.5px;line-height:1.3;background:var(--paper2);color:var(--ink);border:1px solid var(--line-2)}
+  .pay-opt.best .po-go{background:#F5C26B;color:#23170b;border-color:transparent}
+  .pl-two{margin:0 0 12px}
+  html:not([lang="ko"]) .pl-two{display:none}
   .pay-zero{margin:9px 0 0;font-size:10px;font-weight:800;letter-spacing:-.01em;line-height:1.45;color:var(--ink);text-align:center;word-break:keep-all}
   .pay-steps{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:3px;margin:7px 0 0}
   .pay-step{min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:7px 3px 6px;text-align:center}
@@ -3254,6 +3289,21 @@
       </div>
 
       <div class="pl-grid">
+        <!-- 1,900원 1개월 맛보기 vs 3,900원 6개월 한눈 비교 (한국어 화면 전용 · 앱 모드 숨김) -->
+        <div class="pay-two pl-two" role="group" aria-label="이용권 선택">
+          <a class="pay-opt" href="https://litt.ly/callest2017/sale/sPYPOkR" target="_blank" rel="noopener noreferrer" data-paybuy="littly1m" data-paywhere="plans_1m">
+            <span class="po-cap">가볍게 시작</span>
+            <b class="po-price">1,900원</b>
+            <span class="po-name">1개월 맛보기 · 하루 63원꼴</span>
+            <span class="po-go">1개월 1,900원 →</span>
+          </a>
+          <a class="pay-opt best" href="https://litt.ly/callest2017/sale/lIxJyNC" target="_blank" rel="noopener noreferrer" data-paybuy="littly" data-paywhere="plans_6m">
+            <span class="po-cap">선착순 10명 · BEST</span>
+            <b class="po-price">3,900원</b>
+            <span class="po-name">6개월 · 한 달 650원꼴 <s>5,900원</s></span>
+            <span class="po-go">6개월 3,900원 →</span>
+          </a>
+        </div>
         <article class="pl-card">
           <div class="pl-top">
             <b data-i18n="plan.p6">6개월 이용권</b>
@@ -5647,6 +5697,24 @@ function blurBuyCtaHtml(where){
 }
 /* 결제 수단 한눈 비교(리틀리 vs 검로드) — 페이월 카드와 이용권 카드에 같은 모양으로 넣는다.
    앱 모드(?app=1)에서는 CSS(html.app-mode .pay-cmp)로 감춘다. */
+function payTwoHtml(where){
+  if(AROKKO_LANG !== "ko") return "";
+  var w = where || "paywall";
+  return '<div class="pay-two" role="group" aria-label="이용권 선택">' +
+    '<a class="pay-opt" href="' + LITTLY_AROKKO_1M_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly1m" data-paywhere="' + esc(w) + '_1m">' +
+      '<span class="po-cap">가볍게 시작</span>' +
+      '<b class="po-price">1,900원</b>' +
+      '<span class="po-name">1개월 맛보기 · 하루 63원꼴</span>' +
+      '<span class="po-go">1개월 1,900원 →</span>' +
+    '</a>' +
+    '<a class="pay-opt best" href="' + LITTLY_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly" data-paywhere="' + esc(w) + '_6m">' +
+      '<span class="po-cap">선착순 10명 · BEST</span>' +
+      '<b class="po-price">3,900원</b>' +
+      '<span class="po-name">6개월 · 한 달 650원꼴 <s>5,900원</s></span>' +
+      '<span class="po-go">6개월 3,900원 →</span>' +
+    '</a>' +
+  '</div>';
+}
 function payCmpHtml(){
   return '<div class="pay-cmp" role="group" aria-label="' + esc(t("cmp.aria")) + '">' +
     '<b class="pay-cmp-h">' + esc(t("cmp.h")) + "</b>" +
@@ -5672,6 +5740,7 @@ function payLockHtml(fk, inSheet){
     '<p class="pay-desc">' + t("pay." + f + ".d") + "</p>" +
     '<p class="pay-empathy">' + esc(t("pay.empathy")) + "</p>" +
     '<p class="pay-save">' + esc(t("pay.save")) + "</p>" +
+    payTwoHtml("paywall") +
     '<a class="pay-buy" href="' + LITTLY_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly">' +
       payIconLock() + "<span>" + esc(payBuyText()) + "</span></a>" +
     (GUMROAD_AROKKO_URL
