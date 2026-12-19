@@ -158,7 +158,14 @@
       var p = params || {}, u = arkUtmSource();
       if(u && p.utm_source == null) p.utm_source = u;
       if(window.gaInternal === true) return;
-      if(typeof gtag === "function"){ gtag("event", name, p); }
+      /* transport_type: 'beacon' — 외부 결제창(리틀리·검로드)으로 이동하는 순간 페이지가 내려가도
+         구매 클릭 이벤트가 유실되지 않게 beacon 으로 보낸다. */
+      if(typeof gtag === "function"){
+        var q = {}, k;
+        for(k in p){ if(Object.prototype.hasOwnProperty.call(p, k)) q[k] = p[k]; }
+        q.transport_type = "beacon";
+        gtag("event", name, q);
+      }
     }catch(e){}
   }
   /* 3칸 퍼널(방문 → 반려견 준비 → 첫 판독) — 같은 세션에서 같은 칸은 한 번만 보낸다.
