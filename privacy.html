@@ -103,8 +103,8 @@
       </tr>
       <tr>
         <td data-label="구분">방문 통계(익명)</td>
-        <td data-label="항목">접속 기기·브라우저 정보, 화면 크기, 접속한 페이지·기능 이벤트, 대략적 지역(IP 기반), 쿠키 식별자</td>
-        <td data-label="보관 위치">Google Analytics 4(미국 소재 Google LLC)</td>
+        <td data-label="항목">접속 기기·브라우저 정보, 화면 크기, 접속한 페이지·기능 이벤트, 대략적 지역(IP 기반), 쿠키 식별자, 화면 이용 장면(세션 녹화·히트맵)</td>
+        <td data-label="보관 위치">Google Analytics 4(Google LLC) · Microsoft Clarity(Microsoft Corporation) — 미국 소재</td>
         <td data-label="목적">기능 개선을 위한 통계. 이름·연락처 등 이용자를 식별하는 정보는 수집하지 않습니다.</td>
       </tr>
     </tbody>
@@ -117,18 +117,19 @@
     <li>따라서 운영자에게는 이용자의 강아지 정보·검사 결과·연락처가 전달되지 않습니다.</li>
   </ul>
 
-  <h2>3. 방문 통계(Google Analytics 4)</h2>
+  <h2>3. 방문 통계(Google Analytics 4 · Microsoft Clarity)</h2>
   <ul>
     <li>아로꼬는 방문 흐름을 파악하기 위해 Google Analytics 4(측정 ID <code>G-N8C7VV0TPE</code>)를 사용합니다. 수집 항목은 페이지 조회, 언어 변경 등 기능 이벤트, 기기·브라우저 정보, IP에서 유추한 대략적 지역입니다.</li>
     <li>GA4는 쿠키(<code>_ga</code>, <code>_ga_*</code>)와 유사 기술을 사용하며, 이 정보는 Google의 개인정보처리방침에 따라 처리됩니다.</li>
     <li>통계 수집을 원하지 않으시면 브라우저의 쿠키·추적 차단 설정, 시크릿 창, 또는 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics 차단 브라우저 부가기능</a>을 사용하시면 됩니다. 이 경우에도 아로꼬의 기능은 모두 그대로 동작합니다.</li>
+    <li>화면 사용 흐름을 살펴 기능을 개선하기 위해 <b>Microsoft Clarity</b>(Microsoft Corporation, 미국)의 무료 세션 녹화·히트맵도 함께 사용합니다. 클릭·스크롤·마우스 이동 등 화면 이용 장면이 익명으로 기록되고, <b>입력란에 입력한 값과 드롭다운 선택값은 자동으로 가려집니다(마스킹)</b>. Clarity는 쿠키(<code>_clck</code>, <code>_clsk</code>)를 사용하며, 녹화는 30일, 히트맵은 9개월 뒤 자동 삭제됩니다. 내부 점검용 주소(<code>?internal=1</code>)로 방문한 브라우저에서는 Clarity 스크립트도 내려받지 않습니다. Clarity 수집을 원하지 않으시면 브라우저의 쿠키·추적 차단 설정이나 시크릿 창을 사용하시면 되고, 이 경우에도 기능은 모두 그대로 동작합니다.</li>
   </ul>
 
   <h2>4. 외부 서비스 연결</h2>
   <p>아로꼬는 화면 표시와 기능 제공을 위해 아래 외부 서비스를 불러오거나 연결합니다. 해당 서비스에는 접속 시 IP·브라우저 정보가 전달되며, 각 서비스의 개인정보처리방침이 적용됩니다.</p>
   <ul>
     <li>글꼴: Google Fonts(<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>), 네이버 한글한글 아름답게(<code>hangeul.pstatic.net</code>), jsDelivr(<code>cdn.jsdelivr.net</code>, Pretendard 글꼴)</li>
-    <li>방문 통계: Google Analytics</li>
+    <li>방문 통계: Google Analytics, Microsoft Clarity</li>
     <li>지도: 네이버 지도, 카카오맵, Google 지도, Apple 지도 — 이용자가 지도 버튼을 누를 때 해당 앱·사이트로 이동합니다</li>
     <li>이용권 구매처: 리틀리(Littly), 검로드(Gumroad) — 이용자가 구매 버튼을 누를 때 해당 사이트로 이동하며, 결제 정보는 그 사이트에서 처리됩니다. 아로꼬는 카드 정보를 받지 않습니다.</li>
   </ul>
@@ -136,7 +137,7 @@
   <h2>5. 보관 기간과 파기</h2>
   <ul>
     <li>기기에 저장된 정보는 이용자가 지울 때까지 남습니다. 아로꼬 화면의 <b>기록 지우기</b>·<b>전체 지우기</b> 기능, 브라우저의 <b>사이트 데이터 삭제</b>, 또는 안드로이드 설정의 <b>앱 데이터 삭제</b>로 언제든 모두 지울 수 있습니다.</li>
-    <li>운영자는 이용자 데이터를 보관하지 않으므로 별도로 파기할 정보가 없습니다. 방문 통계는 Google Analytics 보관 기간(기본 14개월)에 따라 자동 삭제됩니다.</li>
+    <li>운영자는 이용자 데이터를 보관하지 않으므로 별도로 파기할 정보가 없습니다. 방문 통계는 Google Analytics 보관 기간(기본 14개월), Microsoft Clarity 보관 기간(녹화 30일·히트맵 9개월)에 따라 자동 삭제됩니다.</li>
   </ul>
 
   <h2>6. 제3자 제공·판매</h2>
@@ -145,6 +146,7 @@
     <li><b>OpenStreetMap 공개 서비스</b> — 지도 그림(타일)을 받기 위해 지도 타일 서버에 접속하며, 동네·역 이름을 직접 입력한 경우 그 검색어가 <b>Nominatim</b>으로 전송됩니다. GPS 좌표는 기기 밖으로 보내지 않습니다. 해당 서버의 처리 방침은 OpenStreetMap Foundation의 정책을 따르며, 아로꼬는 이 값을 저장하지 않습니다.</li>
     <li><b>CDN(jsDelivr·unpkg)</b> — 글자 인식·PDF·지도 라이브러리 파일을 내려받기 위해 접속 기록(IP 등)이 남을 수 있습니다. 이용자가 입력한 내용은 전송되지 않습니다.</li>
     <li><b>Google Analytics 4</b> — 위 4항의 익명 방문 통계.</li>
+    <li><b>Microsoft Clarity</b>(Microsoft Corporation, 미국) — 위 3항의 익명 세션 녹화·히트맵.</li>
   </ul>
 
   <h2>7. 아동의 개인정보</h2>
@@ -185,20 +187,20 @@
     <li><b>What you type in</b> — dog name, breed, age, allergies, foods to avoid, check history, lab values, handover notes (food, medication, clinic phone), share expiry, language. Stored in your browser's localStorage on your device. The operator cannot read it.</li>
     <li><b>Photos and PDFs you pick</b> — used for on-screen preview and <b>on-device text recognition (OCR)</b>. The file itself is <b>not uploaded</b> and not sent to AROKKO or any other server; only the library code is downloaded.</li>
     <li><b>Location</b> — requested only when you tap "내 위치로 찾기" (find near me). The coordinates are used only to <b>drop a pin on the map</b> and are never sent to a server. Map tiles come from <b>OpenStreetMap</b>; only an area or station name you type yourself is sent to <b>Nominatim</b>. AROKKO does not store the coordinates.</li>
-    <li><b>Anonymous analytics</b> — device/browser information, screen size, pages and feature events, approximate region derived from IP, and cookie identifiers, collected by Google Analytics 4 (Google LLC, USA) to improve the app.</li>
+    <li><b>Anonymous analytics</b> — device/browser information, screen size, pages and feature events, approximate region derived from IP, cookie identifiers, and screen usage recordings/heatmaps, collected by Google Analytics 4 (Google LLC, USA) and Microsoft Clarity (Microsoft Corporation, USA) to improve the app.</li>
   </ul>
 
   <h2>2. No server-side storage</h2>
   <p>AROKKO is a static site served from GitHub Pages. There is no AROKKO server or database that receives your data. Use the in-app <b>[백업]</b> (Backup) button to export a JSON file and <b>[불러오기]</b> (Restore) to bring it to another device.</p>
 
-  <h2>3. Google Analytics 4</h2>
-  <p>We use GA4 (measurement ID <code>G-N8C7VV0TPE</code>) for page views and feature events. GA4 sets cookies (<code>_ga</code>, <code>_ga_*</code>) and processes data under Google's privacy policy. You can block it with your browser's cookie/tracking settings, private browsing, or the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>; every feature keeps working.</p>
+  <h2>3. Google Analytics 4 and Microsoft Clarity</h2>
+  <p>We use GA4 (measurement ID <code>G-N8C7VV0TPE</code>) for page views and feature events. GA4 sets cookies (<code>_ga</code>, <code>_ga_*</code>) and processes data under Google's privacy policy. You can block it with your browser's cookie/tracking settings, private browsing, or the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>; every feature keeps working. We also use <b>Microsoft Clarity</b> (Microsoft Corporation, USA) for free session recordings and heatmaps: clicks, scrolling and pointer movement are recorded anonymously, and <b>values typed into input fields and dropdown selections are masked automatically</b>. Clarity uses cookies (<code>_clck</code>, <code>_clsk</code>) and deletes recordings after 30 days and heatmap data after 9 months. Browsers that visited with <code>?internal=1</code> do not download Clarity either. You can block it with your browser's cookie/tracking settings or private browsing; every feature keeps working.</p>
 
   <h2>4. Third-party services</h2>
-  <p>Fonts (Google Fonts, Naver hangeul.pstatic.net, jsDelivr), analytics (Google Analytics), maps (Naver Map, KakaoMap, Google Maps, Apple Maps) and purchase pages (Littly, Gumroad). When you open one of these, your IP and browser information are shared with that service and its own policy applies. AROKKO never receives your card details.</p>
+  <p>Fonts (Google Fonts, Naver hangeul.pstatic.net, jsDelivr), analytics (Google Analytics, Microsoft Clarity), maps (Naver Map, KakaoMap, Google Maps, Apple Maps) and purchase pages (Littly, Gumroad). When you open one of these, your IP and browser information are shared with that service and its own policy applies. AROKKO never receives your card details.</p>
 
   <h2>5. Retention and deletion</h2>
-  <p>Data on your device stays until you delete it — via the in-app clear buttons, by clearing site data in your browser, or by clearing app data in Android settings. We keep no copy. Analytics data is deleted under Google Analytics' retention period (14 months by default).</p>
+  <p>Data on your device stays until you delete it — via the in-app clear buttons, by clearing site data in your browser, or by clearing app data in Android settings. We keep no copy. Analytics data is deleted under Google Analytics' retention period (14 months by default); Clarity recordings are deleted after 30 days and heatmaps after 9 months.</p>
 
   <h2>6. Sharing and sale</h2>
   <p>We do not sell your personal information and do not share it with third parties except as described above or as required by law.</p>
