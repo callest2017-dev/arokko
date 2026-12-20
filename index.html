@@ -527,6 +527,14 @@
 
   /* ---------- results ---------- */
   .stamp-time{font-size:10.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  /* 읽은 원재료 N개 — 판독 결과 맨 위에 눈에 띄게 표시 */
+  .ing-read{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 9px;padding:8px 10px;border-radius:12px;
+    border:1px solid var(--line-2);background:var(--paper);box-shadow:var(--shadow)}
+  .ing-read .ir-badge{display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:#fff;
+    font-family:var(--read);font-weight:800;font-size:12.5px;line-height:1.2;letter-spacing:.01em;
+    padding:6px 12px;border-radius:999px;white-space:nowrap}
+  .ing-read .ir-hint{flex:1 1 170px;min-width:0;font-size:10.5px;line-height:1.5;color:var(--ink-soft);
+    word-break:keep-all;overflow-wrap:anywhere}
   .empty{
     display:flex;flex-direction:column;align-items:center;gap:10px;
     padding:20px 14px 22px;text-align:center;
@@ -3395,8 +3403,10 @@
             <span data-i18n="pay.trust">비회원 카카오페이·네이버페이 3초 결제 · 결제 후 5~10분 내 이메일로 1회용 코드 발송</span>
           </div>
           <div class="pay-faq">
-            <p data-i18n="pay.faq1">Q. 결제하면 코드는 어떻게 받나요? → 비회원 카카오페이·네이버페이 3초 결제 후 5~10분 내 결제하신 이메일로 1회용 코드가 발송돼요.</p>
+            <p data-i18n="pay.faq1">Q. 결제하면 코드는 어떻게 받나요? → 비회원 카카오페이·네이버페이 3초 결제 후 5~10분 내 결제하신 이메일로 이용 코드(AROKKO-XXXX-XXXX)와 누르면 바로 열리는 1회용 링크(?code=)가 발송돼요.</p>
             <p data-i18n="pay.faq2">Q. 매달 자동 결제되나요? → 아니오, 1회 결제로 6개월 이용권이 열립니다.</p>
+            <p data-i18n="pay.faq3">Q. 기기를 바꾸거나 브라우저 데이터를 지우면 어떻게 되나요? → 같은 이용 코드를 다시 입력하면 새 기기나 지운 뒤에도 다시 열려요(다시 입력한 날부터 6개월 · 1개월 맛보기 코드는 30일). 반려견·루틴·판독 기록은 이 브라우저에만 저장되니, 바꾸기 전에 백업(JSON 파일 저장)으로 옮겨 새 기기에서 불러오세요.</p>
+            <p data-i18n="pay.faq4">Q. 구글 플레이 앱에서도 같은 코드를 쓸 수 있나요? → 네. 앱이 출시되면 지금 받은 같은 코드를 앱에 입력해 추가 결제 없이 그대로 이용할 수 있어요.</p>
           </div>
         </article>
       </div>
@@ -3910,7 +3920,9 @@ var STR = {
   "pv.badge": ["예시 미리보기 · 눌러서 직접 입력하기", "Example preview · Tap to type your own", "表示例・タップして自分の入力へ", "範例預覽 · 點一下自己輸入"],
   "pv.aria": ["예시 판독 결과 미리보기 — 누르면 사라지고 성분 입력창으로 이동합니다", "Example result preview — tap and it clears so you can type your own ingredients", "判定結果の表示例 — タップすると消えて原材料の入力欄に移ります", "範例判讀結果預覽 — 點一下會消失並移到成分輸入框"],
   "pv.cap": ["예) 시중 인기 닭안심·치즈 큐브 간식 (예시) · 예시라 판독 기록에 남지 않아요", "e.g. a popular chicken-tender & cheese-cube treat (example) · a sample, not saved to history", "例）よく売られている鶏ささみ・チーズキューブのおやつ（例）・入力履歴には残りません", "例）市面上熱門的雞里肌·起司方塊零食（範例）· 只是範例，不會存進判讀紀錄"],
-  "res.stamp": ["{time} 판독 · 원료 {n}개", "Checked {time} · {n} ingredients", "{time} 判定 · 原料{n}個", "{time} 判讀 · {n} 種原料"],
+  "res.stamp": ["{time} 판독", "Checked {time}", "{time} 判定", "{time} 判讀"],
+  "res.readN": ["읽은 원재료 {n}개", "{n} ingredients read", "読み取った原材料 {n}個", "讀到 {n} 種原料"],
+  "res.readHint": ["빠진 원재료나 잘못 읽은 글자가 있으면 위 원재료명 칸에서 고쳐 다시 판독해 주세요.", "Missing an ingredient or see a misread word? Fix it in the ingredient box above and check again.", "抜けた原材料や読み取りを間違えた文字があれば、上の原材料名の欄で直して再判定してください。", "有漏掉或讀錯的原料嗎？請在上方原料名稱欄修改後重新判讀。"],
   "res.commonDanger": ["모든 아이 공통 위험 성분", "Risky for every dog", "すべての犬に共通の危険成分", "所有狗狗共通的風險成分"],
   "res.noteTail": ["함량을 확인해 주세요.", "Please check the amount.", "含有量を確認してください。", "請確認含量。"],
   "res.allergySuffix": ["{list} 알러지", "{list} allergy", "{list}アレルギー", "{list} 過敏"],
@@ -3925,7 +3937,7 @@ var STR = {
 
   /* ---- 샘플 간식 1초 판독 ---- */
   "qs.tag": ["샘플 간식 1초 판독", "Sample treat · 1-second check", "サンプルおやつ 1秒判定", "範例零食 1 秒判讀"],
-  "qs.src": ["원료 {n}개 · 실제 판독 기록에는 남지 않아요", "{n} ingredients · not saved to your history", "原料{n}個・判定履歴には残りません", "原料 {n} 項 · 不會存進判讀紀錄"],
+  "qs.src": ["실제 판독 기록에는 남지 않아요", "Not saved to your history", "判定履歴には残りません", "不會存進判讀紀錄"],
   "qs.sampleDog": ["샘플 반려견", "sample dog", "サンプルの犬", "範例狗狗"],
   "qs.snackLabel": ["샘플 간식", "Sample treat", "サンプルおやつ", "範例零食"],
   "qs.lvOk": ["안전", "Safe", "安全", "安全"],
@@ -4419,8 +4431,10 @@ var STR = {
   "pay.dogLockD": ["다견(2마리 이상) 등록·아이별 비교는 이용권으로 열립니다.", "Registering more dogs and comparing them opens with a pass.", "多頭（2匹以上）の登録・犬ごとの比較は利用券で開きます。", "登記更多狗狗與逐隻比較要用使用券開啟。"],
   "pay.dogLockGo": ["이용권 보기", "See pass", "利用券を見る", "查看使用券"],
   "pay.trust": ["비회원 카카오페이·네이버페이 3초 결제 · 결제 후 5~10분 내 이메일로 1회용 코드 발송", "Guest KakaoPay · NaverPay 3-second checkout · one-time code emailed within 5–10 min", "非会員カカオペイ・ネイバーペイ3秒決済 · 決済後5〜10分以内にメールで1回用コード送信", "免註冊 KakaoPay·NaverPay 3 秒結帳 · 付款後 5~10 分鐘內以 Email 寄送一次性代碼"],
-  "pay.faq1": ["Q. 결제하면 코드는 어떻게 받나요? → 비회원 카카오페이·네이버페이 3초 결제 후 5~10분 내 결제하신 이메일로 1회용 코드가 발송돼요.", "Q. How do I get the code after paying? → Check out as a guest with KakaoPay or NaverPay in 3 seconds; a one-time code is emailed within 5–10 minutes.", "Q. 決済後のコードはどう届きますか？ → 非会員でカカオペイ・ネイバーペイ3秒決済後、5〜10分以内にご入力のメールアドレスへ1回用コードをお送りします。", "Q. 付款後怎麼收到代碼？ → 以免註冊身分用 KakaoPay·NaverPay 3 秒結帳後，5~10 分鐘內會把一次性代碼寄到您付款的 Email。"],
+  "pay.faq1": ["Q. 결제하면 코드는 어떻게 받나요? → 비회원 카카오페이·네이버페이 3초 결제 후 5~10분 내 결제하신 이메일로 이용 코드(AROKKO-XXXX-XXXX)와 누르면 바로 열리는 1회용 링크(?code=)가 발송돼요.", "Q. How do I get the code after paying? → Check out as a guest with KakaoPay or NaverPay in 3 seconds; within 5–10 minutes your email gets a pass code (AROKKO-XXXX-XXXX) and a one-tap link (?code=) that opens it right away.", "Q. 決済後のコードはどう届きますか？ → 非会員でカカオペイ・ネイバーペイ3秒決済後、5〜10分以内にご入力のメールアドレスへ利用コード（AROKKO-XXXX-XXXX）と、押すだけですぐ開く1回用リンク（?code=）をお送りします。", "Q. 付款後怎麼收到代碼？ → 以免註冊身分用 KakaoPay·NaverPay 3 秒結帳後，5~10 分鐘內會把使用代碼（AROKKO-XXXX-XXXX）和點一下就能開啟的連結（?code=）寄到您付款的 Email。"],
   "pay.faq2": ["Q. 매달 자동 결제되나요? → 아니오, 1회 결제로 6개월 이용권이 열립니다.", "Q. Am I billed every month? → No — one payment opens the 6-month pass.", "Q. 毎月自動で請求されますか？ → いいえ、1回の決済で6か月利用券が開きます。", "Q. 每月會自動扣款嗎？ → 不會，一次付款就能開啟 6 個月使用券。"],
+  "pay.faq3": ["Q. 기기를 바꾸거나 브라우저 데이터를 지우면 어떻게 되나요? → 같은 이용 코드를 다시 입력하면 새 기기나 지운 뒤에도 다시 열려요(다시 입력한 날부터 6개월 · 1개월 맛보기 코드는 30일). 반려견·루틴·판독 기록은 이 브라우저에만 저장되니, 바꾸기 전에 백업(JSON 파일 저장)으로 옮겨 새 기기에서 불러오세요.", "Q. What if I change phones or clear my browser data? → Enter the same pass code again and it reopens, on a new device or after clearing (6 months from the day you re-enter · 30 days for a 1-month trial code). Dog profiles, routines and check history live only in this browser, so save a backup (JSON file) before you switch and import it on the new device.", "Q. 機種変更やブラウザのデータ削除をするとどうなりますか？ → 同じ利用コードをもう一度入力すれば、新しい端末や削除後でも再び開きます（再入力した日から6か月・1か月お試しコードは30日）。愛犬のプロフィール・ルーティン・判定履歴はこのブラウザにのみ保存されるので、変更前にバックアップ（JSONファイル保存）で移し、新しい端末で読み込んでください。", "Q. 換手機或清除瀏覽器資料會怎樣？ → 重新輸入同一組使用代碼，新裝置或清除後也能再次開啟（從重新輸入當天起算 6 個月 · 1 個月體驗代碼為 30 天）。狗狗資料、日常和判讀紀錄只存在這個瀏覽器，換裝置前請先備份（存成 JSON 檔），再到新裝置讀取。"],
+  "pay.faq4": ["Q. 구글 플레이 앱에서도 같은 코드를 쓸 수 있나요? → 네. 앱이 출시되면 지금 받은 같은 코드를 앱에 입력해 추가 결제 없이 그대로 이용할 수 있어요.", "Q. Can I use the same code in the Google Play app? → Yes. When the app launches, enter the same code in the app to keep using it with no extra payment.", "Q. Google Play アプリでも同じコードを使えますか？ → はい。アプリ公開後、今お届けした同じコードをアプリに入力すれば、追加決済なしでそのままご利用いただけます。", "Q. Google Play App 也能用同一組代碼嗎？ → 可以。App 上架後，把現在這組代碼輸入 App，就能免再付費直接使用。"],
   "blur.cta": ["카카오페이·네이버페이 3초 결제 · 선착순 3,900원", "KakaoPay · NaverPay 3-sec checkout · ₩3,900 for the first 10", "カカオペイ・ネイバーペイ3秒決済 · 先着3,900ウォン", "KakaoPay·NaverPay 3 秒結帳 · 限量前 10 名 3,900 韓元"],
   /* ---- 검사지 1회 무료 체험 ---- */
   "lt.badge": ["무료 체험 1회 제공", "One free try", "無料体験 1回", "免費體驗 1 次"],
@@ -5710,6 +5724,8 @@ function payTrustHtml(){
     '<div class="pay-faq">' +
       '<p>' + esc(t("pay.faq1")) + '</p>' +
       '<p>' + esc(t("pay.faq2")) + '</p>' +
+      '<p>' + esc(t("pay.faq3")) + '</p>' +
+      '<p>' + esc(t("pay.faq4")) + '</p>' +
     '</div>';
 }
 /* 잠금 블러 오버레이 정중앙의 원탭 결제 버튼 — 앱 모드(?app=1)에서는 아예 렌더하지 않는다 */
@@ -7041,6 +7057,15 @@ function runQuickSample(){
     try{ box.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
   }
 }
+/* 결과 화면 맨 위 '읽은 원재료 N개' — 실제 파싱된 current.items.length 를 그대로 센다 */
+function ingReadHtml(n, withHint){
+  if(!n) return "";
+  return '<div class="ing-read">' +
+    '<span class="ir-badge">' + esc(t("res.readN", {n:n})) + '</span>' +
+    (withHint ? '<span class="ir-hint">' + esc(t("res.readHint")) + '</span>' : "") +
+  '</div>';
+}
+
 /* 샘플 판독 결과: 안전/주의/금지 3단계로 나눠 이유와 함께 보여 주고, 결과 아래에 내 아이 등록 CTA를 붙인다 */
 function renderQuickSampleResult(){
   var list = $("#resList"), empty = $("#resEmpty");
@@ -7096,7 +7121,8 @@ function renderQuickSampleResult(){
     }
     return h + "</div></div>";
   }
-  var html = '<article class="rc ' + cls + ' qs-card">' +
+  var html = ingReadHtml(current.items.length, false) +
+    '<article class="rc ' + cls + ' qs-card">' +
       '<div class="qs-head"><span class="qs-tag">⚡ ' + esc(t("qs.tag")) + "</span>" +
         '<span class="qs-src">' + esc(t("qs.src", {n:current.items.length})) + "</span></div>" +
       '<div class="rc-top">' +
@@ -7154,7 +7180,7 @@ function renderResults(){
   var data = analyze(current.items, sel);
   current.data = data;
 
-  var html = "", i, freeNow = !payOn();
+  var html = ingReadHtml(current.items.length, true), i, freeNow = !payOn();
   if(data.common.danger.length){
     var dlist = freeNow ? data.common.danger.slice(0, 1) : data.common.danger;
     html += '<div class="banner"><b>' + esc(t("res.commonDanger")) + "</b><ul>";
