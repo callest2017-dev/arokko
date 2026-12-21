@@ -2582,6 +2582,101 @@
   html.app-mode .pay-gumnote,
   html.app-mode .pay-three,
   html.app-mode .snack-ctas{display:none !important}
+
+  /* ============================================================
+     50선 본앱 기능 (#16 #17 #18 #19 #31 #32 #35 #36 #38 #40 #44 #48)
+     ============================================================ */
+  /* #48 경쟁 앱 불만 해결형 한 줄 카피 */
+  .hero-line{max-width:1180px;margin:9px auto 0;padding:0 16px;font-size:11px;line-height:1.5;font-weight:700;color:var(--ink-soft);text-align:center;word-break:keep-all}
+  /* #44 PWA 홈 화면 추가 가벼운 배너 (일반 브라우저 · 세션 1회) */
+  .pwa-banner{max-width:1180px;margin:9px auto 0;padding:0 14px;position:relative;z-index:1}
+  .pwa-banner-in{display:flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:var(--paper2);border-radius:11px;padding:8px 10px}
+  .pwa-banner-tx{flex:1 1 auto;min-width:0;font-size:11px;line-height:1.45;color:var(--ink);word-break:keep-all}
+  .pwa-banner-btn{flex:0 0 auto;min-height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:var(--display);font-size:11px;cursor:pointer;white-space:nowrap}
+  .pwa-banner-x{flex:0 0 auto;width:28px;height:28px;border:0;background:transparent;color:var(--ink-soft);font-size:14px;cursor:pointer}
+  html.app-mode .pwa-banner{display:none !important}
+  @media (min-width:900px){ .pwa-banner{padding:0 20px} }
+  /* #16 간식 신호등 성적표 */
+  .sc-score{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 9px}
+  .sc-score-i{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;background:var(--paper2);border:1px solid var(--line);white-space:nowrap}
+  .sc-score-i.no{color:var(--red);border-color:rgba(220,38,38,.35);background:var(--red-soft)}
+  .sc-score-i.warn{color:var(--amber);border-color:rgba(180,83,9,.35);background:var(--amber-soft)}
+  .sc-score-i.ok{color:var(--green);border-color:rgba(21,128,61,.3);background:var(--green-soft)}
+  /* #19 공유 보너스 안내 */
+  .sc-bonus{margin:8px 0 0;text-align:center;font-size:10.5px;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
+  /* #17 · #40 병원 30초 문진표 CTA */
+  .vetform-cta{display:grid;gap:5px;margin:10px 0 0}
+  .vetform-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;padding:8px 12px;border-radius:11px;border:1px solid var(--red);background:var(--red-soft);color:var(--red);font-family:var(--display);font-weight:400;font-size:12.5px;line-height:1.35;text-align:center;word-break:keep-all;cursor:pointer}
+  .vetform-btn svg{flex:0 0 auto;width:14px;height:14px;display:block}
+  .vetform-btn.free{border-color:var(--ink);background:var(--ink);color:var(--btn-ink)}
+  .vetform-btn.locked{border-color:var(--line-2);background:var(--paper2);color:var(--ink)}
+  .vetform-note{margin:0;font-size:10px;line-height:1.45;color:var(--ink-soft);text-align:center;word-break:keep-all}
+  .vetform-more{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:34px;border:1px dashed var(--line-2);border-radius:10px;background:var(--paper);color:var(--ink-soft);font-family:var(--read);font-size:10.5px;font-weight:700;cursor:pointer;padding:6px 8px;word-break:keep-all}
+  .vetform-more svg{width:11px;height:11px;display:block;flex:0 0 auto}
+  html.app-mode .vetform-more{display:none !important}
+  /* #18 응급 1탭 카드 */
+  .em-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0 7px}
+  .em-qbtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:6px 2px;border-radius:11px;border:1px solid rgba(194,65,59,.35);background:var(--red-soft);color:var(--ink);font-family:var(--read);font-weight:800;font-size:10.5px;line-height:1.2;text-align:center;cursor:pointer;word-break:keep-all}
+  .em-qbtn i{font-style:normal;font-size:19px;line-height:1}
+  .em-qbtn.on{border-color:var(--red);box-shadow:0 0 0 2px rgba(194,65,59,.18)}
+  .em-stop{display:flex;align-items:flex-start;gap:6px;margin:7px 0 0;padding:7px 9px;border-radius:9px;background:#fff;border:1px solid rgba(194,65,59,.45);font-size:11px;line-height:1.5;font-weight:800;color:var(--red);word-break:keep-all}
+  .em-er{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin-top:7px;min-height:38px;border-radius:10px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--display);font-size:11.5px;text-decoration:none;word-break:keep-all;text-align:center;padding:6px 9px}
+  /* #31 페이월 상단 CSS 애니메이션 카드 (가벼운 대체 — GIF 없음) */
+  .pay-demo{margin:10px 0 0;border:1px solid var(--line-2);border-radius:12px;background:var(--paper2);padding:9px 10px 8px;overflow:hidden}
+  .pay-demo-hd{font-size:10px;font-weight:800;color:var(--ink-soft);letter-spacing:.02em;text-align:center}
+  .pd-stage{position:relative;height:64px;margin-top:6px;border-radius:10px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+  .pd-mock{position:absolute;inset:6px;display:flex;flex-direction:column;gap:4px;padding:7px 8px;border-radius:8px;background:var(--paper)}
+  .pd-mock b{display:block;height:7px;border-radius:4px;background:var(--line-2)}
+  .pd-mock b:nth-child(1){width:62%}
+  .pd-mock b:nth-child(2){width:84%}
+  .pd-mock b:nth-child(3){width:46%}
+  .pd-blur{position:absolute;inset:0;backdrop-filter:blur(3px);background:rgba(255,255,255,.35);animation:pdBlur 4.2s ease infinite}
+  .pd-lock,.pd-open{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5px;font-family:var(--display);font-size:11.5px;font-weight:400}
+  .pd-lock{color:var(--ink);animation:pdLock 4.2s ease infinite}
+  .pd-open{color:var(--green);animation:pdOpen 4.2s ease infinite}
+  .pd-code{position:absolute;right:7px;top:7px;font-size:8.5px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:5px;background:var(--ink);color:#fff;animation:pdCode 4.2s ease infinite}
+  @keyframes pdBlur{0%,42%{opacity:1}55%,100%{opacity:0}}
+  @keyframes pdLock{0%,42%{opacity:1}48%,100%{opacity:0}}
+  @keyframes pdOpen{0%,50%{opacity:0;transform:scale(.94)}62%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+  @keyframes pdCode{0%,20%{opacity:0;transform:translateY(-6px)}32%,92%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+  .pay-demo-cap{margin:6px 0 0;text-align:center;font-size:10px;line-height:1.45;color:var(--ink-soft);word-break:keep-all}
+  @media (prefers-reduced-motion: reduce){
+    .pd-blur,.pd-lock,.pd-open,.pd-code{animation:none}
+    .pd-blur,.pd-lock{opacity:0}
+    .pd-open,.pd-code{opacity:1}
+  }
+  /* #32 결제 직후 10초 적용 3단계 시각 카드 */
+  .pay-flow{margin:10px 0 0;border:1px solid var(--ink);border-radius:12px;background:var(--paper);padding:10px 9px 9px}
+  .pay-flow-hd{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;font-family:var(--display);font-size:11.5px;color:var(--ink);margin-bottom:7px;text-align:center;word-break:keep-all}
+  .pay-flow-hd em{font-style:normal;font-family:var(--read);font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px;background:var(--ink);color:var(--btn-ink);white-space:nowrap}
+  .pay-flow .pay-step{position:relative;padding:9px 3px 7px}
+  .pay-flow .pay-step .ps-ico{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--btn-ink);display:grid;place-items:center;margin-bottom:1px}
+  .pay-flow .pay-step .ps-ico svg{width:14px;height:14px;display:block}
+  .pay-flow .pay-step .ps-n{position:absolute;top:3px;right:3px;width:14px;height:14px;font-size:8px}
+  .pay-flow .pay-step b{font-size:10.5px}
+  .pay-flow .pay-step i{font-size:8.8px}
+  .pl-flow{max-width:640px;margin:0 auto 9px}
+  /* #35 허수 없는 정직 안내 */
+  .pay-honest{margin:8px 0 0;padding:8px 10px;border-radius:10px;border:1px dashed var(--line-2);background:var(--paper);font-size:10.5px;line-height:1.55;color:var(--ink-soft);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+  .pl-head .pay-honest{text-align:left}
+  /* #36 카카오페이 · 네이버페이 색상 배지 (버튼 안쪽 · 한국어 웹 전용) */
+  .pp-badges{display:inline-flex;gap:3px;align-items:center;vertical-align:middle}
+  .pp-b{display:inline-flex;align-items:center;height:17px;padding:0 5px;border-radius:4px;font-family:var(--read);font-weight:800;font-size:9px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+  .pp-kakao{background:#FEE500;color:#191600}
+  .pp-naver{background:#03C75A;color:#FFFFFF}
+  .pay-buy-in{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;min-width:0;max-width:100%}
+  /* #38 인앱 브라우저 상단 바 — 크롬 열기 + 주소 복사 */
+  .inapp-btns{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;align-self:center}
+  .inapp-open{flex:0 0 auto;height:30px;padding:0 9px;border-radius:9px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--display);font-size:10.5px;white-space:nowrap;cursor:pointer}
+  .inapp-open[hidden]{display:none}
+  .inapp-in .inapp-copy{height:30px}
+  /* #19 검사지 공유 보너스 안내 */
+  .lt-bonus{margin:6px 0 0;padding:6px 8px;border-radius:8px;background:var(--green-soft);color:var(--ink);font-size:10.5px;font-weight:700;line-height:1.5;word-break:keep-all}
+  /* 앱 모드(?app=1) — 결제·가격 안내 요소는 전부 숨김 */
+  html.app-mode .pay-demo,
+  html.app-mode .pay-flow,
+  html.app-mode .pay-honest,
+  html.app-mode .pp-badges{display:none !important}
 </style>
 </head>
 <body>
@@ -2626,6 +2721,9 @@
   </div>
 </header>
 
+<!-- #48 경쟁 앱 불만 해결형 한 줄 카피 -->
+<p class="hero-line" id="heroLine" data-i18n="hero.line">광고 도배 없음 · 가입 없는 3초 판독 · 한국어 완비</p>
+
 <nav class="tabrail" role="tablist" aria-label="아로꼬 메뉴" data-i18n-aria="nav.menu">
   <button type="button" role="tab" id="rt5" data-tab="t5" data-paid="1" aria-selected="true" aria-controls="panel-t5">
     <span class="n">①</span>
@@ -2665,11 +2763,23 @@
   <div class="inapp-in">
     <span class="inapp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span>
     <div class="inapp-tx">
-      <b id="inAppT" data-i18n="inapp.t">인앱 브라우저에서는 결제가 이어지지 않을 수 있어요</b>
-      <span class="inapp-hint" data-i18n="inapp.hint">크롬·사파리로 열면 카카오페이 결제가 더 빨라요</span>
-      <span data-i18n="inapp.d">오른쪽 위(⋮) 메뉴의 '다른 브라우저로 열기'로 열어 주세요. 주소를 복사해 크롬·사파리에 붙여넣어도 돼요.</span>
+      <b id="inAppT" data-i18n="inapp.t">인앱 브라우저예요 — 크롬/사파리로 열어 주세요</b>
+      <span class="inapp-hint" data-i18n="inapp.hint">카톡·인스타·쓰레드·라인에서는 결제·저장이 막힐 수 있어요</span>
+      <span data-i18n="inapp.d">안드로이드는 '크롬으로 열기'를 누르거나, 아이폰은 오른쪽 위 ⋯ 메뉴에서 '사파리로 열기'를 골라 주세요. 주소를 복사해 붙여넣어도 돼요.</span>
     </div>
-    <button type="button" class="inapp-copy" id="inAppCopy" data-i18n="inapp.copy">주소 복사</button>
+    <div class="inapp-btns">
+      <button type="button" class="inapp-open" id="inAppOpen" data-i18n="inapp.open" hidden>크롬으로 열기</button>
+      <button type="button" class="inapp-copy" id="inAppCopy" data-i18n="inapp.copy">주소 복사</button>
+    </div>
+  </div>
+</section>
+
+<!-- #44 PWA 홈 화면 추가 가벼운 배너 — 설치 안 된 일반 브라우저 · 세션 1회 · ?app=1 숨김 -->
+<section class="pwa-banner" id="pwaBanner" hidden aria-labelledby="pwaBannerT">
+  <div class="pwa-banner-in">
+    <span class="pwa-banner-tx" id="pwaBannerT" data-i18n="pwa.banner">홈 화면에 추가하면 앱처럼 1초 만에 열려요</span>
+    <button type="button" class="pwa-banner-btn" id="pwaBannerBtn" data-i18n="pwa.bannerBtn">홈 화면에 추가</button>
+    <button type="button" class="pwa-banner-x" id="pwaBannerClose" aria-label="홈 화면 추가 안내 닫기" data-i18n-aria="pwa.close">✕</button>
   </div>
 </section>
 
@@ -3030,7 +3140,7 @@
           <div class="sc-bar" id="scBar" hidden>
             <button type="button" class="sc-open" id="scOpen" aria-label="판독 결과 공유 카드 열기" data-i18n-aria="sc.aria">
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.6A2.6 2.6 0 0 1 5.6 6h1.2c.5 0 .9-.3 1.1-.7l.6-1.1c.2-.4.6-.6 1.1-.6h4.8c.5 0 .9.2 1.1.6l.6 1.1c.2.4.6.7 1.1.7h1.2A2.6 2.6 0 0 1 21 8.6v7.8A2.6 2.6 0 0 1 18.4 19H5.6A2.6 2.6 0 0 1 3 16.4z"/><circle cx="12" cy="12.6" r="3.3"/></svg>
-              <span class="sc-open-tx"><b data-i18n="sc.btn">우리 애들 금지 성분 한눈에 캡처하기</b><span data-i18n="sc.btnSub">카톡·반려견 카페에 붙이기 좋은 한 장</span></span>
+              <span class="sc-open-tx"><b data-i18n="sc.btn">우리 아이 간식 신호등 성적표 저장·공유</b><span data-i18n="sc.btnSub">초록·노랑·빨강 신호등 한 장으로 · 카톡·카페에 바로</span></span>
               <span class="sc-open-ar" aria-hidden="true">›</span>
             </button>
           </div>
@@ -3100,6 +3210,7 @@
           <span class="free-tag" data-i18n="age.freeTag">무료</span>
         </div>
         <p class="hint tight" data-i18n="em.desc">포도·양파·초콜릿·마카다미아·자일리톨… 먹었을 때 위험도와 지금 할 일을 바로 확인하세요.</p>
+        <div class="em-quick" id="emQuick" role="group" aria-label="응급 1탭 카드 — 자주 먹는 위험 음식" data-i18n-aria="em.quickAria"></div>
         <div class="em-chips" id="emChips" role="group"></div>
         <div class="em-search">
           <input id="emQuery" type="search" autocomplete="off" enterkeyhint="search" placeholder="음식 이름 (예: 포도)" data-i18n-ph="em.ph" data-i18n-aria="em.ph" aria-label="음식 이름">
@@ -3456,6 +3567,7 @@
         <p class="pl-empathy" data-i18n="pay.empathy">밤새 구토할까 걱정될 때 · 병원에서 뭐라고 물어야 할지 모를 때 · 맡길 때 불안할 때</p>
         <p class="pl-sub" data-i18n="plan.sub">간식 판독은 무료(1마리)예요. 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견(2마리 이상)은 6개월 이용권 하나로 열립니다. 국내는 비회원 카카오페이·네이버페이 3초 결제(리틀리 · 선착순 10명 3,900원 · 정가 5,900원), 해외는 검로드($9)에서 결제합니다.</p>
         <p class="pl-reissue" data-i18n="pay.reissue">🔁 같은 코드를 다시 입력하면 다시 입력한 날부터 6개월이 새로 시작돼요 (1개월 맛보기 코드는 30일)</p>
+        <p class="pay-honest" data-i18n="pay.honest">🙏 얼리버드 초기 구매자분들께 감사드려요 — 아직 많이 팔리지 않은 솔직한 초기 서비스예요. 먼저 사 주신 분들에게 3,900원 특가와 앱 출시 후 추가 결제 없는 연동을 그대로 약속해요.</p>
         <p class="pl-maker"><span data-i18n="pay.maker">반려견 3마리와 함께 살며 직접 쓰려고 만든 앱 아로꼬</span><span class="pm2" data-i18n="pay.maker2">사진 전공 · 기획·개발·운영까지 혼자 만드는 1인 앱</span></p>
         <p class="pl-vetdb" data-i18n="pay.vetdb">전국 5,272개 동물병원 DB (행정안전부 공공데이터)</p>
         <p class="pl-frame" data-i18n="pay.vetframe">동물병원 초진 상담 15,000원 vs 6개월 3,900원</p>
@@ -3467,6 +3579,7 @@
       </div>
 
       <div id="planExtrasTop" class="pl-extras-top"></div>
+      <div id="planFlow" class="pl-flow"></div>
       <div class="pl-grid">
         <!-- 1,900원 1개월 맛보기 vs 3,900원 6개월 한눈 비교 (한국어 화면 전용 · 앱 모드 숨김) -->
         <div id="planThree" class="pl-three"></div>
@@ -3513,7 +3626,7 @@
               </ul>
               <p class="pay-reassure" data-i18n="pay.summary">회원가입 X · 자동결제 X · 5분 내 메일 발송</p>
               <p class="pay-keepnow" data-i18n="pay.keepnow">결제 다녀와도 입력한 강아지 정보·성분 결과는 그대로 유지돼요</p>
-              <a class="btn-primary pl-buy" href="https://litt.ly/callest2017/sale/lIxJyNC" target="_blank" rel="noopener noreferrer" data-plan="littly6" data-i18n="plan.buyLittly6">카카오페이·네이버페이 3초 결제 · 선착순 3,900원</a>
+              <a class="btn-primary pl-buy" href="https://litt.ly/callest2017/sale/lIxJyNC" target="_blank" rel="noopener noreferrer" data-plan="littly6">카카오페이·네이버페이 3초 결제 · 선착순 3,900원</a>
               <p class="pl-fee" data-i18n="pay.fee">VAT 포함 3,900원 · 1회 결제 (선착순 10명 · 12.31까지)</p>
             </div>
             <div class="pl-ch" id="chGumroad6">
@@ -3769,6 +3882,7 @@
       <button type="button" class="btn-ghost" id="scShare" data-i18n="sc.share">공유하기</button>
     </div>
     <p class="saved-note" id="scMsg"></p>
+    <p class="sc-bonus" id="scBonusNote"></p>
     <p class="sheet-note" data-i18n="sc.note">저장한 이미지는 이 기기에만 남고 어디에도 올라가지 않아요.</p>
   </div>
 </div>
@@ -4150,17 +4264,17 @@ var STR = {
   "qs.ctaBtn": ["내 아이 등록하고 다시 판독하기", "Register my dog and check again", "うちの子を登録して判定し直す", "登記我的狗狗並重新判讀"],
 
   /* ---- 공유 카드 ---- */
-  "sc.btn": ["우리 애들 금지 성분 한눈에 캡처하기", "Save my dogs' avoid-list card", "うちの子のNG成分を1枚に", "把我們家狗狗的禁止成分存成一張"],
-  "sc.btnSub": ["카톡·반려견 카페에 붙이기 좋은 한 장", "One image to paste in chats and dog groups", "チャットや犬のグループに貼れる1枚", "適合貼在聊天群組與狗狗社團的一張圖"],
+  "sc.btn": ["우리 아이 간식 신호등 성적표 저장·공유", "Save/share our dog's treat traffic-light report", "おやつ信号レポートを保存・共有", "儲存·分享狗狗零食紅綠燈成績單"],
+  "sc.btnSub": ["초록·노랑·빨강 신호등 한 장으로 · 카톡·카페에 바로", "Green · amber · red signals in one image — ready for chats", "緑・黄・赤の信号を1枚に・チャットにそのまま", "綠·黃·紅號誌一張搞定 · 直接貼到聊天"],
   "sc.aria": ["판독 결과 공유 카드 열기", "Open the result share card", "判定結果の共有カードを開く", "開啟判讀結果分享卡"],
-  "sc.title": ["공유 카드 미리보기", "Share card preview", "共有カードのプレビュー", "分享卡預覽"],
+  "sc.title": ["간식 신호등 성적표 미리보기", "Treat traffic-light report preview", "おやつ信号レポートのプレビュー", "零食紅綠燈成績單預覽"],
   "sc.lead": ["지금 판독 결과를 한 장으로 담았어요. 이미지로 저장해 카톡·카페에 그대로 붙여넣을 수 있어요.", "Your current check as one image. Save it and paste it straight into chats or communities.", "いまの判定結果を1枚にまとめました。画像で保存してチャットやコミュニティにそのまま貼れます。", "把現在的判讀結果做成了一張。存成圖片就能直接貼到聊天或社團。"],
   "sc.save": ["이미지로 저장 (PNG)", "Save as image (PNG)", "画像で保存（PNG）", "存成圖片（PNG）"],
   "sc.share": ["공유하기", "Share", "共有する", "分享"],
   "sc.close": ["닫기", "Close", "閉じる", "關閉"],
   "sc.note": ["저장한 이미지는 이 기기에만 남고 어디에도 올라가지 않아요.", "The saved image stays on this device and is uploaded nowhere.", "保存した画像はこの端末に残るだけで、どこにも送信されません。", "存下的圖片只留在這台裝置，不會上傳到任何地方。"],
-  "sc.cardTitle": ["우리 애들 금지 성분 한눈에", "What my dogs must avoid", "うちの子のNG成分まとめ", "我們家狗狗的禁止成分一覽"],
-  "sc.cardTitleEn": ["What my dogs must avoid", "What my dogs must avoid", "うちの子のNG成分まとめ", "What my dogs must avoid"],
+  "sc.cardTitle": ["우리 아이 간식 신호등 성적표", "Our dog's treat traffic-light report card", "うちの子のおやつ信号レポート", "我們家狗狗的零食紅綠燈成績單"],
+  "sc.cardTitleEn": ["Our dog's treat traffic-light report card", "Our dog's treat traffic-light report card", "うちの子のおやつ信号レポート", "Our dog's treat traffic-light report card"],
   "sc.common": ["모든 아이 공통 위험 성분", "Risky for every dog", "すべての犬に共通の危険成分", "所有狗狗共通的風險成分"],
   "sc.none": ["겹치는 금지·주의 성분이 없어요", "No matching forbidden or unclear ingredients", "NG・注意成分の重なりはありません", "沒有重疊的禁止·注意成分"],
   "sc.more": ["외 {n}개 더", "and {n} more", "ほか{n}個", "另外 {n} 項"],
@@ -4677,8 +4791,8 @@ var STR = {
   "rtteaser.moreSub": ["순서 체크 · 완료 도장 · 연속 일수 · 기록 달력", "Step-by-step checks · done stamp · streak · calendar", "順番チェック・完了スタンプ・連続日数・記録カレンダー", "照順序打勾·完成蓋章·連續天數·紀錄日曆"],
 
   /* ---- 인앱 브라우저 안내 ---- */
-  "inapp.t": ["인앱 브라우저에서는 결제가 이어지지 않을 수 있어요", "Checkout can break in an in-app browser", "アプリ内ブラウザでは決済が続かないことがあります", "在 App 內瀏覽器裡結帳可能會中斷"],
-  "inapp.d": ["오른쪽 위(⋮) 메뉴의 '다른 브라우저로 열기'로 열어 주세요. 주소를 복사해 크롬·사파리에 붙여넣어도 돼요. 결제 뒤 받은 ?code= 링크를 크롬·사파리에서 열면 코드를 넣지 않아도 바로 등록돼요.", "Use 'Open in external browser' from the ⋮ menu at the top right. You can also copy the address and paste it into Chrome or Safari. After paying, open the ?code= link you receive in Chrome or Safari and it unlocks even without typing the code.", "右上の（⋮）メニューの「他のブラウザで開く」から開いてください。アドレスをコピーしてChrome・Safariに貼り付けてもOKです。 決済後に届く?code=リンクをChrome・Safariで開くと、コードを入力しなくてもすぐ登録されます。", "請從右上角（⋮）選單的「在其他瀏覽器開啟」開啟。也可以複製網址貼到 Chrome·Safari。 付款後收到的 ?code= 連結在 Chrome·Safari 開啟，免輸入代碼也會直接登錄。"],
+  "inapp.t": ["인앱 브라우저예요 — 크롬/사파리로 열어 주세요", "You're in an in-app browser — open in Chrome/Safari", "アプリ内ブラウザです — Chrome/Safariで開いてください", "你在 App 內瀏覽器 — 請用 Chrome/Safari 開啟"],
+  "inapp.d": ["안드로이드는 '크롬으로 열기'를 누르거나, 아이폰은 오른쪽 위 ⋯ 메뉴에서 '사파리로 열기'를 골라 주세요. 주소를 복사해 붙여넣어도 돼요.", "On Android tap 'Open in Chrome'; on iPhone choose 'Open in Safari' from the ⋯ menu. Copying the link and pasting it also works.", "Androidは「Chromeで開く」、iPhoneは右上の⋯メニューから「Safariで開く」を選んでください。アドレスをコピーして貼り付けても大丈夫です。", "Android 請按「用 Chrome 開啟」，iPhone 請從右上 ⋯ 選單選「用 Safari 開啟」。複製網址貼上也可以。"],
   "inapp.copy": ["주소 복사", "Copy link", "アドレスをコピー", "複製網址"],
   "inapp.copied": ["주소를 복사했어요. 크롬·사파리에 붙여넣어 열어 주세요.", "Address copied. Paste it into Chrome or Safari to open.", "アドレスをコピーしました。Chrome・Safariに貼り付けて開いてください。", "已複製網址。請貼到 Chrome·Safari 開啟。"],
   "inapp.copyFail": ["주소를 복사하지 못했어요. 주소창의 주소를 길게 눌러 복사해 주세요.", "Couldn't copy automatically. Long-press the address bar to copy the address.", "コピーできませんでした。アドレスバーのURLを長押ししてコピーしてください。", "無法自動複製。請長按網址列的網址來複製。"],
@@ -4765,12 +4879,12 @@ var STR = {
   "pd.snack": ["간식 판독만 필요", "Snack check only", "おやつ判定だけ必要", "只需要零食判讀"],
   "pd.browse": ["그냥 구경", "Browsing", "ちょっと見ただけ", "只是看看"],
   "steps.aria": ["결제 후 이용 순서", "How it works after checkout", "決済後の利用手順", "付款後使用步驟"],
-  "steps.s1": ["카카오페이", "KakaoPay", "カカオペイ", "KakaoPay"],
-  "steps.s1d": ["3초 결제", "3-sec pay", "3秒決済", "3 秒結帳"],
-  "steps.s2": ["메일 확인", "Check email", "メール確認", "查看 Email"],
+  "steps.s1": ["결제", "Pay", "決済", "付款"],
+  "steps.s1d": ["카카오페이 3초", "KakaoPay 3 sec", "カカオペイ3秒", "KakaoPay 3 秒"],
+  "steps.s2": ["메일/링크 클릭", "Open mail/link", "メール・リンクを開く", "點開信件·連結"],
   "steps.s2d": ["5~10분 내 코드", "code in 5–10 min", "5〜10分でコード", "5~10 分鐘內代碼"],
-  "steps.s3": ["1초 적용", "1-sec apply", "1秒で適用", "1 秒套用"],
-  "steps.s3d": ["코드 넣고 바로 열림", "enter code → open", "コード入力で開く", "輸入代碼即開啟"],
+  "steps.s3": ["자동 활성화", "Auto unlock", "自動で有効化", "自動啟用"],
+  "steps.s3d": ["코드·링크 1초 적용", "code/link in 1 sec", "コード・リンク1秒適用", "代碼·連結 1 秒套用"],
   "cmp.best": ["최저가", "Lowest", "最安", "最便宜"],
   "pay.bestline": ["리틀리 선착순 10명 3,900원 · 카카오페이·네이버페이 3초 결제", "6-month pass $9 · Gumroad card checkout", "6か月利用券 ¥1,200・Gumroad決済", "6 個月使用券 NT$280 · Gumroad 結帳"],
   "plan.best": ["✓ 리틀리 선착순 10명 3,900원 최저가 · 비회원 카카오페이·네이버페이 3초 결제 · 5~10분 내 코드 발송", "✓ 6-month pass $9 · one-time payment · code emailed in 5–10 min", "✓ 6か月利用券 ¥1,200（$9）・1回決済・5〜10分以内にコード送信", "✓ 6 個月使用券 NT$280（$9）· 一次付款 · 5~10 分鐘內寄送代碼"],
@@ -5164,7 +5278,7 @@ var STR = {
   "pay.three.aria": ["이용권 선택", "Choose a pass", "利用券の選択", "選擇使用券"],
   "pay.reissue": ["🔁 같은 코드를 다시 입력하면 다시 입력한 날부터 6개월이 새로 시작돼요 (1개월 맛보기 코드는 30일)", "🔁 Re-entering the same code starts a fresh 6 months from that day (1-month trial code: 30 days)", "🔁 同じコードを再入力すると、入力した日から6か月が新しく始まります（1か月お試しコードは30日）", "🔁 同一代碼重新輸入，會從重新輸入當天起重新計算 6 個月（1 個月體驗代碼為 30 天）"],
   "pay.faq0": ["Q. 같은 코드를 다시 입력하면 어떻게 되나요? → 다시 입력한 날부터 6개월이 새로 시작돼요 (1개월 맛보기 코드는 30일). 기기를 바꾸거나 브라우저 데이터를 지운 뒤에도 같은 이용 코드를 다시 넣으면 다시 열려요.", "Q. What if I enter the same code again? → Re-entering it starts a fresh 6 months from that day (a 1-month trial code: 30 days). After changing devices or clearing browser data, enter the same code again and it reopens.", "Q. 同じコードをもう一度入れるとどうなりますか？ → 入力した日から6か月が新しく始まります（1か月お試しコードは30日）。機種変更やブラウザデータの削除後も、同じ利用コードを入れ直せばまた開きます。", "Q. 同一組代碼重新輸入會怎樣？ → 會從重新輸入當天起重新計算 6 個月（1 個月體驗代碼為 30 天）。換裝置或清除瀏覽器資料後，再輸入同一組使用代碼就會重新開啟。"],
-  "inapp.hint": ["크롬·사파리로 열면 카카오페이 결제가 더 빨라요", "Open in Chrome or Safari for faster KakaoPay checkout", "Chrome・Safariで開くとカカオペイ決済がもっとスムーズです", "用 Chrome·Safari 開啟，KakaoPay 結帳會更順利"],
+  "inapp.hint": ["카톡·인스타·쓰레드·라인에서는 결제·저장이 막힐 수 있어요", "Checkout and saving can be blocked in KakaoTalk, Instagram, Threads and LINE", "カカオトーク・インスタ・スレッズ・LINEでは決済や保存が止まることがあります", "KakaoTalk·Instagram·Threads·LINE 可能阻擋付款與儲存"],
   "snack.multiDog": ["우리 애 2·3호도 바로 대조하기 (다견 기능)", "Compare my 2nd & 3rd dogs too (multi-dog)", "2匹目・3匹目もすぐ照合（多頭機能）", "馬上比對家中第 2·3 隻狗狗（多犬功能）"],
   "snack.vetPdf": ["전체 기록 · 수의사 상담용 요약 PDF 열기", "Full record · open vet-summary PDF", "全記録・獣医師相談用サマリーPDFを開く", "完整紀錄 · 開啟給獸醫的摘要 PDF"],
   "vp.tag": ["예시 화면", "Sample", "例（画面）", "範例畫面"],
@@ -5177,6 +5291,66 @@ var STR = {
   "vp.q2": ["ALT가 오른 원인이 사료·간식 변화일 수 있을까요?", "Could the rise in ALT be from a food or treat change?", "ALTが上がった原因はフードやおやつの変更でしょうか？", "ALT 上升的原因可能和飼料·零食的變化有關嗎？"],
   "vp.q3": ["다음 재검사는 언제 하는 게 좋을까요?", "When should we repeat the test?", "次の再検査はいつごろがよいですか？", "下次複檢什麼時候做比較好？"],
   "vp.disc": ["참고용 요약이며 진단·치료를 대신하지 않아요. 최종 판단은 수의사 설명이 우선입니다.", "For reference only — it doesn't replace diagnosis or treatment. Your vet's explanation comes first.", "参考用のサマリーで、診断・治療の代わりにはなりません。最終判断は獣医師の説明が優先です。", "僅供參考的摘要，不能代替診斷·治療。最終判斷以獸醫的說明為優先。"],
+  /* ---- 50선 본앱 기능 (#16 #17 #18 #19 #31 #32 #35 #36 #38 #40 #44 #48) ---- */
+  "hero.line": ["광고 도배 없음 · 가입 없는 3초 판독 · 한국어 완비", "No ad spam · no sign-up, 3-second check · fully in Korean", "広告だらけなし・登録なし3秒判定・日本語対応", "沒有廣告轟炸 · 免註冊 3 秒判讀 · 完整中文介面"],
+  "sc.scoreOk": ["급여 가능", "OK to give", "与えてOK", "可以餵食"],
+  "sc.scoreWarn": ["불확실", "Unclear", "要注意", "不確定"],
+  "sc.scoreNo": ["주의·금지", "Avoid", "与えないで", "注意·禁止"],
+  "sc.wm": ["아로꼬 AROKKO", "AROKKO", "アロッコ AROKKO", "AROKKO"],
+  "sc.bonus": ["🎁 친구에게 공유하면 이 기기에서 검사지 무료 체험 1회가 한 번 더 열려요.", "🎁 Share with a friend and this device gets one more free lab-report try.", "🎁 友だちに共有すると、この端末でもう1回検査結果の無料体験が開きます。", "🎁 分享給朋友，這台裝置就再開 1 次免費檢驗報告體驗。"],
+  "sc.bonusGranted": ["공유 완료! 검사지 무료 체험 1회가 이 기기에 한 번 더 열렸어요.", "Shared! One more free lab-report try is now open on this device.", "共有完了！検査結果の無料体験がこの端末でもう1回開きました。", "分享完成！這台裝置再開 1 次免費檢驗報告體驗。"],
+  "sc.bonusDone": ["공유 보너스 적용됨 · 검사지 무료 체험 1회가 열려 있어요.", "Share bonus applied · one free lab-report try is open.", "共有ボーナス適用済み・検査結果の無料体験1回分が開いています。", "已套用分享獎勵 · 1 次免費檢驗報告體驗已開放。"],
+  "sc.shared": ["공유했어요. 고마워요!", "Shared — thank you!", "共有しました。ありがとうございます！", "已分享，謝謝你！"],
+  "lt.bonusNote": ["🎁 친구에게 공유해 주셔서 감사해요 — 이 기기에서 무료 체험 1회가 한 번 더 열렸어요.", "🎁 Thanks for sharing — one more free try is open on this device.", "🎁 共有ありがとうございます — この端末でもう1回無料体験が開きました。", "🎁 謝謝分享 — 這台裝置再開 1 次免費體驗。"],
+  "vf.btnPaid": ["병원 30초 문진표 PDF 저장", "Save 30-second vet form PDF", "病院用30秒問診票PDFを保存", "儲存醫院 30 秒問診表 PDF"],
+  "vf.btnFree": ["병원 30초 문진표 PDF 저장 · 무료 1회 맛보기", "Save 30-second vet form PDF · free 1st try", "病院用30秒問診票PDFを保存・無料1回お試し", "儲存醫院 30 秒問診表 PDF · 免費體驗 1 次"],
+  "vf.btnLocked": ["병원 30초 문진표 PDF — 이용권으로 계속", "30-second vet form PDF — continue with a pass", "病院用30秒問診票PDF — 利用券で続ける", "醫院 30 秒問診表 PDF — 用使用券繼續"],
+  "vf.btnCode": ["병원 30초 문진표 PDF — 이용 코드 입력", "30-second vet form PDF — enter pass code", "病院用30秒問診票PDF — 利用コードを入力", "醫院 30 秒問診表 PDF — 輸入使用代碼"],
+  "vf.note": ["아이 정보·알러지·최근 판독 주의 성분 1장 · 무료 1회 맛보기 (다견·전체 기록은 이용권)", "Dog info, allergies and recent warnings on one page · one free try (multi-dog & full history with a pass)", "犬の情報・アレルギー・最近の判定注意成分を1枚に・無料1回お試し（多頭・全記録は利用券）", "狗狗資料·過敏·最近判讀注意成分整理成 1 頁 · 免費體驗 1 次（多犬·完整紀錄需使用券）"],
+  "vf.notePaid": ["아이 정보·알러지·최근 판독 주의 성분을 1장으로 · 진료 전에 보여 주세요", "Dog info, allergies and recent warnings on one page — show it at the clinic", "犬の情報・アレルギー・最近の判定注意成分を1枚に・診察前に見せてください", "狗狗資料·過敏·最近判讀注意成分整理成 1 頁 · 看診前出示"],
+  "vf.more": ["우리 애 2·3호 다견·전체 기록 PDF는 이용권", "Multi-dog & full-history PDF with a pass", "2匹目・3匹目の多頭・全記録PDFは利用券", "第 2·3 隻多犬·完整紀錄 PDF 需使用券"],
+  "vf.moreApp": ["다견·전체 기록은 이용 코드로", "Multi-dog & full history with a pass code", "多頭・全記録は利用コードで", "多犬·完整紀錄請用使用代碼"],
+  "vf.working": ["문진표 PDF를 만드는 중이에요…", "Making your vet form PDF…", "問診票PDFを作成中です…", "正在製作問診表 PDF…"],
+  "vf.done": ["병원 30초 문진표 PDF를 저장했어요. 다운로드에서 확인해 보세요.", "Vet form PDF saved — check your downloads.", "病院用30秒問診票PDFを保存しました。ダウンロードをご確認ください。", "已儲存醫院 30 秒問診表 PDF，請到「下載」確認。"],
+  "vf.fail": ["PDF를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.", "Couldn't make the PDF. Please try again in a moment.", "PDFを作れませんでした。少し後にもう一度押してください。", "無法製作 PDF，請稍後再試。"],
+  "vf.empty": ["판독 결과가 있을 때 문진표를 만들 수 있어요", "Make the form when a check result is on screen", "判定結果があるときに問診票を作れます", "有判讀結果時才能製作問診表"],
+  "vf.docTitle": ["병원 30초 문진표", "30-second vet form", "病院用30秒問診票", "醫院 30 秒問診表"],
+  "vf.docSub": ["아이 정보·알러지·최근 판독 주의 성분을 1장으로 — 진료 전에 보여 주세요.", "Dog info, allergies and recent warnings on one page — show it before the exam.", "犬の情報・アレルギー・最近の判定注意成分を1枚に — 診察前に見せてください。", "狗狗資料·過敏·最近判讀注意成分整理成 1 頁 — 看診前出示。"],
+  "vf.sec1": ["아이 정보", "Dog info", "犬の情報", "狗狗資料"],
+  "vf.sec2": ["알러지 · 피해야 하는 원료", "Allergies · avoid", "アレルギー・避ける原材料", "過敏·應避免原料"],
+  "vf.sec3": ["최근 간식 판독 주의 성분", "Recent treat-check warnings", "最近のおやつ判定の注意成分", "最近零食判讀注意成分"],
+  "vf.secAsk": ["병원에서 여쭤볼 것", "Questions for the vet", "病院で聞きたいこと", "想問醫院的事"],
+  "vf.fBreed": ["견종·나이", "Breed · age", "犬種・年齢", "品種·年齡"],
+  "vf.fWeight": ["체중", "Weight", "体重", "體重"],
+  "vf.fBirth": ["생일", "Birthday", "誕生日", "生日"],
+  "vf.fMemo": ["메모", "Memo", "メモ", "備註"],
+  "vf.noAllergy": ["등록된 알러지 원료가 없어요", "No allergy ingredients registered", "登録されたアレルギー原材料はありません", "沒有登記的過敏原料"],
+  "vf.noWarn": ["최근 판독에서 발견된 주의 성분이 없어요", "No warnings found in recent checks", "最近の判定で見つかった注意成分はありません", "最近判讀沒有發現注意成分"],
+  "vf.warnSrc": ["최근 판독: {source} · 원료 {n}개", "Latest check: {source} · {n} ingredients", "最近の判定：{source}・原料{n}個", "最近判讀：{source} · 原料 {n} 項"],
+  "vf.q1": ["최근 간식의 주의 성분을 먹고 나서 지켜봐야 할 것이 있나요?", "After the flagged treat ingredients, is there anything we should watch for?", "最近のおやつの注意成分を食べたあと、注意して見ることはありますか？", "吃了最近零食的注意成分後，有什麼需要特別觀察的嗎？"],
+  "vf.q2": ["알러지 원료를 피하려면 어떤 간식을 고르면 좋을까요?", "Which treats should we choose to avoid the allergy ingredients?", "アレルギー原材料を避けるには、どんなおやつを選べばよいですか？", "想避開過敏原料，該選哪些零食？"],
+  "vf.q3": ["다음 검진에서 꼭 확인할 검사 수치는 무엇인가요?", "Which lab values should we check at the next visit?", "次の検診で必ず確認したい検査数値はどれですか？", "下次健檢一定要確認哪些檢驗數值？"],
+  "vf.memoLbl": ["보호자 메모 (병원에서 적는 칸)", "Owner notes (space to write at the clinic)", "保護者メモ（病院で書く欄）", "飼主備註（在醫院書寫欄）"],
+  "vf.disc": ["아로꼬가 원재료명 글자 대조와 입력한 프로필로 만든 참고용 문진표예요. 진단·치료를 대신하지 않으며 수의사 설명이 우선입니다.", "A reference form made by AROKKO from the ingredient text and the profile you entered. It does not replace diagnosis or treatment — your vet's advice comes first.", "アロッコが原材料名の文字照合と入力プロフィールから作った参考用の問診票です。診断・治療の代わりではなく、獣医師の説明が優先です。", "這是 AROKKO 依成分表文字比對與您輸入的資料製作的參考問診表，不能取代診斷·治療，獸醫說明優先。"],
+  "vf.ageBaby": ["{m}개월", "{m} months", "{m}か月", "{m} 個月"],
+  "vf.ageAdult": ["{y}살", "{y} years", "{y}歳", "{y} 歲"],
+  "vf.ageSenior": ["{y}살 (노견)", "{y} years (senior)", "{y}歳（シニア）", "{y} 歲（高齡）"],
+  "vf.moreInDoc": ["※ 다견·전체 기록(최근 판독 {n}건)은 아로꼬 이용권에서 만들 수 있어요.", "※ Multi-dog & full history ({n} recent checks) with an AROKKO pass.", "※ 多頭・全記録（最近の判定{n}件）はアロッコ利用券で作成できます。", "※ 多犬·完整紀錄（最近判讀 {n} 筆）可用 AROKKO 使用券製作。"],
+  "em.quickAria": ["응급 1탭 카드 — 자주 먹는 위험 음식", "One-tap emergency card — common risky foods", "応急1タップカード — よくある危険な食べ物", "緊急 1 鍵卡 — 常見危險食物"],
+  "em.stop": ["구토 유도 금지 — 수의사 지시 없이 억지로 토하게 하지 마세요.", "Do NOT induce vomiting unless your vet tells you to.", "吐かせないで — 獣医の指示なしに無理に吐かせないでください。", "禁止催吐 — 除非獸醫指示，不要自行讓牠吐。"],
+  "em.erLink": ["🏥 24시·야간 응급 동물병원 찾기", "🏥 Find a 24h / night emergency vet", "🏥 24時間・夜間救急動物病院を探す", "🏥 找 24 小時·夜間急診動物醫院"],
+  "demo.aria": ["결제 후 잠금이 풀리는 모습", "How the lock opens after checkout", "決済後にロックが解除される様子", "付款後解鎖的樣子"],
+  "demo.hd": ["결제 후 이렇게 풀려요", "This is how it unlocks after checkout", "決済後はこうして開きます", "付款後就會這樣解鎖"],
+  "demo.lock": ["🔒 잠김", "🔒 Locked", "🔒 ロック中", "🔒 鎖定中"],
+  "demo.open": ["✅ 열림", "✅ Unlocked", "✅ 開きました", "✅ 已解鎖"],
+  "demo.cap": ["결제 → 코드 도착 → 3초면 잠금이 풀려요", "Pay → code arrives → unlocked in 3 seconds", "決済 → コード到着 → 3秒でロック解除", "付款 → 收到代碼 → 3 秒解鎖"],
+  "steps.title": ["결제 직후 10초 적용 3단계", "3 steps — live in 10 seconds after checkout", "決済直後10秒で適用の3ステップ", "付款後 10 秒套用的 3 個步驟"],
+  "steps.badge": ["10초 적용", "10 sec", "10秒で適用", "10 秒套用"],
+  "pay.honest": ["🙏 얼리버드 초기 구매자분들께 감사드려요 — 아직 많이 팔리지 않은 솔직한 초기 서비스예요. 먼저 사 주신 분들에게 3,900원 특가와 앱 출시 후 추가 결제 없는 연동을 그대로 약속해요.", "🙏 Thank you, early buyers — this is an honest early-stage service with only a few sales so far. Everyone who buys now keeps the early-bird price and free app sync after launch.", "🙏 アーリーバードの初期購入者さまに感謝します — まだ販売数が多くない正直な初期サービスです。今買ってくださった方には特別価格と、アプリ公開後の追加課金なし連携をお約束します。", "🙏 感謝早期購買的初期支持者 — 這是還在起步、銷量不多的誠實服務。現在購買就保留早鳥特價，App 上架後也免費連動。"],
+  "pwa.banner": ["홈 화면에 추가하면 앱처럼 1초 만에 열려요", "Add to Home Screen to open it in 1 second like an app", "ホーム画面に追加すると、アプリのように1秒で開けます", "加到主畫面，就能像 App 一樣 1 秒開啟"],
+  "pwa.bannerBtn": ["홈 화면에 추가", "Add to Home", "ホーム画面に追加", "加到主畫面"],
+  "pwa.close": ["홈 화면 추가 안내 닫기", "Close Add to Home tip", "ホーム画面追加の案内を閉じる", "關閉加到主畫面提示"],
+  "inapp.open": ["크롬으로 열기", "Open in Chrome", "Chromeで開く", "用 Chrome 開啟"],
 };
 
 /* =====================================================================
@@ -5392,7 +5566,9 @@ function renderPlans(){
   if(s6) s6.hidden = !!(planUrl("littly6") || planUrl("gumroad6"));
   /* A/B 버튼 문구 · 3단계 도식 · 야간 안심 · 비한국어 검로드 쿠폰 */
   var b6 = document.querySelector('#plans a.pl-buy[data-plan="littly6"]');
-  if(b6) b6.textContent = payPlanBuyText();
+  if(b6) b6.innerHTML = payBuyInnerHtml(payPlanBuyText());
+  var fl6 = document.getElementById("planFlow");
+  if(fl6) fl6.innerHTML = inAppModeOn() ? "" : payDemoHtml();
   var st6 = document.getElementById("planSteps");
   if(st6) st6.innerHTML = payStepsHtml();
   var nt6 = document.getElementById("planNight");
@@ -5809,23 +5985,57 @@ function labTrialRec(){
   return (p && p.used) ? p : null;
 }
 function labTrialUsed(){ return !!labTrialRec(); }
-function labTrialLeft(){ return !payOn() && !labTrialUsed(); }
-/* 지금 이 화면에서 t2 탭을 열어 둘 수 있는가 (체험 남음 · 이번 화면에서 체험 씀 · 이용권) */
-function labTrialOpen(){ return payOn() || !labTrialUsed() || labTrialSession; }
-/* 새 번역을 실행할 수 있는가 (체험을 이미 썼으면 2회차는 잠금) */
-function labTrialCanRun(){ return payOn() || !labTrialUsed(); }
+function labTrialLeft(){ return !payOn() && (!labTrialUsed() || shareBonusAvail()); }
+/* 지금 이 화면에서 t2 탭을 열어 둘 수 있는가 (체험 남음 · 이번 화면에서 체험 씀 · 이용권 · 공유 보너스) */
+function labTrialOpen(){ return payOn() || !labTrialUsed() || labTrialSession || shareBonusAvail(); }
+/* 새 번역을 실행할 수 있는가 (체험을 이미 썼어도 공유 보너스 1회가 남아 있으면 열림) */
+function labTrialCanRun(){ return payOn() || !labTrialUsed() || shareBonusAvail(); }
 function labTrialState(){
   if(payOn()) return "pass";
-  if(!labTrialUsed()) return "left";
+  if(!labTrialUsed() || shareBonusAvail()) return "left";
   return labTrialSession ? "open" : "used";
 }
 function labTrialUse(src){
-  if(payOn() || labTrialUsed()) return false;
+  if(payOn()) return false;
+  if(labTrialUsed()){
+    /* #19 공유 보너스 — 기기 1회 한정 추가 체험 1회를 소진한다 */
+    var sb = shareBonusRec();
+    if(sb && !sb.used){
+      sb.used = 1; sb.usedAt = Date.now();
+      writeLS(SHARE_BONUS_KEY, sb);
+      labTrialSession = true;
+      if(typeof arokkoTrack === "function") arokkoTrack("lab_trial_used", {src:(src || "") + "_sharebonus"});
+      renderLabTrial();
+      return true;
+    }
+    return false;
+  }
   writeLS(LAB_TRIAL_KEY, {v:1, used:1, at:Date.now(), src:src || ""});
   labTrialSession = true;
   if(typeof arokkoTrack === "function") arokkoTrack("lab_trial_used", {src:src || ""});
   renderLabTrial();
   return true;
+}
+/* #19 공유 클릭 보너스 — 친구에게 공유(Web Share 완료·링크 복사)하면 이 기기 1회 한정으로 검사지 무료 체험 +1회.
+   서버 조작 없이 localStorage 로컬 토큰만 쓴다. */
+var SHARE_BONUS_KEY = "arokko:shareBonus";
+function shareBonusRec(){ var p = readLS(SHARE_BONUS_KEY, null); return (p && p.grantedAt) ? p : null; }
+function shareBonusAvail(){ var p = shareBonusRec(); return !!(p && !p.used && !payOn()); }
+function shareBonusGrant(src){
+  if(payOn()) return false;
+  if(shareBonusRec()) return false;   /* 기기당 1회 */
+  writeLS(SHARE_BONUS_KEY, {v:1, grantedAt:Date.now(), used:0, src:src || ""});
+  renderShareBonusNote();
+  if(typeof applyPaywall === "function") applyPaywall(); else if(typeof renderLabTrial === "function") renderLabTrial();
+  if(typeof arokkoTrack === "function") arokkoTrack("share_bonus_grant", {src:src || ""});
+  bkToast(t("sc.bonusGranted"));
+  return true;
+}
+function renderShareBonusNote(){
+  var el = $("#scBonusNote");
+  if(!el) return;
+  var rec = shareBonusRec();
+  el.textContent = t(!rec ? "sc.bonus" : (rec.used ? "sc.bonusDone" : "sc.bonusGranted"));
 }
 /* 체험을 다 쓴 상태에서 또 번역을 시도하면 이용권 카드를 띄운다 */
 function labTrialBlock(where){
@@ -5836,7 +6046,8 @@ function labTrialBlock(where){
 function renderLabTrial(){
   document.documentElement.setAttribute("data-labtrial", labTrialState());
   var bar = $("#labTrialBar"), foot = $("#labTrialFoot");
-  var used = labTrialUsed(), on = payOn();
+  var bonusOn = !payOn() && labTrialUsed() && shareBonusAvail();
+  var used = labTrialUsed() && !bonusOn, on = payOn();
   /* 앱 모드(구글플레이 정책)에서는 가격·결제 안내를 싣지 않는다 — 이용 코드 안내만 */
   var appMode = document.documentElement.classList.contains("app-mode");
   var head = "";
@@ -5844,6 +6055,7 @@ function renderLabTrial(){
     head = '<span class="pay-badge"><span>' + esc(t(used ? "lt.usedBadge" : "lt.badge")) + '</span></span>' +
       '<h2 class="lt-title">' + esc(t(used ? "lt.usedTitle" : "lt.title")) + '</h2>' +
       '<p class="lt-desc">' + t(appMode ? (used ? "lt.usedDescApp" : "lt.descApp") : (used ? "lt.usedDesc" : "lt.desc")) + '</p>' +
+      (bonusOn ? '<p class="lt-bonus">' + esc(t("lt.bonusNote")) + '</p>' : "") +
       ((used && !appMode) ? '<button type="button" class="lt-cta">' + esc(t("lt.cta")) + '</button>' : "");
   }
   if(bar){ bar.hidden = on; bar.className = "card lt-card" + (used ? " used" : ""); bar.innerHTML = head; }
@@ -5977,14 +6189,44 @@ function blurCtaText(){ return t(payVariant() === "b" ? "blur.ctaB" : "blur.cta"
 function payPlanBuyText(){ return t(payVariant() === "b" ? "plan.buyLittly6B" : "plan.buyLittly6"); }
 /* 야간(00~08시)에는 코드가 오전 8시부터 순차 발송된다는 안심 배너 (#40) */
 function payIsNight(){ var h = new Date().getHours(); return h >= 0 && h < 8; }
+/* #32 결제 직후 10초 적용 3단계 시각 카드 (결제 → 메일/링크 클릭 → 자동 활성화) */
 function payStepsHtml(){
-  return '<div class="pay-steps" role="list" aria-label="' + esc(t("steps.aria")) + '">' +
-    '<div class="pay-step" role="listitem"><span class="ps-n" aria-hidden="true">1</span><b>' + esc(t("steps.s1")) + '</b><i>' + esc(t("steps.s1d")) + '</i></div>' +
+  var ic1 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.4"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>';
+  var ic2 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>';
+  var ic3 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.6" width="15" height="9.9" rx="2.2"/><path d="M8.2 10.6V7.7a3.8 3.8 0 0 1 7.2-1.8"/><path d="m12.3 14.6 1.7 1.7 3-3.1"/></svg>';
+  return '<div class="pay-flow">' +
+    '<div class="pay-flow-hd"><b>' + esc(t("steps.title")) + '</b><em>' + esc(t("steps.badge")) + '</em></div>' +
+    '<div class="pay-steps" role="list" aria-label="' + esc(t("steps.aria")) + '">' +
+    '<div class="pay-step" role="listitem"><span class="ps-n" aria-hidden="true">1</span><span class="ps-ico" aria-hidden="true">' + ic1 + '</span><b>' + esc(t("steps.s1")) + '</b><i>' + esc(t("steps.s1d")) + '</i></div>' +
     '<span class="ps-arrow" aria-hidden="true">→</span>' +
-    '<div class="pay-step" role="listitem"><span class="ps-n" aria-hidden="true">2</span><b>' + esc(t("steps.s2")) + '</b><i>' + esc(t("steps.s2d")) + '</i></div>' +
+    '<div class="pay-step" role="listitem"><span class="ps-n" aria-hidden="true">2</span><span class="ps-ico" aria-hidden="true">' + ic2 + '</span><b>' + esc(t("steps.s2")) + '</b><i>' + esc(t("steps.s2d")) + '</i></div>' +
     '<span class="ps-arrow" aria-hidden="true">→</span>' +
-    '<div class="pay-step" role="listitem"><span class="ps-n" aria-hidden="true">3</span><b>' + esc(t("steps.s3")) + '</b><i>' + esc(t("steps.s3d")) + '</i></div>' +
+    '<div class="pay-step" role="listitem"><span class="ps-n" aria-hidden="true">3</span><span class="ps-ico" aria-hidden="true">' + ic3 + '</span><b>' + esc(t("steps.s3")) + '</b><i>' + esc(t("steps.s3d")) + '</i></div>' +
+    '</div></div>';
+}
+/* #31 페이월 상단 — 결제 후 잠금이 풀리는 모습을 가벼운 CSS 애니메이션으로 (GIF 없음) */
+function payDemoHtml(){
+  return '<div class="pay-demo" role="img" aria-label="' + esc(t("demo.aria")) + '">' +
+    '<div class="pay-demo-hd">' + esc(t("demo.hd")) + '</div>' +
+    '<div class="pd-stage" aria-hidden="true">' +
+      '<div class="pd-mock"><b></b><b></b><b></b></div>' +
+      '<div class="pd-blur"></div>' +
+      '<div class="pd-code">AROKKO-XXXX</div>' +
+      '<div class="pd-lock">' + esc(t("demo.lock")) + '</div>' +
+      '<div class="pd-open">' + esc(t("demo.open")) + '</div>' +
+    '</div>' +
+    '<p class="pay-demo-cap">' + esc(t("demo.cap")) + '</p>' +
   '</div>';
+}
+/* #35 허수 없는 정직 안내 */
+function payHonestHtml(){ return '<p class="pay-honest">' + esc(t("pay.honest")) + '</p>'; }
+/* #36 카카오페이·네이버페이 색상 배지 — 한국어 웹 전용 (EN/JA/zh-TW·?app=1 숨김) */
+function payBadgesHtml(){
+  if(AROKKO_LANG !== "ko" || inAppModeOn()) return "";
+  return '<span class="pp-badges" aria-hidden="true"><span class="pp-b pp-kakao">카카오페이</span><span class="pp-b pp-naver">네이버페이</span></span>';
+}
+function payBuyInnerHtml(text){
+  return '<span class="pay-buy-in">' + payBadgesHtml() + '<span>' + esc(text) + '</span></span>';
 }
 function payBestLineHtml(){ return '<p class="pay-bestline">' + esc(t("pay.bestline")) + '</p>'; }
 function payRefundSvg(){
@@ -6137,23 +6379,25 @@ function payLockHtml(fk, inSheet){
     '<span class="pay-badge">' + payIconLock() + "<span>" + esc(t("pay.badge")) + "</span></span>" +
     "<h2" + (inSheet ? ' id="paySheetTitle"' : "") + ">" + esc(t("pay." + f + ".t")) + "</h2>" +
     '<p class="pay-desc">' + t("pay." + f + ".d") + "</p>" +
+    (app ? "" : payDemoHtml()) +
     (app ? "" : '<p class="pay-reissue">' + esc(t("pay.reissue")) + "</p>") +
     '<p class="pay-empathy">' + esc(t("pay.empathy")) + "</p>" +
     '<p class="pay-save">' + esc(t("pay.save")) + "</p>" +
+    (app ? "" : payHonestHtml()) +
     topX +
     payThreeHtml("paywall") +
     (app ? "" : paySummaryHtml()) +
     (app ? "" : '<p class="pay-keepnow">' + esc(t("pay.keepnow")) + "</p>") +
     (AROKKO_LANG === "ko"
       ? '<a class="pay-buy" href="' + LITTLY_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly">' +
-          payIconLock() + "<span>" + esc(payBuyText()) + "</span></a>" +
+          payIconLock() + payBuyInnerHtml(payBuyText()) + "</a>" +
         (GUMROAD_AROKKO_URL
           ? '<a class="pay-buy2" href="' + GUMROAD_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="gumroad">' +
               esc(t("pay.gumBtn")) + "</a>"
           : "")
       : (GUMROAD_AROKKO_URL
           ? '<a class="pay-buy" href="' + GUMROAD_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="gumroad">' +
-              payIconLock() + "<span>" + esc(t("pay.gumBtn")) + "</span></a>"
+              payIconLock() + payBuyInnerHtml(t("pay.gumBtn")) + "</a>"
           : "")) +
     botX +
     payBestLineHtml() +
@@ -6245,11 +6489,26 @@ function snackFreeCtaHtml(data){
     h += '<button type="button" class="sc-cta sc-multi" data-paygate="dogs" data-payfrom="multi_dog_cta">' +
       payIconLock() + '<span>' + esc(t("snack.multiDog")) + '</span></button>';
   }
-  if(warn > 0){
-    h += '<button type="button" class="sc-cta sc-vet" data-paygate="lab" data-payfrom="vet_pdf_cta">' +
-      payIconLock() + '<span>' + esc(t("snack.vetPdf")) + '</span></button>';
-  }
   return h ? '<div class="snack-ctas" id="snackCtas">' + h + '</div>' : "";
+}
+/* #17 · #40 판독 결과 주의 성분 하단 → 병원 30초 문진표 PDF 직결 버튼
+   무료 1회 맛보기 · 다견/전체 기록은 이용권(앱 모드에서는 이용 코드 안내) */
+function snackVetFormHtml(data){
+  if(!data || !data.perDog || !data.perDog.length) return "";
+  var on = payOn(), app = inAppModeOn(), left = vetFormLeft();
+  var label = on ? t("vf.btnPaid") : (left ? t("vf.btnFree") : t(app ? "vf.btnCode" : "vf.btnLocked"));
+  var cls = on ? "vetform-btn" : (left ? "vetform-btn free" : "vetform-btn locked");
+  var note = on ? t("vf.notePaid") : t("vf.note");
+  var more = "";
+  if(!on && dogs && dogs.length > 1){
+    more = '<button type="button" class="vetform-more" data-paygate="dogs" data-payfrom="vetform_multi">' +
+      payIconLock() + '<span>' + esc(t(app ? "vf.moreApp" : "vf.more")) + '</span></button>';
+  }
+  return '<div class="vetform-cta" id="vetFormCta">' +
+    '<button type="button" class="' + cls + '" id="vetFormBtn" data-vetform="1" aria-label="' + esc(label) + '">' +
+      ((on || left) ? '' : payIconLock()) + '<span>' + esc(label) + '</span></button>' +
+    '<p class="vetform-note">' + esc(note) + '</p>' + more +
+  '</div>';
 }
 function snackBlurRows(rows, marks, skipText){
   var html = "", i, r, k = 0;
@@ -6618,6 +6877,10 @@ function inAppCopyLink(){
   }catch(e){}
   legacy();
 }
+function inAppIntentUrl(){
+  var u = String(location.href || "").split("#")[0].replace(/^https?:\/\//, "intent://");
+  return u + "#Intent;scheme=https;package=com.android.chrome;end";
+}
 function inAppBannerInit(){
   var bar = $("#inAppBar");
   if(!bar) return;
@@ -6627,6 +6890,21 @@ function inAppBannerInit(){
   document.documentElement.setAttribute("data-inapp", name);
   var cp = $("#inAppCopy");
   if(cp) cp.addEventListener("click", inAppCopyLink);
+  /* #38 Android 는 크롬으로 바로 열기(intent), iPhone 은 주소 복사 안내 */
+  var op = $("#inAppOpen");
+  if(op){
+    var ua = "";
+    try{ ua = String(navigator.userAgent || ""); }catch(e){}
+    if(/Android/i.test(ua)){
+      op.hidden = false;
+      op.addEventListener("click", function(){
+        if(typeof arokkoTrack === "function") arokkoTrack("inapp_open_click", {browser:name, to:"intent"});
+        try{ location.href = inAppIntentUrl(); }catch(e){}
+      });
+    } else {
+      op.hidden = true;
+    }
+  }
   if(typeof arokkoTrack === "function") arokkoTrack("inapp_browser_view", {browser:name});
 }
 
@@ -6882,6 +7160,8 @@ function payInitEvents(){
     if(lb){ payGate("lab"); return; }
     var g = el.closest("[data-paygate]");
     if(g){ payGate(g.getAttribute("data-paygate"), g.getAttribute("data-payfrom") || ""); return; }
+    var vfb = el.closest("[data-vetform]");
+    if(vfb){ vetFormSave(); return; }
     var vp = el.closest("[data-vetprev]");
     if(vp){ vetPrevOpen(); return; }
     var vpc = el.closest("[data-vetprevclose]");
@@ -7544,6 +7824,7 @@ function renderQuickSampleResult(){
   var sd = quickSampleDog();
   var data = analyze(current.items, [sd]);
   current.data = null;
+  current.sampleData = data;   /* #16 샘플 결과도 신호등 성적표 카드로 저장·공유 (기록에는 안 남김) */
   var pd = data.perDog[0] || {dog:sd, verdict:"ok", marks:[]};
   var okList = [], warnList = [], noList = [], i, j;
   for(i = 0; i < pd.marks.length; i++){
@@ -7609,6 +7890,7 @@ function renderQuickSampleResult(){
       "</div>" +
       qLock +
       snackFreeCtaHtml(data) +
+      snackVetFormHtml(data) +
       '<p class="qs-note">' + esc(t("qs.note")) + "</p>" +
     "</article>" +
     snackShopHtml(data) +
@@ -7671,6 +7953,7 @@ function renderResults(){
   }
   for(i = 0; i < data.perDog.length; i++) html += resultCard(data.perDog[i], i);
   html += snackFreeCtaHtml(data);
+  html += snackVetFormHtml(data);
   html += snackAltHtml(data);
   html += snackShopHtml(data);
   list.innerHTML = html;
@@ -8096,6 +8379,20 @@ function emFind(q){
   }
   return best;
 }
+var EM_QUICK = ["chocolate", "grape", "xylitol", "onion"];
+var EM_Q_IC = {chocolate:"🍫", grape:"🍇", xylitol:"🍬", onion:"🧅"};
+function emQuickHtml(){
+  var html = "", i, k;
+  for(i = 0; i < EM_QUICK.length; i++){
+    var id = EM_QUICK[i], it = null;
+    for(k = 0; k < EMERGENCY_FOODS.length; k++) if(EMERGENCY_FOODS[k].id === id){ it = EMERGENCY_FOODS[k]; break; }
+    if(!it) continue;
+    var nm = tri(it.name).split(/[\s·・]/)[0];
+    html += '<button type="button" class="em-qbtn' + (EM_LAST === id ? " on" : "") + '" data-emq="' + id + '" aria-pressed="' + (EM_LAST === id ? "true" : "false") + '"><i aria-hidden="true">' + (EM_Q_IC[id] || "⚠️") + '</i>' + esc(nm) + '</button>';
+  }
+  return html;
+}
+function emQuickRender(){ var q = $("#emQuick"); if(q) q.innerHTML = emQuickHtml(); }
 function emChipsHtml(){
   var html = "", i, it;
   for(i = 0; i < EMERGENCY_FOODS.length; i++){
@@ -8110,11 +8407,13 @@ function emShow(it){
   if(!it){
     EM_LAST = "";
     if(chips) chips.innerHTML = emChipsHtml();
+    emQuickRender();
     out.innerHTML = '<p class="em-idle">' + esc(t("em.idle")) + '</p>';
     return;
   }
   EM_LAST = it.id;
   if(chips) chips.innerHTML = emChipsHtml();
+  emQuickRender();
   var steps = "", n;
   for(n = 1; n <= 4; n++) steps += '<li>' + n + '. ' + esc(t("em.step" + n)) + '</li>';
   out.innerHTML = '<div class="em-res ' + (it.level === "danger" ? "danger" : "warn") + '">' +
@@ -8122,7 +8421,9 @@ function emShow(it){
     '<p class="em-line"><b>' + esc(t("em.dose")) + '</b>' + esc(tri(it.dose)) + '</p>' +
     '<p class="em-line"><b>' + esc(t("em.sym")) + '</b>' + esc(tri(it.sym)) + '</p>' +
     '<p class="em-line"><b>' + esc(t("em.act")) + '</b>' + esc(tri(it.act)) + '</p>' +
+    '<div class="em-stop" role="note"><span aria-hidden="true">🚫</span><span>' + esc(t("em.stop")) + '</span></div>' +
     '<ol class="em-steps">' + steps + '</ol>' +
+    '<a class="em-er" href="' + esc(mapSearchUrl(t("fav.erQuery"))) + '" target="_blank" rel="noopener noreferrer" data-emer="' + it.id + '">' + esc(t("em.erLink")) + '</a>' +
     '<button type="button" class="em-rec" data-emrec="' + it.id + '">' + esc(t(payOn() ? "em.ctaPaid" : "em.ctaFree")) + '</button>' +
   '</div>' +
   '<p class="em-disc">' + esc(t("em.disc")) + '</p>';
@@ -8140,6 +8441,7 @@ function emSearch(q){
   EM_LAST = "";
   var chips = $("#emChips"), out = $("#emOut");
   if(chips) chips.innerHTML = emChipsHtml();
+  emQuickRender();
   if(out) out.innerHTML = '<p class="em-nomatch">' + esc(t("em.nomatch")) + '</p>';
 }
 function emRecord(id){
@@ -8516,13 +8818,15 @@ var SC_FONT = "'NanumSquareRound','Pretendard Variable','Pretendard','Apple SD G
 function scSyncBar(){
   var bar = $("#scBar");
   if(!bar) return;
-  bar.hidden = !(current && current.data && current.data.perDog && current.data.perDog.length);
+  var d = current && (current.data || current.sampleData);
+  bar.hidden = !(d && d.perDog && d.perDog.length);
 }
 
 /* 현재 판독 결과 → 카드용 데이터 */
 function scCollect(){
-  if(!current || !current.data || !current.data.perDog || !current.data.perDog.length) return null;
-  var data = current.data, out = {ts:current.ts, items:current.items.length, source:current.sourceName || "", dogs:[], common:[], counts:{ok:0, warn:0, no:0}}, i, j;
+  var data = current && (current.data || current.sampleData);
+  if(!data || !data.perDog || !data.perDog.length) return null;
+  var out = {ts:current.ts, items:current.items.length, source:current.sourceName || "", dogs:[], common:[], counts:{ok:0, warn:0, no:0}}, i, j;
   for(i = 0; i < data.common.danger.length; i++){
     var cd = data.common.danger[i];
     var sameLabel = cd.label && String(cd.label).trim().toLowerCase() === String(cd.text).trim().toLowerCase();
@@ -8574,6 +8878,11 @@ function scCardHtml(d){
   html += '<div class="sc-card-bd">';
   html += '<p class="sc-h">' + esc(t("sc.cardTitle")) + "</p>";
   html += '<p class="sc-src">' + esc(t("sc.src", {name:(d.source || t("sc.srcManual")), n:d.items})) + "</p>";
+  html += '<div class="sc-score" aria-hidden="true">' +
+    '<span class="sc-score-i ok">● ' + esc(t("sc.scoreOk")) + ' ' + (d.counts.ok || 0) + '</span>' +
+    '<span class="sc-score-i warn">▲ ' + esc(t("sc.scoreWarn")) + ' ' + (d.counts.warn || 0) + '</span>' +
+    '<span class="sc-score-i no">✕ ' + esc(t("sc.scoreNo")) + ' ' + (d.counts.no || 0) + '</span>' +
+  '</div>';
   if(d.common.length){
     html += '<div class="sc-common"><b>' + esc(t("sc.common")) + "</b>";
     for(var c = 0; c < d.common.length; c++) html += "<span>" + esc(d.common[c]) + "</span>";
@@ -8598,7 +8907,7 @@ function scCardHtml(d){
     }
     html += "</div></div>";
   }
-  html += '<div class="sc-ft">' + scPawSvg("sc-paw") + '<span class="sc-made">' + esc(t("sc.made")) + '</span><span class="sc-url">' + SC_HOST + "</span></div>";
+  html += '<div class="sc-ft">' + scPawSvg("sc-paw") + '<span class="sc-made">' + esc(t("sc.made")) + "</span></div>";
   html += '<p class="sc-disc">' + esc(t("sc.footer")) + "</p>";
   html += "</div>";
   return html;
@@ -8615,6 +8924,7 @@ function scOpen(){
   var body = $("#scSheet").querySelector(".sheet-body");
   if(body) body.scrollTop = 0;
   try{ $("#scSave").focus({preventScroll:true}); }catch(e){}
+  renderShareBonusNote();
   arokkoTrack("share_card_open", {
     dog_count:d.dogs.length,
     item_count:d.items,
@@ -8746,6 +9056,23 @@ function scLayout(ctx, d){
     y += 16;
   }
 
+  /* 간식 신호등 성적표 — 초록 · 노랑 · 빨강 3단 요약 */
+  var scBand = [
+    ["ok", SC_COLOR.greenBg, SC_COLOR.green, t("sc.scoreOk")],
+    ["warn", SC_COLOR.amberBg, SC_COLOR.amber, t("sc.scoreWarn")],
+    ["no", SC_COLOR.redBg, SC_COLOR.red, t("sc.scoreNo")]
+  ];
+  scSetFont(ctx, 700, 10.5);
+  var scX = PAD, scY = y + 5;
+  for(i = 0; i < scBand.length; i++){
+    var scLbl = scBand[i][3] + " " + (d.counts[scBand[i][0]] || 0);
+    var scW = Math.ceil(ctx.measureText(scLbl).width) + 18;
+    ops.push({t:"rect", x:scX, y:scY, w:scW, h:20, r:10, c:scBand[i][1]});
+    ops.push({t:"text", x:scX + 9, y:scY + 14, text:scLbl, font:ctx.font, c:scBand[i][2]});
+    scX += scW + 5;
+  }
+  y = scY + 27;
+
   /* 공통 위험 성분 상자 */
   if(d.common.length){
     var boxTop = y + 8, innerW = CW - 24, itemLines = [], l;
@@ -8826,8 +9153,6 @@ function scLayout(ctx, d){
   ops.push({t:"paw", x:PAD, y:y - 12, s:15, c:SC_COLOR.soft});
   scSetFont(ctx, 700, 11);
   ops.push({t:"text", x:PAD + 21, y:y, text:t("sc.made"), font:ctx.font, c:SC_COLOR.ink});
-  scSetFont(ctx, 400, 10);
-  ops.push({t:"text", x:W - PAD, y:y, text:SC_HOST, font:ctx.font, c:SC_COLOR.soft, align:"right"});
   y += 16;
   scSetFont(ctx, 400, 10);
   lines = scWrap(ctx, t("sc.footer"), CW);
@@ -8946,17 +9271,17 @@ function scSave(){
     }
   }).catch(function(){ if(msg) msg.textContent = t("sc.fail"); }).then(function(){ SC.busy = 0; });
 }
+function scShareCopyFallback(msg){
+  clipWrite("https://" + SC_HOST + "/").then(function(ok){
+    if(msg) msg.textContent = t(ok ? "sc.shareLinked" : "sc.shareFail");
+    if(ok) shareBonusGrant("copy");   /* #19 복사 공유 완료 → 검사지 무료 체험 +1회 */
+  });
+}
 function scShare(){
   if(scIsBusy()) return;
   var msg = $("#scMsg");
   var canImg = !!(navigator.canShare && typeof window.File === "function");
-  if(!canImg){
-    /* 안드로이드 카톡 인앱처럼 이미지 공유가 막힌 화면 — 링크라도 복사해 둔다 */
-    clipWrite("https://" + SC_HOST + "/").then(function(ok){
-      if(msg) msg.textContent = t(ok ? "sc.shareLinked" : "sc.shareFail");
-    });
-    return;
-  }
+  if(!canImg){ scShareCopyFallback(msg); return; }
   SC.busy = Date.now();
   if(msg) msg.textContent = t("sc.working");
   scBlobFor(false).catch(function(){ return null; }).then(function(got){
@@ -8965,13 +9290,11 @@ function scShare(){
   }).then(function(got){
     if(!got){ if(msg) msg.textContent = t("sc.shareFail"); return; }
     var file = new File([got.blob], scFileName(), {type:"image/png"});
-    if(!navigator.canShare({files:[file]})){
-      clipWrite("https://" + SC_HOST + "/").then(function(ok){ if(msg) msg.textContent = t(ok ? "sc.shareLinked" : "sc.shareFail"); });
-      return;
-    }
-    return navigator.share({files:[file], title:t("sc.cardTitle"), text:t("sc.cardTitle") + " · " + SC_HOST}).then(function(){
-      if(msg) msg.textContent = "";
+    if(!navigator.canShare({files:[file]})){ scShareCopyFallback(msg); return; }
+    return navigator.share({files:[file], title:t("sc.cardTitle"), text:t("sc.cardTitle")}).then(function(){
+      if(msg) msg.textContent = t("sc.shared");
       arokkoTrack("share_card_share", {method:"native_share", dog_count:got.r.d.dogs.length, item_count:got.r.d.items});
+      shareBonusGrant("native");   /* #19 Web Share 완료 → 검사지 무료 체험 +1회 */
     }).catch(function(err){
       if(err && err.name === "AbortError") return;
       if(msg) msg.textContent = t("sc.shareFail");
@@ -10496,6 +10819,196 @@ function labQuestionsCardSave(){
   }).catch(function(){ if(msg) msg.textContent = t("lab.qCardFail"); }).then(function(){ LAB_QC_BUSY = false; });
 }
 
+/* ============================================================
+   #17 병원 30초 문진표 PDF
+   아이 정보 · 알러지 · 최근 판독 주의 성분을 1장으로 — 무료 1회 맛보기, 다견/전체 기록은 이용권
+   ============================================================ */
+var VETFORM_KEY = "arokko:vetform1";
+var VF_BUSY = false;
+function vetFormRec(){ var p = readLS(VETFORM_KEY, null); return (p && p.used) ? p : null; }
+function vetFormUsed(){ return !!vetFormRec(); }
+function vetFormLeft(){ return !payOn() && !vetFormUsed(); }
+function vetFormWarnList(pd){
+  var out = [], i, j, k;
+  for(i = 0; i < pd.marks.length; i++){
+    var m = pd.marks[i], labels = [];
+    if(m.allergen && m.allergen.length) labels.push(t("res.allergySuffix", {list:m.allergen.join(" · ")}));
+    if(m.haz) for(j = 0; j < m.haz.length; j++) labels.push(hLabel(m.haz[j]));
+    if(!labels.length && m.level !== "danger" && m.level !== "warn") continue;
+    if(!labels.length) labels.push(t(m.level === "danger" ? "sc.whyDanger" : "sc.whyWarn"));
+    out.push({text:m.text, level:(m.level === "danger" ? "danger" : (m.level === "warn" ? "warn" : "note")), labels:labels});
+  }
+  out.sort(function(a, b){ var o = {danger:0, warn:1, note:2}; return o[a.level] - o[b.level]; });
+  return out;
+}
+function vetFormData(){
+  var cur = current, data = cur && (cur.data || cur.sampleData), i, j, k;
+  if(!data || !data.perDog || !data.perDog.length) return null;
+  var on = payOn(), pds = data.perDog.slice(), hiddenDogs = 0;
+  if(!on && pds.length > 1){ hiddenDogs = pds.length - 1; pds = pds.slice(0, 1); }
+  var cap = on ? 12 : 4, histAdd = on ? 4 : 1, dogsOut = [];
+  for(i = 0; i < pds.length; i++){
+    var pd = pds[i], d = pd.dog, warns = vetFormWarnList(pd);
+    if(i === 0 && data.common && data.common.danger){
+      for(j = 0; j < data.common.danger.length; j++){
+        var cd = data.common.danger[j], dup = false;
+        for(k = 0; k < warns.length; k++) if(String(warns[k].text).toLowerCase() === String(cd.text).toLowerCase()){ dup = true; break; }
+        if(!dup) warns.unshift({text:cd.text, level:"danger", labels:[cd.label || t("sc.whyDanger")]});
+      }
+    }
+    /* 최근 판독 기록에서도 주의 성분을 모아 온다 (무료 1회 체험은 최근 1건·최대 4개) */
+    var ids = readLS(KEY.histIndex, []), seen = {}, added = 0;
+    for(k = 0; k < warns.length; k++) seen[String(warns[k].text).toLowerCase()] = 1;
+    if(ids && ids.length){
+      for(k = 0; k < ids.length && warns.length < cap && added < histAdd; k++){
+        var rec = readLS(KEY.hist(ids[k]), null);
+        if(!rec || !rec.items) continue;
+        var rr = analyze(rec.items, [d]), rpd = rr.perDog && rr.perDog[0];
+        if(!rpd || rpd.verdict === "ok") continue;
+        var rw = vetFormWarnList(rpd);
+        for(j = 0; j < rw.length && warns.length < cap; j++){
+          var key = String(rw[j].text).toLowerCase();
+          if(seen[key]) continue;
+          seen[key] = 1; rw[j].when = rec.t; warns.push(rw[j]);
+        }
+        added++;
+      }
+    }
+    var born = dogBirthAge(d.birth);
+    dogsOut.push({
+      name: d.name,
+      breed: seedText(d.breed || ""),
+      weight: d.weight ? d.weight + " kg" : "",
+      birth: d.birth || "",
+      age: born ? t(born.stage === "baby" ? "vf.ageBaby" : (born.stage === "senior" ? "vf.ageSenior" : "vf.ageAdult"), {y:born.years, m:born.months}) : "",
+      allergies: allergyParts(d),
+      memo: d.memo ? seedText(d.memo) : "",
+      verdict: pd.verdict,
+      warnings: warns.slice(0, cap)
+    });
+  }
+  return {dogs:dogsOut, hiddenDogs:hiddenDogs, ts:cur.ts || Date.now(), items:(cur.items || []).length, source:cur.sourceName || "", isSample:!!cur.isSample};
+}
+function vetFormPlan(vd){
+  var W = 595, M = 40, CW = W - M * 2;
+  var m = document.createElement("canvas").getContext("2d");
+  var ops = [], y = 0, i, j;
+  function tx(text, xx, yy, size, weight, color, align){ ops.push({k:"t", text:String(text), x:xx, y:yy, s:size, w:weight, c:color || "#111113", a:align || "left"}); }
+  function wrap(text, size, weight, color, xx, maxW, lh){
+    scSetFont(m, weight, size);
+    var ls = scWrap(m, String(text), maxW), k;
+    for(k = 0; k < ls.length; k++){ tx(ls[k], xx, y + size, size, weight, color); y += lh; }
+  }
+  function sec(text){
+    ops.push({k:"rect", x:M, y:y - 10, w:4, h:14, fill:"#111113"});
+    tx(text, M + 10, y, 12, 800, "#111113");
+    y += 17;
+  }
+  /* 헤더 */
+  ops.push({k:"rect", x:0, y:0, w:W, h:74, fill:"#111113"});
+  ops.push({k:"paw", x:M, y:14, s:22, c:"#FFFFFF"});
+  tx("AROKKO", M + 30, 30, 12, 800, "#FFFFFF");
+  tx(t("vf.docTitle"), M, 58, 20, 800, "#FFFFFF");
+  tx(fmtFullDate(todayStr()), W - M, 58, 10, 600, "#FFFFFF", "right");
+  y = 74 + 28;
+  wrap(t("vf.docSub"), 10.5, 500, "#66666E", M, CW, 15);
+  y += 8;
+  for(i = 0; i < vd.dogs.length; i++){
+    var g = vd.dogs[i];
+    ops.push({k:"rect", x:M, y:y, w:CW, h:30, r:8, fill:"#F4F4F5"});
+    tx(g.name, M + 10, y + 20, 14, 800, "#111113");
+    tx(t("verdict." + (VERDICT[g.verdict] ? g.verdict : "ok")), W - M - 10, y + 19, 10, 700, (g.verdict === "no" ? "#DC2626" : (g.verdict === "warn" ? "#B45309" : "#15803D")), "right");
+    y += 42;
+    /* 1. 아이 정보 */
+    sec(t("vf.sec1"));
+    tx(t("vf.fBreed") + ": " + (g.breed || "—") + (g.age ? " (" + g.age + ")" : ""), M + 2, y + 11, 11, 600, "#111113"); y += 17;
+    tx(t("vf.fWeight") + ": " + (g.weight || "—") + "   ·   " + t("vf.fBirth") + ": " + (g.birth || "—"), M + 2, y + 11, 11, 600, "#111113"); y += 17;
+    if(g.memo){ wrap(t("vf.fMemo") + ": " + g.memo, 11, 600, "#111113", M + 2, CW - 4, 16); }
+    y += 8;
+    /* 2. 알러지 */
+    sec(t("vf.sec2"));
+    if(g.allergies.length) wrap(g.allergies.join(" · "), 11.5, 700, "#DC2626", M + 2, CW - 4, 16);
+    else { tx(t("vf.noAllergy"), M + 2, y + 11, 11, 600, "#15803D"); y += 17; }
+    y += 8;
+    /* 3. 최근 판독 주의 성분 */
+    sec(t("vf.sec3"));
+    tx(t("vf.warnSrc", {source:(vd.source || t("sc.srcManual")), n:vd.items}), M + 2, y + 10, 9.5, 500, "#66666E"); y += 16;
+    if(!g.warnings.length){ tx(t("vf.noWarn"), M + 2, y + 11, 11, 600, "#15803D"); y += 17; }
+    for(j = 0; j < g.warnings.length && j < 12; j++){
+      var w = g.warnings[j];
+      var col = w.level === "danger" ? "#DC2626" : (w.level === "warn" ? "#B45309" : "#66666E");
+      var mark = w.level === "danger" ? "✕ " : (w.level === "warn" ? "! " : "· ");
+      var dateTx = "";
+      if(w.when){ var wd = new Date(w.when); dateTx = " (" + fmtShortDate(wd.getFullYear() + "-" + pad2(wd.getMonth() + 1) + "-" + pad2(wd.getDate())) + ")"; }
+      wrap(mark + w.text + (w.labels.length ? " — " + w.labels.join(" / ") : "") + dateTx, 10.5, 700, col, M + 2, CW - 4, 15);
+      y += 2;
+    }
+    y += 8;
+    /* 병원에서 여쭤볼 것 */
+    sec(t("vf.secAsk"));
+    for(j = 1; j <= 3; j++){
+      ops.push({k:"rect", x:M + 2, y:y, w:16, h:16, r:8, fill:"#111113"});
+      tx(String(j), M + 10, y + 11.5, 9, 800, "#FFFFFF", "center");
+      wrap(t("vf.q" + j), 10.5, 600, "#111113", M + 24, CW - 24, 15);
+      y += 4;
+    }
+    y += 12;
+    if(i < vd.dogs.length - 1){
+      ops.push({k:"line", x1:M, y1:y, x2:W - M, y2:y, c:"rgba(17,17,19,.16)", lw:1});
+      y += 18;
+    }
+  }
+  /* 보호자 메모 칸 */
+  y += 4;
+  tx(t("vf.memoLbl"), M, y + 10, 10, 700, "#66666E"); y += 18;
+  ops.push({k:"line", x1:M, y1:y + 20, x2:W - M, y2:y + 20, c:"rgba(17,17,19,.22)", lw:1}); y += 34;
+  if(vd.hiddenDogs > 0 || (!payOn() && vd.hiddenDogs > 0)){
+    wrap(t("vf.moreInDoc", {n:vd.hiddenDogs}), 9.5, 600, "#B45309", M, CW, 13); y += 4;
+  }
+  ops.push({k:"line", x1:M, y1:y, x2:W - M, y2:y, c:"rgba(17,17,19,.16)", lw:1});
+  y += 18;
+  wrap(t("vf.disc"), 8.8, 500, "#66666E", M, CW, 12);
+  y += 4;
+  tx("아로꼬 AROKKO · " + SC_HOST, M, y + 10, 8.5, 700, "#66666E"); y += 20;
+  var H = Math.max(842, Math.ceil(y + 22));
+  return {w:W, h:H, ops:ops};
+}
+function vetFormSave(){
+  if(VF_BUSY) return;
+  if(!payOn() && vetFormUsed()){
+    if(typeof arokkoTrack === "function") arokkoTrack("vet_form_locked", {});
+    payGate("snack", "vet_form");
+    return;
+  }
+  var vd = vetFormData();
+  if(!vd || !vd.dogs.length){ bkToast(t("vf.empty")); return; }
+  VF_BUSY = true;
+  if(typeof arokkoTrack === "function") arokkoTrack("vet_form_save", {dogs:vd.dogs.length, items:vd.items, free:!payOn()});
+  bkToast(t("vf.working"));
+  var plan = null;
+  scEnsureFonts().then(function(){
+    plan = vetFormPlan(vd);
+    var scale = 2, c = document.createElement("canvas");
+    c.width = Math.round(plan.w * scale); c.height = Math.round(plan.h * scale);
+    var ctx = c.getContext("2d"); ctx.scale(scale, scale);
+    labPdfPaint(ctx, plan);
+    return new Promise(function(resolve){ try{ c.toBlob(function(b){ resolve(b); }, "image/jpeg", 0.92); }catch(e){ resolve(null); } });
+  }).then(function(blob){
+    if(!blob || !blob.arrayBuffer) throw new Error("no-blob");
+    return blob.arrayBuffer().then(function(ab){
+      var pdf = pdfFromJpeg(new Uint8Array(ab), Math.round(plan.w * 2), Math.round(plan.h * 2), plan.w, plan.h);
+      var ok = labDownloadBlob(new Blob([pdf], {type:"application/pdf"}), "arokko-vet-form-" + bkYmd(new Date()) + ".pdf");
+      if(!ok) throw new Error("dl-fail");
+      if(!payOn()){
+        writeLS(VETFORM_KEY, {v:1, used:1, at:Date.now()});
+        if(typeof arokkoTrack === "function") arokkoTrack("vet_form_trial_used", {dogs:vd.dogs.length});
+      }
+      bkToast(t("vf.done"));
+      if(current) renderResults();
+    });
+  }).catch(function(){ bkToast(t("vf.fail")); }).then(function(){ VF_BUSY = false; });
+}
+
 /* 병원 질문 리스트 복사: 검사 요약(정상 범위를 벗어난 수치)과 ‘수의사에게 물어볼 것’ 질문을
    한 번에 깔끔한 글로 복사한다. 화면의 질문 목록(buildQuestions)을 그대로 써서 언어를 바꾸면 함께 번역된다. */
 function labQuestionListText(){
@@ -10617,6 +11130,33 @@ function pwaInit(){
     }
     if(sh) sh.hidden = false;
   });
+}
+/* #44 설치 안 된 일반 브라우저에서 세션 1회만 보여 주는 가벼운 홈 화면 추가 배너 (?app=1 제외) */
+function pwaBannerInit(){
+  var bar = $("#pwaBanner");
+  if(!bar) return;
+  if(inAppModeOn()){ bar.hidden = true; return; }
+  try{
+    if(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return;
+    if(window.navigator && window.navigator.standalone === true) return;
+  }catch(e){}
+  try{
+    if(sessionStorage.getItem("arokko:pwaBanner") === "1") return;
+    sessionStorage.setItem("arokko:pwaBanner", "1");
+  }catch(e){}
+  bar.hidden = false;
+  var btn = $("#pwaBannerBtn");
+  if(btn) btn.addEventListener("click", function(){
+    if(typeof arokkoTrack === "function") arokkoTrack("pwa_add_click", {prompt:PWA_DEFERRED ? 1 : 0, where:"banner"});
+    if(PWA_DEFERRED && PWA_DEFERRED.prompt){
+      try{ PWA_DEFERRED.prompt(); }catch(e){}
+      PWA_DEFERRED = null; bar.hidden = true; return;
+    }
+    var sh = $("#pwaSheet"); if(sh) sh.hidden = false;
+  });
+  var x = $("#pwaBannerClose");
+  if(x) x.addEventListener("click", function(){ bar.hidden = true; });
+  if(typeof arokkoTrack === "function") arokkoTrack("pwa_banner_view", {});
 }
 function dockVarSet(){
   try{
@@ -14731,6 +15271,7 @@ function init(){
   payRenderStatus();
   payInitEvents();
   inAppBannerInit();
+  pwaBannerInit();
   document.documentElement.setAttribute("data-ab", payVariant());
   var l1m = document.querySelectorAll("[data-link1m]"), i1m;
   for(i1m = 0; i1m < l1m.length; i1m++) l1m[i1m].setAttribute("href", LITTLY_AROKKO_1M_URL);
@@ -15272,6 +15813,12 @@ function init(){
   var wtBox = $("#wtList");
   if(wtBox) wtBox.addEventListener("click", function(e){
     var b = e.target.closest("[data-wtedit]"); if(b) openSheet(b.getAttribute("data-wtedit"));
+  });
+  var emQuickEl = $("#emQuick");
+  if(emQuickEl) emQuickEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-emq]"); if(!b) return;
+    if(typeof arokkoTrack === "function") arokkoTrack("em_search", {q:b.getAttribute("data-emq"), via:"quick"});
+    emShowById(b.getAttribute("data-emq"));
   });
   var emChipsEl = $("#emChips");
   if(emChipsEl) emChipsEl.addEventListener("click", function(e){
