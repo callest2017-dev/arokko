@@ -1875,6 +1875,11 @@
   .crossbanner .cb-ic{flex:0 0 auto;font-size:13px}
   .crossbanner .cb-tx{flex:1 1 auto;min-width:0}
   .crossbanner .cb-ar{flex:0 0 auto;color:var(--ink-soft);font-size:13px}
+  /* #8 6,900원 아로꼬 + 디지털 암실 24컷 교차 묶음 1줄 배너 (한국어 · ?app=1 숨김) */
+  .pay-bundle{display:block;margin:8px 0 0;padding:9px 10px;border-radius:10px;border:1px dashed var(--amber);background:var(--amber-soft);color:var(--ink);font-size:10.8px;line-height:1.5;font-weight:700;text-decoration:none;text-align:center;word-break:keep-all}
+  .pay-bundle b{font-weight:800}
+  html.app-mode .pay-bundle{display:none!important}
+  html:not([lang="ko"]) .pay-bundle{display:none}
   /* #28 구글 플레이 앱 출시 알림 — 백엔드 없는 정적 사이트라 mailto 로 실제 작동 */
   .play-alert{max-width:640px;margin:12px auto 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line-2);border-radius:11px;background:var(--paper2)}
   .play-alert .pa-tx{flex:1 1 180px;min-width:0;margin:0;font-size:10.5px;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
@@ -3521,6 +3526,9 @@
             <span data-i18n="pay.trust">비회원 카카오페이·네이버페이 3초 결제 · 결제 후 5~10분 내 이메일로 1회용 코드 발송</span>
           </div>
           <div id="planExtras" class="pl-extras"></div>
+          <a class="pay-bundle" href="https://litt.ly/callest2017/sale/OFQRZYc" target="_blank" rel="noopener noreferrer" data-paybuy="littly" data-payplan="littly_bundle" data-paywhere="plans_bundle">
+            📷+🐾 <b>아로꼬 + 디지털 암실 24컷 묶음 6,900원</b> — 따로 사면 7,800원 (900원 절약) →
+          </a>
           <div class="pay-faq">
             <p data-i18n="pay.faq0">Q. 같은 코드를 다시 입력하면 어떻게 되나요? → 다시 입력한 날부터 6개월이 새로 시작돼요 (1개월 맛보기 코드는 30일). 기기를 바꾸거나 브라우저 데이터를 지운 뒤에도 같은 이용 코드를 다시 넣으면 다시 열려요.</p>
             <p data-i18n="pay.faq1">Q. 결제하면 코드는 어떻게 받나요? → 비회원 카카오페이·네이버페이 3초 결제 후 5~10분 내 결제하신 이메일로 이용 코드(AROKKO-XXXX-XXXX)와 누르면 바로 열리는 1회용 링크(?code=)가 발송돼요.</p>
