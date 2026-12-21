@@ -1784,7 +1784,6 @@
   /* #7 결제 버튼 바로 위 안심 한 줄 고정 (한국어 페이월 · 플랜 카드 버튼 위) */
   .pay-reassure{margin:2px 0 6px;font-size:10.5px;font-weight:800;line-height:1.4;letter-spacing:.01em;
     color:var(--green);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
-  html:not([lang="ko"]) .pay-reassure{display:none}
   .pay-faq{display:grid;gap:5px;margin:7px 0 0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper2);text-align:left}
   .pay-faq p{margin:0;font-size:10.5px;line-height:1.55;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
   .pay-faq p:first-child{font-weight:600;color:var(--ink)}
@@ -2464,6 +2463,104 @@
   .bday-none{font-size:10.5px;color:var(--ink-soft);line-height:1.5}
   .bday-edit{border:1px solid var(--line-2);background:var(--paper);border-radius:999px;padding:3px 9px;font-family:var(--read);font-size:10px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
   .bday-hint{margin:7px 0 0;font-size:10px;line-height:1.5;color:var(--ink-soft)}
+  /* ===== 결제 전환 30 (2026-12-21) ===== */
+  /* #3 모바일·인앱 브라우저 하단 바에 결제 버튼·닫기가 잘리지 않게 하단 여백 확보 */
+  .sheet-body{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+  html[data-inapp] .sheet-body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  .pay-lock{padding-bottom:calc(44px + env(safe-area-inset-bottom))}
+  /* #6·#10·#26 도장 배지 줄 */
+  .pay-stamps{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 0 0}
+  .pay-stamp{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 9px;font-size:9.5px;font-weight:800;line-height:1.4;letter-spacing:.01em;border:1.5px solid var(--green);color:var(--green);background:var(--paper);white-space:nowrap;word-break:keep-all}
+  .pay-stamp.once{border-color:var(--ink);color:var(--btn-ink);background:var(--ink);transform:rotate(-2deg)}
+  .pay-stamp.slots{border-style:dashed;border-color:var(--amber);color:var(--amber);background:var(--amber-soft)}
+  .pay-stamp.play{border-color:var(--line-2);color:var(--ink);background:var(--paper2)}
+  html:not([lang="ko"]) .pay-stamp.slots{display:none}
+  /* #5·#12 단가 환산 · 커피 앵커 */
+  .pay-breakdown{margin:8px 0 0;text-align:center}
+  .pay-breakdown .pb-m{display:block;font-size:11.5px;font-weight:800;line-height:1.45;color:var(--ink);word-break:keep-all}
+  .pay-breakdown .pb-c{display:block;margin-top:2px;font-size:10.5px;font-weight:700;line-height:1.45;color:var(--ink-soft);word-break:keep-all}
+  /* #17 발송 시계 안내 */
+  .pay-clock{display:flex;align-items:flex-start;gap:5px;margin:8px 0 0;padding:7px 9px;border-radius:9px;border:1px solid var(--line-2);background:var(--paper2);font-size:10.5px;font-weight:700;line-height:1.5;color:var(--ink);text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+  /* #2 결제 후 받는 코드 메일 예시 */
+  .pay-mailprev{margin:9px 0 0;border:1px dashed var(--line-2);border-radius:11px;background:var(--paper2);padding:8px 9px;text-align:left}
+  .pay-mailprev .mp-head{display:flex;align-items:center;gap:5px;margin-bottom:5px}
+  .pay-mailprev .mp-tag{display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;background:var(--amber-soft);color:var(--amber);border:1px solid rgba(180,83,9,.3);padding:2px 6px;line-height:1.2;white-space:nowrap}
+  .pay-mailprev .mp-title{font-size:10.5px;font-weight:800;color:var(--ink);line-height:1.4}
+  .pay-mailprev .mp-mail{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:7px 8px}
+  .pay-mailprev .mp-row{display:flex;gap:6px;font-size:9.8px;line-height:1.5;color:var(--ink-soft);border-bottom:1px dashed var(--line);padding-bottom:2px;margin-bottom:2px}
+  .pay-mailprev .mp-row b{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+  .pay-mailprev .mp-body p{margin:3px 0;font-size:10px;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
+  .pay-mailprev .mp-code{margin:5px 0;padding:6px 8px;border-radius:7px;background:var(--ink);color:#fff;font-family:var(--read);font-size:12px;font-weight:800;letter-spacing:.07em;text-align:center}
+  .pay-mailprev .mp-foot{margin:5px 0 0;font-size:9.5px;line-height:1.4;color:var(--ink-soft);text-align:center;word-break:keep-all}
+  /* #4 코드 미수신 1탭 문의 */
+  .pay-missing{margin:8px 0 0;text-align:center}
+  .pay-missing .pm-q{display:block;font-size:10px;font-weight:700;color:var(--ink-soft);line-height:1.4}
+  .pay-missing .pm-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;min-height:36px;padding:6px 12px;border-radius:9px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--read);font-size:11px;font-weight:800;line-height:1.3;word-break:keep-all}
+  /* #18 수의사 요약 미리보기 버튼 */
+  .pay-vetprev{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin:8px 0 0;min-height:36px;padding:7px 10px;border-radius:9px;border:1px dashed var(--line-2);background:var(--paper);color:var(--ink);font-family:var(--read);font-size:11px;font-weight:700;line-height:1.35;cursor:pointer;text-align:center;word-break:keep-all}
+  /* #15·#16 간식 판독 결과 맥락 CTA */
+  .snack-ctas{display:grid;gap:6px;margin:10px 0 0}
+  .snack-ctas[hidden]{display:none}
+  .sc-cta{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:42px;padding:8px 12px;border-radius:11px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--read);font-size:12px;font-weight:800;line-height:1.35;cursor:pointer;text-align:center;word-break:keep-all}
+  .sc-cta svg{flex:0 0 auto;width:13px;height:13px;display:block}
+  .sc-cta.sc-vet{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+  /* #28 불안 TOP 3 아코디언 */
+  .pay-anx{margin:9px 0 0;border:1px solid var(--line);border-radius:11px;background:var(--paper);overflow:hidden;text-align:left}
+  .pay-anx .ax-h{margin:0;padding:8px 10px;font-size:10.5px;font-weight:800;color:var(--ink);background:var(--paper2);border-bottom:1px solid var(--line)}
+  .pay-anx details{border-bottom:1px solid var(--line)}
+  .pay-anx details:last-child{border-bottom:0}
+  .pay-anx summary{cursor:pointer;list-style:none;padding:8px 10px;font-size:10.8px;font-weight:700;line-height:1.45;color:var(--ink);display:flex;align-items:center;gap:5px;word-break:keep-all}
+  .pay-anx summary::-webkit-details-marker{display:none}
+  .pay-anx summary:after{content:"▾";margin-left:auto;color:var(--ink-soft);font-size:10px;transition:transform .15s}
+  .pay-anx details[open] summary:after{transform:rotate(180deg)}
+  .pay-anx .ax-a{margin:0;padding:0 10px 8px;font-size:10.5px;line-height:1.55;color:var(--ink-soft);word-break:keep-all}
+  /* #25 제작자 2줄 */
+  .pay-maker{margin:2px 0 8px;font-size:10.5px;line-height:1.5;color:var(--ink);font-weight:700;word-break:keep-all}
+  .pay-maker span{display:block;font-weight:500;color:var(--ink-soft)}
+  .pl-maker .pm2{display:block;font-weight:500;color:var(--ink-soft)}
+  /* #30 결제 전 유지 안내 한 줄 */
+  .pay-keepnow{margin:7px 0 0;padding:7px 9px;border-radius:9px;border:1px solid rgba(21,128,61,.25);background:var(--green-soft);color:var(--ink);font-size:10.5px;font-weight:800;line-height:1.45;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+  .pay-keepnow:before{content:"✓ ";color:var(--green);font-weight:800}
+  /* #11 글로벌 Gumroad 안내 */
+  .pay-gumnote{margin:6px 0 0;font-size:10.5px;font-weight:700;line-height:1.4;color:var(--ink);text-align:center;word-break:keep-all}
+  html[lang="ko"] .pay-gumnote{display:none}
+  /* #7 3단 가격 카드 (가운데 추천 강조) */
+  .pay-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px;align-items:stretch}
+  @media (max-width:340px){ .pay-three{grid-template-columns:minmax(0,1fr)} }
+  .pay-three .pay-opt{padding:7px 7px 8px}
+  .pay-three .pay-opt.best{transform:translateY(-3px);box-shadow:0 8px 18px -10px rgba(17,17,19,.5)}
+  .pay-three .po-price{font-size:16px}
+  html:not([lang="ko"]) .pl-three, html:not([lang="ko"]) .pay-three{display:none}
+  /* #29 인앱 브라우저 힌트 */
+  .inapp-hint{display:block;font-size:10.5px;font-weight:800;line-height:1.45;color:var(--ink);word-break:keep-all}
+  /* #18 수의사 요약 미리보기 시트 */
+  .vp-tag{display:inline-block;font-size:9px;font-weight:800;border-radius:999px;padding:2px 7px;background:var(--amber-soft);color:var(--amber);border:1px solid rgba(180,83,9,.3);margin-bottom:5px}
+  .vp-doc{border:1px solid var(--line-2);border-radius:12px;background:var(--paper);padding:11px 12px}
+  .vp-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:7px}
+  .vp-head b{font-family:var(--display);font-weight:400;font-size:14.5px}
+  .vp-head span{font-size:9.5px;color:var(--ink-soft)}
+  .vp-line{margin:0 0 7px;padding:6px 8px;border-radius:8px;background:var(--red-soft);color:var(--red);font-size:10.5px;font-weight:700;line-height:1.5;word-break:keep-all}
+  .vp-ask b{display:block;font-size:11px;font-weight:800;margin-bottom:4px}
+  .vp-ask ol{margin:0;padding-left:17px;font-size:10.8px;line-height:1.6;color:var(--ink)}
+  .vp-ask li{margin:2px 0;word-break:keep-all}
+  .vp-disc{margin:9px 0 0;font-size:9.8px;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
+  /* 앱 모드(?app=1) — 결제·가격 관련 새 요소도 전부 숨김 */
+  .pay-reissue{margin:0 0 9px;padding:7px 9px;border-radius:9px;border:1px solid rgba(21,128,61,.25);background:var(--green-soft);color:var(--ink);font-size:10.5px;font-weight:800;line-height:1.5;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+  .pl-reissue{margin:0 0 9px;padding:7px 9px;border-radius:9px;border:1px solid rgba(21,128,61,.25);background:var(--green-soft);color:var(--ink);font-size:10.8px;font-weight:800;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  html.app-mode .pay-reissue,
+  html.app-mode .pl-reissue,
+  html.app-mode .pay-stamps,
+  html.app-mode .pay-breakdown,
+  html.app-mode .pay-clock,
+  html.app-mode .pay-mailprev,
+  html.app-mode .pay-missing,
+  html.app-mode .pay-vetprev,
+  html.app-mode .pay-anx,
+  html.app-mode .pay-maker,
+  html.app-mode .pay-keepnow,
+  html.app-mode .pay-gumnote,
+  html.app-mode .pay-three,
+  html.app-mode .snack-ctas{display:none !important}
 </style>
 </head>
 <body>
@@ -2548,6 +2645,7 @@
     <span class="inapp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span>
     <div class="inapp-tx">
       <b id="inAppT" data-i18n="inapp.t">인앱 브라우저에서는 결제가 이어지지 않을 수 있어요</b>
+      <span class="inapp-hint" data-i18n="inapp.hint">크롬·사파리로 열면 카카오페이 결제가 더 빨라요</span>
       <span data-i18n="inapp.d">오른쪽 위(⋮) 메뉴의 '다른 브라우저로 열기'로 열어 주세요. 주소를 복사해 크롬·사파리에 붙여넣어도 돼요.</span>
     </div>
     <button type="button" class="inapp-copy" id="inAppCopy" data-i18n="inapp.copy">주소 복사</button>
@@ -3336,7 +3434,8 @@
         <h2 id="h-plans"><span class="dot"></span><span data-i18n="plan.title">아로꼬 이용권</span></h2>
         <p class="pl-empathy" data-i18n="pay.empathy">밤새 구토할까 걱정될 때 · 병원에서 뭐라고 물어야 할지 모를 때 · 맡길 때 불안할 때</p>
         <p class="pl-sub" data-i18n="plan.sub">간식 판독은 무료(1마리)예요. 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견(2마리 이상)은 6개월 이용권 하나로 열립니다. 국내는 비회원 카카오페이·네이버페이 3초 결제(리틀리 · 선착순 10명 3,900원 · 정가 5,900원), 해외는 검로드($9)에서 결제합니다.</p>
-        <p class="pl-maker" data-i18n="pay.maker">다견 보호자가 직접 제작 — 아찌·아로·솔이·꼬멩이 4마리와 매일 씁니다</p>
+        <p class="pl-reissue" data-i18n="pay.reissue">🔁 같은 코드를 다시 입력하면 다시 입력한 날부터 6개월이 새로 시작돼요 (1개월 맛보기 코드는 30일)</p>
+        <p class="pl-maker"><span data-i18n="pay.maker">반려견 3마리와 함께 살며 직접 쓰려고 만든 앱 아로꼬</span><span class="pm2" data-i18n="pay.maker2">사진 전공 · 기획·개발·운영까지 혼자 만드는 1인 앱</span></p>
         <p class="pl-vetdb" data-i18n="pay.vetdb">전국 5,272개 동물병원 DB (행정안전부 공공데이터)</p>
         <p class="pl-frame" data-i18n="pay.vetframe">동물병원 초진 상담 15,000원 vs 6개월 3,900원</p>
         <p class="pl-frame" data-i18n="pay.day">하루 22원꼴 · 커피 한 잔도 안 되는 값</p>
@@ -3346,22 +3445,10 @@
         <p class="pl-status" id="plStatus" hidden></p>
       </div>
 
+      <div id="planExtrasTop" class="pl-extras-top"></div>
       <div class="pl-grid">
         <!-- 1,900원 1개월 맛보기 vs 3,900원 6개월 한눈 비교 (한국어 화면 전용 · 앱 모드 숨김) -->
-        <div class="pay-two pl-two" role="group" aria-label="이용권 선택">
-          <a class="pay-opt" href="https://litt.ly/callest2017/sale/sPYPOkR" target="_blank" rel="noopener noreferrer" data-paybuy="littly1m" data-paywhere="plans_1m">
-            <span class="po-cap">가볍게 시작</span>
-            <b class="po-price">1,900원</b>
-            <span class="po-name">이번 달 체험</span>
-            <span class="po-go">1개월 1,900원 →</span>
-          </a>
-          <a class="pay-opt best" href="https://litt.ly/callest2017/sale/lIxJyNC" target="_blank" rel="noopener noreferrer" data-paybuy="littly" data-paywhere="plans_6m">
-            <span class="po-cap">선착순 10명 · BEST</span>
-            <b class="po-price">3,900원</b>
-            <span class="po-name">반년 무제한 · 월 650원</span>
-            <span class="po-go">6개월 3,900원 →</span>
-          </a>
-        </div>
+        <div id="planThree" class="pl-three"></div>
         <article class="pl-card">
           <div class="pl-top">
             <b data-i18n="plan.p6">6개월 이용권</b>
@@ -3403,7 +3490,8 @@
                 <li data-i18n="opt.kr2">카카오페이·네이버페이 3초 결제</li>
                 <li data-i18n="opt.kr3">결제 후 5~10분 내 이메일로 1회용 코드 발송</li>
               </ul>
-              <p class="pay-reassure">회원가입 X · 카카오페이 3초 · 코드 즉시 수령</p>
+              <p class="pay-reassure" data-i18n="pay.summary">회원가입 X · 자동결제 X · 5분 내 메일 발송</p>
+              <p class="pay-keepnow" data-i18n="pay.keepnow">결제 다녀와도 입력한 강아지 정보·성분 결과는 그대로 유지돼요</p>
               <a class="btn-primary pl-buy" href="https://litt.ly/callest2017/sale/lIxJyNC" target="_blank" rel="noopener noreferrer" data-plan="littly6" data-i18n="plan.buyLittly6">카카오페이·네이버페이 3초 결제 · 선착순 3,900원</a>
               <p class="pl-fee" data-i18n="pay.fee">VAT 포함 3,900원 · 1회 결제 (선착순 10명 · 12.31까지)</p>
             </div>
@@ -3414,6 +3502,9 @@
                 <li data-i18n="opt.gd2">해외결제 카드(Visa·Master) 10초 결제</li>
                 <li data-i18n="opt.gd3">결제 후 바로 안내 파일 받기</li>
               </ul>
+              <p class="pay-reassure" data-i18n="pay.summary">회원가입 X · 자동결제 X · 5분 내 메일 발송</p>
+              <p class="pay-gumnote" data-i18n="pay.gumnote">Apple Pay · Google Pay · 카드 10초 결제</p>
+              <p class="pay-keepnow" data-i18n="pay.keepnow">결제 다녀와도 입력한 강아지 정보·성분 결과는 그대로 유지돼요</p>
               <a class="pl-buy2" href="https://callest.gumroad.com/l/arokko6month" target="_blank" rel="noopener noreferrer" data-plan="gumroad6" data-i18n="plan.buyGumroad">해외결제 카드(Visa·Master) 10초 결제 · $9</a>
               <p class="pl-fee" data-i18n="plan.gumFee">달러 청구 · 카드사 환율 적용</p>
             </div>
@@ -3423,13 +3514,15 @@
           <div id="planCoupon" class="pl-coupon" data-i18n="pay.coupon">🎟️ 첫 검로드 구매 $1 할인 코드: WELCOME1</div>
           <div class="pay-refund" role="note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.6 5.9v5.2c0 4.6 3 8 7.4 9.9 4.4-1.9 7.4-5.3 7.4-9.9V5.9L12 2.8Z"/><path d="m8.4 12.1 2.5 2.5 4.8-5"/></svg>
-            <span data-i18n="pay.refund">미사용 100% 환불 보장</span>
+            <span data-i18n="pay.refund">코드 미사용 시 7일 이내 전액 환불 · 오류 시 100% 재발급</span>
           </div>
           <div class="pay-trust" role="note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.4c0 4.3 2.9 7.5 7 9.1 4.1-1.6 7-4.8 7-9.1V6l-7-3Z"/><path d="m9 12 2 2 4-4.2"/></svg>
             <span data-i18n="pay.trust">비회원 카카오페이·네이버페이 3초 결제 · 결제 후 5~10분 내 이메일로 1회용 코드 발송</span>
           </div>
+          <div id="planExtras" class="pl-extras"></div>
           <div class="pay-faq">
+            <p data-i18n="pay.faq0">Q. 같은 코드를 다시 입력하면 어떻게 되나요? → 다시 입력한 날부터 6개월이 새로 시작돼요 (1개월 맛보기 코드는 30일). 기기를 바꾸거나 브라우저 데이터를 지운 뒤에도 같은 이용 코드를 다시 넣으면 다시 열려요.</p>
             <p data-i18n="pay.faq1">Q. 결제하면 코드는 어떻게 받나요? → 비회원 카카오페이·네이버페이 3초 결제 후 5~10분 내 결제하신 이메일로 이용 코드(AROKKO-XXXX-XXXX)와 누르면 바로 열리는 1회용 링크(?code=)가 발송돼요.</p>
             <p data-i18n="pay.faq2">Q. 매달 자동 결제되나요? → 아니오, 1회 결제로 6개월 이용권이 열립니다.</p>
             <p data-i18n="pay.faq3">Q. 기기를 바꾸거나 브라우저 데이터를 지우면 어떻게 되나요? → 같은 이용 코드를 다시 입력하면 새 기기나 지운 뒤에도 다시 열려요(다시 입력한 날부터 6개월 · 1개월 맛보기 코드는 30일). 반려견·루틴·판독 기록은 이 브라우저에만 저장되니, 바꾸기 전에 백업(JSON 파일 저장)으로 옮겨 새 기기에서 불러오세요.</p>
@@ -3705,6 +3798,32 @@
       <a class="wl-cta" href="https://litt.ly/callest2017/sale/sPYPOkR" target="_blank" rel="noopener noreferrer" data-link1m="1" data-paybuy="littly1m" data-paywhere="exitpop"><span data-i18n="mp.cta">리틀리에서 1,900원 맛보기 보기</span></a>
       <a class="wl-cta2" href="https://litt.ly/callest2017/sale/lIxJyNC" target="_blank" rel="noopener noreferrer" data-paybuy="littly" data-paywhere="exitpop6"><span data-i18n="mp.cta6">6개월권 3,900원 보기</span></a>
       <button type="button" class="wl-close" data-mpclose="1" data-i18n="mp.close">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- #18 수의사 상담용 요약 PDF 예시 미리보기 시트 -->
+<div class="sheet" id="vetPrevSheet" hidden>
+  <div class="sheet-bg" data-vetprevclose="1"></div>
+  <div class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="vetPrevTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <span class="vp-tag" data-i18n="vp.tag">예시 화면</span>
+    <h3 id="vetPrevTitle" data-i18n="vp.title">수의사 상담용 요약 PDF — 이렇게 나와요</h3>
+    <div class="vp-doc">
+      <div class="vp-head"><b data-i18n="vp.docTitle">예시) 아로 · 2026-12-18 검사 요약</b><span data-i18n="vp.docSub">아로꼬(AROKKO) 자동 생성</span></div>
+      <p class="vp-line" data-i18n="vp.line1">참고 범위 밖 · CREA 1.9 mg/dL ↑ · ALT 138 U/L ↑</p>
+      <div class="vp-ask">
+        <b data-i18n="vp.askT">수의사에게 물어볼 것</b>
+        <ol>
+          <li data-i18n="vp.q1">CREA 수치가 높게 나왔는데 물 섭취·소변량을 함께 봐야 할까요?</li>
+          <li data-i18n="vp.q2">ALT가 오른 원인이 사료·간식 변화일 수 있을까요?</li>
+          <li data-i18n="vp.q3">다음 재검사는 언제 하는 게 좋을까요?</li>
+        </ol>
+      </div>
+      <p class="vp-disc" data-i18n="vp.disc">참고용 요약이며 진단·치료를 대신하지 않아요. 최종 판단은 수의사 설명이 우선입니다.</p>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn-ghost" data-vetprevclose="1" data-i18n="pay.close">닫기</button>
     </div>
   </div>
 </div>
@@ -4785,7 +4904,7 @@ var STR = {
   "mp.close": ["닫기", "Close", "閉じる", "關閉"],
   "pay.save": ["응급 진료비·안 맞는 간식 사느라 쓴 돈, 3,900원으로 미리 걸러 내세요", "Vet bills, or treats your dog can't eat — catch them first for $9", "救急診療費や合わないおやつ代を、¥1,200で先にチェック", "急診費、不適合的零食錢 — 用 NT$280 先篩掉"],
   "pay.zero": ["설치 0초 · 회원가입 0초 · 카카오페이 3초", "0-sec install · 0-sec sign-up · 3-sec KakaoPay", "インストール0秒・会員登録0秒・カカオペイ3秒", "安裝 0 秒 · 註冊 0 秒 · KakaoPay 3 秒"],
-  "pay.refund": ["미사용 100% 환불 보장", "100% refund if unused", "未使用なら100%返金保証", "未使用 100% 退款保證"],
+  "pay.refund": ["코드 미사용 시 7일 이내 전액 환불 · 오류 시 100% 재발급", "Full refund within 7 days if the code is unused · 100% reissue if there is an error", "コード未使用なら7日以内に全額返金・エラー時は100%再発行", "代碼未使用 7 天內全額退款 · 有誤 100% 重新發放"],
   "pay.night": ["🌙 야간 결제 안심 — 지금 결제하면 코드는 오전 8시에 차례로 발송돼요. 결제는 그대로 유효해요.", "🌙 Night checkout — codes are sent from 8 a.m. in order. Your payment stays valid.", "🌙 夜間決済も安心 — いま決済するとコードは午前8時から順にお送りします。決済はそのまま有効です。", "🌙 夜間結帳安心 — 現在付款，代碼會從早上 8 點起依序寄出。付款依然有效。"],
   "pay.coupon": ["🎟️ 첫 검로드 구매 $1 할인 코드: WELCOME1", "🎟️ $1 off your first Gumroad order with code WELCOME1", "🎟️ Gumroad初回購入 $1オフコード：WELCOME1", "🎟️ 首次 Gumroad 購買 $1 折扣碼：WELCOME1"],
   "sticky.cta": ["선착순 10명 3,900원 · 카카오페이 3초 결제", "6-month pass $9 · card checkout", "6か月利用券 ¥1,200・カード決済", "6 個月使用券 NT$280 · 信用卡結帳"],
@@ -4825,7 +4944,7 @@ var STR = {
   "fav.erQuery": ["야간 응급 동물병원", "emergency animal hospital", "夜間救急動物病院", "夜間急診動物醫院"],
   "pay.loss": ["기기 변경·초기화 전 우리 아이 기록 백업하려면 이용권", "Before changing phones or resetting, back up your dog’s records — with a pass", "機種変更・初期化の前に愛犬の記録をバックアップ — 利用券で", "換手機·重設前備份狗狗的紀錄 — 使用券必備"],
   "pay.empathy": ["밤새 구토할까 걱정될 때 · 병원에서 뭐라고 물어야 할지 모를 때 · 맡길 때 불안할 때", "When you worry about vomiting overnight · when you don’t know what to ask the vet · when handing your dog over feels uneasy", "夜中に嘔吐しないか心配なとき・病院で何を聞けばいいか分からないとき・預けるのが不安なとき", "怕半夜又嘔吐時 · 在醫院不知道該問什麼時 · 託付給別人不安時"],
-  "pay.maker": ["다견 보호자가 직접 제작 — 아찌·아로·솔이·꼬멩이 4마리와 매일 씁니다", "Made by a four-dog parent — used daily with my own four dogs", "多頭飼いの保護者が制作 — 4匹の愛犬と毎日使っています", "多犬家長親手製作 — 和 4 隻狗狗每天使用"],
+  "pay.maker": ["반려견 3마리와 함께 살며 직접 쓰려고 만든 앱 아로꼬", "Made by a dog parent of three, for my own dogs — AROKKO", "3匹の愛犬と暮らす飼い主が、自分のために作ったアプリ アロッコ", "和 3 隻狗狗一起生活，為了自己用而做的 AROKKO"],
   "pay.lastchance": ["구글 플레이 출시 전 마지막 특가 — 앱 출시 후 무료 연동", "Last early-bird price before Google Play launch — free app sync after launch", "Google Play リリース前の最後の特別価格 — アプリ公開後は無料連携", "Google Play 上架前最後特價 — App 上架後免費連動"],
   "pay.vetdb": ["전국 5,272개 동물병원 DB (행정안전부 공공데이터)", "5,272 vet clinics nationwide (Korean government open data)", "全国5,272件の動物病院DB（行政安全部オープンデータ）", "全國 5,272 家動物醫院資料庫（韓國行政安全部公開資料）"],
   "pay.day": ["하루 22원꼴 · 커피 한 잔도 안 되는 값", "About $1.50 a month — less than a coffee", "1日約¥6・コーヒー1杯にもならない", "每天約 NT$1.5 · 連一杯咖啡都不到"],
@@ -4961,6 +5080,63 @@ var STR = {
   "cross.darkroom": ["반려견 사진도 필름 감성으로 — 디지털 암실에서 3장 무료", "Your dog's photos in film tones — 3 free shots at Digital Darkroom", "愛犬の写真もフィルムの色味で — デジタル暗室で3枚無料", "狗狗的照片也能變成底片感 — 數位暗房免費 3 張"],
   "play.alert": ["📱 <b>구글 플레이 앱 출시 알림</b> — 출시되면 이메일로 알려드려요. 앱이 나와도 지금 받은 이용 코드는 그대로 쓸 수 있어요.", "📱 <b>Google Play launch notice</b> — we'll email you when the app is out. Your pass code keeps working in the app.", "📱 <b>Google Play リリース通知</b> — 公開時にメールでお知らせします。受け取った利用コードはアプリでもそのまま使えます。", "📱 <b>Google Play 上架通知</b> — 上架時會以 Email 通知您。已取得的代碼在 App 也能繼續使用。"],
   "play.cta": ["출시 알림 신청 (메일)", "Notify me by email", "リリース通知を申し込む（メール）", "用 Email 申請上架通知"],
+  /* ===== 결제 전환 30 (2026-12-21) ===== */
+  "pay.summary": ["회원가입 X · 자동결제 X · 5분 내 메일 발송", "No sign-up · no auto-renewal · code emailed in 5 min", "登録不要・自動更新なし・5分以内にメール送信", "免註冊 · 不自動扣款 · 5 分鐘內寄出代碼"],
+  "pay.stamp.once": ["구독 아님 · 1회 결제", "Not a subscription · one-time payment", "サブスクなし・1回決済", "非訂閱 · 一次付款"],
+  "pay.stamp.slots": ["얼리버드 선착순 10명 · 잔여 자리 리틀리 확인", "Early bird: first 10 · remaining spots on Littly", "早鳥先着10名・残り枠はLittlyで確認", "早鳥限量前 10 名 · 剩餘名額請於 Littly 確認"],
+  "pay.stamp.play": ["Google Play 비공개 테스트(1.0.4) 출시됨", "Google Play closed test (1.0.4) released", "Google Playクローズドテスト（1.0.4）公開済み", "Google Play 封閉測試（1.0.4）已上架"],
+  "pay.monthly": ["3,900원 ÷ 6개월 = 한 달 650원", "$9 ÷ 6 months = $1.50 a month", "¥1,200 ÷ 6か月 = 月あたり¥200", "NT$280 ÷ 6 個月 = 每月約 NT$47"],
+  "pay.coffee": ["아메리카노 1잔(4,500원)보다 저렴한 6개월 3,900원", "Cheaper than one americano — $9 for 6 months", "アメリカーノ1杯（約4,500ウォン）より安い6か月 ¥1,200", "比一杯美式（4,500 韓元）還便宜的 6 個月 NT$280"],
+  "pay.clock": ["오전 8시~자정 결제 시 5~10분 내 발송 (심야는 다음 날 오전 8시까지)", "Paid 8 a.m.–midnight: sent within 5–10 min (late night: by 8 a.m. next day)", "午前8時〜深夜0時の決済は5〜10分以内に送信（深夜は翌朝8時まで）", "早上 8 點~午夜 12 點付款：5~10 分鐘內寄出（深夜則至隔天早上 8 點）"],
+  "pay.mailprev.aria": ["결제 후 받는 코드 메일 예시 화면", "Sample of the code email sent after payment", "決済後に届くコードメールの例", "付款後收到的代碼信件範例畫面"],
+  "pay.mailprev.tag": ["예시 화면", "Sample", "例（画面）", "範例畫面"],
+  "pay.mailprev.title": ["결제 후 받는 코드 메일", "The code email you receive", "決済後に届くコードメール", "付款後收到的代碼信件"],
+  "pay.mailprev.from": ["보내는 사람", "From", "差出人", "寄件者"],
+  "pay.mailprev.subjL": ["제목", "Subject", "件名", "主旨"],
+  "pay.mailprev.subj": ["[AROKKO] 이용 코드가 도착했어요", "[AROKKO] Your pass code has arrived", "【AROKKO】利用コードが届きました", "【AROKKO】使用代碼已送達"],
+  "pay.mailprev.body": ["결제해 주셔서 감사합니다. 아래 코드를 아로꼬의 '이용 코드' 칸에 넣으면 바로 열려요.", "Thanks for your order. Enter the code below in AROKKO's 'Pass code' box and it opens right away.", "ご購入ありがとうございます。下のコードをアロッコの「利用コード」欄に入れるとすぐ開きます。", "感謝您的購買。把下方代碼填入 AROKKO 的「使用代碼」欄就會立刻開啟。"],
+  "pay.mailprev.link": ["또는 이메일의 ?code= 링크를 누르면 코드 입력 없이 바로 열려요.", "Or tap the ?code= link in the email to open it without typing.", "またはメールの ?code= リンクを押すと、入力なしですぐ開きます。", "或點信件裡的 ?code= 連結，免輸入即可開啟。"],
+  "pay.mailprev.foot": ["실제 코드는 결제하신 이메일로만 발송돼요 · 코드는 이 브라우저에만 저장돼요.", "The real code is sent only to the email you paid with · the code stays only in this browser.", "実際のコードは決済時のメールにのみ送信されます・コードはこのブラウザにのみ保存されます。", "實際代碼只會寄到您付款的 Email · 代碼只存在這個瀏覽器。"],
+  "pay.missing.q": ["코드가 5분 지나도 안 오면?", "Code not arrived after 5 minutes?", "5分経ってもコードが届かないときは？", "超過 5 分鐘還沒收到代碼？"],
+  "pay.missing.btn": ["메일로 바로 문의하기", "Email us — subject & body pre-filled", "メールで問い合わせる", "直接寄信詢問"],
+  "pay.missing.subj": ["[AROKKO] 이용 코드가 5분이 지나도 오지 않아요", "[AROKKO] My pass code hasn't arrived after 5 minutes", "【AROKKO】5分経っても利用コードが届きません", "【AROKKO】超過 5 分鐘還沒收到使用代碼"],
+  "pay.missing.body": ["결제하신 이메일 주소와 결제 시각을 적어 주세요:\n\n- 결제 이메일: \n- 결제 시각: \n- 결제 금액: ", "Please fill in the email you paid with and the time of payment:\n\n- Payment email: \n- Payment time: \n- Amount: ", "決済に使ったメールアドレスと決済時刻をご記入ください：\n\n- 決済メール：\n- 決済時刻：\n- 金額：", "請填寫付款用的 Email 與付款時間：\n\n- 付款 Email：\n- 付款時間：\n- 金額："],
+  "pay.vetprev.btn": ["예시 결과물 미리보기 — 수의사 상담용 요약", "Preview the unlocked output — vet summary", "完成イメージを見る — 獣医師相談用サマリー", "預覽解鎖後的成果 — 給獸醫的摘要"],
+  "pay.anx.title": ["자주 묻는 불안 TOP 3", "Top 3 worries", "よくある不安 TOP 3", "常見的 3 個擔心"],
+  "pay.anx.q1": ["① 강아지 정보가 서버에 저장되나요?", "① Is my dog's info stored on a server?", "① 犬の情報はサーバーに保存されますか？", "① 狗狗的資料會存在伺服器嗎？"],
+  "pay.anx.a1": ["아니요. 내 폰(브라우저) 안에서만 저장돼요. 로그인도 서버도 없어요.", "No. It stays only in this browser on your phone. No login, no server.", "いいえ。お使いの端末（ブラウザ）の中だけに保存されます。ログインもサーバーもありません。", "不會。只存在您手機的瀏覽器裡。沒有登入、也沒有伺服器。"],
+  "pay.anx.q2": ["② 자동결제되나요?", "② Will I be charged automatically?", "② 自動更新で請求されますか？", "② 會自動扣款嗎？"],
+  "pay.anx.a2": ["아니요. 1회 결제입니다. 매달 빠져나가는 금액은 없어요.", "No. It's a one-time payment — nothing is charged monthly.", "いいえ。1回のみの決済です。毎月引き落とされる金額はありません。", "不會。是一次付款，之後不會每月扣款。"],
+  "pay.anx.q3": ["③ 정식 앱 출시되면 또 사야 하나요?", "③ Do I have to pay again when the official app launches?", "③ 正式アプリが公開されたらまた買う必要がありますか？", "③ 正式 App 上架後還要再買嗎？"],
+  "pay.anx.a3": ["아니요. 지금 받은 이용 코드는 추가 결제 없이 앱 출시 후에도 무료로 연동돼요.", "No. The code you get now syncs to the app after launch at no extra cost.", "いいえ。今の利用コードは追加決済なしで、アプリ公開後もそのまま連携できます。", "不用。現在拿到的使用代碼在 App 上架後免再付費直接連動。"],
+  "pay.maker2": ["사진 전공 · 기획·개발·운영까지 혼자 만드는 1인 앱", "Photography major · designed, built and run by one person", "写真専攻・企画から開発・運営まで一人で作るアプリ", "攝影本科 · 從企劃、開發到營運都一人完成的個人 App"],
+  "pay.keepnow": ["결제 다녀와도 입력한 강아지 정보·성분 결과는 그대로 유지돼요", "Your dog info and ingredient results stay right here when you come back from checkout", "決済から戻っても、入力した犬の情報・成分結果はそのまま残ります", "結帳回來後，輸入的狗狗資料·成分結果都會原樣保留"],
+  "pay.gumnote": ["Apple Pay · Google Pay · 카드 10초 결제", "Apple Pay · Google Pay · card in 10 seconds", "Apple Pay・Google Pay・カード10秒決済", "Apple Pay · Google Pay · 信用卡 10 秒結帳"],
+  "pay.three.t1cap": ["가볍게 시작", "Try it", "お試し", "輕鬆開始"],
+  "pay.three.t1name": ["맛보기 · 1개월", "1 month", "お試し・1か月", "體驗 · 1 個月"],
+  "pay.three.t1go": ["1개월 1,900원", "1 month ₩1,900", "1か月 1,900ウォン", "1 個月 1,900 韓元"],
+  "pay.three.t2cap": ["추천 주력 · BEST", "Best value", "おすすめ・BEST", "推薦主力 · BEST"],
+  "pay.three.t2name": ["6개월 · 월 650원", "6 months", "6か月・月200円", "6 個月 · 每月 NT$47"],
+  "pay.three.t2go": ["6개월 3,900원", "6 months ₩3,900", "6か月 3,900ウォン", "6 個月 3,900 韓元"],
+  "pay.three.t3cap": ["케어팩", "Care pack", "ケアパック", "照護包"],
+  "pay.three.t3name": ["1년 + 평생 업데이트", "1 year + lifetime updates", "1年＋永久アップデート", "1 年＋終身更新"],
+  "pay.three.t3go": ["1년+평생 14,900원", "1 year ₩14,900", "1年＋永久 14,900ウォン", "1 年＋終身 14,900 韓元"],
+  "pay.three.aria": ["이용권 선택", "Choose a pass", "利用券の選択", "選擇使用券"],
+  "pay.reissue": ["🔁 같은 코드를 다시 입력하면 다시 입력한 날부터 6개월이 새로 시작돼요 (1개월 맛보기 코드는 30일)", "🔁 Re-entering the same code starts a fresh 6 months from that day (1-month trial code: 30 days)", "🔁 同じコードを再入力すると、入力した日から6か月が新しく始まります（1か月お試しコードは30日）", "🔁 同一代碼重新輸入，會從重新輸入當天起重新計算 6 個月（1 個月體驗代碼為 30 天）"],
+  "pay.faq0": ["Q. 같은 코드를 다시 입력하면 어떻게 되나요? → 다시 입력한 날부터 6개월이 새로 시작돼요 (1개월 맛보기 코드는 30일). 기기를 바꾸거나 브라우저 데이터를 지운 뒤에도 같은 이용 코드를 다시 넣으면 다시 열려요.", "Q. What if I enter the same code again? → Re-entering it starts a fresh 6 months from that day (a 1-month trial code: 30 days). After changing devices or clearing browser data, enter the same code again and it reopens.", "Q. 同じコードをもう一度入れるとどうなりますか？ → 入力した日から6か月が新しく始まります（1か月お試しコードは30日）。機種変更やブラウザデータの削除後も、同じ利用コードを入れ直せばまた開きます。", "Q. 同一組代碼重新輸入會怎樣？ → 會從重新輸入當天起重新計算 6 個月（1 個月體驗代碼為 30 天）。換裝置或清除瀏覽器資料後，再輸入同一組使用代碼就會重新開啟。"],
+  "inapp.hint": ["크롬·사파리로 열면 카카오페이 결제가 더 빨라요", "Open in Chrome or Safari for faster KakaoPay checkout", "Chrome・Safariで開くとカカオペイ決済がもっとスムーズです", "用 Chrome·Safari 開啟，KakaoPay 結帳會更順利"],
+  "snack.multiDog": ["우리 애 2·3호도 바로 대조하기 (다견 기능)", "Compare my 2nd & 3rd dogs too (multi-dog)", "2匹目・3匹目もすぐ照合（多頭機能）", "馬上比對家中第 2·3 隻狗狗（多犬功能）"],
+  "snack.vetPdf": ["전체 기록 · 수의사 상담용 요약 PDF 열기", "Full record · open vet-summary PDF", "全記録・獣医師相談用サマリーPDFを開く", "完整紀錄 · 開啟給獸醫的摘要 PDF"],
+  "vp.tag": ["예시 화면", "Sample", "例（画面）", "範例畫面"],
+  "vp.title": ["수의사 상담용 요약 PDF — 이렇게 나와요", "Vet-summary PDF — this is what you get", "獣医師相談用サマリーPDF — こんな感じで出ます", "給獸醫的摘要 PDF — 會是這樣"],
+  "vp.docTitle": ["예시) 아로 · 2026-12-18 검사 요약", "Example · Aro · 2026-12-18 test summary", "例）アロ・2026-12-18 検査サマリー", "範例）阿羅 · 2026-12-18 檢驗摘要"],
+  "vp.docSub": ["아로꼬(AROKKO) 자동 생성", "Generated by AROKKO", "アロッコ（AROKKO）が自動生成", "AROKKO 自動產生"],
+  "vp.line1": ["참고 범위 밖 · CREA 1.9 mg/dL ↑ · ALT 138 U/L ↑", "Outside reference · CREA 1.9 mg/dL ↑ · ALT 138 U/L ↑", "基準範囲外・CREA 1.9 mg/dL ↑・ALT 138 U/L ↑", "超出參考值 · CREA 1.9 mg/dL ↑ · ALT 138 U/L ↑"],
+  "vp.askT": ["수의사에게 물어볼 것", "Questions for your vet", "獣医師に聞きたいこと", "可以問獸醫的問題"],
+  "vp.q1": ["CREA 수치가 높게 나왔는데 물 섭취·소변량을 함께 봐야 할까요?", "CREA came out high — should we also check water intake and urine output?", "CREAが高めでした。水分摂取や尿量も一緒に確認したほうがよいですか？", "CREA 偏高，需要一起留意喝水量和尿量嗎？"],
+  "vp.q2": ["ALT가 오른 원인이 사료·간식 변화일 수 있을까요?", "Could the rise in ALT be from a food or treat change?", "ALTが上がった原因はフードやおやつの変更でしょうか？", "ALT 上升的原因可能和飼料·零食的變化有關嗎？"],
+  "vp.q3": ["다음 재검사는 언제 하는 게 좋을까요?", "When should we repeat the test?", "次の再検査はいつごろがよいですか？", "下次複檢什麼時候做比較好？"],
+  "vp.disc": ["참고용 요약이며 진단·치료를 대신하지 않아요. 최종 판단은 수의사 설명이 우선입니다.", "For reference only — it doesn't replace diagnosis or treatment. Your vet's explanation comes first.", "参考用のサマリーで、診断・治療の代わりにはなりません。最終判断は獣医師の説明が優先です。", "僅供參考的摘要，不能代替診斷·治療。最終判斷以獸醫的說明為優先。"],
 };
 
 /* =====================================================================
@@ -5189,6 +5365,13 @@ function renderPlans(){
     var vis = opt6.querySelectorAll(".pl-ch:not([hidden])").length;
     opt6.classList.toggle("one", vis < 2);
   }
+  /* 결제 전환 30 (2026-12-21) — 이용권 섹션에도 같은 블록을 채운다 (앱 모드에서는 비움) */
+  var eTop = document.getElementById("planExtrasTop");
+  if(eTop) eTop.innerHTML = inAppModeOn() ? "" : (payStampsHtml() + payBreakdownHtml());
+  var eThree = document.getElementById("planThree");
+  if(eThree) eThree.innerHTML = inAppModeOn() ? "" : payThreeHtml("plans");
+  var eEx = document.getElementById("planExtras");
+  if(eEx) eEx.innerHTML = inAppModeOn() ? "" : (payClockHtml() + payMailPrevHtml() + payVetPrevHtml() + payMissingHtml() + payAnxHtml() + payMakerHtml() + payGumNoteHtml());
   if(typeof kcalRender === "function") kcalRender();
   if(typeof repMailHref === "function") repMailHref();
   if(typeof favRender === "function") favRender();
@@ -5783,6 +5966,7 @@ function payShieldSvg(){
 function payTrustHtml(){
   return '<div class="pay-trust" role="note">' + payShieldSvg() + '<span>' + esc(t("pay.trust")) + '</span></div>' +
     '<div class="pay-faq">' +
+      '<p>' + esc(t("pay.faq0")) + '</p>' +
       '<p>' + esc(t("pay.faq1")) + '</p>' +
       '<p>' + esc(t("pay.faq2")) + '</p>' +
       '<p>' + esc(t("pay.faq3")) + '</p>' +
@@ -5798,21 +5982,91 @@ function blurBuyCtaHtml(where){
 }
 /* 결제 수단 한눈 비교(리틀리 vs 검로드) — 페이월 카드와 이용권 카드에 같은 모양으로 넣는다.
    앱 모드(?app=1)에서는 CSS(html.app-mode .pay-cmp)로 감춘다. */
-function payTwoHtml(where){
+/* ===== 결제 전환 30 (2026-12-21) — 페이월 공용 블록 ===== */
+/* #1 결제 버튼 바로 위 1줄 요약 */
+function paySummaryHtml(){ return '<p class="pay-reassure">' + esc(t("pay.summary")) + '</p>'; }
+/* #6 구독 아님 · 1회 결제 / #10 정직한 잔여 자리 / #26 Play 비공개 테스트 출시 배지 */
+function payStampsHtml(){
+  return '<div class="pay-stamps">' +
+    '<span class="pay-stamp once">' + esc(t("pay.stamp.once")) + '</span>' +
+    '<span class="pay-stamp slots">' + esc(t("pay.stamp.slots")) + '</span>' +
+    '<span class="pay-stamp play">' + esc(t("pay.stamp.play")) + '</span>' +
+  '</div>';
+}
+/* #5 한 달 단가 환산 · #12 커피 앵커 */
+function payBreakdownHtml(){
+  return '<div class="pay-breakdown">' +
+    '<span class="pb-m">' + esc(t("pay.monthly")) + '</span>' +
+    '<span class="pb-c">' + esc(t("pay.coffee")) + '</span>' +
+  '</div>';
+}
+/* #17 코드 발송 시계 안내 */
+function payClockHtml(){ return '<p class="pay-clock" role="note">⏰ ' + esc(t("pay.clock")) + '</p>'; }
+/* #2 결제 후 받는 코드 메일 예시 화면 */
+function payMailPrevHtml(){
+  return '<div class="pay-mailprev" role="note" aria-label="' + esc(t("pay.mailprev.aria")) + '">' +
+    '<div class="mp-head"><span class="mp-tag">' + esc(t("pay.mailprev.tag")) + '</span><span class="mp-title">' + esc(t("pay.mailprev.title")) + '</span></div>' +
+    '<div class="mp-mail">' +
+      '<div class="mp-row"><span>' + esc(t("pay.mailprev.from")) + '</span><b>callest2017@gmail.com</b></div>' +
+      '<div class="mp-row"><span>' + esc(t("pay.mailprev.subjL")) + '</span><b>' + esc(t("pay.mailprev.subj")) + '</b></div>' +
+      '<div class="mp-body"><p>' + esc(t("pay.mailprev.body")) + '</p>' +
+      '<div class="mp-code">AROKKO-XXXX-XXXX</div>' +
+      '<p>' + esc(t("pay.mailprev.link")) + '</p></div>' +
+    '</div>' +
+    '<p class="mp-foot">' + esc(t("pay.mailprev.foot")) + '</p>' +
+  '</div>';
+}
+/* #4 코드가 5분 지나도 안 오면? — 1탭 mailto (제목·본문 자동 입력) */
+function payMissingHref(){
+  return "mailto:callest2017@gmail.com?subject=" + encodeURIComponent(t("pay.missing.subj")) + "&body=" + encodeURIComponent(t("pay.missing.body"));
+}
+function payMissingHtml(){
+  return '<div class="pay-missing">' +
+    '<span class="pm-q">' + esc(t("pay.missing.q")) + '</span>' +
+    '<a class="pm-btn" href="' + payMissingHref() + '" data-mailhelp="1">✉️ ' + esc(t("pay.missing.btn")) + '</a>' +
+  '</div>';
+}
+/* #18 수의사 상담용 요약 미리보기 버튼 */
+function payVetPrevHtml(){
+  return '<button type="button" class="pay-vetprev" data-vetprev="1">📄 ' + esc(t("pay.vetprev.btn")) + '</button>';
+}
+/* #28 자주 묻는 불안 TOP 3 아코디언 */
+function payAnxHtml(){
+  return '<div class="pay-anx" role="group" aria-label="' + esc(t("pay.anx.title")) + '">' +
+    '<p class="ax-h">' + esc(t("pay.anx.title")) + '</p>' +
+    '<details><summary>' + esc(t("pay.anx.q1")) + '</summary><p class="ax-a">' + esc(t("pay.anx.a1")) + '</p></details>' +
+    '<details><summary>' + esc(t("pay.anx.q2")) + '</summary><p class="ax-a">' + esc(t("pay.anx.a2")) + '</p></details>' +
+    '<details><summary>' + esc(t("pay.anx.q3")) + '</summary><p class="ax-a">' + esc(t("pay.anx.a3")) + '</p></details>' +
+  '</div>';
+}
+/* #25 제작자 2줄 프로필 (개인 전화·주소·직장 없음) */
+function payMakerHtml(){
+  return '<p class="pay-maker">' + esc(t("pay.maker")) + '<span>' + esc(t("pay.maker2")) + '</span></p>';
+}
+/* #11 해외 Gumroad 결제 수단 안내 (한국어 화면에서는 CSS로 숨김) */
+function payGumNoteHtml(){ return '<p class="pay-gumnote">' + esc(t("pay.gumnote")) + '</p>'; }
+/* #7 3단 가격 카드 — 가운데 6개월(3,900원) 추천 강조. 링크는 실제 판매 중인 리틀리 상품 그대로. */
+function payThreeHtml(where){
   if(AROKKO_LANG !== "ko") return "";
   var w = where || "paywall";
-  return '<div class="pay-two" role="group" aria-label="이용권 선택">' +
-    '<a class="pay-opt" href="' + LITTLY_AROKKO_1M_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly1m" data-paywhere="' + esc(w) + '_1m">' +
-      '<span class="po-cap">가볍게 시작</span>' +
+  return '<div class="pay-three" role="group" aria-label="' + esc(t("pay.three.aria")) + '">' +
+    '<a class="pay-opt" href="' + LITTLY_AROKKO_1M_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly1m" data-payplan="littly1m" data-paywhere="' + esc(w) + '_1m">' +
+      '<span class="po-cap">' + esc(t("pay.three.t1cap")) + '</span>' +
       '<b class="po-price">1,900원</b>' +
-      '<span class="po-name">이번 달 체험</span>' +
-      '<span class="po-go">1개월 1,900원 →</span>' +
+      '<span class="po-name">' + esc(t("pay.three.t1name")) + '</span>' +
+      '<span class="po-go">' + esc(t("pay.three.t1go")) + ' →</span>' +
     '</a>' +
-    '<a class="pay-opt best" href="' + LITTLY_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly" data-paywhere="' + esc(w) + '_6m">' +
-      '<span class="po-cap">선착순 10명 · BEST</span>' +
+    '<a class="pay-opt best" href="' + LITTLY_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly" data-payplan="littly6" data-paywhere="' + esc(w) + '_6m">' +
+      '<span class="po-cap">' + esc(t("pay.three.t2cap")) + '</span>' +
       '<b class="po-price">3,900원</b>' +
-      '<span class="po-name">반년 무제한 · 월 650원</span>' +
-      '<span class="po-go">6개월 3,900원 →</span>' +
+      '<span class="po-name">' + esc(t("pay.three.t2name")) + '</span>' +
+      '<span class="po-go">' + esc(t("pay.three.t2go")) + ' →</span>' +
+    '</a>' +
+    '<a class="pay-opt" href="https://litt.ly/callest2017/sale/TN6OdiZ" target="_blank" rel="noopener noreferrer" data-paybuy="littly" data-payplan="littly1y" data-paywhere="' + esc(w) + '_1y">' +
+      '<span class="po-cap">' + esc(t("pay.three.t3cap")) + '</span>' +
+      '<b class="po-price">14,900원</b>' +
+      '<span class="po-name">' + esc(t("pay.three.t3name")) + '</span>' +
+      '<span class="po-go">' + esc(t("pay.three.t3go")) + ' →</span>' +
     '</a>' +
   '</div>';
 }
@@ -5835,14 +6089,21 @@ function payCmpHtml(){
 function payLockHtml(fk, inSheet){
   var f = PAY_FEATURES[fk] || fk;
   var id = "payIn-" + (inSheet ? "sheet-" : "") + f;
+  var app = inAppModeOn();
+  var topX = app ? "" : (payStampsHtml() + payBreakdownHtml());
+  var midX = app ? "" : (payClockHtml() + payMailPrevHtml() + payVetPrevHtml() + payMissingHtml() + payAnxHtml() + payMakerHtml());
+  var botX = app ? "" : payGumNoteHtml();
   return '<div class="pay-card">' +
     '<span class="pay-badge">' + payIconLock() + "<span>" + esc(t("pay.badge")) + "</span></span>" +
     "<h2" + (inSheet ? ' id="paySheetTitle"' : "") + ">" + esc(t("pay." + f + ".t")) + "</h2>" +
     '<p class="pay-desc">' + t("pay." + f + ".d") + "</p>" +
+    (app ? "" : '<p class="pay-reissue">' + esc(t("pay.reissue")) + "</p>") +
     '<p class="pay-empathy">' + esc(t("pay.empathy")) + "</p>" +
     '<p class="pay-save">' + esc(t("pay.save")) + "</p>" +
-    payTwoHtml("paywall") +
-    (AROKKO_LANG === "ko" ? '<p class="pay-reassure">회원가입 X · 카카오페이 3초 · 코드 즉시 수령</p>' : "") +
+    topX +
+    payThreeHtml("paywall") +
+    (app ? "" : paySummaryHtml()) +
+    (app ? "" : '<p class="pay-keepnow">' + esc(t("pay.keepnow")) + "</p>") +
     (AROKKO_LANG === "ko"
       ? '<a class="pay-buy" href="' + LITTLY_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly">' +
           payIconLock() + "<span>" + esc(payBuyText()) + "</span></a>" +
@@ -5854,9 +6115,11 @@ function payLockHtml(fk, inSheet){
           ? '<a class="pay-buy" href="' + GUMROAD_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="gumroad">' +
               payIconLock() + "<span>" + esc(t("pay.gumBtn")) + "</span></a>"
           : "")) +
+    botX +
     payBestLineHtml() +
     payRefundHtml() +
     payTrustHtml() +
+    midX +
     '<p class="pay-fee">' + esc(t("pay.fee")) + "</p>" +
     '<p class="pay-early">' + esc(t("pay.early")) + "</p>" +
     '<p class="pay-last">' + esc(t("pay.lastchance")) + "</p>" +
@@ -5927,6 +6190,26 @@ function snackLockHtml(moreN, otherN, where, blurHtml){
       cta +
     '</div>' +
   '</div>';
+}
+/* #15·#16 간식 판독 결과 맥락 CTA — 무료 방문자에게만, 앱 모드(?app=1)에서는 렌더하지 않는다 */
+function snackFreeCtaHtml(data){
+  if(payOn() || inAppModeOn()) return "";
+  var warn = 0, i;
+  if(data && data.perDog){
+    for(i = 0; i < data.perDog.length; i++){
+      if(data.perDog[i].verdict && data.perDog[i].verdict !== "ok") warn++;
+    }
+  }
+  var h = "";
+  if(dogs && dogs.length >= 1){
+    h += '<button type="button" class="sc-cta sc-multi" data-paygate="dogs" data-payfrom="multi_dog_cta">' +
+      payIconLock() + '<span>' + esc(t("snack.multiDog")) + '</span></button>';
+  }
+  if(warn > 0){
+    h += '<button type="button" class="sc-cta sc-vet" data-paygate="lab" data-payfrom="vet_pdf_cta">' +
+      payIconLock() + '<span>' + esc(t("snack.vetPdf")) + '</span></button>';
+  }
+  return h ? '<div class="snack-ctas" id="snackCtas">' + h + '</div>' : "";
 }
 function snackBlurRows(rows, marks, skipText){
   var html = "", i, r, k = 0;
@@ -6329,16 +6612,28 @@ function payMsg(fk, kind, text){
   el.className = "pay-msg" + (kind ? " " + kind : "");
   el.textContent = text || "";
 }
-function payGate(fk){
+function payGate(fk, from){
   var body = $("#paySheet");
   if(!body) return;
   var box = $("#paySheetBody");
   if(!box) return;
   box.innerHTML = payLockHtml(fk, true);
   body.hidden = false;
-  if(typeof arokkoTrack === "function") arokkoTrack("paywall_view", {feature:fk, where:"sheet", page:arokkoPage()});
+  if(from) body.setAttribute("data-payfrom", String(from)); else body.removeAttribute("data-payfrom");
+  if(typeof arokkoTrack === "function"){
+    var pp = {feature:fk, where:"sheet", page:arokkoPage()};
+    if(from) pp.from = String(from);
+    arokkoTrack("paywall_view", pp);
+  }
   setTimeout(function(){ var i = box.querySelector("[data-paycode]"); if(i){ try{ i.focus(); }catch(e){} } }, 90);
 }
+/* #18 수의사 상담용 요약 예시 미리보기 시트 */
+function vetPrevOpen(){
+  var sh = $("#vetPrevSheet"); if(!sh) return;
+  sh.hidden = false;
+  if(typeof arokkoTrack === "function") arokkoTrack("vet_preview_view", {where:"paywall"});
+}
+function vetPrevClose(){ var sh = $("#vetPrevSheet"); if(sh) sh.hidden = true; }
 /* ---- 페이월 시트를 닫고 나간 유저: 5초 플로팅 배너(#8) + 1회 '1,900원 맛보기' 팝업(#33) ---- */
 var EXIT_BAR = {t:null};
 function exitBarHide(){
@@ -6501,13 +6796,17 @@ function payInitEvents(){
     var lb = el.closest(".lt-cta");
     if(lb){ payGate("lab"); return; }
     var g = el.closest("[data-paygate]");
-    if(g){ payGate(g.getAttribute("data-paygate")); return; }
+    if(g){ payGate(g.getAttribute("data-paygate"), g.getAttribute("data-payfrom") || ""); return; }
+    var vp = el.closest("[data-vetprev]");
+    if(vp){ vetPrevOpen(); return; }
+    var vpc = el.closest("[data-vetprevclose]");
+    if(vpc){ vetPrevClose(); return; }
     var c = el.closest("[data-payclose]");
     if(c){ payGateClose(); return; }
     var buy = el.closest("[data-paybuy]");
     if(buy && typeof arokkoTrack === "function"){
       var bch = buy.getAttribute("data-paybuy");
-      var bplan = bch === "gumroad" ? "gumroad6" : (bch === "littly1m" ? "littly1m" : "littly6");
+      var bplan = buy.getAttribute("data-payplan") || (bch === "gumroad" ? "gumroad6" : (bch === "littly1m" ? "littly1m" : "littly6"));
       var bchan = bch === "gumroad" ? "gumroad" : "littly";
       var bwhere = buy.getAttribute("data-paywhere") || "paywall";
       var bparam = {plan:bplan, product:"pass", channel:bchan, where:bwhere, variant:payVariant()};
@@ -7223,6 +7522,7 @@ function renderQuickSampleResult(){
           : band("ok", t("qs.lvOk"), okList) + band("warn", t("qs.lvWarn"), warnList) + band("no", t("qs.lvNo"), noList)) +
       "</div>" +
       qLock +
+      snackFreeCtaHtml(data) +
       '<p class="qs-note">' + esc(t("qs.note")) + "</p>" +
     "</article>" +
     snackShopHtml(data) +
@@ -7284,6 +7584,7 @@ function renderResults(){
     html += '<p class="tips">ℹ️ ' + esc(data.common.note.map(function(n){ return n.text + " — " + n.label; }).join(" / ")) + " · " + esc(t("res.noteTail")) + "</p>";
   }
   for(i = 0; i < data.perDog.length; i++) html += resultCard(data.perDog[i], i);
+  html += snackFreeCtaHtml(data);
   html += snackAltHtml(data);
   html += snackShopHtml(data);
   list.innerHTML = html;
@@ -15189,6 +15490,7 @@ window.__arkHandleBack = function(){
     if(arkOverlayOpen($("#bkSheet"))){ bkClose(); return true; }
     if(arkOverlayOpen($("#scSheet"))){ scClose(); return true; }
     if(arkOverlayOpen($("#paySheet"))){ payGateClose(); return true; }
+    if(arkOverlayOpen($("#vetPrevSheet"))){ vetPrevClose(); return true; }
     if(arkOverlayOpen($("#sheet"))){ closeSheet(); return true; }
     if(mainTab !== "t5"){ setMainTab("t5"); return true; }
   }catch(e){ return false; }
