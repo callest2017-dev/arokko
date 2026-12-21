@@ -1844,6 +1844,7 @@
   html.app-mode .pl-coupon,
   html.app-mode .ps-best,
   html.app-mode .exit-bar,
+  html.app-mode .pd-bar,
   html.app-mode .sticky-cta,
   html.app-mode .pwa-card,
   html.app-mode .wl-sheet,
@@ -2123,6 +2124,20 @@
   .exit-x{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:inherit;font-size:10.5px;line-height:1;cursor:pointer;display:grid;place-items:center}
   @media (min-width:900px){ .exit-bar{bottom:18px} }
 
+  /* #34 페이월을 구매 없이 닫은 방문자에게 세션 1회만 묻는 1줄 이탈 사유 칩 (앱 모드 숨김) */
+  .pd-bar{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:46;
+    width:min(430px,calc(100% - 24px));display:flex;align-items:center;gap:4px;padding:6px 7px 6px 8px;
+    background:var(--paper);color:var(--ink);border:1px solid var(--line-2);border-radius:16px;
+    box-shadow:0 12px 26px -14px rgba(17,17,19,.45);animation:toastin .18s ease-out both}
+  .pd-bar[hidden]{display:none}
+  .pd-chips{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .pd-chips::-webkit-scrollbar{display:none}
+  .pd-chip{flex:0 0 auto;padding:5px 8px;border-radius:999px;border:1px solid var(--line-2);background:var(--paper2);
+    color:var(--ink);font-family:var(--read);font-size:10.5px;font-weight:700;line-height:1.3;white-space:nowrap;cursor:pointer}
+  .pd-chip:active{background:var(--ink);color:var(--btn-ink);border-color:var(--ink)}
+  .pd-x{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:0;background:var(--paper2);color:var(--ink-soft);font-size:10.5px;line-height:1;cursor:pointer;display:grid;place-items:center}
+  @media (min-width:900px){ .pd-bar{bottom:18px} }
+
   /* 모바일 하단 Sticky 결제 CTA */
   .sticky-cta{display:none;position:fixed;left:0;right:0;bottom:calc(var(--dock-h,56px) + env(safe-area-inset-bottom));z-index:39;
     align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 12px;
@@ -2133,6 +2148,7 @@
   @media (max-width:899px){
     html[data-pay="free"]:not(.app-mode) .sticky-cta{display:flex}
     html.exit-open .sticky-cta{display:none !important}
+    html.pd-open .sticky-cta{display:none !important}
     html[data-pay="free"]:not(.app-mode):not(.exit-open) body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
   }
 
@@ -3778,6 +3794,17 @@
   <button type="button" class="exit-x" id="exitClose" aria-label="배너 닫기" data-i18n-aria="exit.close">✕</button>
 </div>
 
+<!-- 페이월을 구매 없이 닫은 방문자에게 세션 1회만 묻는 1줄 이탈 사유 칩 (#34 · ?app=1 숨김) -->
+<div class="pd-bar" id="pdBar" hidden role="region" aria-label="나가시는 이유" data-i18n-aria="pd.aria">
+  <div class="pd-chips">
+    <button type="button" class="pd-chip" data-pd="price" data-i18n="pd.price">비싸요</button>
+    <button type="button" class="pd-chip" data-pd="checkout" data-i18n="pd.checkout">결제가 번거로워요</button>
+    <button type="button" class="pd-chip" data-pd="snack" data-i18n="pd.snack">간식 판독만 필요</button>
+    <button type="button" class="pd-chip" data-pd="browse" data-i18n="pd.browse">그냥 구경</button>
+  </div>
+  <button type="button" class="pd-x" id="pdClose" aria-label="닫기" data-i18n-aria="pay.close">✕</button>
+</div>
+
 <!-- 첫 아이 등록 완료 직후 24시간 웰컴 할인 안내 (#30) -->
 <div class="sheet wl-sheet" id="welcomeSheet" hidden>
   <div class="sheet-bg" data-wlclose="1"></div>
@@ -4732,6 +4759,11 @@ var STR = {
   "exit.cta": ["우리 아이 케어 전부 열기 · 얼리버드", "Open all of your dog's care · early bird", "うちの子のケアを全部開く・早期割引", "打開我們家狗狗的全部照護 · 早鳥"],
   "exit.aria": ["우리 아이 케어 전부 열기 — 얼리버드 이용권", "Open all your dog's care — early-bird pass", "うちの子のケアを全部開く — 早期割引利用券", "打開狗狗的全部照護 — 早鳥使用券"],
   "exit.close": ["배너 닫기", "Close banner", "バナーを閉じる", "關閉橫幅"],
+  "pd.aria": ["나가시는 이유", "Reason for leaving", "離脱の理由", "離開原因"],
+  "pd.price": ["비싸요", "Too expensive", "高い", "太貴了"],
+  "pd.checkout": ["결제가 번거로워요", "Checkout is a hassle", "支払いが面倒", "付款太麻煩"],
+  "pd.snack": ["간식 판독만 필요", "Only need the snack check", "おやつ判定だけ必要", "只需要零食判讀"],
+  "pd.browse": ["그냥 구경", "Just browsing", "ちょっと見ただけ", "只是看看"],
   "steps.aria": ["결제 후 이용 순서", "How it works after checkout", "決済後の利用手順", "付款後使用步驟"],
   "steps.s1": ["카카오페이", "KakaoPay", "カカオペイ", "KakaoPay"],
   "steps.s1d": ["3초 결제", "3-sec pay", "3秒決済", "3 秒結帳"],
@@ -6625,6 +6657,8 @@ function payGate(fk, from){
   if(!body) return;
   var box = $("#paySheetBody");
   if(!box) return;
+  pdHide();
+  PAY_BUY_CLICKED = false;
   box.innerHTML = payLockHtml(fk, true);
   body.hidden = false;
   if(from) body.setAttribute("data-payfrom", String(from)); else body.removeAttribute("data-payfrom");
@@ -6664,6 +6698,48 @@ function exitBarInit(){
   var l = $("#exitLink");
   if(l) l.addEventListener("click", function(){ exitBarHide(); });
 }
+/* ---- #34 페이월을 구매 없이 닫은 방문자: 세션 1회 1줄 이탈 사유 칩 ---- */
+var PD_KEY = "arokko:paydismiss";
+var PD_T = null;
+var PD_FROM = "";
+var PAY_BUY_CLICKED = false;
+function pdShown(){
+  try{ return sessionStorage.getItem(PD_KEY) === "1"; }catch(e){ return true; }
+}
+function pdHide(){
+  var el = $("#pdBar"); if(el) el.hidden = true;
+  document.documentElement.classList.remove("pd-open");
+  if(PD_T){ clearTimeout(PD_T); PD_T = null; }
+}
+function pdPick(reason){
+  if(typeof arokkoTrack === "function"){
+    var pp = {reason:String(reason || "browse")};
+    if(PD_FROM) pp.from = PD_FROM;
+    arokkoTrack("paywall_dismiss_reason", pp);
+  }
+  pdHide();
+}
+function pdShow(){
+  if(payOn() || inAppModeOn() || pdShown()) return false;
+  var el = $("#pdBar"); if(!el) return false;
+  try{ sessionStorage.setItem(PD_KEY, "1"); }catch(e){}
+  var s = $("#paySheet");
+  PD_FROM = (s && s.getAttribute("data-payfrom")) || "";
+  el.hidden = false;
+  document.documentElement.classList.add("pd-open");
+  if(PD_T) clearTimeout(PD_T);
+  PD_T = setTimeout(pdHide, 9000);
+  return true;
+}
+function pdInit(){
+  var el = $("#pdBar"); if(!el) return;
+  el.addEventListener("click", function(e){
+    if(!e.target || !e.target.closest) return;
+    var c = e.target.closest("[data-pd]");
+    if(c){ pdPick(c.getAttribute("data-pd")); return; }
+    if(e.target.closest("#pdClose")) pdHide();
+  });
+}
 /* ---- 1회성 1,900원 맛보기 이탈 방지 팝업 (#33) ---- */
 function mpShown(){ try{ return LS.getItem("arokko:exitpop") === "1"; }catch(e){ return true; } }
 function mpOpen(){
@@ -6681,6 +6757,7 @@ function payGateClose(opt){
   s.hidden = true;
   if(opt && opt.unlocked) return;
   if(mpOpen()) return;   /* 팝업을 닫을 때부터 5초 배너를 띄운다 */
+  if(!PAY_BUY_CLICKED && pdShow()) return;   /* #34 구매 없이 닫은 경우 세션 1회 이탈 사유 칩 */
   exitBarShow();
 }
 /* ---- 첫 아이 등록 완료 직후 24시간 웰컴 할인 안내 (#30) ---- */
@@ -6718,7 +6795,7 @@ function welcomeInit(){
   });
   var m = $("#mpSheet");
   if(m) m.addEventListener("click", function(e){
-    if(e.target && e.target.closest && (e.target.closest("[data-mpclose]") || e.target.closest(".sheet-bg"))){ mpClose(); exitBarShow(); }
+    if(e.target && e.target.closest && (e.target.closest("[data-mpclose]") || e.target.closest(".sheet-bg"))){ mpClose(); if(!PAY_BUY_CLICKED && pdShow()) return; exitBarShow(); }
   });
 }
 function paySubmit(fk){
@@ -6812,6 +6889,7 @@ function payInitEvents(){
     var c = el.closest("[data-payclose]");
     if(c){ payGateClose(); return; }
     var buy = el.closest("[data-paybuy]");
+    if(buy) PAY_BUY_CLICKED = true;   /* #34 — 구매 버튼을 누른 뒤 닫은 경우엔 이탈 사유를 묻지 않는다 */
     if(buy && typeof arokkoTrack === "function"){
       var bch = buy.getAttribute("data-paybuy");
       var bplan = buy.getAttribute("data-payplan") || (bch === "gumroad" ? "gumroad6" : (bch === "littly1m" ? "littly1m" : "littly6"));
@@ -14658,6 +14736,7 @@ function init(){
   for(i1m = 0; i1m < l1m.length; i1m++) l1m[i1m].setAttribute("href", LITTLY_AROKKO_1M_URL);
   exitBarInit();
   welcomeInit();
+  pdInit();
   pwaInit();
   dockVarSet();
   window.addEventListener("resize", dockVarSet);
