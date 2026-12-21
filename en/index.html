@@ -52,7 +52,7 @@
 </script>
 
 <!-- 사람이 열면 곧바로 앱의 그 언어 화면으로 넘긴다. 크롤러는 JS를 실행하지 않으므로 위의 OG 태그를 그대로 읽는다. -->
-<script>location.replace("../?lang=en" + location.hash);</script>
+<script>/* utm carry */ (function(){var p=location.search.replace(/^\?/,"").split("&").filter(function(x){return x&&!/^(lang|app)=/i.test(x)});var m=/[?&]app=([^&]*)/.exec(location.search);var u="../?lang=en"+(m?"&app="+m[1]:"")+(p.length?"&"+p.join("&"):"");location.replace(u+location.hash)})();</script>
 <noscript><meta http-equiv="refresh" content="0;url=../?lang=en"></noscript>
 <style>
   html,body{margin:0;height:100%;background:#ffffff;color:#241a12;
@@ -72,7 +72,7 @@
 <main>
   <b>AROKKO</b>
   <p>Opening the English version of AROKKO…</p>
-  <a href="../?lang=en">Open AROKKO</a>
+  <a href="../?lang=en" onclick="try{var q=location.search.replace(/[?&](lang|app)=[^&]*/g,'').replace(/^\?/,'&');this.href='../?lang=en'+q+location.hash}catch(e){}">Open AROKKO</a>
   <small>If nothing happens, this link opens the app in English.</small>
   <footer class="gs-credit"><a href="https://greateststartups.com/products/arokko" target="_blank" rel="noopener">Launched on GreatestStartups</a></footer>
 </main>
