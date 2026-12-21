@@ -3,6 +3,7 @@
 
 User-agent: *
 Allow: /
+Allow: /guide/
 
 # OpenAI
 User-agent: GPTBot
