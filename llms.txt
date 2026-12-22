@@ -8,7 +8,7 @@
 - 형태: 단일 HTML 웹 앱 (서버·로그인 없음, 데이터는 localStorage)
 - 요금: 무료 = 간식 판독(1마리) + 검사지 번역 1회 무료 체험 / 유료 = 오늘 루틴·병원·위치·맡김 공유·다견(2마리 이상)과 검사지 번역 계속 이용. 유료 기능은 6개월 이용권 하나로 열립니다 — 리틀리 비회원 카카오페이·네이버페이 3초 결제 선착순 10명 3,900원(정가 5,900원 · 국내 · VAT 포함, 인앱 정가 9,900원 대비 약 60% 할인 · ~12.31), 결제 후 5~10분 내 이메일로 1회용 코드 발송) / 검로드 $9(해외, 해외결제 카드 10초 결제) 판매 중. 이메일로 받은 이용 코드(AROKKO-XXXX-XXXX)를 앱의 코드 입력란에 넣으면 그날부터 6개월 열립니다.
 - 단계: 공개 베타 (사진·PDF 글자 인식 내장, 서버 AI 없음)
-- 이 문서의 갱신: 2026-12-19
+- 이 문서의 갱신: 2026-12-22
 
 ## 무엇인가
 
@@ -41,6 +41,7 @@
 - 6개월 이용권 **선착순 10명 3,900원** (정가 5,900원, ~12.31) — [리틀리](https://litt.ly/callest2017/sale/lIxJyNC) (국내, 판매 중 · 비회원 카카오페이·네이버페이 3초 결제 · VAT 포함 · 결제 후 5~10분 내 이메일로 1회용 코드 발송)
 - 1개월 맛보기 **1,900원** (30일) — 리틀리 셀러 페이지 https://litt.ly/callest2017 · 코드 형식 `ARK1M-XXXX-XXXX` (30일) · 기존 6개월 코드 `AROKKO-XXXX-XXXX`
 - 무료 가이드: [강아지 혈액검사 수치 해석](https://callest2017-dev.github.io/arokko/dog-blood-test.html) · [강아지 간식 성분표 읽는 법](https://callest2017-dev.github.io/arokko/dog-snack-check.html)
+- 무료 상세 가이드(2026-12-22 추가 10장): [강아지 닭고기 알러지 간식](https://callest2017-dev.github.io/arokko/guide/chicken-allergy-treats.html) · [가수분해 닭고기 뜻](https://callest2017-dev.github.io/arokko/guide/hydrolyzed-chicken.html) · [강아지 초콜릿 응급량](https://callest2017-dev.github.io/arokko/guide/chocolate-emergency-dose.html) · [포도·건포도 먹었을 때](https://callest2017-dev.github.io/arokko/guide/grape-emergency.html) · [양파·마늘 먹었을 때](https://callest2017-dev.github.io/arokko/guide/onion-garlic-emergency.html) · [자일리톨 응급량](https://callest2017-dev.github.io/arokko/guide/xylitol-emergency.html) · [노령견 간식 주의](https://callest2017-dev.github.io/arokko/guide/senior-dog-treats.html) · [ALT·ALP 간수치](https://callest2017-dev.github.io/arokko/guide/liver-alt-alp-treats.html) · [BUN·CREA 신장수치](https://callest2017-dev.github.io/arokko/guide/kidney-bun-crea-treats.html) · [간식 첨가물 확인법](https://callest2017-dev.github.io/arokko/guide/dog-treat-additives.html)
 - 6개월 이용권 **$9** — [검로드](https://callest.gumroad.com/l/arokko6month) (해외, 판매 중 · 해외결제 카드(Visa·Master) 10초 결제)
 - 이용권은 6개월권 하나로 운영합니다.
 - 이용권으로 아로꼬 전 기능을 기간 동안 이어서 씁니다. 업데이트되는 기능도 그대로 적용됩니다.

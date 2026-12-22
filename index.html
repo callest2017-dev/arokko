@@ -74,6 +74,7 @@
 <meta name="twitter:title" content="아로꼬 (AROKKO) — 강아지 간식 성분·알러지 판독과 검사지 노트">
 <meta name="twitter:description" content="간식 원재료명을 붙여넣으면 아이별 알러지·주의 성분을 대조하고, 혈액검사 수치를 쉬운 말로 풀어 주는 반려견 보호자용 웹앱. 설치·로그인 없이, 입력값은 이 기기에만.">
 <meta name="twitter:image" content="https://callest2017-dev.github.io/arokko/og-image.png">
+<meta name="twitter:image:alt" content="아로꼬(AROKKO) — 딥 에스프레소 바탕에 크림색 강아지 실루엣과 발바닥 네 개">
 
 <!-- AI 검색·LLM 크롤러용 구조화 데이터 (JS 실행 전 원본 HTML에 그대로 들어간다) -->
 <script type="application/ld+json">
@@ -1859,7 +1860,6 @@
   html.app-mode .pl-frame,
   html.app-mode .snack-shop,
   html.app-mode .pay-review,
-  html.app-mode .crossbanner,
   html.app-mode .play-alert{display:none !important}
   /* #6 주의 성분 확인 → 대체 안전 간식 찾아보기 (G마켓 검색 · 제휴 수수료 없는 일반 링크) */
   .snack-shop{margin:10px 0 0;border:1px solid var(--line-2);border-radius:14px;background:var(--paper);padding:11px 12px;display:flex;flex-direction:column;gap:7px}
@@ -1871,16 +1871,6 @@
   .pay-review{margin:9px 0 0;padding:8px 10px;border:1px dashed var(--line-2);border-radius:10px;background:var(--paper2);font-size:10.5px;line-height:1.55;color:var(--ink);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
   .pay-review b{font-weight:800}
   .pay-review a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:2px}
-  /* #26 디지털 암실 ↔ 아로꼬 상호 추천 1줄 배너 */
-  .crossbanner{display:flex;align-items:center;gap:7px;max-width:640px;margin:14px auto 0;padding:9px 12px;border:1px solid var(--line-2);border-radius:11px;background:var(--paper);text-decoration:none;color:var(--ink);font-size:11.5px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
-  .crossbanner .cb-ic{flex:0 0 auto;font-size:13px}
-  .crossbanner .cb-tx{flex:1 1 auto;min-width:0}
-  .crossbanner .cb-ar{flex:0 0 auto;color:var(--ink-soft);font-size:13px}
-  /* #8 6,900원 아로꼬 + 디지털 암실 24컷 교차 묶음 1줄 배너 (한국어 · ?app=1 숨김) */
-  .pay-bundle{display:block;margin:8px 0 0;padding:9px 10px;border-radius:10px;border:1px dashed var(--amber);background:var(--amber-soft);color:var(--ink);font-size:10.8px;line-height:1.5;font-weight:700;text-decoration:none;text-align:center;word-break:keep-all}
-  .pay-bundle b{font-weight:800}
-  html.app-mode .pay-bundle{display:none!important}
-  html:not([lang="ko"]) .pay-bundle{display:none}
   /* #28 구글 플레이 앱 출시 알림 — 백엔드 없는 정적 사이트라 mailto 로 실제 작동 */
   .play-alert{max-width:640px;margin:12px auto 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line-2);border-radius:11px;background:var(--paper2)}
   .play-alert .pa-tx{flex:1 1 180px;min-width:0;margin:0;font-size:10.5px;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
@@ -2148,7 +2138,7 @@
   @media (max-width:899px){
     html[data-pay="free"]:not(.app-mode) .sticky-cta{display:flex}
     html.exit-open .sticky-cta{display:none !important}
-    html.pd-open .sticky-cta{display:none !important}
+    html.pdbar-open .sticky-cta{display:none !important}
     html[data-pay="free"]:not(.app-mode):not(.exit-open) body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
   }
 
@@ -2672,6 +2662,35 @@
   .inapp-in .inapp-copy{height:30px}
   /* #19 검사지 공유 보너스 안내 */
   .lt-bonus{margin:6px 0 0;padding:6px 8px;border-radius:8px;background:var(--green-soft);color:var(--ink);font-size:10.5px;font-weight:700;line-height:1.5;word-break:keep-all}
+
+  /* 2026-12-22 30선: 실패 비용 대비 · 실패 시 100% 환불 배지 (결제 버튼 바로 위) */
+  .pay-failcost{margin:6px 0 0;padding:7px 9px;border-radius:9px;background:var(--red-soft);border:1px solid rgba(220,38,38,.25);
+    font-size:10.5px;font-weight:800;line-height:1.5;color:var(--ink);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+  .pay-failsafe{display:flex;align-items:center;justify-content:center;gap:5px;margin:6px 0 6px;padding:6px 9px;border-radius:999px;
+    border:1.5px solid var(--green);background:var(--green-soft);color:var(--green);font-size:11px;font-weight:800;line-height:1.35;
+    text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+  .pay-failsafe svg{flex:0 0 auto;width:14px;height:14px;display:block}
+  .pl-ch .pay-failcost,.pl-ch .pay-failsafe{margin:5px 0 0}
+  html.app-mode .pay-failsafe,html.app-mode .pay-failcost{display:none!important}
+  /* 2026-12-22 #4 위험 판정 직후 대체 간식 체크 버튼 */
+  .altcheck{margin:0 0 11px;border:1.5px solid var(--red);border-radius:var(--r-card);background:var(--red-soft);padding:11px 12px;text-align:center}
+  .altcheck.warn{border-color:#D97706;background:var(--amber-soft)}
+  .altcheck .ac-t{display:block;font-family:var(--display);font-weight:400;font-size:13.5px;line-height:1.4;color:var(--ink);word-break:keep-all}
+  .altcheck .ac-d{margin:3px 0 7px;font-size:10.5px;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
+  .altcheck .ac-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;padding:8px 10px;border-radius:11px;
+    border:1px solid var(--ink);background:var(--ink);color:var(--btn-ink);font-family:var(--display);font-weight:400;font-size:12.5px;line-height:1.3;cursor:pointer;word-break:keep-all}
+  .altcheck .ac-btn:active{background:var(--accent-strong)}
+  .alt-flash{outline:3px solid var(--amber);outline-offset:2px}
+  /* 2026-12-22 #22 판독 결과 하단 안전 간식 체크표 1탭 복사 */
+  .sc-copy{display:flex;align-items:center;justify-content:center;width:100%;margin:6px 0 0;min-height:38px;padding:7px 10px;border-radius:11px;
+    border:1px solid var(--line-2);background:var(--paper);color:var(--ink);font-family:var(--read);font-weight:800;font-size:11.5px;line-height:1.3;cursor:pointer;word-break:keep-all}
+  .sc-copy:active{background:var(--paper2)}
+  /* 2026-12-22 #29 이탈 사유 한마디 질문 */
+  .pd-q{flex:1 1 100%;font-size:10.5px;font-weight:800;line-height:1.35;color:var(--ink);word-break:keep-all}
+  /* 2026-12-22 #9 검사지 1장 샘플 1탭 체험 버튼 */
+  .lt-sample{display:flex;align-items:center;justify-content:center;width:100%;margin-top:9px;min-height:40px;padding:7px 10px;border-radius:10px;
+    border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--display);font-weight:400;font-size:12px;line-height:1.3;cursor:pointer;word-break:keep-all}
+  .lt-sample:active{background:var(--paper2)}
   /* 앱 모드(?app=1) — 결제·가격 안내 요소는 전부 숨김 */
   html.app-mode .pay-demo,
   html.app-mode .pay-flow,
@@ -2685,7 +2704,7 @@
   <div class="head-in">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">
-        <img src="icon-192.png" alt="" width="42" height="42" decoding="async">
+        <img src="icon-192.png" alt="아로꼬(AROKKO) 로고 — 강아지 간식 성분·알러지 판독 앱" data-i18n-alt="img.logoAlt" width="42" height="42" decoding="async">
       </span>
       <div>
         <h1 data-i18n="hdr.name">아로꼬</h1>
@@ -3143,6 +3162,7 @@
               <span class="sc-open-tx"><b data-i18n="sc.btn">우리 아이 간식 신호등 성적표 저장·공유</b><span data-i18n="sc.btnSub">초록·노랑·빨강 신호등 한 장으로 · 카톡·카페에 바로</span></span>
               <span class="sc-open-ar" aria-hidden="true">›</span>
             </button>
+            <button type="button" class="sc-copy" id="scCopyCheckBar" data-i18n="sc.copyCheckBar">📋 안전 간식 체크표 1탭 복사</button>
           </div>
 
           <section class="card history" id="historyCard" hidden aria-labelledby="h-hist">
@@ -3626,6 +3646,8 @@
               </ul>
               <p class="pay-reassure" data-i18n="pay.summary">회원가입 X · 자동결제 X · 5분 내 메일 발송</p>
               <p class="pay-keepnow" data-i18n="pay.keepnow">결제 다녀와도 입력한 강아지 정보·성분 결과는 그대로 유지돼요</p>
+              <p class="pay-failcost" role="note" data-i18n="pay.failcost">실패 비용 대비 — 동물병원 초진 전 1분 확인 · 6개월 3,900원</p>
+              <p class="pay-failsafe" role="note" data-i18n="pay.failsafe">실패 시 100% 환불 — 코드 오류·미작동 시 전액 환불 또는 재발급</p>
               <a class="btn-primary pl-buy" href="https://litt.ly/callest2017/sale/lIxJyNC" target="_blank" rel="noopener noreferrer" data-plan="littly6">카카오페이·네이버페이 3초 결제 · 선착순 3,900원</a>
               <p class="pl-fee" data-i18n="pay.fee">VAT 포함 3,900원 · 1회 결제 (선착순 10명 · 12.31까지)</p>
             </div>
@@ -3639,6 +3661,8 @@
               <p class="pay-reassure" data-i18n="pay.summary">회원가입 X · 자동결제 X · 5분 내 메일 발송</p>
               <p class="pay-gumnote" data-i18n="pay.gumnote">Apple Pay · Google Pay · 카드 10초 결제</p>
               <p class="pay-keepnow" data-i18n="pay.keepnow">결제 다녀와도 입력한 강아지 정보·성분 결과는 그대로 유지돼요</p>
+              <p class="pay-failcost" role="note" data-i18n="pay.failcost">실패 비용 대비 — 동물병원 초진 전 1분 확인 · 6개월 3,900원</p>
+              <p class="pay-failsafe" role="note" data-i18n="pay.failsafe">실패 시 100% 환불 — 코드 오류·미작동 시 전액 환불 또는 재발급</p>
               <a class="pl-buy2" href="https://callest.gumroad.com/l/arokko6month" target="_blank" rel="noopener noreferrer" data-plan="gumroad6" data-i18n="plan.buyGumroad">해외결제 카드(Visa·Master) 10초 결제 · $9</a>
               <p class="pl-fee" data-i18n="plan.gumFee">달러 청구 · 카드사 환율 적용</p>
             </div>
@@ -3655,9 +3679,6 @@
             <span data-i18n="pay.trust">비회원 카카오페이·네이버페이 3초 결제 · 결제 후 5~10분 내 이메일로 1회용 코드 발송</span>
           </div>
           <div id="planExtras" class="pl-extras"></div>
-          <a class="pay-bundle" href="https://litt.ly/callest2017/sale/OFQRZYc" target="_blank" rel="noopener noreferrer" data-paybuy="littly" data-payplan="littly_bundle" data-paywhere="plans_bundle">
-            📷+🐾 <b>아로꼬 + 디지털 암실 24컷 묶음 6,900원</b> — 따로 사면 7,800원 (900원 절약) →
-          </a>
           <div class="pay-faq">
             <p data-i18n="pay.faq0">Q. 같은 코드를 다시 입력하면 어떻게 되나요? → 다시 입력한 날부터 6개월이 새로 시작돼요 (1개월 맛보기 코드는 30일). 기기를 바꾸거나 브라우저 데이터를 지운 뒤에도 같은 이용 코드를 다시 넣으면 다시 열려요.</p>
             <p data-i18n="pay.faq1">Q. 결제하면 코드는 어떻게 받나요? → 비회원 카카오페이·네이버페이 3초 결제 후 5~10분 내 결제하신 이메일로 이용 코드(AROKKO-XXXX-XXXX)와 누르면 바로 열리는 1회용 링크(?code=)가 발송돼요.</p>
@@ -3701,14 +3722,17 @@
   <nav class="guide-links" aria-label="무료 가이드">
     <a href="dog-blood-test.html" data-i18n="guide.blood">강아지 혈액검사 수치 해석 가이드</a>
     <a href="dog-snack-check.html" data-i18n="guide.snack">강아지 간식 성분표 읽는 법</a>
+    <a href="guide/chicken-allergy-treats.html" data-i18n="guide.chicken">강아지 닭고기 알러지 간식</a>
+    <a href="guide/hydrolyzed-chicken.html" data-i18n="guide.hydro">가수분해 닭고기 뜻</a>
+    <a href="guide/chocolate-emergency-dose.html" data-i18n="guide.choco">강아지 초콜릿 응급량</a>
+    <a href="guide/grape-emergency.html" data-i18n="guide.grape">강아지 포도·건포도 먹었을 때</a>
+    <a href="guide/onion-garlic-emergency.html" data-i18n="guide.onion">강아지 양파·마늘 먹었을 때</a>
+    <a href="guide/xylitol-emergency.html" data-i18n="guide.xylitol">강아지 자일리톨 응급량</a>
+    <a href="guide/senior-dog-treats.html" data-i18n="guide.senior">노령견 간식 주의</a>
+    <a href="guide/liver-alt-alp-treats.html" data-i18n="guide.liver">강아지 ALT·ALP 간수치</a>
+    <a href="guide/kidney-bun-crea-treats.html" data-i18n="guide.kidney">강아지 BUN·CREA 신장수치</a>
+    <a href="guide/dog-treat-additives.html" data-i18n="guide.additives">강아지 간식 첨가물 확인법</a>
   </nav>
-
-  <!-- #26 디지털 암실 ↔ 아로꼬 상호 추천 1줄 배너 (배포 시 ?app=1 숨김 확인) -->
-  <a class="crossbanner" id="crossDarkroom" href="https://callest2017-dev.github.io/Digital-darkroom/" target="_blank" rel="noopener noreferrer">
-    <span class="cb-ic" aria-hidden="true">📷</span>
-    <span class="cb-tx" data-i18n="cross.darkroom">반려견 사진도 필름 감성으로 — 디지털 암실에서 3장 무료</span>
-    <span class="cb-ar" aria-hidden="true">→</span>
-  </a>
 
   <!-- #28 구글 플레이 앱 출시 알림 (정적 사이트 · mailto 로 실제 작동) -->
   <section class="play-alert" id="playAlert" aria-label="Play 앱 출시 알림">
@@ -3880,6 +3904,7 @@
     <div class="sheet-actions sc-acts">
       <button type="button" class="btn-primary" id="scSave" data-i18n="sc.save">이미지로 저장 (PNG)</button>
       <button type="button" class="btn-ghost" id="scShare" data-i18n="sc.share">공유하기</button>
+      <button type="button" class="btn-ghost" id="scCopyCheck" data-i18n="sc.copyCheck">📋 안전 간식 체크표 복사</button>
     </div>
     <p class="saved-note" id="scMsg"></p>
     <p class="sc-bonus" id="scBonusNote"></p>
@@ -3911,6 +3936,7 @@
 <!-- 페이월을 구매 없이 닫은 방문자에게 세션 1회만 묻는 1줄 이탈 사유 칩 (#34 · ?app=1 숨김) -->
 <div class="pd-bar" id="pdBar" hidden role="region" aria-label="나가시는 이유" data-i18n-aria="pd.aria">
   <div class="pd-chips">
+    <span class="pd-q" data-i18n="pd.q">왜 닫으셨나요? 한 가지만 알려주세요</span>
     <button type="button" class="pd-chip" data-pd="price" data-i18n="pd.price">비싸요</button>
     <button type="button" class="pd-chip" data-pd="checkout" data-i18n="pd.checkout">결제가 번거로워요</button>
     <button type="button" class="pd-chip" data-pd="snack" data-i18n="pd.snack">간식 판독만 필요</button>
@@ -4673,7 +4699,7 @@ var STR = {
   "howto.closeBtn": ["닫기", "Close", "閉じる", "關閉"],
 
   /* ---- 검사지 가상 체험 ---- */
-  "lab.virtualTitle": ["가상 검사지로 바로 체험", "Try a sample lab report", "サンプル検査結果ですぐ体験", "用虛擬檢驗報告馬上體驗"],
+  "lab.virtualTitle": ["검사지 1장 샘플로 바로 체험", "Try a sample lab report", "サンプル検査結果ですぐ体験", "用虛擬檢驗報告馬上體驗"],
   "lab.virtualTag": ["가상 예시", "Sample", "サンプル", "虛擬範例"],
   "lab.virtualHint": ["수치를 하나씩 치지 않아도 돼요. 아이 이름을 누르면 <b>1차·2차 가상 검사지</b>가 채워지고, 쉬운 말 풀이와 수의사에게 물어볼 것까지 바로 나와요. 실제 검사 결과가 아닌 예시예요.", "No need to type each value. Tap a dog's name and <b>two sample lab reports</b> are filled in, with plain-language notes and questions for the vet. These are examples, not real test results.", "数値を一つずつ入力しなくても大丈夫です。犬の名前を押すと<b>1回目・2回目のサンプル検査結果</b>が入り、やさしい解説と動物病院で聞くことまで出ます。実際の検査結果ではない例です。", "不用一個一個輸入數值。按下狗狗名字就會填入<b>第 1 次·第 2 次虛擬檢驗報告</b>，白話說明和可以問獸醫的問題也會一起出現。這是範例，不是實際檢驗結果。"],
   "lab.virtualBtn": ["{name} 가상 검사지", "{name}'s sample", "{name}のサンプル", "{name} 的虛擬報告"],
@@ -4692,7 +4718,7 @@ var STR = {
   "plan.incUp": ["업데이트되는 기능 그대로 이용", "Every update included", "更新される機能もそのまま利用", "更新後的新功能也能直接用"],
   "plan.incApp": ["📱 앱 출시 전 얼리버드 특가 — 선착순 10명 3,900원 (정가 5,900원 · 인앱 정가 9,900원 대비 약 60% 할인) · 지금 구매 시 전용 앱에서도 추가 결제 없이 그대로 연동 이용", "📱 Early-bird web price — $9 for 6 months (one-time payment) · Purchase now to use seamlessly in the upcoming app at no extra cost", "📱 アプリ公開前の早期価格 — 6か月利用券 ¥1,200（1回決済）・今購入すると専用アプリでも追加決済なしでそのまま連携利用", "📱 App 上架前早鳥價 — 6 個月使用券 NT$280（一次付款）· 現在購買，專屬 App 上架後免再付費直接連動"],
   "plan.incSup": ["문의·지원: callest2017@gmail.com", "Questions & support: callest2017@gmail.com", "お問い合わせ・サポート：callest2017@gmail.com", "詢問·支援：callest2017@gmail.com"],
-  "plan.buyLittly6": ["카카오페이·네이버페이 3초 결제 · 선착순 3,900원", "KakaoPay · NaverPay 3-sec checkout · ₩3,900 for the first 10", "カカオペイ・ネイバーペイ3秒決済 · 先着3,900ウォン", "KakaoPay·NaverPay 3 秒結帳 · 限量前 10 名 3,900 韓元"],
+  "plan.buyLittly6": ["비회원 카카오페이·네이버페이 3초 결제 · 선착순 3,900원", "KakaoPay · NaverPay 3-sec checkout · ₩3,900 for the first 10", "カカオペイ・ネイバーペイ3秒決済 · 先着3,900ウォン", "KakaoPay·NaverPay 3 秒結帳 · 限量前 10 名 3,900 韓元"],
   "plan.buyGumroad": ["해외결제 카드(Visa·Master) 10초 결제 · $9", "International card (Visa · Master) 10-sec checkout · $9", "海外決済カード（Visa・Master）10秒決済 · ¥1,200", "海外信用卡（Visa·Master）10 秒結帳 · NT$280"],
   "plan.gumFee": ["달러 청구 · 카드사 환율 적용", "Billed in USD · card rate applies", "ドル請求・カード会社レート適用", "以美元扣款 · 依發卡行匯率"],
   "opt.kr": ["리틀리", "Littly", "Littly", "Littly"],
@@ -4723,7 +4749,7 @@ var STR = {
   "pay.share.d": ["내 아이 정보로 맡김 카드를 만들고 카톡·텍스트로 복사 공유하는 기능이 6개월 이용권에 들어 있어요. <b>간식 판독은 무료</b>예요.", "Building a handover card from your dog's info and sharing it as KakaoTalk or text comes with the 6-month pass. <b>Treat check stays free.</b>", "自分の犬の情報でお預けカードを作り、カカオ・テキストでコピー共有する機能が6か月利用券に含まれます。<b>おやつ判定は無料</b>です。", "用自家狗狗資料製作托顧卡並複製分享到 KakaoTalk·簡訊的功能包含在 6 個月使用券裡。<b>零食判讀免費</b>。"],
   "pay.dogs.t": ["다견(2마리 이상)은 이용권으로 열려요", "Two dogs or more opens with a pass", "多頭（2匹以上）は利用券で開きます", "多犬（2 隻以上）要用使用券開啟"],
   "pay.dogs.d": ["아이를 2마리 이상 등록하고 한 번에 아이별로 비교하는 기능이 6개월 이용권에 들어 있어요. <b>간식 판독과 1마리 등록은 무료</b>예요.", "Registering more than one dog and comparing them at once comes with the 6-month pass. <b>Treat check and one dog stay free.</b>", "2匹以上を登録して一度に犬ごとに比べる機能が6か月利用券に含まれます。<b>おやつ判定と1匹の登録は無料</b>です。", "登記 2 隻以上並一次比較每隻狗狗的功能包含在 6 個月使用券裡。<b>零食判讀與 1 隻登記免費</b>。"],
-  "pay.buy": ["카카오페이·네이버페이 3초 결제 · 선착순 3,900원", "Card checkout on Gumroad · $9", "Gumroadでカード決済 · ¥1,200", "在 Gumroad 以信用卡結帳 · NT$280"],
+  "pay.buy": ["비회원 카카오페이·네이버페이 3초 결제 · 선착순 3,900원", "Card checkout on Gumroad · $9", "Gumroadでカード決済 · ¥1,200", "在 Gumroad 以信用卡結帳 · NT$280"],
   "pay.gumBtn": ["해외결제 카드(Visa·Master) 10초 결제 · $9", "Pay $9 by card on Gumroad", "Gumroadで ¥1,200（$9）をカード決済", "在 Gumroad 以 NT$280（$9）信用卡結帳"],
   "pay.early": ["인앱 정가 9,900원 → 선착순 10명 3,900원 (정가 5,900원에서 34% 할인 · 12.31까지)", "$9 one-time payment for 6 months (billed in USD)", "6か月利用券 ¥1,200（$9）・1回決済（ドル請求）", "6 個月使用券 NT$280（$9）· 一次付款（以美元請款）"],
   "pay.fee": ["VAT 포함 3,900원 · 1회 결제 (선착순 10명 · 12.31까지)", "$9 incl. tax · one-time payment (billed in USD)", "¥1,200（$9）・1回決済（ドル請求・カード会社レート適用）", "NT$280（$9）· 一次付款（以美元請款）"],
@@ -5231,7 +5257,6 @@ var STR = {
   "shop.cta": ["주의 성분 확인 → 대체 안전 간식 찾아보기", "Check flagged ingredients → find safer treats", "注意成分を確認 → 代替の安全なおやつを探す", "確認注意成分 → 尋找替代安全零食"],
   "shop.note": ["G마켓 검색으로 이동합니다 · 제휴 수수료 없는 일반 링크예요 · 실제 구매 전 성분표를 꼭 확인하세요", "Opens a G마켓 search — a plain link with no affiliate commission. Always check the label before buying.", "Gマーケットの検索ページに移動します・アフィリエイト報酬なしの通常リンクです・購入前に必ず成分表を確認してください", "開啟 Gmarket 搜尋 · 無聯盟佣金的普通連結 · 購買前請務必確認成分表"],
   "pay.review": ["✍️ <b>솔직한 후기 1줄</b>을 남기면 <b>1개월 무료 연장</b> — <a href=\"mailto:callest2017@gmail.com?subject=%5BAROKKO%5D%20%ED%9B%84%EA%B8%B0%201%EC%A4%84\">메일로 보내기</a>", "✍️ Leave <b>one honest line</b> and get a <b>free 1-month extension</b> — <a href=\"mailto:callest2017@gmail.com?subject=%5BAROKKO%5D%20one%20line%20review\">send by email</a>", "✍️ <b>率直なレビュー1行</b>で<b>1か月無料延長</b> — <a href=\"mailto:callest2017@gmail.com?subject=%5BAROKKO%5D%20review\">メールで送る</a>", "✍️ 留下一句<b>真實心得</b>就<b>免費延長 1 個月</b> — <a href=\"mailto:callest2017@gmail.com?subject=%5BAROKKO%5D%20review\">以 Email 寄送</a>"],
-  "cross.darkroom": ["반려견 사진도 필름 감성으로 — 디지털 암실에서 3장 무료", "Your dog's photos in film tones — 3 free shots at Digital Darkroom", "愛犬の写真もフィルムの色味で — デジタル暗室で3枚無料", "狗狗的照片也能變成底片感 — 數位暗房免費 3 張"],
   "play.alert": ["📱 <b>구글 플레이 앱 출시 알림</b> — 출시되면 이메일로 알려드려요. 앱이 나와도 지금 받은 이용 코드는 그대로 쓸 수 있어요.", "📱 <b>Google Play launch notice</b> — we'll email you when the app is out. Your pass code keeps working in the app.", "📱 <b>Google Play リリース通知</b> — 公開時にメールでお知らせします。受け取った利用コードはアプリでもそのまま使えます。", "📱 <b>Google Play 上架通知</b> — 上架時會以 Email 通知您。已取得的代碼在 App 也能繼續使用。"],
   "play.cta": ["출시 알림 신청 (메일)", "Notify me by email", "リリース通知を申し込む（メール）", "用 Email 申請上架通知"],
   /* ===== 결제 전환 30 (2026-12-21) ===== */
@@ -5351,6 +5376,40 @@ var STR = {
   "pwa.bannerBtn": ["홈 화면에 추가", "Add to Home", "ホーム画面に追加", "加到主畫面"],
   "pwa.close": ["홈 화면 추가 안내 닫기", "Close Add to Home tip", "ホーム画面追加の案内を閉じる", "關閉加到主畫面提示"],
   "inapp.open": ["크롬으로 열기", "Open in Chrome", "Chromeで開く", "用 Chrome 開啟"],
+  "pay.failsafe": ["실패 시 100% 환불 — 코드 오류·미작동 시 전액 환불 또는 재발급", "100% refund if it fails — full refund or reissue if the code errors or doesn't work", "失敗時は100%返金 — コードエラー・動作不良は全額返金または再発行", "失敗時 100% 退款 — 代碼錯誤或無法使用時全額退款或重新發放"],
+  "pay.failcost": ["실패 비용 대비 — 동물병원 초진 전 1분 확인 · 6개월 3,900원", "Vs. the cost of getting it wrong — a 1-minute check before the vet visit · 6 months for $9", "失敗コスト比較 — 動物病院の初診前に1分チェック · 6か月 ¥1,200", "對照失敗成本 — 動物醫院初診前 1 分鐘確認 · 6 個月 NT$280"],
+  "img.logoAlt": ["아로꼬(AROKKO) 로고 — 강아지 간식 성분·알러지 판독 앱", "AROKKO logo — dog treat ingredient & allergy checker", "アロッコ（AROKKO）ロゴ — 愛犬のおやつ成分・アレルギー判定アプリ", "AROKKO 標誌 — 狗狗零食成分·過敏原判讀 App"],
+  "altcheck.aria": ["대체 간식 체크 안내", "Safe alternative treat check", "代替おやつのチェック", "替代零食檢查"],
+  "altcheck.tDanger": ["🚫 위험 성분이 나왔어요 — 대체 간식 체크", "🚫 A risky ingredient was found — check alternatives", "🚫 危険な成分がありました — 代替おやつをチェック", "🚫 發現有害成分 — 檢查替代零食"],
+  "altcheck.tWarn": ["⚠️ 주의 성분이 나왔어요 — 대체 간식 체크", "⚠️ A flagged ingredient was found — check alternatives", "⚠️ 注意成分がありました — 代替おやつをチェック", "⚠️ 發現注意成分 — 檢查替代零食"],
+  "altcheck.btn": ["대체 간식 체크하기", "Check alternative treats", "代替おやつをチェック", "檢查替代零食"],
+  "altcheck.subFree": ["지금 걸린 성분을 피한 유사 안전 간식 3종 · 6개월 이용권 3,900원으로 전체 보기", "3 safer picks that avoid what was flagged · see all with the 6-month pass ($9)", "今かかった成分を避けた類似のおやつ3選・6か月利用券 ¥1,200で全部見る", "避開目前成分的 3 款安全零食 · 以 6 個月使用券 NT$280 查看全部"],
+  "altcheck.subPaid": ["지금 걸린 성분을 피한 유사 안전 간식 3종을 아래에서 바로 확인하세요", "See your 3 safer picks below", "下に今かかった成分を避けたおやつ3選があります", "下方可查看避開目前成分的 3 款安全零食"],
+  "altcheck.subApp": ["지금 걸린 성분을 피한 유사 안전 간식 3종은 이용 코드를 넣으면 열려요", "The 3 safer picks open with your pass code", "今かかった成分を避けたおやつ3選は利用コードで開きます", "避開目前成分的 3 款安全零食需輸入使用代碼"],
+  "scheck.title": ["🐾 우리 아이 안전 간식 체크표", "🐾 Our dog's safe treat checklist", "🐾 うちの子の安全おやつチェック表", "🐾 我們家狗狗安全零食檢查表"],
+  "scheck.common": ["이번 간식 공통 주의 성분:", "Flagged in this treat:", "今回のおやつ共通の注意成分：", "本次零食共通注意成分："],
+  "scheck.line1": ["□ 원재료명에 우리 아이 알러지 원료가 없는지 확인", "□ No ingredient on our dog's allergy list", "□ 原材料に愛犬のアレルギー原材料がないか確認", "□ 原料中沒有狗狗的過敏原"],
+  "scheck.line2": ["□ 포도·건포도·자일리톨·양파·마늘·초콜릿·마카다미아·알코올·카페인 없는지 확인", "□ No grapes, raisins, xylitol, onion, garlic, chocolate, macadamia, alcohol or caffeine", "□ ぶどう・レーズン・キシリトール・玉ねぎ・にんにく・チョコ・マカダミア・アルコール・カフェインなし", "□ 沒有葡萄·葡萄乾·木糖醇·洋蔥·大蒜·巧克力·夏威夷豆·酒精·咖啡因"],
+  "scheck.line3": ["□ 하루 간식은 하루 총 열량의 10% 이하로", "□ Treats stay under 10% of daily calories", "□ おやつは1日の総カロリーの10%以下", "□ 零食不超過每日總熱量的 10%"],
+  "scheck.line4": ["□ 새 간식은 소량부터 먹이고 3~7일 지켜보기", "□ Try new treats in small amounts and watch for 3–7 days", "□ 新しいおやつは少量から3〜7日観察", "□ 新零食先少量試吃，觀察 3~7 天"],
+  "scheck.alts": ["안전 대체 간식 예시:", "Safer alternatives:", "安全な代替おやつの例：", "安全替代零食例子："],
+  "scheck.foot": ["성분표를 넣으면 우리 아이 기준으로 1초 판독 — 아로꼬 https://callest2017-dev.github.io/arokko/", "Paste the label and AROKKO checks it for your dog in 1 second — https://callest2017-dev.github.io/arokko/", "原材料を貼るだけで愛犬基準で1秒判定 — アロッコ https://callest2017-dev.github.io/arokko/", "貼上成分表，1 秒就能用我家狗狗的標準判讀 — AROKKO https://callest2017-dev.github.io/arokko/"],
+  "scheck.copied": ["복사했어요 — 견주 단톡방·스토리에 붙여넣기", "Copied — paste it in your dog group chat or story", "コピーしました — 犬友トークやストーリーに貼り付け", "已複製 — 貼到狗狗群組或限時動態"],
+  "scheck.fail": ["복사하지 못했어요. 아래 체크표를 길게 눌러 복사해 주세요.", "Couldn't copy. Long-press the checklist to copy.", "コピーできませんでした。下の表を長押ししてコピーしてください。", "無法複製，請長按下方檢查表複製。"],
+  "sc.copyCheck": ["📋 안전 간식 체크표 복사", "📋 Copy safe treat checklist", "📋 安全おやつチェック表をコピー", "📋 複製安全零食檢查表"],
+  "sc.copyCheckBar": ["📋 안전 간식 체크표 1탭 복사", "📋 1-tap copy: safe treat checklist", "📋 安全おやつチェック表を1タップでコピー", "📋 一鍵複製安全零食檢查表"],
+  "pd.q": ["왜 닫으셨나요? 한 가지만 알려주세요", "Why did you close? Pick one", "なぜ閉じましたか？1つだけ教えてください", "為什麼關閉？請選一個"],
+  "lt.sampleBtn": ["📄 PDF 없이 1탭으로 예시 검사지 체험 →", "📄 Try a sample lab report in 1 tap — no PDF needed →", "📄 PDFなしで1タップ、サンプル検査結果を体験 →", "📄 免 PDF，一鍵體驗範例檢驗報告 →"],
+  "guide.chicken": ["강아지 닭고기 알러지 간식", "Dog chicken-allergy treats", "犬の鶏肉アレルギーのおやつ", "狗狗雞肉過敏零食"],
+  "guide.hydro": ["가수분해 닭고기 뜻", "What hydrolyzed chicken means", "加水分解鶏肉の意味", "水解雞肉是什麼意思"],
+  "guide.choco": ["강아지 초콜릿 응급량", "Dog chocolate emergency dose", "犬のチョコ中毒の危険量", "狗狗巧克力危險量"],
+  "guide.grape": ["강아지 포도·건포도 먹었을 때", "Dog ate grapes or raisins", "犬がぶどう・レーズンを食べたら", "狗狗吃了葡萄·葡萄乾"],
+  "guide.onion": ["강아지 양파·마늘 먹었을 때", "Dog ate onion or garlic", "犬が玉ねぎ・にんにくを食べたら", "狗狗吃了洋蔥·大蒜"],
+  "guide.xylitol": ["강아지 자일리톨 응급량", "Dog xylitol emergency dose", "犬のキシリトール危険量", "狗狗木糖醇危險量"],
+  "guide.senior": ["노령견 간식 주의", "Treats for senior dogs", "シニア犬のおやつ注意点", "高齡犬零食注意"],
+  "guide.liver": ["강아지 ALT·ALP 간수치", "Dog ALT·ALP liver values", "犬のALT・ALP肝数値", "狗狗 ALT·ALP 肝指數"],
+  "guide.kidney": ["강아지 BUN·CREA 신장수치", "Dog BUN·CREA kidney values", "犬のBUN・CREA腎数値", "狗狗 BUN·CREA 腎指數"],
+  "guide.additives": ["강아지 간식 첨가물 확인법", "Dog treat additives", "犬のおやつ添加物の見方", "狗狗零食添加物怎麼看"],
 };
 
 /* =====================================================================
@@ -6055,6 +6114,7 @@ function renderLabTrial(){
     head = '<span class="pay-badge"><span>' + esc(t(used ? "lt.usedBadge" : "lt.badge")) + '</span></span>' +
       '<h2 class="lt-title">' + esc(t(used ? "lt.usedTitle" : "lt.title")) + '</h2>' +
       '<p class="lt-desc">' + t(appMode ? (used ? "lt.usedDescApp" : "lt.descApp") : (used ? "lt.usedDesc" : "lt.desc")) + '</p>' +
+      (!used ? '<button type="button" class="lt-sample" data-ltsample="1">' + esc(t("lt.sampleBtn")) + '</button>' : "") +
       (bonusOn ? '<p class="lt-bonus">' + esc(t("lt.bonusNote")) + '</p>' : "") +
       ((used && !appMode) ? '<button type="button" class="lt-cta">' + esc(t("lt.cta")) + '</button>' : "");
   }
@@ -6233,6 +6293,10 @@ function payRefundSvg(){
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.6 5.9v5.2c0 4.6 3 8 7.4 9.9 4.4-1.9 7.4-5.3 7.4-9.9V5.9L12 2.8Z"/><path d="m8.4 12.1 2.5 2.5 4.8-5"/></svg>';
 }
 function payRefundHtml(){ return '<div class="pay-refund" role="note">' + payRefundSvg() + '<span>' + esc(t("pay.refund")) + '</span></div>'; }
+/* 2026-12-22 #1 결제 버튼 바로 위 1줄 배지 — 실패 시 100% 환불 */
+function payFailSafeHtml(){ return '<div class="pay-failsafe" role="note">' + payRefundSvg() + '<span>' + esc(t("pay.failsafe")) + '</span></div>'; }
+/* 2026-12-22 #6 실패 비용 대비 1줄 (병원 초진 전 1분 확인) */
+function payFailCostHtml(){ return '<p class="pay-failcost" role="note">' + esc(t("pay.failcost")) + '</p>'; }
 function payNightHtml(){ return payIsNight() ? '<p class="pay-night" role="note">' + esc(t("pay.night")) + '</p>' : ""; }
 function payCouponHtml(){ return AROKKO_LANG !== "ko" ? '<p class="pay-coupon" role="note">' + esc(t("pay.coupon")) + '</p>' : ""; }
 function payIconLock(cls){
@@ -6388,6 +6452,7 @@ function payLockHtml(fk, inSheet){
     payThreeHtml("paywall") +
     (app ? "" : paySummaryHtml()) +
     (app ? "" : '<p class="pay-keepnow">' + esc(t("pay.keepnow")) + "</p>") +
+    (app ? "" : payFailCostHtml() + payFailSafeHtml()) +
     (AROKKO_LANG === "ko"
       ? '<a class="pay-buy" href="' + LITTLY_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly">' +
           payIconLock() + payBuyInnerHtml(payBuyText()) + "</a>" +
@@ -6986,7 +7051,7 @@ function pdShown(){
 }
 function pdHide(){
   var el = $("#pdBar"); if(el) el.hidden = true;
-  document.documentElement.classList.remove("pd-open");
+  document.documentElement.classList.remove("pdbar-open");
   if(PD_T){ clearTimeout(PD_T); PD_T = null; }
 }
 function pdPick(reason){
@@ -7004,7 +7069,7 @@ function pdShow(){
   var s = $("#paySheet");
   PD_FROM = (s && s.getAttribute("data-payfrom")) || "";
   el.hidden = false;
-  document.documentElement.classList.add("pd-open");
+  document.documentElement.classList.add("pdbar-open");
   if(PD_T) clearTimeout(PD_T);
   PD_T = setTimeout(pdHide, 9000);
   return true;
@@ -7158,6 +7223,8 @@ function payInitEvents(){
     if(b){ paySubmit(b.getAttribute("data-paygo")); return; }
     var lb = el.closest(".lt-cta");
     if(lb){ payGate("lab"); return; }
+    var lsb = el.closest("[data-ltsample]");
+    if(lsb){ if(typeof arokkoTrack === "function") arokkoTrack("lab_sample_click", {}); loadSampleLab(); return; }
     var g = el.closest("[data-paygate]");
     if(g){ payGate(g.getAttribute("data-paygate"), g.getAttribute("data-payfrom") || ""); return; }
     var vfb = el.closest("[data-vetform]");
@@ -7952,6 +8019,7 @@ function renderResults(){
     html += '<p class="tips">ℹ️ ' + esc(data.common.note.map(function(n){ return n.text + " — " + n.label; }).join(" / ")) + " · " + esc(t("res.noteTail")) + "</p>";
   }
   for(i = 0; i < data.perDog.length; i++) html += resultCard(data.perDog[i], i);
+  html += snackAltCheckHtml(data);
   html += snackFreeCtaHtml(data);
   html += snackVetFormHtml(data);
   html += snackAltHtml(data);
@@ -8089,6 +8157,36 @@ function snackAltPicks(data){
   }
   return out;
 }
+/* 2026-12-22 #4 — '위험/주의' 판정 직후 대체 간식 체크 버튼.
+   누르면 아래 유사 안전 간식 3종(#snackAlt)으로 부드럽게 이동하고, 무료는 잠금 카드의
+   6개월 이용권 CTA와 자연스럽게 이어진다. 앱 모드에서는 코드 입력 CTA로 이어진다. */
+function snackAltCheckHtml(data){
+  if(!data || !data.perDog || !data.perDog.length) return "";
+  var danger = 0, i;
+  for(i = 0; i < data.perDog.length; i++){
+    if(data.perDog[i].verdict === "no") danger++;
+  }
+  if(!danger){
+    var warn = 0;
+    for(i = 0; i < data.perDog.length; i++){ if(data.perDog[i].verdict === "warn") warn++; }
+    if(!warn) return "";
+  }
+  var cls = danger ? "altcheck" : "altcheck warn";
+  var sub = payOn() ? t("altcheck.subPaid") : (inAppModeOn() ? t("altcheck.subApp") : t("altcheck.subFree"));
+  return '<section class="' + cls + '" id="snackAltCheck" aria-label="' + esc(t("altcheck.aria")) + '">' +
+    '<b class="ac-t">' + esc(t(danger ? "altcheck.tDanger" : "altcheck.tWarn")) + '</b>' +
+    '<p class="ac-d">' + esc(sub) + '</p>' +
+    '<button type="button" class="ac-btn" data-altcheck="1">' + esc(t("altcheck.btn")) + ' →</button>' +
+  '</section>';
+}
+function snackAltCheckGo(){
+  var el = $("#snackAlt");
+  if(typeof arokkoTrack === "function") arokkoTrack("snack_alt_check_click", {paid:payOn(), app:inAppModeOn()});
+  if(!el) return;
+  try{ el.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
+  el.classList.add("alt-flash");
+  setTimeout(function(){ try{ el.classList.remove("alt-flash"); }catch(e){} }, 1600);
+}
 function snackAltHtml(data){
   if(!data || !data.perDog || !data.perDog.length) return "";
   var picks = snackAltPicks(data), html = "", i, p;
@@ -8098,7 +8196,7 @@ function snackAltHtml(data){
       p = picks[i];
       html += '<li class="alt-item"><b>' + esc(p.name) + '</b><span>' + esc(t("alt.why.avoid", {list:p.groups.join("·")})) + '</span></li>';
     }
-    return '<section class="alt-card" aria-label="' + esc(t("alt.title")) + '">' +
+    return '<section class="alt-card" id="snackAlt" aria-label="' + esc(t("alt.title")) + '">' +
       '<div class="alt-head"><b>' + esc(t("alt.title")) + '</b></div>' +
       '<p class="alt-desc">' + esc(t("alt.desc")) + '</p>' +
       '<ul class="alt-list">' + html + '</ul>' +
@@ -8112,7 +8210,7 @@ function snackAltHtml(data){
   var cta = inAppModeOn()
     ? '<button type="button" class="code-cta" data-paygate="snack"><span>' + esc(t("snack.codeGo")) + '</span></button>'
     : '<a class="blur-buy" href="' + buyUrl() + '" target="_blank" rel="noopener noreferrer" data-paybuy="' + buyChannel() + '" data-paywhere="alt"><span>' + esc(t("alt.cta")) + '</span>' + snackArrowSvg() + '</a>';
-  return '<section class="alt-lock" aria-label="' + esc(t("alt.lockT")) + '">' +
+  return '<section class="alt-lock" id="snackAlt" aria-label="' + esc(t("alt.lockT")) + '">' +
     '<div class="alt-blur" aria-hidden="true">' + blur + '</div>' +
     '<div class="rc-lockover">' +
       '<span class="lk2" aria-hidden="true">' + payIconLock() + '</span>' +
@@ -9270,6 +9368,54 @@ function scSave(){
       if(msg) msg.textContent = t("sc.fail");
     }
   }).catch(function(){ if(msg) msg.textContent = t("sc.fail"); }).then(function(){ SC.busy = 0; });
+}
+/* 2026-12-22 #22 — 공유 카드/판독 결과 하단 '안전 간식 체크표' 1탭 복사 (견주 단톡방·스토리용 플레인 텍스트).
+   무료 사용자는 scCollect()가 가려 둔 정보 그대로만 담아 잠금 콘텐츠를 넘기지 않는다. */
+function safeCheckText(d){
+  if(!d || !d.dogs || !d.dogs.length) return "";
+  var L = [], i, j, g, h;
+  L.push(t("scheck.title"));
+  for(i = 0; i < d.dogs.length; i++){
+    g = d.dogs[i];
+    L.push("· " + g.name + " — " + verdictLabel(g.verdict));
+    if(g.hits && g.hits.length){
+      var hs = [];
+      for(j = 0; j < g.hits.length; j++){
+        h = g.hits[j];
+        hs.push(h.text + (h.labels && h.labels.length ? " (" + h.labels.join(" / ") + ")" : ""));
+      }
+      L.push("  " + hs.join(" · "));
+    }
+  }
+  if(d.common && d.common.length) L.push(t("scheck.common") + " " + d.common.join(" · "));
+  L.push("");
+  L.push(t("scheck.line1"));
+  L.push(t("scheck.line2"));
+  L.push(t("scheck.line3"));
+  L.push(t("scheck.line4"));
+  if(payOn()){
+    var src = current && (current.data || current.sampleData);
+    if(src){
+      var picks = snackAltPicks(src), names = [], k;
+      for(k = 0; k < picks.length; k++) names.push(picks[k].name);
+      if(names.length) L.push(t("scheck.alts") + " " + names.join(", "));
+    }
+  }
+  L.push(t("scheck.foot"));
+  return L.join("\n");
+}
+function safeCheckCopy(where){
+  var d = scCollect();
+  if(!d) return;
+  var text = safeCheckText(d);
+  if(!text) return;
+  var msg = (where === "sheet") ? $("#scMsg") : null;
+  clipWrite(text).then(function(ok){
+    if(where === "sheet" && msg) msg.textContent = t(ok ? "scheck.copied" : "scheck.fail");
+    if(where !== "sheet") bkToast(t(ok ? "scheck.copied" : "scheck.fail"));
+    if(typeof arokkoTrack === "function") arokkoTrack("safe_check_copy", {where:where || "result", ok:!!ok, dog_count:d.dogs.length, paid:payOn()});
+    if(ok) shareBonusGrant("copycheck");   /* 공유와 같은 로컬 보너스 규칙(기기 1회) */
+  });
 }
 function scShareCopyFallback(msg){
   clipWrite("https://" + SC_HOST + "/").then(function(ok){
@@ -15382,6 +15528,7 @@ function init(){
   if(qsBtn) qsBtn.addEventListener("click", function(){ runQuickSample(); });
   $("#resList").addEventListener("click", function(e){
     if(e.target.closest("[data-qscta]")) quickSampleCta();
+    if(e.target.closest("[data-altcheck]")) snackAltCheckGo();
   });
 
   $("#samplePills").addEventListener("click", function(e){
@@ -15883,6 +16030,8 @@ function init(){
   });
   $("#scSave").addEventListener("click", scSave);
   $("#scShare").addEventListener("click", scShare);
+  var scc = $("#scCopyCheck"); if(scc) scc.addEventListener("click", function(){ safeCheckCopy("sheet"); });
+  var sccb = $("#scCopyCheckBar"); if(sccb) sccb.addEventListener("click", function(){ safeCheckCopy("result"); });
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape" && !$("#scSheet").hidden) scClose();
   });
