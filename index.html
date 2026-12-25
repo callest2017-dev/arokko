@@ -1484,46 +1484,66 @@
   .loc-samples summary{cursor:pointer;font-weight:700;color:var(--ink-soft)}
   .loc-samples ul{margin:6px 0 0;padding-left:16px;line-height:1.7}
 
-  /* ---------- 사용법 영상 버튼 ---------- */
+  /* ---------- 사용법 영상 버튼 — 코랄 포인트 컬러로 시선 집중 (흰 글씨 AA 4.5:1 이상) ---------- */
   .howto-btn{
-    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
-    border:0;border-radius:999px;background:var(--accent);color:#fff;
-    font-family:var(--read);font-weight:700;font-size:10.5px;letter-spacing:.01em;
-    padding:4px 10px 4px 8px;cursor:pointer;white-space:nowrap;
-    box-shadow:0 4px 12px -8px rgba(17,17,19,.6);
-    transition:transform .12s,background .15s;
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border:0;border-radius:999px;color:#fff;
+    background:linear-gradient(135deg,#D6401A 0%,#B9320D 100%);
+    font-family:var(--read);font-weight:800;font-size:12.5px;letter-spacing:.01em;
+    padding:7px 14px 7px 11px;min-height:34px;line-height:1.1;cursor:pointer;white-space:nowrap;
+    box-shadow:0 6px 16px -6px rgba(214,64,26,.62), inset 0 1px 0 rgba(255,255,255,.24);
+    transition:transform .12s,box-shadow .18s,filter .15s;
   }
-  .howto-btn svg{width:11px;height:11px;display:block;flex:0 0 auto}
-  .howto-btn:hover{background:#000}
-  .howto-btn:active{transform:translateY(1px)}
-  @media (min-width:900px){.howto-btn{font-size:11.5px;padding:5px 12px 5px 10px}}
+  .howto-btn svg{width:13px;height:13px;display:block;flex:0 0 auto;filter:drop-shadow(0 1px 1px rgba(90,20,5,.35))}
+  .howto-btn:hover{filter:brightness(1.07);box-shadow:0 8px 20px -6px rgba(214,64,26,.72), inset 0 1px 0 rgba(255,255,255,.28)}
+  .howto-btn:active{transform:translateY(1px);box-shadow:0 3px 10px -5px rgba(214,64,26,.6)}
+  .howto-btn:focus-visible{outline:2px solid #D6401A;outline-offset:2px}
+  @media (min-width:900px){
+    .howto-btn{font-size:13.5px;gap:7px;padding:8px 16px 8px 13px;min-height:38px}
+    .howto-btn svg{width:14px;height:14px}
+  }
+  @media (max-width:379px){
+    .howto-btn{font-size:12px;gap:5px;padding:6px 11px 6px 9px;min-height:32px}
+    .howto-btn svg{width:12px;height:12px}
+    .head-util{gap:4px}
+    .tape{padding:2px 6px}
+  }
 
   /* ---------- 사용법 영상 모달 ---------- */
-  .vid-sheet{align-items:center;padding:14px}
+  .vid-sheet{align-items:center;padding:12px}
   .vid-sheet .sheet-body{
-    width:auto;max-width:min(94vw,410px);max-height:94vh;
-    border-radius:20px;padding:10px 10px 12px;overflow:visible;
+    width:auto;max-width:min(96vw,480px);max-height:96vh;
+    border-radius:22px;padding:12px 12px 14px;overflow:visible;
+    border:1px solid rgba(214,64,26,.22);
+    box-shadow:0 0 0 3px rgba(214,64,26,.08), 0 28px 60px -24px rgba(17,17,19,.65);
   }
-  .vid-head{display:flex;align-items:center;gap:8px;padding:2px 4px 8px}
-  .vid-head h3{margin:0;font-size:15px;flex:1 1 auto}
+  .vid-head{display:flex;align-items:center;gap:8px;padding:2px 4px 10px}
+  .vid-head h3{margin:0;font-size:16px;flex:1 1 auto;min-width:0}
+  .vid-new{
+    flex:0 0 auto;display:inline-flex;align-items:center;
+    background:linear-gradient(135deg,#D6401A 0%,#B9320D 100%);color:#fff;
+    font-family:var(--read);font-weight:800;font-size:10px;letter-spacing:.06em;line-height:1;
+    padding:4px 8px;border-radius:999px;box-shadow:0 4px 10px -4px rgba(214,64,26,.6);
+  }
   .vid-close{
     flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);
     background:var(--paper2);color:var(--ink);font-size:13px;line-height:1;cursor:pointer;
   }
   .vid-frame{
-    position:relative;width:min(78vw,350px);aspect-ratio:9/16;margin:0 auto;
-    background:#000;border-radius:16px;overflow:hidden;
-    box-shadow:0 18px 46px -22px rgba(17,17,19,.7);
+    position:relative;width:min(88vw,420px,calc(72vh * 9 / 16));aspect-ratio:9/16;margin:0 auto;
+    max-height:76vh;
+    background:#000;border-radius:18px;overflow:hidden;
+    box-shadow:0 0 0 2px rgba(214,64,26,.42), 0 20px 50px -20px rgba(17,17,19,.7);
   }
   .vid-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
-  .vid-cap{margin:8px 4px 0;font-size:10.5px;line-height:1.55;color:var(--ink-soft);text-align:center}
-  .vid-foot{display:flex;justify-content:center;margin:8px 4px 0}
+  .vid-cap{margin:9px 4px 0;font-size:11px;line-height:1.55;color:var(--ink-soft);text-align:center}
+  .vid-foot{display:flex;justify-content:center;margin:9px 4px 0}
   .vid-dismiss{
-    border:1px solid var(--line-2);border-radius:999px;background:var(--paper);color:var(--ink-soft);
-    font-family:var(--read);font-weight:600;font-size:11.5px;line-height:1.3;
-    padding:6px 13px;cursor:pointer;transition:background .15s,color .15s;
+    border:1px solid rgba(214,64,26,.35);border-radius:999px;background:#FFF5F0;color:#B9320D;
+    font-family:var(--read);font-weight:700;font-size:12px;line-height:1.3;
+    padding:6px 14px;cursor:pointer;transition:background .15s,color .15s;
   }
-  .vid-dismiss:hover{background:var(--paper2);color:var(--ink)}
+  .vid-dismiss:hover{background:#FFE8DE;color:#8F2708}
   .vid-dismiss:active{transform:translateY(1px)}
 
   /* ---------- 검사지 가상 체험 ---------- */
@@ -2940,9 +2960,9 @@
     </div>
   </div>
   <div class="head-util">
-    <button type="button" class="howto-btn" id="howtoOpen" aria-label="사용법 영상 열기 (약 16초)" data-i18n-aria="howto.btnAria">
+    <button type="button" class="howto-btn" id="howtoOpen" aria-label="사용법 영상 열기 (약 30초)" data-i18n-aria="howto.btnAria">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4.6v14.8L20 12 8 4.6Z"/></svg>
-      <span data-i18n="howto.btn">사용법 (16초)</span>
+      <span data-i18n="howto.btn">사용법 (30초)</span>
     </button>
     <span class="tape" data-i18n="hdr.tape">v1.0</span>
     <div class="util-acts">
@@ -4239,13 +4259,14 @@
   <div class="sheet-bg" data-howtoclose="1"></div>
   <div class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="howtoTitle">
     <div class="vid-head">
-      <h3 id="howtoTitle" data-i18n="howto.title">아로꼬 사용법 — 16초</h3>
+      <h3 id="howtoTitle" data-i18n="howto.title">아로꼬 사용법 — 30초</h3>
+      <span class="vid-new" aria-hidden="true">NEW</span>
       <button type="button" class="vid-close" id="howtoClose" aria-label="사용법 영상 닫기" data-i18n-aria="howto.close">✕</button>
     </div>
     <div class="vid-frame">
-      <video id="howtoVideo" src="howto.mp4" poster="howto-poster.jpg" playsinline preload="metadata" controls muted loop></video>
+      <video id="howtoVideo" src="howto.mp4?v=20261225" poster="howto-poster.jpg?v=20261225" playsinline preload="metadata" controls muted loop></video>
     </div>
-    <p class="vid-cap" data-i18n="howto.cap">소리는 영상 오른쪽 아래 스피커를 눌러 켤 수 있어요. 자막만 봐도 바로 이해돼요.</p>
+    <p class="vid-cap" data-i18n="howto.cap">간식 판독·오늘 루틴·건강 기록 4종·검사지·병원·맡김까지 한 번에 보세요. 소리는 영상 오른쪽 아래 스피커로 켤 수 있고, 자막만 봐도 바로 이해돼요.</p>
     <div class="vid-foot">
       <button type="button" class="vid-dismiss" id="howtoDismiss" data-i18n="howto.closeBtn">닫기</button>
     </div>
@@ -5053,10 +5074,10 @@ var STR = {
   "t1.stageRec": ["글자 읽는 중", "Reading the text", "文字を読み取り中", "正在讀文字"],
 
   /* ---- 사용법 영상 ---- */
-  "howto.btn": ["사용법 (16초)", "How to use (16s)", "使い方（16秒）", "使用說明（16 秒）"],
-  "howto.btnAria": ["사용법 영상 열기 (약 16초)", "Open the how-to video (about 16 seconds)", "使い方動画を開く（約16秒）", "開啟使用說明影片（約 16 秒）"],
-  "howto.title": ["아로꼬 사용법 — 16초", "How to use AROKKO — 16s", "アロッコの使い方 — 16秒", "AROKKO 使用說明 — 16 秒"],
-  "howto.cap": ["소리는 영상 오른쪽 아래 스피커를 눌러 켤 수 있어요. 자막만 봐도 바로 이해돼요.", "Tap the speaker icon on the video to turn on sound. The subtitles explain everything on their own.", "右下のスピーカーで音が出せます。字幕だけでも分かります。", "想看聲音可以按影片右下角的喇叭。只看字幕也能馬上了解。"],
+  "howto.btn": ["사용법 (30초)", "How to use (30s)", "使い方（30秒）", "使用說明（30 秒）"],
+  "howto.btnAria": ["사용법 영상 열기 (약 30초)", "Open the how-to video (about 30 seconds)", "使い方動画を開く（約30秒）", "開啟使用說明影片（約 30 秒）"],
+  "howto.title": ["아로꼬 사용법 — 30초", "How to use AROKKO — 30s", "アロッコの使い方 — 30秒", "AROKKO 使用說明 — 30 秒"],
+  "howto.cap": ["간식 판독·오늘 루틴·건강 기록 4종·검사지·병원·맡김까지 한 번에 보세요. 소리는 영상 오른쪽 아래 스피커로 켤 수 있고, 자막만 봐도 바로 이해돼요.", "Snack check, daily routine, 4 health logs, lab reports, vets and handover — see it all at once. Turn on sound with the speaker on the video; the subtitles explain everything on their own.", "おやつ判定・今日のルーティン・健康記録4種・検査結果・病院・お預け共有まで一度に。音は動画右下のスピーカーで出せます。字幕だけでも分かります。", "零食判讀·今日日常·健康紀錄 4 種·檢驗報告·醫院·托顧分享一次看完。聲音可按影片右下角的喇叭開啟，只看字幕也能馬上了解。"], 
   "howto.close": ["사용법 영상 닫기", "Close the how-to video", "使い方動画を閉じる", "關閉使用說明影片"],
   "howto.closeBtn": ["닫기", "Close", "閉じる", "關閉"],
 
