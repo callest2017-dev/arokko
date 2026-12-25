@@ -2763,6 +2763,158 @@
   html:not([lang="ko"]) .pl-three-w{display:none}
   html.app-mode .pl-three-w{display:none !important}
 
+
+  /* ===== 2026-12-25 건강 기록 4종 — 체중·BCS / 복약 체크 / 배변·구토 일지 / 하루 음수량 (① 오늘 루틴 탭 안) ===== */
+  .hl-save{flex:0 0 auto;font-size:9.5px;font-weight:700;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .hl-lead{margin:0 0 8px}
+  .hl-dogs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 9px}
+  .hl-dog{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:4px 10px 4px 6px;border-radius:999px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);font-size:11.5px;font-weight:700;cursor:pointer;max-width:100%}
+  .hl-dog .dog-pic{width:22px;height:22px;border-radius:50%;object-fit:cover}
+  .hl-dog b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px}
+  .hl-dog.on{background:var(--ink);color:var(--btn-ink);border-color:var(--ink)}
+  .hl-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}
+  .hl-tab{min-width:0;min-height:36px;padding:5px 2px;border:0;border-radius:8px;background:transparent;color:var(--ink-soft);font-family:var(--read);font-size:11px;font-weight:700;line-height:1.25;cursor:pointer;word-break:keep-all;text-align:center}
+  .hl-tab.on{background:var(--ink);color:var(--btn-ink);box-shadow:0 1px 2px rgba(17,17,19,.22)}
+  .hl-panel{margin-top:10px;min-width:0}
+  .hl-form{display:grid;gap:7px}
+  .hl-row{display:flex;gap:6px;flex-wrap:wrap}
+  .hl-f{flex:1 1 130px;min-width:0;display:grid;gap:3px;font-size:10px;font-weight:700;color:var(--ink-soft)}
+  .hl-f input,.hl-form>input[type="text"],.hl-form>input[type="number"]{width:100%;min-width:0;height:38px;padding:0 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);font-family:var(--read);font-size:12px}
+  .hl-row>input[type="datetime-local"]{flex:1 1 180px;min-width:0;height:38px;padding:0 9px;border-radius:9px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);font-family:var(--read);font-size:12px}
+  .hl-add{flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:9px;font-size:11.5px;align-self:flex-end}
+  .hl-btns{display:flex;gap:6px;align-items:flex-end;flex:0 0 auto}
+  .hl-cancel{min-height:38px;padding:0 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--paper2);color:var(--ink-soft);font-size:11px;font-weight:700;cursor:pointer;flex:0 0 auto}
+  .hl-cancel:disabled{opacity:.45;cursor:default}
+  .hl-bcs{display:flex;gap:4px;flex-wrap:wrap}
+  .hl-bcs-row{display:flex;gap:4px;width:100%}
+  .hl-bcs-b{flex:1 1 0;min-width:26px;height:34px;border-radius:8px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);font-size:11.5px;font-weight:800;cursor:pointer;font-variant-numeric:tabular-nums;padding:0}
+  .hl-bcs-b.ideal{border-color:rgba(21,128,61,.45);background:var(--green-soft);color:var(--green)}
+  .hl-bcs-b.on{background:var(--ink);color:var(--btn-ink);border-color:var(--ink)}
+  .hl-bcs-legend{flex:1 1 100%;font-size:9.5px;line-height:1.5;color:var(--ink-soft);display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+  .hl-bcs-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:5px}
+  .hl-bcs-legend i.lean{background:var(--amber)}
+  .hl-bcs-legend i.ideal{background:var(--green)}
+  .hl-bcs-legend i.heavy{background:var(--red)}
+  .hl-bcs-legend i:first-child{margin-left:0}
+  .hl-note{margin:8px 0 0;font-size:10px;line-height:1.55;color:var(--ink-soft);word-break:keep-all}
+  .hl-chart{margin-top:9px;border:1px solid var(--line);border-radius:11px;background:var(--paper2);padding:6px 4px 2px;min-height:70px}
+  .hl-chart svg{display:block;width:100%;height:auto}
+  @media (min-width:940px){
+    .hl-chart svg{max-width:640px;margin:0 auto}
+  }
+  .hl-chart .hl-empty{padding:16px 8px}
+  .hl-sum{margin:7px 0 0;font-size:11px;font-weight:700;line-height:1.5;color:var(--ink);word-break:keep-all}
+  .hl-empty{margin:0;padding:6px 2px;font-size:11px;line-height:1.55;color:var(--ink-soft);word-break:keep-all}
+  .hl-list{display:grid;gap:5px;margin-top:8px}
+  .hl-item{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;background:var(--paper2);padding:7px 9px;font-size:11px;line-height:1.4;min-width:0}
+  .hl-item.editing{border-color:var(--ink)}
+  .hl-i-date{font-size:10px;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hl-i-kg{font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hl-i-kg b{font-size:13px;font-weight:800}
+  .hl-i-bcs{font-size:9.5px;font-weight:800;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .hl-i-bcs.lean{background:var(--amber-soft);color:var(--amber)}
+  .hl-i-bcs.ideal{background:var(--green-soft);color:var(--green)}
+  .hl-i-bcs.heavy{background:var(--red-soft);color:var(--red)}
+  .hl-i-acts{margin-left:auto;display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}
+  .hl-i-btn{border:0;background:transparent;color:var(--ink-soft);font-size:10px;font-weight:700;padding:5px 6px;border-radius:7px;cursor:pointer;white-space:nowrap}
+  .hl-i-btn:hover{background:var(--accent-soft);color:var(--ink)}
+  .hl-i-btn[data-armed="1"]{background:var(--red-soft);color:var(--red)}
+  .hl-i-x{flex:0 0 auto;width:26px;height:26px;border-radius:7px;border:0;background:transparent;color:var(--ink-soft);font-size:11px;cursor:pointer;padding:0}
+  .hl-i-x:hover{background:var(--accent-soft);color:var(--red)}
+  /* 복약 */
+  .hl-slots{display:flex;gap:5px}
+  .hl-slot{flex:1 1 0;min-height:36px;border-radius:9px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink-soft);font-size:11.5px;font-weight:700;cursor:pointer}
+  .hl-slot.on{background:var(--accent-soft);border-color:var(--ink);color:var(--ink);font-weight:800}
+  .hl-med-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:3px 1px 6px;font-size:10.5px;color:var(--ink-soft)}
+  .hl-med-head b{font-family:var(--display);font-weight:400;font-size:12.5px;color:var(--ink)}
+  .hl-med-head span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hl-today{display:grid;gap:6px;margin-top:9px}
+  .hl-med{border:1px solid var(--line);border-radius:11px;background:var(--paper2);padding:9px 10px;min-width:0}
+  .hl-med-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .hl-med-nm{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:800;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .hl-med-sl{flex:0 0 auto;font-size:9.5px;font-weight:800;border-radius:999px;padding:2px 7px;background:var(--paper);border:1px solid var(--line-2);color:var(--ink-soft);white-space:nowrap}
+  .hl-med-memo{margin:3px 0 0;font-size:10.5px;line-height:1.45;color:var(--ink-soft);word-break:break-word}
+  .hl-checks{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .hl-check{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:4px 11px 4px 6px;border-radius:999px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .hl-check .hl-ck{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.6px solid var(--line-2);background:var(--paper);font-size:11px;font-weight:800;color:transparent;line-height:1;flex:0 0 auto}
+  .hl-check.done{border-color:rgba(21,128,61,.45);background:var(--green-soft);color:var(--green)}
+  .hl-check.done .hl-ck{background:var(--green);border-color:var(--green);color:#fff}
+  .hl-med-time{margin:7px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink-soft);font-variant-numeric:tabular-nums;word-break:keep-all}
+  .hl-medrow{align-items:center}
+  .hl-medrow-nm{flex:1 1 120px;min-width:0;font-size:11.5px;font-weight:700;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .hl-medrow-nm em{font-style:normal;font-weight:500;color:var(--ink-soft);font-size:10px}
+  .hl-medrow-sl{flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--ink-soft);white-space:nowrap}
+  .hl-mdots{display:inline-flex;gap:2px;flex:0 0 auto}
+  .hl-mdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--line-2)}
+  .hl-mdot.part{background:var(--amber)}
+  .hl-mdot.full{background:var(--green)}
+  /* 배변·구토 */
+  .hl-warn{margin:0 0 8px;padding:8px 10px;border-radius:10px;border:1px solid rgba(220,38,38,.28);background:var(--red-soft);color:var(--red);font-size:10.5px;line-height:1.55;word-break:keep-all}
+  .hl-warn b{font-weight:800;margin-right:2px}
+  .hl-kinds{display:flex;gap:5px}
+  .hl-kind{flex:1 1 0;min-height:38px;border-radius:9px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink-soft);font-size:12px;font-weight:800;cursor:pointer}
+  .hl-kind.on{background:var(--ink);color:var(--btn-ink);border-color:var(--ink)}
+  .hl-chips,.hl-filters{display:flex;gap:5px;flex-wrap:wrap}
+  .hl-filters{margin:10px 0 0}
+  .hl-chip{min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink-soft);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .hl-chip.on{background:var(--ink);border-color:var(--ink);color:var(--btn-ink)}
+  .hl-chip.care{border-color:rgba(220,38,38,.35);color:var(--red)}
+  .hl-chip.care.on{background:var(--red);border-color:var(--red);color:#fff}
+  .hl-photo-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .hl-photo-btn{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 11px;border-radius:9px;border:1px solid var(--line-2);background:var(--paper2);color:var(--ink);font-size:11px;font-weight:700;cursor:pointer}
+  .hl-thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;border:1px solid var(--line);display:block}
+  .hl-photo-x{border:0;background:transparent;color:var(--ink-soft);font-size:10.5px;text-decoration:underline;cursor:pointer}
+  .hl-log-list{display:grid;gap:6px;margin-top:9px}
+  .hl-log{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);border-radius:11px;background:var(--paper2);padding:8px 9px;min-width:0}
+  .hl-log.care{border-color:rgba(220,38,38,.35);background:var(--red-soft)}
+  .hl-log-ph{flex:0 0 auto;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow:hidden;cursor:zoom-in;width:54px;height:54px}
+  .hl-log-ph img{display:block;width:100%;height:100%;object-fit:cover}
+  .hl-log-bd{flex:1 1 auto;min-width:0}
+  .hl-log-h{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .hl-tag{font-size:9.5px;font-weight:800;border-radius:999px;padding:1px 7px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);white-space:nowrap}
+  .hl-tag.poop{border-color:rgba(180,83,9,.35);color:var(--amber)}
+  .hl-tag.vomit{border-color:rgba(21,128,61,.35);color:var(--green)}
+  .hl-tag.st.care{background:var(--red);border-color:var(--red);color:#fff}
+  .hl-log-when{margin-left:auto;font-size:9.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hl-log-memo{margin:4px 0 0;font-size:11.5px;line-height:1.5;word-break:break-word}
+  .hl-light{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(17,17,19,.72)}
+  .hl-light img{max-width:100%;max-height:86vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .hl-light-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111113;font-size:16px;cursor:pointer}
+  /* 음수량 */
+  .hl-wtop{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .hl-wnum{display:flex;align-items:baseline;gap:4px}
+  .hl-wnum b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+  .hl-wnum span{font-size:12px;font-weight:700;color:var(--ink-soft)}
+  .hl-wrec{flex:1 1 180px;text-align:right;font-size:10.5px;line-height:1.5;font-weight:700;color:var(--ink);word-break:keep-all}
+  .hl-wrec .hl-src{font-weight:500;color:var(--ink-soft)}
+  .hl-wbar{margin-top:8px}
+  .hl-wbar-t{position:relative;height:12px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);overflow:hidden}
+  .hl-wbar-f{height:100%;border-radius:999px;background:var(--green);transition:width .25s}
+  .hl-wbar-f.over{background:var(--amber)}
+  .hl-wbar-m{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.5}
+  .hl-wbar-l{display:flex;justify-content:space-between;margin-top:3px;font-size:9px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .hl-wstat{margin:6px 0 0;font-size:11px;font-weight:700;line-height:1.5;color:var(--ink);word-break:keep-all}
+  .hl-wbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}
+  .hl-wbtn{min-height:40px;border-radius:10px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--display);font-size:12.5px;cursor:pointer;padding:0}
+  .hl-wbtn:active{background:var(--ink);color:var(--btn-ink)}
+  .hl-wcustom{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .hl-wcustom input{flex:1 1 120px;min-width:0;height:38px;padding:0 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);font-family:var(--read);font-size:12px}
+  .hl-wc-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 0 0}
+  .hl-wc-h b{font-family:var(--display);font-weight:400;font-size:12px;color:var(--ink)}
+  .hl-wc-h span{font-size:9.5px;color:var(--ink-soft)}
+  .hl-wc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px;align-items:end}
+  .hl-wc-col{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+  .hl-wc-v{font-size:8.5px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums;min-height:11px;line-height:11px}
+  .hl-wc-bar{width:100%;height:56px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line-2)}
+  .hl-wc-bar i{display:block;width:70%;border-radius:5px 5px 2px 2px;background:var(--ink);opacity:.35}
+  .hl-wc-col.today .hl-wc-bar i{background:var(--ink);opacity:1}
+  .hl-wc-d{font-size:9px;color:var(--ink-soft);line-height:1.2}
+  .hl-wc-col.today .hl-wc-d{color:var(--ink);font-weight:800}
+  @media (max-width:359px){
+    .hl-tab{font-size:10px}
+    .hl-bcs-b{min-width:22px;font-size:10.5px}
+  }
+
 </style>
 </head>
 <body>
@@ -2906,6 +3058,113 @@
         </div>
         <div class="rt-next" id="rtNext"></div>
         <p class="hint tight" data-i18n="routine.webHint">안드로이드 앱에서는 정한 시각에 폰 알림이 울려요. 브라우저에서는 이 화면을 열어 둔 동안 화면으로 알려드려요.</p>
+      </section>
+
+      <!-- ===== #1·#3·#4·#5 건강 기록 4종 — 체중·BCS 그래프 / 복약 체크 타이머 / 배변·구토 사진 일지 / 하루 음수량 =====
+           전부 이 브라우저(localStorage · routine:health:*)에만 저장하고 서버로 보내지 않는다.
+           ① 오늘 루틴 탭(t5) 소속 — 무료/유료 경계는 t5와 동일(이용권 해제 시 표시). ===== -->
+      <section class="card hl-card" id="healthCard" aria-labelledby="h-hl">
+        <div class="sec-head">
+          <h2 id="h-hl"><span class="dot green"></span><span data-i18n="hl.title">건강 기록</span></h2>
+          <span class="hl-save" data-i18n="hl.localOnly">이 기기에만 저장</span>
+        </div>
+        <p class="hint tight hl-lead" data-i18n="hl.lead">체중·복약·배변·구토·음수량을 날짜별로 남겨요. 수의학적 진단이 아닌 참고 기록이에요.</p>
+        <div class="hl-dogs" id="hlDogs" role="group" aria-label="기록할 아이" data-i18n-aria="hl.dogAria"></div>
+        <div class="hl-tabs" role="tablist" aria-label="건강 기록 종류" data-i18n-aria="hl.tabsAria">
+          <button type="button" role="tab" class="hl-tab on" id="hlTabW" data-hltab="weight" aria-selected="true" aria-controls="hlPanelW"><span data-i18n="hl.tab.weight">체중</span></button>
+          <button type="button" role="tab" class="hl-tab" id="hlTabM" data-hltab="meds" aria-selected="false" aria-controls="hlPanelM"><span data-i18n="hl.tab.meds">복약</span></button>
+          <button type="button" role="tab" class="hl-tab" id="hlTabL" data-hltab="log" aria-selected="false" aria-controls="hlPanelL"><span data-i18n="hl.tab.log">배변·구토</span></button>
+          <button type="button" role="tab" class="hl-tab" id="hlTabWa" data-hltab="water" aria-selected="false" aria-controls="hlPanelWa"><span data-i18n="hl.tab.water">음수량</span></button>
+        </div>
+
+        <div class="hl-panel" id="hlPanelW" role="tabpanel" aria-labelledby="hlTabW">
+          <div class="hl-form">
+            <div class="hl-row">
+              <label class="hl-f"><span data-i18n="hl.w.date">날짜</span><input type="date" id="hlWDate"></label>
+              <label class="hl-f"><span data-i18n="hl.w.kg">체중 (kg)</span><input type="number" id="hlWKg" inputmode="decimal" step="0.1" min="0.1" max="120" placeholder="예: 4.5" data-i18n-ph="hl.w.kgPh" autocomplete="off"></label>
+            </div>
+            <div class="hl-bcs" id="hlWBcs" role="group" aria-label="BCS 체형 9단계" data-i18n-aria="hl.w.bcsAria"></div>
+            <div class="hl-row">
+              <label class="hl-f"><span data-i18n="hl.w.goal">목표 체중 (선택)</span><input type="number" id="hlWGoal" inputmode="decimal" step="0.1" min="0.1" max="120" placeholder="kg" autocomplete="off"></label>
+              <div class="hl-btns">
+                <button type="button" class="btn-primary hl-add" id="hlWAdd" data-i18n="hl.w.add">추가</button>
+                <button type="button" class="hl-cancel" id="hlWCancel" hidden data-i18n="hl.cancel">취소</button>
+              </div>
+            </div>
+          </div>
+          <p class="hl-note" data-i18n="hl.w.bcsNote">BCS(체형 점수)는 1~9단계로 4~5가 적정이에요. 참고용이며 수의학적 진단이 아닙니다.</p>
+          <div class="hl-chart" id="hlWChart" role="img"></div>
+          <p class="hl-sum" id="hlWSum"></p>
+          <div class="hl-list" id="hlWList"></div>
+          <p class="saved-note" id="hlWMsg" aria-live="polite"></p>
+        </div>
+
+        <div class="hl-panel" id="hlPanelM" role="tabpanel" aria-labelledby="hlTabM" hidden>
+          <div class="hl-form">
+            <input type="text" id="hlMName" maxlength="24" autocomplete="off" placeholder="약·영양제 이름 (예: 심장사상충)" data-i18n-ph="hl.m.namePh">
+            <div class="hl-slots" id="hlMSlots" role="group" aria-label="복용 시기" data-i18n-aria="hl.m.slotAria">
+              <button type="button" class="hl-slot on" data-hlslot="am" aria-pressed="true"><span data-i18n="hl.m.am">오전</span></button>
+              <button type="button" class="hl-slot" data-hlslot="pm" aria-pressed="false"><span data-i18n="hl.m.pm">저녁</span></button>
+            </div>
+            <input type="text" id="hlMMemo" maxlength="40" autocomplete="off" placeholder="복용 시간 메모 (예: 식후 30분)" data-i18n-ph="hl.m.memoPh">
+            <button type="button" class="btn-primary hl-add" id="hlMAdd" data-i18n="hl.m.add">약 추가</button>
+          </div>
+          <div class="hl-today" id="hlMToday"></div>
+          <div class="hl-list" id="hlMList"></div>
+          <p class="saved-note" id="hlMMsg" aria-live="polite"></p>
+        </div>
+
+        <div class="hl-panel" id="hlPanelL" role="tabpanel" aria-labelledby="hlTabL" hidden>
+          <p class="hl-warn" role="note"><b data-i18n="hl.l.warnB">주의</b> <span data-i18n="hl.l.warn">혈변·혈토·반복 구토는 바로 동물병원 진료를 권장해요. 수의학적 진단이 아닙니다.</span></p>
+          <div class="hl-form">
+            <div class="hl-row">
+              <input type="datetime-local" id="hlLWhen" aria-label="날짜와 시각" data-i18n-aria="hl.l.whenAria">
+            </div>
+            <div class="hl-kinds" role="group" aria-label="기록 유형" data-i18n-aria="hl.l.kindAria">
+              <button type="button" class="hl-kind on" data-hlkind="poop" aria-pressed="true"><span data-i18n="hl.l.poop">배변</span></button>
+              <button type="button" class="hl-kind" data-hlkind="vomit" aria-pressed="false"><span data-i18n="hl.l.vomit">구토</span></button>
+            </div>
+            <div class="hl-chips" id="hlLStatus" role="group" aria-label="상태" data-i18n-aria="hl.l.statusAria"></div>
+            <input type="text" id="hlLMemo" maxlength="120" autocomplete="off" placeholder="짧은 메모 (예: 아침 산책 후)" data-i18n-ph="hl.l.memoPh">
+            <div class="hl-photo-row">
+              <input type="file" id="hlLPhoto" accept="image/*" hidden>
+              <button type="button" class="hl-photo-btn" id="hlLPhotoBtn"><span aria-hidden="true">📷</span> <span data-i18n="hl.l.photo">사진 첨부</span></button>
+              <img class="hl-thumb" id="hlLThumb" alt="" hidden>
+              <button type="button" class="hl-photo-x" id="hlLPhotoX" hidden data-i18n="hl.l.photoDel">사진 빼기</button>
+              <button type="button" class="btn-primary hl-add" id="hlLAdd" data-i18n="hl.l.add">기록 추가</button>
+            </div>
+          </div>
+          <div class="hl-filters" id="hlLFilter" role="group" aria-label="기록 보기 필터" data-i18n-aria="hl.l.filterAria"></div>
+          <div class="hl-log-list" id="hlLList"></div>
+          <p class="saved-note" id="hlLMsg" aria-live="polite"></p>
+        </div>
+
+        <div class="hl-panel" id="hlPanelWa" role="tabpanel" aria-labelledby="hlTabWa" hidden>
+          <div class="hl-wtop">
+            <div class="hl-wnum"><b id="hlWaNow">0</b><span>mL</span></div>
+            <div class="hl-wrec" id="hlWaRec"></div>
+          </div>
+          <div class="hl-wbar" id="hlWaBar" role="img"></div>
+          <p class="hl-wstat" id="hlWaStat"></p>
+          <div class="hl-wbtns" role="group" aria-label="음수량 추가" data-i18n-aria="hl.wa.addAria">
+            <button type="button" class="hl-wbtn" data-hlwater="50">+50 mL</button>
+            <button type="button" class="hl-wbtn" data-hlwater="100">+100 mL</button>
+            <button type="button" class="hl-wbtn" data-hlwater="200">+200 mL</button>
+          </div>
+          <div class="hl-wcustom">
+            <input type="number" id="hlWaIn" inputmode="numeric" min="1" max="2000" step="10" placeholder="직접 입력 (mL)" data-i18n-ph="hl.wa.inPh" autocomplete="off">
+            <button type="button" class="btn-primary hl-add" id="hlWaAdd" data-i18n="hl.wa.add">추가</button>
+            <button type="button" class="hl-cancel" id="hlWaUndo" data-i18n="hl.wa.undo">되돌리기</button>
+          </div>
+          <div class="hl-wchart" id="hlWaChart"></div>
+          <p class="hl-note" data-i18n="hl.wa.note">권장량은 체중 kg × 50~60 mL 참고값이에요. 날씨·사료·활동에 따라 달라지고, 갑자기 물을 많이 마시면 수의사 상담을 권해요.</p>
+          <p class="saved-note" id="hlWaMsg" aria-live="polite"></p>
+        </div>
+
+        <div class="hl-light" id="hlLight" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기" data-i18n-aria="hl.l.photoView">
+          <button type="button" class="hl-light-x" data-hllightclose="1" aria-label="사진 닫기" data-i18n-aria="hl.l.lightClose">✕</button>
+          <img id="hlLightImg" alt="">
+        </div>
       </section>
 
       <!-- #70 다견 가족 생일 D-day 달력 한눈에 보기 -->
@@ -5544,6 +5803,125 @@ var STR = {
   "guide.liver": ["강아지 ALT·ALP 간수치", "Dog ALT·ALP liver values", "犬のALT・ALP肝数値", "狗狗 ALT·ALP 肝指數"],
   "guide.kidney": ["강아지 BUN·CREA 신장수치", "Dog BUN·CREA kidney values", "犬のBUN・CREA腎数値", "狗狗 BUN·CREA 腎指數"],
   "guide.additives": ["강아지 간식 첨가물 확인법", "Dog treat additives", "犬のおやつ添加物の見方", "狗狗零食添加物怎麼看"],
+  /* ---- 건강 기록 4종 (#1 체중·BCS · #3 복약 체크 · #4 배변·구토 일지 · #5 하루 음수량) ---- */
+  "hl.title": ["건강 기록", "Health records", "健康記録", "健康紀錄"],
+  "hl.localOnly": ["이 기기에만 저장", "Saved on this device only", "この端末だけに保存", "只存在這台裝置"],
+  "hl.lead": ["체중·복약·배변·구토·음수량을 날짜별로 남겨요. 수의학적 진단이 아닌 참고 기록이에요.", "Log weight, meds, stool & vomiting and water by date. A reference record, not a veterinary diagnosis.", "体重・服薬・便・嘔吐・飲水量を日付ごとに記録します。獣医学的な診断ではなく参考記録です。", "依日期記錄體重、服藥、排便·嘔吐與飲水量。僅為參考紀錄，不是獸醫診斷。"],
+  "hl.dogAria": ["기록할 아이", "Dog to record for", "記録する子を選ぶ", "選擇要記錄的狗狗"],
+  "hl.tabsAria": ["건강 기록 종류", "Health record type", "健康記録の種類", "健康紀錄種類"],
+  "hl.tab.weight": ["체중", "Weight", "体重", "體重"],
+  "hl.tab.meds": ["복약", "Meds", "服薬", "服藥"],
+  "hl.tab.log": ["배변·구토", "Stool·Vomit", "便・嘔吐", "排便·嘔吐"],
+  "hl.tab.water": ["음수량", "Water", "水分", "飲水"],
+  "hl.cancel": ["취소", "Cancel", "キャンセル", "取消"],
+  "hl.delAria": ["기록 삭제", "Delete record", "記録を削除", "刪除紀錄"],
+  "hl.delArm": ["한 번 더 누르면 삭제", "Tap again to delete", "もう一度押すと削除", "再按一次即刪除"],
+  "hl.saveFail": ["이 브라우저 저장 공간이 부족해 저장하지 못했어요.", "This browser's storage is full, so it couldn't be saved.", "このブラウザの保存領域がいっぱいで保存できませんでした。", "這個瀏覽器儲存空間不足，無法儲存。"],
+  "hl.noDog": ["아이를 먼저 등록해 주세요.", "Add your dog first.", "まず愛犬を登録してください。", "請先新增狗狗。"],
+  "hl.bcs.lean": ["마름", "Lean", "やせ気味", "偏瘦"],
+  "hl.bcs.ideal": ["적정", "Ideal", "適正", "適中"],
+  "hl.bcs.heavy": ["과체중", "Overweight", "過体重", "過重"],
+  "hl.w.date": ["날짜", "Date", "日付", "日期"],
+  "hl.w.kg": ["체중 (kg)", "Weight (kg)", "体重 (kg)", "體重 (kg)"],
+  "hl.w.kgPh": ["예: 4.5", "e.g. 4.5", "例: 4.5", "例：4.5"],
+  "hl.w.bcsAria": ["BCS 체형 9단계", "BCS body condition 1–9", "BCS 体型スコア 1〜9", "BCS 體態評分 1~9"],
+  "hl.w.goal": ["목표 체중 (선택)", "Goal weight (optional)", "目標体重（任意）", "目標體重（選填）"],
+  "hl.w.add": ["추가", "Add", "追加", "新增"],
+  "hl.w.editSave": ["수정 저장", "Save changes", "変更を保存", "儲存修改"],
+  "hl.w.bcsNote": ["BCS(체형 점수)는 1~9단계로 4~5가 적정이에요. 참고용이며 수의학적 진단이 아닙니다.", "BCS (body condition score) runs 1–9, with 4–5 ideal. For reference only, not a veterinary diagnosis.", "BCS（体型スコア）は1〜9段階で、4〜5が適正です。参考用で、獣医学的な診断ではありません。", "BCS（體態評分）為 1~9 級，4~5 為適中。僅供參考，不是獸醫診斷。"],
+  "hl.w.empty": ["체중을 기록하면 그래프가 그려져요.", "Add a weight entry and the graph appears here.", "体重を記録するとグラフが表示されます。", "記錄體重後就會出現圖表。"],
+  "hl.w.emptyProfile": ["아직 체중 기록이 없어요. 프로필 체중을 기준으로 보여드릴게요", "No weight entries yet. Showing your profile weight as a reference", "まだ体重記録がありません。プロフィールの体重を基準に表示します", "還沒有體重紀錄，先以檔案體重為參考"],
+  "hl.w.profileKg": ["프로필 {kg} kg", "profile {kg} kg", "プロフィール {kg} kg", "檔案 {kg} kg"],
+  "hl.w.profileNote": ["{name} 프로필 체중 {kg} kg — 체중을 기록하면 추이가 그려져요.", "{name}'s profile weight is {kg} kg — log a weight to see the trend.", "{name}のプロフィール体重は{kg} kg — 記録すると推移が表示されます。", "{name} 的檔案體重為 {kg} kg — 記錄後即可看到變化。"],
+  "hl.w.sum": ["{n}회 기록 · 최근 {kg} kg ({date})", "{n} entries · latest {kg} kg ({date})", "{n}件の記録 · 最新 {kg} kg（{date}）", "{n} 筆紀錄 · 最近 {kg} kg（{date}）"],
+  "hl.w.up": ["처음보다 +{d} kg", "+{d} kg from the first entry", "最初より +{d} kg", "比第一筆 +{d} kg"],
+  "hl.w.down": ["처음보다 -{d} kg", "-{d} kg from the first entry", "最初より -{d} kg", "比第一筆 -{d} kg"],
+  "hl.w.edit": ["수정", "Edit", "修正", "修改"],
+  "hl.w.need": ["체중을 0.1~120 kg 사이로 입력해 주세요.", "Enter a weight between 0.1 and 120 kg.", "体重は0.1〜120 kgで入力してください。", "請輸入 0.1~120 kg 的體重。"],
+  "hl.w.saved": ["체중 {kg} kg을 저장했어요.", "Saved weight {kg} kg.", "{kg} kgを保存しました。", "已儲存體重 {kg} kg。"],
+  "hl.w.updated": ["체중 기록을 수정했어요.", "Weight entry updated.", "体重記録を修正しました。", "已修改體重紀錄。"],
+  "hl.w.deleted": ["체중 기록을 삭제했어요.", "Weight entry deleted.", "体重記録を削除しました。", "已刪除體重紀錄。"],
+  "hl.w.chartAria": ["체중 추이 그래프 {n}회 기록", "Weight trend chart, {n} entries", "体重推移グラフ {n}件", "體重變化圖表 {n} 筆"],
+  "hl.w.goalLine": ["목표 {kg}", "Goal {kg}", "目標 {kg}", "目標 {kg}"],
+  "hl.w.profileLine": ["프로필 {kg}", "Profile {kg}", "プロフィール {kg}", "檔案 {kg}"],
+  "hl.m.namePh": ["약·영양제 이름 (예: 심장사상충)", "Medicine or supplement name (e.g. heartworm)", "薬・サプリの名前（例：フィラリア）", "藥物·保健品名稱（例：心絲蟲）"],
+  "hl.m.slotAria": ["복용 시기", "When it's given", "服用タイミング", "服用時段"],
+  "hl.m.am": ["오전", "Morning", "午前", "上午"],
+  "hl.m.pm": ["저녁", "Evening", "夕方", "晚上"],
+  "hl.m.memoPh": ["복용 시간 메모 (예: 식후 30분)", "Time note (e.g. 30 min after food)", "服用メモ（例：食後30分）", "服用時間備註（例：飯後 30 分鐘）"],
+  "hl.m.add": ["약 추가", "Add medicine", "薬を追加", "新增藥物"],
+  "hl.m.empty": ["등록한 약이 없어요. 위에서 약을 추가해 보세요.", "No medicines yet. Add one above.", "登録した薬はありません。上から追加してください。", "還沒有藥物，請在上方新增。"],
+  "hl.m.today": ["오늘 복약", "Today's doses", "今日の服薬", "今日服藥"],
+  "hl.m.todayProg": ["{d}/{n}개 완료", "{d}/{n} done", "{d}/{n} 完了", "已完成 {d}/{n}"],
+  "hl.m.last": ["마지막 복용 {ago} · {at}", "Last dose {ago} · {at}", "最後の服用 {ago} · {at}", "上次服用 {ago} · {at}"],
+  "hl.m.never": ["아직 복용 기록이 없어요", "No dose recorded yet", "まだ服用記録がありません", "還沒有服用紀錄"],
+  "hl.m.next": ["다음: {slot}", "Next: {slot}", "次回: {slot}", "下次：{slot}"],
+  "hl.m.nextTomorrow": ["다음: 내일 {slot}", "Next: tomorrow {slot}", "次回: 明日の{slot}", "下次：明天{slot}"],
+  "hl.m.need": ["약 이름을 입력해 주세요.", "Enter a medicine name.", "薬の名前を入力してください。", "請輸入藥物名稱。"],
+  "hl.m.max": ["약은 아이당 20개까지 넣을 수 있어요.", "You can add up to 20 medicines per dog.", "薬は1匹あたり20個まで登録できます。", "每隻狗狗最多可新增 20 種藥物。"],
+  "hl.m.added": ["{name} 추가 완료", "{name} added", "{name}を追加しました", "已新增 {name}"],
+  "hl.m.deleted": ["{name} 삭제 완료", "{name} deleted", "{name}を削除しました", "已刪除 {name}"],
+  "hl.m.del": ["삭제", "Delete", "削除", "刪除"],
+  "hl.m.takenToast": ["{name} 복용 체크 · {time}", "{name} taken · {time}", "{name} 服用チェック · {time}", "{name} 已服用 · {time}"],
+  "hl.time.just": ["방금 전", "just now", "たった今", "剛剛"],
+  "hl.time.min": ["{n}분 전", "{n} min ago", "{n}分前", "{n} 分鐘前"],
+  "hl.time.hour": ["{h}시간 {m}분 전", "{h}h {m}m ago", "{h}時間{m}分前", "{h} 小時 {m} 分前"],
+  "hl.time.day": ["{d}일 {h}시간 전", "{d}d {h}h ago", "{d}日{h}時間前", "{d} 天 {h} 小時前"],
+  "hl.l.warnB": ["주의", "Caution", "注意", "注意"],
+  "hl.l.warn": ["혈변·혈토·반복 구토는 바로 동물병원 진료를 권장해요. 수의학적 진단이 아닙니다.", "Bloody stool, vomiting blood or repeated vomiting — see a vet right away. This is not a veterinary diagnosis.", "血便・吐血・繰り返す嘔吐は、すぐ動物病院の受診をおすすめします。獣医学的な診断ではありません。", "血便·吐血·反覆嘔吐建議立即就醫。這不是獸醫診斷。"],
+  "hl.l.whenAria": ["날짜와 시각", "Date and time", "日付と時刻", "日期與時間"],
+  "hl.l.kindAria": ["기록 유형", "Record type", "記録の種類", "紀錄類型"],
+  "hl.l.poop": ["배변", "Stool", "便", "排便"],
+  "hl.l.vomit": ["구토", "Vomit", "嘔吐", "嘔吐"],
+  "hl.l.statusAria": ["상태", "Condition", "状態", "狀態"],
+  "hl.l.memoPh": ["짧은 메모 (예: 아침 산책 후)", "Short note (e.g. after morning walk)", "メモ（例：朝の散歩後）", "簡短備註（例：早上散步後）"],
+  "hl.l.photo": ["사진 첨부", "Add photo", "写真を添付", "附加照片"],
+  "hl.l.photoDel": ["사진 빼기", "Remove photo", "写真を外す", "移除照片"],
+  "hl.l.add": ["기록 추가", "Add entry", "記録を追加", "新增紀錄"],
+  "hl.l.filterAria": ["기록 보기 필터", "Filter records", "記録の絞り込み", "篩選紀錄"],
+  "hl.f.all": ["전체", "All", "すべて", "全部"],
+  "hl.f.poop": ["배변", "Stool", "便", "排便"],
+  "hl.f.vomit": ["구토", "Vomit", "嘔吐", "嘔吐"],
+  "hl.f.care": ["병원 주의", "See a vet", "要受診", "需就醫"],
+  "hl.st.poop.normal": ["정상", "Normal", "正常", "正常"],
+  "hl.st.poop.soft": ["묽음", "Soft", "軟便", "偏軟"],
+  "hl.st.poop.diarrhea": ["설사", "Diarrhea", "下痢", "腹瀉"],
+  "hl.st.poop.constip": ["변비", "Constipation", "便秘", "便秘"],
+  "hl.st.poop.blood": ["혈변", "Bloody", "血便", "血便"],
+  "hl.st.vomit.yellow": ["노란거품", "Yellow foam", "黄色い泡", "黃色泡沫"],
+  "hl.st.vomit.food": ["사료토", "Undigested food", "フードの吐き戻し", "食物嘔吐"],
+  "hl.st.vomit.liquid": ["액체", "Liquid", "液体", "液體"],
+  "hl.st.vomit.hematemesis": ["혈토", "Blood", "吐血", "吐血"],
+  "hl.l.empty": ["아직 기록이 없어요. 위에서 배변·구토를 남겨 보세요.", "No entries yet. Add a stool or vomiting record above.", "まだ記録がありません。上から便・嘔吐を記録してください。", "還沒有紀錄，請在上方記錄排便·嘔吐。"],
+  "hl.l.emptyCare": ["병원 주의로 표시된 기록이 없어요.", "No entries flagged to see a vet.", "受診が必要とされた記録はありません。", "沒有標記為需就醫的紀錄。"],
+  "hl.l.need": ["메모나 사진 중 하나는 넣어 주세요.", "Add a note or a photo.", "メモか写真のどちらかを入れてください。", "請輸入備註或附加照片。"],
+  "hl.l.added": ["기록을 추가했어요.", "Entry added.", "記録を追加しました。", "已新增紀錄。"],
+  "hl.l.trimWarn": ["저장 공간이 부족해 오래된 사진부터 지우고 저장했어요.", "Storage was low, so older photos were removed to save this entry.", "保存領域が不足したため、古い写真から消して保存しました。", "儲存空間不足，已先清除較舊的照片再儲存。"],
+  "hl.l.saveFail": ["저장 공간이 부족해 추가하지 못했어요.", "Storage is full, so the entry couldn't be added.", "保存領域がいっぱいで追加できませんでした。", "儲存空間不足，無法新增。"],
+  "hl.l.photoBig": ["사진 용량이 너무 커요. 다른 사진을 골라 주세요.", "That photo is too large. Choose another one.", "写真の容量が大きすぎます。別の写真を選んでください。", "照片容量太大，請選擇其他照片。"],
+  "hl.l.photoView": ["사진 크게 보기", "View photo larger", "写真を拡大", "放大照片"],
+  "hl.l.lightClose": ["사진 닫기", "Close photo", "写真を閉じる", "關閉照片"],
+  "hl.l.deleted": ["기록을 삭제했어요.", "Entry deleted.", "記録を削除しました。", "已刪除紀錄。"],
+  "hl.wa.addAria": ["음수량 추가", "Add water", "飲水量を追加", "新增飲水量"],
+  "hl.wa.inPh": ["직접 입력 (mL)", "Custom (mL)", "直接入力 (mL)", "自行輸入 (mL)"],
+  "hl.wa.add": ["추가", "Add", "追加", "新增"],
+  "hl.wa.undo": ["되돌리기", "Undo", "元に戻す", "復原"],
+  "hl.wa.note": ["권장량은 체중 kg × 50~60 mL 참고값이에요. 날씨·사료·활동에 따라 달라지고, 갑자기 물을 많이 마시면 수의사 상담을 권해요.", "The guide is kg × 50–60 mL a day — a reference only. It varies with weather, food and activity; if your dog suddenly drinks much more, ask a vet.", "目安は体重 kg × 50〜60 mL の参考値です。天気・フード・運動量で変わり、急に水を多く飲むようになったら獣医師に相談してください。", "建議量為體重 kg × 50~60 mL 的參考值。會因天氣、飼料、活動量而異；若突然喝很多水，建議諮詢獸醫。"],
+  "hl.wa.rec": ["체중 {kg} kg × 50~60 mL = 권장 {min}~{max} mL/일", "Weight {kg} kg × 50–60 mL = {min}–{max} mL/day", "体重 {kg} kg × 50〜60 mL = 目安 {min}〜{max} mL/日", "體重 {kg} kg × 50~60 mL = 建議 {min}~{max} mL/日"],
+  "hl.wa.srcLog": ["최근 체중 기록 기준", "based on latest weight log", "最新の体重記録基準", "依最近體重紀錄"],
+  "hl.wa.srcProfile": ["프로필 체중 기준", "based on profile weight", "プロフィール体重基準", "依檔案體重"],
+  "hl.wa.noWeight": ["체중을 알 수 없어 권장량을 계산하지 못했어요. 프로필이나 체중 기록에 체중을 넣어 주세요.", "No weight yet, so the daily guide can't be calculated. Add a weight to the profile or weight log.", "体重が分からないため目安を計算できません。プロフィールか体重記録に体重を入れてください。", "不知道體重，無法計算建議量。請在檔案或體重紀錄填入體重。"],
+  "hl.wa.maxLbl": ["권장 {n} mL", "guide {n} mL", "目安 {n} mL", "建議 {n} mL"],
+  "hl.wa.barAria": ["오늘 {n} mL / 권장 최대 {max} mL", "{n} mL today of a {max} mL guide", "今日 {n} mL / 目安上限 {max} mL", "今日 {n} mL / 建議上限 {max} mL"],
+  "hl.wa.stat0": ["아직 오늘 물 기록이 없어요.", "No water logged yet today.", "今日はまだ水分の記録がありません。", "今天還沒有喝水紀錄。"],
+  "hl.wa.statLow": ["권장까지 {n} mL 남았어요.", "{n} mL to go to reach the guide.", "目安まであと {n} mL です。", "距離建議量還差 {n} mL。"],
+  "hl.wa.statOk": ["권장 범위 안이에요.", "Within the guide range.", "目安の範囲内です。", "在建議範圍內。"],
+  "hl.wa.statOver": ["권장량보다 {n} mL 많아요 — 갑자기 많이 마신다면 수의사 상담을 권해요.", "{n} mL above the guide — if your dog suddenly drinks much more, ask a vet.", "目安より {n} mL 多いです — 急に多く飲むようなら獣医師に相談を。", "比建議量多 {n} mL — 若突然喝很多，建議諮詢獸醫。"],
+  "hl.wa.chartTitle": ["최근 7일 음수량", "Water, last 7 days", "直近7日の飲水量", "近 7 日飲水量"],
+  "hl.wa.chartSub": ["막대 = 하루 합계 (mL)", "Bar = daily total (mL)", "棒 = 1日の合計 (mL)", "長條 = 每日總量 (mL)"],
+  "hl.wa.need": ["1~2000 mL 사이로 입력해 주세요.", "Enter between 1 and 2000 mL.", "1〜2000 mLで入力してください。", "請輸入 1~2000 mL。"],
+  "hl.wa.nothing": ["되돌릴 기록이 없어요.", "Nothing to undo.", "戻す記録がありません。", "沒有可復原的紀錄。"],
+  "hl.wa.undone": ["{ml} mL를 되돌렸어요.", "Removed {ml} mL.", "{ml} mLを戻しました。", "已復原 {ml} mL。"],
 };
 
 /* =====================================================================
@@ -14465,6 +14843,7 @@ function renderRoutine(){
   if(typeof rtDdayRender === "function") rtDdayRender();
   if(typeof rtTlRender === "function") rtTlRender();
   if(typeof medRender === "function") medRender();
+  if(typeof hlRender === "function") hlRender();
   $("#rtAdd").textContent = t("routine.add");
   /* 편집을 끝내면 열려 있던 ‘새 항목’ 폼도 접는다 */
   if(!RT.editing && RT.nf) RT.nf = null;
@@ -14662,6 +15041,7 @@ function rtTick(){
     rtRenderNext();
   }
   rtRemindCheck();
+  if(typeof hlTick === "function") hlTick();
   rtSaveLog();
 }
 function rtInit(){
@@ -15107,6 +15487,938 @@ function rsCardSave(){
   }).catch(function(){ bkToast(t("lab.qCardFail")); });
 }
 
+/* ============================ 건강 기록 4종 (#1 체중·BCS · #3 복약 체크 · #4 배변·구토 일지 · #5 하루 음수량) ============================
+   100% 브라우저 로컬 저장(localStorage · routine:health:*). 서버 전송 없음.
+   · ① 오늘 루틴 탭(t5) 안에 배치 — 무료/유료 경계는 t5와 같다(이용권 해제 시 표시, 무료는 기존 맛보기 카드 그대로).
+   · 백업 JSON 내보내기/가져오기에 routine: 접두사로 함께 담기고, bkCleanValue에서 정규화한다.
+   · 사진은 420px·JPEG로 줄여 data URL 저장. 용량이 모자라면 오래된 사진부터 지우고, 그래도 안 되면 안전하게 되돌린다.
+   ============================================================================================================================ */
+var HLK = {
+  weight: "routine:health:weight",
+  meds: "routine:health:meds",
+  medlog: "routine:health:medlog",
+  log: "routine:health:log",
+  water: "routine:health:water",
+  goal: "routine:health:goal"
+};
+var HL_MAX_WEIGHT = 200, HL_MAX_MEDS = 30, HL_MAX_LOG = 150, HL_MAX_PHOTO = 400000, HL_WATER_DAYS = 30;
+var HL_POOP_ST = ["normal", "soft", "diarrhea", "constip", "blood"];
+var HL_VOMIT_ST = ["yellow", "food", "liquid", "hematemesis"];
+var HL_CAUTION = {diarrhea:1, blood:1, hematemesis:1};
+var HL_ARM = {id:"", timer:null};
+var HL = {
+  dogId:"", tab:"weight", day:"", goalShown:"",
+  weight:[], meds:[], medlog:{}, log:[], water:{}, goal:{},
+  editW:"", bcs:0, kind:"poop", status:"normal", filter:"all", pendingPhoto:"",
+  mslot:{am:true, pm:false}
+};
+
+function hlDateOk(s){ return /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(String(s || "")); }
+function hlClock(d){ return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+function hlFmtWhen(ts){
+  var d = new Date(ts);
+  return (d.getMonth() + 1) + "/" + d.getDate() + " " + hlClock(d);
+}
+function hlDogById(id){
+  for(var i = 0; i < dogs.length; i++){ if(dogs[i].id === id) return dogs[i]; }
+  return null;
+}
+function hlSaveNow(key, val){
+  try{ LS.setItem(key, JSON.stringify(val)); return true; }catch(e){ return false; }
+}
+
+/* ---------- 데이터 정규화 (localStorage · 백업 복원 공용) ---------- */
+function hlNormWeight(v){
+  var out = [], i, x, kg, bcs, date;
+  if(!Array.isArray(v)) return out;
+  for(i = 0; i < v.length && out.length < HL_MAX_WEIGHT; i++){
+    x = v[i]; if(!x || typeof x !== "object") continue;
+    kg = Number(x.kg); if(!isFinite(kg) || kg <= 0 || kg > 120) continue;
+    date = hlDateOk(x.date) ? String(x.date) : ""; if(!date) continue;
+    bcs = parseInt(x.bcs, 10); if(!(bcs >= 1 && bcs <= 9)) bcs = 0;
+    out.push({id:String(x.id || ("hw" + uid())), dogId:String(x.dogId || ""), date:date, kg:Math.round(kg * 100) / 100, bcs:bcs, at:Number(x.at) || 0});
+  }
+  out.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : (a.at - b.at)); });
+  return out;
+}
+function hlNormMeds(v){
+  var out = [], i, j, x, nm, slots;
+  if(!Array.isArray(v)) return out;
+  for(i = 0; i < v.length && out.length < HL_MAX_MEDS; i++){
+    x = v[i]; if(!x || typeof x !== "object") continue;
+    nm = String(x.name || "").trim().slice(0, 24); if(!nm) continue;
+    slots = [];
+    if(Array.isArray(x.slots)){
+      for(j = 0; j < x.slots.length; j++){
+        if((x.slots[j] === "am" || x.slots[j] === "pm") && slots.indexOf(x.slots[j]) === -1) slots.push(x.slots[j]);
+      }
+    }
+    if(!slots.length) slots = ["am"];
+    slots.sort(function(a, b){ return a === b ? 0 : (a === "am" ? -1 : 1); });
+    out.push({id:String(x.id || ("hm" + uid())), dogId:String(x.dogId || ""), name:nm, slots:slots, memo:String(x.memo || "").trim().slice(0, 40)});
+  }
+  return out;
+}
+function hlMedLogKey(mid, slot){ return mid + "|" + slot; }
+function hlNormMedLog(v){
+  var out = {}, k, d, e, mk, ts, days;
+  if(!v || typeof v !== "object" || Array.isArray(v)) return out;
+  for(k in v){
+    if(!Object.prototype.hasOwnProperty.call(v, k) || !hlDateOk(k)) continue;
+    d = v[k]; if(!d || typeof d !== "object" || Array.isArray(d)) continue;
+    e = {};
+    for(mk in d){
+      if(!Object.prototype.hasOwnProperty.call(d, mk) || mk.indexOf("|") === -1) continue;
+      ts = Number(d[mk]); if(!(ts > 0 && isFinite(ts))) continue;
+      e[mk] = ts;
+    }
+    out[k] = e;
+  }
+  days = Object.keys(out).sort();
+  while(days.length > 180) delete out[days.shift()];
+  return out;
+}
+function hlNormLog(v){
+  var out = [], i, x, type, st, at, memo, photo;
+  if(!Array.isArray(v)) return out;
+  for(i = 0; i < v.length && out.length < HL_MAX_LOG; i++){
+    x = v[i]; if(!x || typeof x !== "object") continue;
+    type = (x.type === "vomit") ? "vomit" : "poop";
+    st = String(x.status || "");
+    if(type === "poop"){ if(HL_POOP_ST.indexOf(st) === -1) st = "normal"; }
+    else { if(HL_VOMIT_ST.indexOf(st) === -1) st = "yellow"; }
+    at = Number(x.at); if(!(at > 0 && isFinite(at))) continue;
+    memo = String(x.memo || "").slice(0, 120);
+    photo = (typeof x.photo === "string" && x.photo.indexOf("data:image/") === 0 && x.photo.length < HL_MAX_PHOTO) ? x.photo : "";
+    out.push({id:String(x.id || ("hg" + uid())), dogId:String(x.dogId || ""), type:type, status:st, at:at, memo:memo, photo:photo});
+  }
+  out.sort(function(a, b){ return b.at - a.at; });
+  return out;
+}
+function hlNormWater(v){
+  var out = {}, k, d, e, id, arr, i, x, ml, ts, days, any;
+  if(!v || typeof v !== "object" || Array.isArray(v)) return out;
+  for(k in v){
+    if(!Object.prototype.hasOwnProperty.call(v, k) || !hlDateOk(k)) continue;
+    d = v[k]; if(!d || typeof d !== "object" || Array.isArray(d)) continue;
+    e = {}; any = false;
+    for(id in d){
+      if(!Object.prototype.hasOwnProperty.call(d, id) || !Array.isArray(d[id])) continue;
+      arr = d[id]; var ea = [];
+      for(i = 0; i < arr.length && ea.length < 60; i++){
+        x = arr[i]; if(!x || typeof x !== "object") continue;
+        ml = Math.round(Number(x.ml)); ts = Number(x.ts);
+        if(!(ml > 0 && ml <= 2000) || !(ts > 0 && isFinite(ts))) continue;
+        ea.push({ml:ml, ts:ts});
+      }
+      if(ea.length){ e[id] = ea; any = true; }
+    }
+    if(any) out[k] = e;
+  }
+  days = Object.keys(out).sort();
+  while(days.length > HL_WATER_DAYS) delete out[days.shift()];
+  return out;
+}
+function hlNormGoal(v){
+  var out = {}, k, n;
+  if(!v || typeof v !== "object" || Array.isArray(v)) return out;
+  for(k in v){
+    if(!Object.prototype.hasOwnProperty.call(v, k)) continue;
+    n = Number(v[k]); if(isFinite(n) && n > 0 && n <= 120) out[k] = Math.round(n * 100) / 100;
+  }
+  return out;
+}
+
+/* ---------- 불러오기 / 선택 아이 ---------- */
+function hlLoad(){
+  HL.weight = hlNormWeight(readLS(HLK.weight, []));
+  HL.meds = hlNormMeds(readLS(HLK.meds, []));
+  HL.medlog = hlNormMedLog(readLS(HLK.medlog, {}));
+  HL.log = hlNormLog(readLS(HLK.log, []));
+  HL.water = hlNormWater(readLS(HLK.water, {}));
+  HL.goal = hlNormGoal(readLS(HLK.goal, {}));
+  HL.day = todayStr();
+}
+function hlDog(){
+  var i;
+  for(i = 0; i < dogs.length; i++){ if(dogs[i].id === HL.dogId) return dogs[i]; }
+  HL.dogId = "";
+  for(i = 0; i < dogs.length; i++){ if(selected[dogs[i].id]){ HL.dogId = dogs[i].id; break; } }
+  if(!HL.dogId && dogs.length) HL.dogId = dogs[0].id;
+  for(i = 0; i < dogs.length; i++){ if(dogs[i].id === HL.dogId) return dogs[i]; }
+  return null;
+}
+function hlWeightOf(dogId){
+  var out = [], i;
+  for(i = 0; i < HL.weight.length; i++){ if(HL.weight[i].dogId === dogId) out.push(HL.weight[i]); }
+  out.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : (a.at - b.at)); });
+  return out;
+}
+/* 권장 음수량 근거 체중 — 가장 최근 체중 기록 → 없으면 프로필 체중 */
+function hlWeightBasis(dogId){
+  var arr = hlWeightOf(dogId), d, w;
+  if(arr.length) return {kg:arr[arr.length - 1].kg, src:"log"};
+  d = hlDogById(dogId);
+  w = d ? parseFloat(d.weight || "") : NaN;
+  if(w > 0) return {kg:w, src:"profile"};
+  return null;
+}
+
+/* ---------- 체중 · BCS 그래프 (#1) ---------- */
+function hlBCSCat(b){
+  if(b >= 1 && b <= 3) return "lean";
+  if(b >= 4 && b <= 5) return "ideal";
+  if(b >= 6 && b <= 9) return "heavy";
+  return "";
+}
+function hlBCSCatLabel(b){ var c = hlBCSCat(b); return c ? t("hl.bcs." + c) : ""; }
+function hlWBcsHtml(){
+  var html = '<div class="hl-bcs-row">', b, cat;
+  for(b = 1; b <= 9; b++){
+    cat = hlBCSCat(b);
+    html += '<button type="button" class="hl-bcs-b' + (cat === "ideal" ? " ideal" : "") + (HL.bcs === b ? " on" : "") + '" data-hlbcs="' + b + '" aria-pressed="' + (HL.bcs === b ? "true" : "false") + '" aria-label="BCS ' + b + " " + esc(hlBCSCatLabel(b)) + '">' + b + "</button>";
+  }
+  html += "</div>";
+  html += '<span class="hl-bcs-legend"><i class="lean"></i>' + esc(t("hl.bcs.lean")) + ' 1–3 <i class="ideal"></i>' + esc(t("hl.bcs.ideal")) + ' 4–5 <i class="heavy"></i>' + esc(t("hl.bcs.heavy")) + " 6–9</span>";
+  return html;
+}
+function hlChartSvg(arr, goalKg, profileKg){
+  var W = 320, H = 152, L = 34, R = 12, T = 18, B = 24;
+  var iw = W - L - R, ih = H - T - B, i;
+  var vals = [], mn, mx, padW, mid;
+  for(i = 0; i < arr.length; i++) vals.push(arr[i].kg);
+  if(goalKg > 0) vals.push(goalKg);
+  if(profileKg > 0) vals.push(profileKg);
+  mn = Math.min.apply(null, vals); mx = Math.max.apply(null, vals);
+  if(mx - mn < 0.8){ mid = (mx + mn) / 2; mn = Math.max(0, mid - 0.4); mx = mid + 0.4; }
+  else { padW = (mx - mn) * 0.18; mn = Math.max(0, mn - padW); mx = mx + padW; }
+  function yy(v){ return T + ih - ((v - mn) / (mx - mn)) * ih; }
+  function xx(idx){ return arr.length === 1 ? (L + iw / 2) : (L + (idx / (arr.length - 1)) * iw); }
+  var svg = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(t("hl.w.chartAria", {n:arr.length})) + '">';
+  var gvals = [mx, (mx + mn) / 2, mn], gv, gy;
+  for(i = 0; i < 3; i++){
+    gv = gvals[i]; gy = yy(gv);
+    svg += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '" stroke="rgba(17,17,19,.10)" stroke-width="1"/>';
+    svg += '<text x="' + (L - 5) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-size="8.5" fill="#66666E">' + esc(fmtNum(gv, 1)) + "</text>";
+  }
+  if(goalKg > 0){
+    gy = yy(goalKg);
+    svg += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '" stroke="#15803D" stroke-width="1.2" stroke-dasharray="4 3"/>';
+    svg += '<text x="' + (W - R) + '" y="' + (gy - 4).toFixed(1) + '" text-anchor="end" font-size="8.5" font-weight="700" fill="#15803D">' + esc(t("hl.w.goalLine", {kg:fmtNum(goalKg, 2)})) + "</text>";
+  } else if(profileKg > 0){
+    gy = yy(profileKg);
+    svg += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '" stroke="#B45309" stroke-width="1" stroke-dasharray="3 3"/>';
+    svg += '<text x="' + (W - R) + '" y="' + (gy - 4).toFixed(1) + '" text-anchor="end" font-size="8.5" font-weight="700" fill="#B45309">' + esc(t("hl.w.profileLine", {kg:fmtNum(profileKg, 2)})) + "</text>";
+  }
+  if(arr.length > 1){
+    var pts = [], area = [], px, py;
+    for(i = 0; i < arr.length; i++){ pts.push(xx(i).toFixed(1) + "," + yy(arr[i].kg).toFixed(1)); }
+    area.push(L + "," + (T + ih));
+    for(i = 0; i < arr.length; i++) area.push(xx(i).toFixed(1) + "," + yy(arr[i].kg).toFixed(1));
+    area.push(xx(arr.length - 1).toFixed(1) + "," + (T + ih));
+    svg += '<polygon points="' + area.join(" ") + '" fill="rgba(17,17,19,.06)"/>';
+    svg += '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#111113" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+  for(i = 0; i < arr.length; i++){
+    var last = i === arr.length - 1;
+    svg += '<circle cx="' + xx(i).toFixed(1) + '" cy="' + yy(arr[i].kg).toFixed(1) + '" r="' + (last ? 4 : 3) + '" fill="' + (last ? "#111113" : "#FFFFFF") + '" stroke="#111113" stroke-width="1.6"/>';
+  }
+  var lx = xx(arr.length - 1), ly = yy(arr[arr.length - 1].kg);
+  var anchor = lx > W - 46 ? "end" : (lx < L + 40 ? "start" : "middle");
+  svg += '<text x="' + lx.toFixed(1) + '" y="' + Math.max(T + 9, ly - 7).toFixed(1) + '" text-anchor="' + anchor + '" font-size="9" font-weight="800" fill="#111113">' + esc(fmtNum(arr[arr.length - 1].kg, 2)) + "kg</text>";
+  var idxs = [0];
+  if(arr.length > 1){
+    if(arr.length > 4){ idxs.push(Math.round((arr.length - 1) / 2)); }
+    else { for(i = 1; i < arr.length - 1; i++) idxs.push(i); }
+    idxs.push(arr.length - 1);
+  }
+  for(i = 0; i < idxs.length; i++){
+    var k = idxs[i], ax = k === 0 && arr.length > 1 ? "start" : (k === arr.length - 1 && arr.length > 1 ? "end" : "middle");
+    svg += '<text x="' + xx(k).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="' + ax + '" font-size="8.5" fill="#66666E">' + esc(fmtShortDate(arr[k].date)) + "</text>";
+  }
+  svg += "</svg>";
+  return svg;
+}
+function hlWListHtml(arr){
+  if(!arr.length) return "";
+  var html = "", i, e, cat;
+  for(i = arr.length - 1; i >= 0; i--){
+    e = arr[i]; cat = hlBCSCat(e.bcs);
+    html += '<div class="hl-item' + (e.id === HL.editW ? " editing" : "") + '">' +
+      '<span class="hl-i-date">' + esc(fmtFullDate(e.date)) + "</span>" +
+      '<span class="hl-i-kg"><b>' + esc(fmtNum(e.kg, 2)) + "</b> kg</span>" +
+      (e.bcs ? '<span class="hl-i-bcs ' + cat + '">BCS ' + e.bcs + " · " + esc(hlBCSCatLabel(e.bcs)) + "</span>" : "") +
+      '<span class="hl-i-acts">' +
+      '<button type="button" class="hl-i-btn" data-hlwedit="' + esc(e.id) + '">' + esc(t("hl.w.edit")) + "</button>" +
+      '<button type="button" class="hl-i-x" data-hlwdel="' + esc(e.id) + '" aria-label="' + esc(t("hl.delAria")) + '">✕</button>' +
+      "</span></div>";
+  }
+  return html;
+}
+function hlRenderWeight(dog){
+  var did = dog ? dog.id : "";
+  var arr = did ? hlWeightOf(did) : [];
+  var box = $("#hlWBcs"); if(box) box.innerHTML = hlWBcsHtml();
+  var chart = $("#hlWChart");
+  if(chart){
+    if(!arr.length){
+      var pw = dog ? parseFloat(dog.weight || "") : NaN;
+      chart.innerHTML = '<p class="hl-empty">' + esc(t(pw > 0 ? "hl.w.emptyProfile" : "hl.w.empty")) + (pw > 0 ? " (" + esc(t("hl.w.profileKg", {kg:fmtNum(pw, 2)})) + ")" : "") + "</p>";
+    } else {
+      var goal = did && HL.goal[did] ? HL.goal[did] : 0;
+      chart.innerHTML = hlChartSvg(arr, goal, (!goal && dog) ? parseFloat(dog.weight || "") : 0);
+    }
+  }
+  var sum = $("#hlWSum");
+  if(sum){
+    if(!arr.length){
+      sum.textContent = (dog && parseFloat(dog.weight || "") > 0) ? t("hl.w.profileNote", {name:dog.name, kg:fmtNum(dog.weight, 2)}) : "";
+    } else {
+      var first = arr[0], last = arr[arr.length - 1];
+      var s = t("hl.w.sum", {n:arr.length, kg:fmtNum(last.kg, 2), date:fmtShortDate(last.date)});
+      if(arr.length > 1){
+        var dlt = Math.round((last.kg - first.kg) * 100) / 100;
+        s += " · " + t(dlt >= 0 ? "hl.w.up" : "hl.w.down", {d:fmtNum(Math.abs(dlt), 2)});
+      }
+      if(last.bcs) s += " · BCS " + last.bcs + " " + hlBCSCatLabel(last.bcs);
+      sum.textContent = s;
+    }
+  }
+  var list = $("#hlWList"); if(list) list.innerHTML = hlWListHtml(arr);
+  var addBtn = $("#hlWAdd"); if(addBtn) addBtn.textContent = t(HL.editW ? "hl.w.editSave" : "hl.w.add");
+  var cancel = $("#hlWCancel"); if(cancel) cancel.hidden = !HL.editW;
+  var goalEl = $("#hlWGoal");
+  if(goalEl && dog && HL.goalShown !== dog.id){
+    goalEl.value = HL.goal[dog.id] ? fmtNum(HL.goal[dog.id], 2) : "";
+    HL.goalShown = dog.id;
+  }
+}
+function hlWAdd(){
+  var dog = hlDog(), msg = $("#hlWMsg");
+  if(!dog) return;
+  var dEl = $("#hlWDate"), kEl = $("#hlWKg");
+  var date = dEl && hlDateOk(dEl.value) ? dEl.value : todayStr();
+  var kg = kEl ? parseFloat(kEl.value) : NaN;
+  if(!(kg > 0 && kg <= 120)){ if(msg) msg.textContent = t("hl.w.need"); bkToast(t("hl.w.need")); return; }
+  kg = Math.round(kg * 100) / 100;
+  var before = JSON.parse(JSON.stringify(HL.weight)), i, dup = null, editing = !!HL.editW, ok = false;
+  if(editing){
+    for(i = 0; i < HL.weight.length; i++){
+      if(HL.weight[i].id === HL.editW){
+        HL.weight[i].date = date; HL.weight[i].kg = kg; HL.weight[i].bcs = HL.bcs || 0; HL.weight[i].at = Date.now();
+        ok = true; break;
+      }
+    }
+    if(!ok) editing = false;
+  }
+  if(!editing){
+    for(i = 0; i < HL.weight.length; i++){
+      if(HL.weight[i].dogId === dog.id && HL.weight[i].date === date) dup = HL.weight[i];
+    }
+    if(dup){ dup.kg = kg; if(HL.bcs) dup.bcs = HL.bcs; dup.at = Date.now(); }
+    else HL.weight.push({id:"hw" + uid(), dogId:dog.id, date:date, kg:kg, bcs:HL.bcs || 0, at:Date.now()});
+  }
+  HL.weight = hlNormWeight(HL.weight);
+  if(!hlSaveNow(HLK.weight, HL.weight)){
+    HL.weight = before;
+    if(msg) msg.textContent = t("hl.saveFail");
+    hlRender();
+    return;
+  }
+  HL.editW = ""; HL.bcs = 0;
+  if(kEl) kEl.value = "";
+  if(msg) msg.textContent = t(editing ? "hl.w.updated" : "hl.w.saved", {kg:fmtNum(kg, 2)});
+  bkToast(t(editing ? "hl.w.updated" : "hl.w.saved", {kg:fmtNum(kg, 2)}));
+  hlRender();
+  if(typeof arokkoTrack === "function") arokkoTrack("health_weight_add", {edit:editing ? 1 : 0});
+}
+function hlWEdit(id){
+  var i, e = null;
+  for(i = 0; i < HL.weight.length; i++){ if(HL.weight[i].id === id) e = HL.weight[i]; }
+  if(!e) return;
+  HL.editW = id; HL.bcs = e.bcs || 0;
+  if($("#hlWDate")) $("#hlWDate").value = e.date;
+  if($("#hlWKg")) $("#hlWKg").value = fmtNum(e.kg, 2);
+  var msg = $("#hlWMsg"); if(msg) msg.textContent = "";
+  hlRender();
+  try{ $("#hlWKg").focus(); }catch(err){}
+}
+function hlWCancelEdit(){
+  HL.editW = ""; HL.bcs = 0;
+  if($("#hlWKg")) $("#hlWKg").value = "";
+  if($("#hlWDate")) $("#hlWDate").value = todayStr();
+  $("#hlWMsg").textContent = "";
+  hlRender();
+}
+function hlWDel(id){
+  var before = JSON.parse(JSON.stringify(HL.weight)), i, gone = null, out = [];
+  for(i = 0; i < HL.weight.length; i++){
+    if(HL.weight[i].id === id) gone = HL.weight[i]; else out.push(HL.weight[i]);
+  }
+  if(!gone) return;
+  HL.weight = out;
+  if(!hlSaveNow(HLK.weight, HL.weight)){ HL.weight = before; var m = $("#hlWMsg"); if(m) m.textContent = t("hl.saveFail"); return; }
+  if(HL.editW === id) HL.editW = "";
+  hlRender();
+  bkToast(t("hl.w.deleted"), {label:t("dog.undo"), fn:function(){
+    HL.weight.push(gone); HL.weight = hlNormWeight(HL.weight);
+    hlSaveNow(HLK.weight, HL.weight); hlRender();
+  }});
+}
+function hlGoalSave(){
+  var dog = hlDog(), el = $("#hlWGoal"); if(!dog || !el) return;
+  var v = parseFloat(el.value), before = JSON.parse(JSON.stringify(HL.goal));
+  if(v > 0 && v <= 120) HL.goal[dog.id] = Math.round(v * 100) / 100;
+  else delete HL.goal[dog.id];
+  if(!hlSaveNow(HLK.goal, HL.goal)){ HL.goal = before; el.value = ""; return; }
+  /* 목표 체중 입력칸을 떠나는 순간(change)에는 그래프만 다시 그린다.
+     목록까지 다시 그리면 그 사이 누른 버튼이 새 노드로 바뀌어 클릭이 먹히지 않는다. */
+  var arr = hlWeightOf(dog.id), chart = $("#hlWChart");
+  if(chart && arr.length) chart.innerHTML = hlChartSvg(arr, HL.goal[dog.id] || 0, 0);
+}
+
+/* ---------- 복약 체크 타이머 (#3) ---------- */
+function hlMedDoneCount(med, dayKey){
+  var e = HL.medlog[dayKey] || {}, n = 0, i;
+  for(i = 0; i < med.slots.length; i++){ if(Number(e[hlMedLogKey(med.id, med.slots[i])]) > 0) n++; }
+  return n;
+}
+function hlMedLast(med){
+  var best = 0, k, e, i, mk;
+  for(k in HL.medlog){
+    if(!Object.prototype.hasOwnProperty.call(HL.medlog, k)) continue;
+    e = HL.medlog[k] || {};
+    for(i = 0; i < med.slots.length; i++){
+      mk = hlMedLogKey(med.id, med.slots[i]);
+      if(Number(e[mk]) > best) best = Number(e[mk]);
+    }
+  }
+  return best;
+}
+function hlMedSlotsLabel(slots){
+  var out = [], i;
+  for(i = 0; i < slots.length; i++) out.push(t(slots[i] === "pm" ? "hl.m.pm" : "hl.m.am"));
+  return out.join(" · ");
+}
+function hlMedNext(med, dayKey){
+  var e = HL.medlog[dayKey] || {}, i, sl;
+  for(i = 0; i < med.slots.length; i++){
+    sl = med.slots[i];
+    if(!(Number(e[hlMedLogKey(med.id, sl)]) > 0)) return t("hl.m.next", {slot:t(sl === "pm" ? "hl.m.pm" : "hl.m.am")});
+  }
+  return t("hl.m.nextTomorrow", {slot:t(med.slots[0] === "pm" ? "hl.m.pm" : "hl.m.am")});
+}
+function hlFmtElapsed(ms){
+  if(ms < 0) ms = 0;
+  var m = Math.floor(ms / 60000), h, d;
+  if(m < 1) return t("hl.time.just");
+  if(m < 60) return t("hl.time.min", {n:m});
+  h = Math.floor(m / 60);
+  if(h < 24) return t("hl.time.hour", {h:h, m:m % 60});
+  d = Math.floor(h / 24);
+  return t("hl.time.day", {d:d, h:h % 24});
+}
+function hlMedElapsedLine(m){
+  var last = hlMedLast(m), next = hlMedNext(m, todayStr());
+  if(last > 0) return t("hl.m.last", {ago:hlFmtElapsed(Date.now() - last), at:hlFmtWhen(last)}) + " · " + next;
+  return t("hl.m.never") + " · " + next;
+}
+function hlMedDots(med){
+  var html = "", i, d = new Date(), key, e, done, j, total = med.slots.length, cls, dd;
+  for(i = 6; i >= 0; i--){
+    dd = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i);
+    key = rtDateKey(dd); e = HL.medlog[key] || {}; done = 0;
+    for(j = 0; j < med.slots.length; j++){ if(Number(e[hlMedLogKey(med.id, med.slots[j])]) > 0) done++; }
+    cls = done === 0 ? "none" : (done >= total ? "full" : "part");
+    html += '<span class="hl-mdot ' + cls + '" title="' + esc(key) + '"></span>';
+  }
+  return '<span class="hl-mdots" aria-hidden="true">' + html + "</span>";
+}
+function hlMedTodayHtml(meds, dayKey){
+  var e = HL.medlog[dayKey] || {}, html = "", i, j, m, doneAll = 0, totalAll = 0, mk, ts, sl, btns, s;
+  for(i = 0; i < meds.length; i++){
+    m = meds[i];
+    doneAll += hlMedDoneCount(m, dayKey); totalAll += m.slots.length;
+    btns = "";
+    for(j = 0; j < m.slots.length; j++){
+      sl = m.slots[j]; mk = hlMedLogKey(m.id, sl); ts = Number(e[mk]) || 0;
+      btns += '<button type="button" class="hl-check' + (ts ? " done" : "") + '" data-hlmedcheck="' + esc(m.id) + '" data-hlmslot="' + sl + '" aria-pressed="' + (ts ? "true" : "false") + '">' +
+        '<span class="hl-ck" aria-hidden="true">' + (ts ? "✓" : "") + "</span>" +
+        '<span class="hl-ck-t">' + esc(t(sl === "pm" ? "hl.m.pm" : "hl.m.am")) + (ts ? " · " + esc(hlClock(new Date(ts))) : "") + "</span></button>";
+    }
+    s = hlMedElapsedLine(m);
+    html += '<div class="hl-med">' +
+      '<div class="hl-med-h"><b class="hl-med-nm">' + esc(m.name) + '</b><span class="hl-med-sl">' + esc(hlMedSlotsLabel(m.slots)) + "</span></div>" +
+      (m.memo ? '<p class="hl-med-memo">' + esc(m.memo) + "</p>" : "") +
+      '<div class="hl-checks">' + btns + "</div>" +
+      '<p class="hl-med-time hl-elapsed" data-hlmedel="' + esc(m.id) + '">' + esc(s) + "</p></div>";
+  }
+  return '<div class="hl-med-head"><b>' + esc(t("hl.m.today")) + "</b><span>" + esc(t("hl.m.todayProg", {d:doneAll, n:totalAll})) + "</span></div>" + html;
+}
+function hlMedListHtml(meds){
+  var html = "", i, m;
+  for(i = 0; i < meds.length; i++){
+    m = meds[i];
+    html += '<div class="hl-item hl-medrow">' +
+      '<span class="hl-medrow-nm">' + esc(m.name) + (m.memo ? " <em>" + esc(m.memo) + "</em>" : "") + "</span>" +
+      '<span class="hl-medrow-sl">' + esc(hlMedSlotsLabel(m.slots)) + "</span>" +
+      hlMedDots(m) +
+      '<span class="hl-i-acts"><button type="button" class="hl-i-btn" data-hlmeddel="' + esc(m.id) + '"' + (HL_ARM.id === m.id ? ' data-armed="1"' : "") + ">" + esc(HL_ARM.id === m.id ? t("hl.delArm") : t("hl.m.del")) + "</button></span></div>";
+  }
+  return html;
+}
+function hlMSlotsRender(){
+  var els = document.querySelectorAll("#healthCard [data-hlslot]"), i, s, on;
+  for(i = 0; i < els.length; i++){
+    s = els[i].getAttribute("data-hlslot"); on = !!HL.mslot[s];
+    els[i].classList.toggle("on", on);
+    els[i].setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+function hlRenderMeds(dog){
+  var did = dog ? dog.id : "", meds = [], i;
+  for(i = 0; i < HL.meds.length; i++){ if(HL.meds[i].dogId === did) meds.push(HL.meds[i]); }
+  hlMSlotsRender();
+  var todayBox = $("#hlMToday"), list = $("#hlMList"), dayKey = todayStr();
+  if(todayBox) todayBox.innerHTML = (!did || !meds.length) ? '<p class="hl-empty">' + esc(t("hl.m.empty")) + "</p>" : hlMedTodayHtml(meds, dayKey);
+  if(list) list.innerHTML = hlMedListHtml(meds);
+}
+function hlMAdd(){
+  var dog = hlDog(), msg = $("#hlMMsg"); if(!dog) return;
+  var nm = ($("#hlMName") ? $("#hlMName").value : "").trim().slice(0, 24);
+  var memo = ($("#hlMMemo") ? $("#hlMMemo").value : "").trim().slice(0, 40);
+  var slots = []; if(HL.mslot.am) slots.push("am"); if(HL.mslot.pm) slots.push("pm");
+  if(!slots.length) slots = ["am"];
+  if(!nm){ if(msg) msg.textContent = t("hl.m.need"); bkToast(t("hl.m.need")); return; }
+  var before = JSON.parse(JSON.stringify(HL.meds)), cnt = 0, i;
+  for(i = 0; i < HL.meds.length; i++){ if(HL.meds[i].dogId === dog.id) cnt++; }
+  if(cnt >= 20 || HL.meds.length >= HL_MAX_MEDS){ if(msg) msg.textContent = t("hl.m.max"); return; }
+  HL.meds.push({id:"hm" + uid(), dogId:dog.id, name:nm, slots:slots, memo:memo});
+  HL.meds = hlNormMeds(HL.meds);
+  if(!hlSaveNow(HLK.meds, HL.meds)){
+    HL.meds = before; if(msg) msg.textContent = t("hl.saveFail"); hlRender(); return;
+  }
+  if($("#hlMName")) $("#hlMName").value = "";
+  if($("#hlMMemo")) $("#hlMMemo").value = "";
+  if(msg) msg.textContent = t("hl.m.added", {name:nm});
+  bkToast(t("hl.m.added", {name:nm}));
+  hlRender();
+}
+function hlMedToggle(mid, slot){
+  var dayKey = todayStr(), key = hlMedLogKey(mid, slot), e = HL.medlog[dayKey] || {};
+  var before = JSON.parse(JSON.stringify(HL.medlog)), cur = Number(e[key]) || 0, m = null, i;
+  if(!HL.medlog[dayKey]) HL.medlog[dayKey] = {};
+  if(cur) delete HL.medlog[dayKey][key];
+  else HL.medlog[dayKey][key] = Date.now();
+  HL.medlog = hlNormMedLog(HL.medlog);
+  if(!hlSaveNow(HLK.medlog, HL.medlog)){
+    HL.medlog = before; var msg = $("#hlMMsg"); if(msg) msg.textContent = t("hl.saveFail"); return;
+  }
+  for(i = 0; i < HL.meds.length; i++){ if(HL.meds[i].id === mid) m = HL.meds[i]; }
+  if(!cur && m) bkToast(t("hl.m.takenToast", {name:m.name, time:clockNow()}));
+  hlRender();
+  if(typeof arokkoTrack === "function") arokkoTrack("health_med_check", {on:cur ? 0 : 1, slot:slot});
+}
+function hlMedDel(btn){
+  var id = btn.getAttribute("data-hlmeddel");
+  if(HL_ARM.id !== id){
+    HL_ARM.id = id;
+    clearTimeout(HL_ARM.timer);
+    HL_ARM.timer = setTimeout(function(){ HL_ARM.id = ""; hlRender(); }, 3200);
+    hlRender();
+    return;
+  }
+  clearTimeout(HL_ARM.timer); HL_ARM.id = "";
+  var before = JSON.parse(JSON.stringify(HL.meds)), gone = null, out = [], i;
+  for(i = 0; i < HL.meds.length; i++){ if(HL.meds[i].id === id) gone = HL.meds[i]; else out.push(HL.meds[i]); }
+  if(!gone) return;
+  HL.meds = out;
+  if(!hlSaveNow(HLK.meds, HL.meds)){ HL.meds = before; var mm = $("#hlMMsg"); if(mm) mm.textContent = t("hl.saveFail"); hlRender(); return; }
+  hlRender();
+  bkToast(t("hl.m.deleted", {name:gone.name}), {label:t("dog.undo"), fn:function(){
+    HL.meds.push(gone); HL.meds = hlNormMeds(HL.meds);
+    hlSaveNow(HLK.meds, HL.meds); hlRender();
+  }});
+}
+
+/* ---------- 배변·구토 사진 일지 (#4) ---------- */
+function hlLogIsCaution(e, all){
+  if(HL_CAUTION[e.status]) return true;
+  if(e.type === "vomit"){
+    var k = rtDateKey(new Date(e.at)), n = 0, i;
+    for(i = 0; i < all.length; i++){ if(all[i].type === "vomit" && rtDateKey(new Date(all[i].at)) === k) n++; }
+    if(n >= 2) return true;
+  }
+  return false;
+}
+function hlLStatusHtml(){
+  var arr = HL.kind === "vomit" ? HL_VOMIT_ST : HL_POOP_ST, html = "", i, s, on;
+  for(i = 0; i < arr.length; i++){
+    s = arr[i]; on = s === HL.status;
+    html += '<button type="button" class="hl-chip' + (on ? " on" : "") + (HL_CAUTION[s] ? " care" : "") + '" data-hlst="' + s + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(t("hl.st." + HL.kind + "." + s)) + "</button>";
+  }
+  return html;
+}
+function hlLFilterHtml(){
+  var arr = ["all", "poop", "vomit", "care"], html = "", i, k, on;
+  for(i = 0; i < arr.length; i++){
+    k = arr[i]; on = k === HL.filter;
+    html += '<button type="button" class="hl-chip' + (on ? " on" : "") + (k === "care" ? " care" : "") + '" data-hlfilter="' + k + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(t("hl.f." + k)) + "</button>";
+  }
+  return html;
+}
+function hlLogListHtml(dog){
+  if(!dog) return "";
+  var all = [], shown = [], i, e, d, when, caution, html = "";
+  for(i = 0; i < HL.log.length; i++){ if(HL.log[i].dogId === dog.id) all.push(HL.log[i]); }
+  for(i = 0; i < all.length; i++){
+    e = all[i];
+    if(HL.filter === "poop" && e.type !== "poop") continue;
+    if(HL.filter === "vomit" && e.type !== "vomit") continue;
+    if(HL.filter === "care" && !hlLogIsCaution(e, all)) continue;
+    shown.push(e);
+  }
+  if(!shown.length) return '<p class="hl-empty">' + esc(t(HL.filter === "care" ? "hl.l.emptyCare" : "hl.l.empty")) + "</p>";
+  for(i = 0; i < shown.length; i++){
+    e = shown[i]; d = new Date(e.at); caution = hlLogIsCaution(e, all);
+    when = (d.getMonth() + 1) + "/" + d.getDate() + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+    html += '<div class="hl-log' + (caution ? " care" : "") + '">' +
+      (e.photo ? '<button type="button" class="hl-log-ph" data-hllogph="' + esc(e.id) + '" aria-label="' + esc(t("hl.l.photoView")) + '"><img src="' + esc(e.photo) + '" alt="" loading="lazy"></button>' : "") +
+      '<div class="hl-log-bd"><div class="hl-log-h"><span class="hl-tag ' + e.type + '">' + esc(t("hl.l." + e.type)) + "</span>" +
+      '<span class="hl-tag st' + (caution ? " care" : "") + '">' + esc(t("hl.st." + e.type + "." + e.status)) + "</span>" +
+      '<span class="hl-log-when">' + esc(when) + "</span></div>" +
+      (e.memo ? '<p class="hl-log-memo">' + esc(e.memo) + "</p>" : "") + "</div>" +
+      '<button type="button" class="hl-i-x" data-hllogdel="' + esc(e.id) + '" aria-label="' + esc(t("hl.delAria")) + '">✕</button></div>';
+  }
+  return html;
+}
+function hlRenderLog(dog){
+  var st = $("#hlLStatus"); if(st) st.innerHTML = hlLStatusHtml();
+  var fl = $("#hlLFilter"); if(fl) fl.innerHTML = hlLFilterHtml();
+  var list = $("#hlLList"); if(list) list.innerHTML = hlLogListHtml(dog);
+  var kinds = document.querySelectorAll("#healthCard [data-hlkind]"), i, on;
+  for(i = 0; i < kinds.length; i++){
+    on = kinds[i].getAttribute("data-hlkind") === HL.kind;
+    kinds[i].classList.toggle("on", on);
+    kinds[i].setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+function hlPhotoHandle(file){
+  if(!file || !/^image\//.test(file.type || "")) return;
+  var msg = $("#hlLMsg");
+  var rd = new FileReader();
+  rd.onload = function(){
+    var im = new Image();
+    im.onload = function(){
+      try{
+        var maxSide = 420, w = im.width, h = im.height, s = Math.min(1, maxSide / Math.max(w, h));
+        var c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
+        var ctx = c.getContext("2d");
+        ctx.drawImage(im, 0, 0, c.width, c.height);
+        var url = c.toDataURL("image/jpeg", 0.62);
+        if(url.length >= HL_MAX_PHOTO){
+          var u2 = c.toDataURL("image/jpeg", 0.45);
+          if(u2.length < url.length) url = u2;
+        }
+        if(url.length >= HL_MAX_PHOTO){ if(msg) msg.textContent = t("hl.l.photoBig"); return; }
+        HL.pendingPhoto = url;
+        var th = $("#hlLThumb"), px = $("#hlLPhotoX");
+        if(th){ th.src = url; th.hidden = false; }
+        if(px) px.hidden = false;
+        if(msg) msg.textContent = "";
+      }catch(e){ if(msg) msg.textContent = t("hl.l.photoBig"); }
+    };
+    im.onerror = function(){ if(msg) msg.textContent = t("hl.l.photoBig"); };
+    im.src = String(rd.result || "");
+  };
+  rd.readAsDataURL(file);
+}
+function hlClearPending(){
+  HL.pendingPhoto = "";
+  var th = $("#hlLThumb"), px = $("#hlLPhotoX"), inp = $("#hlLPhoto");
+  if(th){ th.hidden = true; th.removeAttribute("src"); }
+  if(px) px.hidden = true;
+  if(inp) inp.value = "";
+}
+function hlSaveLog(){
+  try{ LS.setItem(HLK.log, JSON.stringify(HL.log)); return "ok"; }
+  catch(e){
+    var i;
+    for(i = HL.log.length - 1; i >= 0; i--){
+      if(HL.log[i].photo){
+        HL.log[i].photo = "";
+        try{ LS.setItem(HLK.log, JSON.stringify(HL.log)); return "trim"; }catch(e2){}
+      }
+    }
+    return "fail";
+  }
+}
+function hlLogAdd(){
+  var dog = hlDog(), msg = $("#hlLMsg"); if(!dog) return;
+  var whenEl = $("#hlLWhen"), memoEl = $("#hlLMemo");
+  var at = (whenEl && whenEl.value) ? new Date(whenEl.value).getTime() : Date.now();
+  if(!isFinite(at) || at <= 0) at = Date.now();
+  var memo = memoEl ? memoEl.value.trim().slice(0, 120) : "";
+  var st = HL.status;
+  if(HL.kind === "poop"){ if(HL_POOP_ST.indexOf(st) === -1) st = "normal"; }
+  else { if(HL_VOMIT_ST.indexOf(st) === -1) st = "yellow"; }
+  if(!memo && !HL.pendingPhoto){ if(msg) msg.textContent = t("hl.l.need"); bkToast(t("hl.l.need")); return; }
+  var before = HL.log.slice();
+  HL.log.unshift({id:"hg" + uid(), dogId:dog.id, type:HL.kind, status:st, at:at, memo:memo, photo:HL.pendingPhoto || ""});
+  HL.log = hlNormLog(HL.log);
+  var res = hlSaveLog();
+  if(res === "fail"){
+    HL.log = before;
+    if(msg) msg.textContent = t("hl.l.saveFail"); bkToast(t("hl.l.saveFail"));
+    return;
+  }
+  if((HL.filter === "poop" && HL.kind !== "poop") || (HL.filter === "vomit" && HL.kind !== "vomit")) HL.filter = "all";
+  hlClearPending();
+  if(memoEl) memoEl.value = "";
+  if(msg) msg.textContent = res === "trim" ? t("hl.l.trimWarn") : t("hl.l.added");
+  if(res === "trim") bkToast(t("hl.l.trimWarn")); else bkToast(t("hl.l.added"));
+  hlRender();
+  if(typeof arokkoTrack === "function") arokkoTrack("health_log_add", {type:HL.kind, photo:HL.pendingPhoto ? 1 : 0});
+}
+function hlLogDel(id){
+  var before = HL.log.slice(), gone = null, out = [], i;
+  for(i = 0; i < HL.log.length; i++){ if(HL.log[i].id === id) gone = HL.log[i]; else out.push(HL.log[i]); }
+  if(!gone) return;
+  HL.log = out;
+  if(!hlSaveNow(HLK.log, HL.log)){ HL.log = before; var m = $("#hlLMsg"); if(m) m.textContent = t("hl.saveFail"); return; }
+  hlRender();
+  bkToast(t("hl.l.deleted"), {label:t("dog.undo"), fn:function(){
+    HL.log.unshift(gone); HL.log = hlNormLog(HL.log);
+    hlSaveLog(); hlRender();
+  }});
+}
+function hlPhotoView(id){
+  var i, e = null;
+  for(i = 0; i < HL.log.length; i++){ if(HL.log[i].id === id) e = HL.log[i]; }
+  if(!e || !e.photo) return;
+  var box = $("#hlLight"), im = $("#hlLightImg");
+  if(!box || !im) return;
+  im.src = e.photo; box.hidden = false;
+}
+function hlSetKind(kind){
+  if(kind !== "poop" && kind !== "vomit") return;
+  HL.kind = kind;
+  HL.status = kind === "vomit" ? HL_VOMIT_ST[0] : HL_POOP_ST[0];
+  hlRender();
+}
+
+/* ---------- 하루 음수량 (#5) ---------- */
+function hlWaterDay(dateKey, dogId){
+  var d = (HL.water[dateKey] && HL.water[dateKey][dogId]) ? HL.water[dateKey][dogId] : null;
+  var total = 0, i;
+  if(d) for(i = 0; i < d.length; i++) total += d[i].ml;
+  return {list:d || [], total:total};
+}
+function hlWdShort(d){
+  var wd = d.getDay();
+  if(AROKKO_LANG === "ko") return "일월화수목금토".charAt(wd);
+  if(AROKKO_LANG === "ja") return "日月火水木金土".charAt(wd);
+  if(zhIs()) return "日一二三四五六".charAt(wd);
+  return ["S", "M", "T", "W", "T", "F", "S"][wd];
+}
+function hlRenderWater(dog){
+  var did = dog ? dog.id : "", dayKey = todayStr();
+  var wd = did ? hlWaterDay(dayKey, did) : {list:[], total:0};
+  var basis = did ? hlWeightBasis(did) : null;
+  var min = basis ? Math.round(basis.kg * 50) : 0, max = basis ? Math.round(basis.kg * 60) : 0;
+  var now = $("#hlWaNow"); if(now) now.textContent = String(wd.total);
+  var rec = $("#hlWaRec");
+  if(rec){
+    if(basis) rec.innerHTML = esc(t("hl.wa.rec", {kg:fmtNum(basis.kg, 2), min:min, max:max})) + ' <span class="hl-src">(' + esc(t(basis.src === "log" ? "hl.wa.srcLog" : "hl.wa.srcProfile")) + ")</span>";
+    else rec.textContent = t("hl.wa.noWeight");
+  }
+  var bar = $("#hlWaBar");
+  if(bar){
+    if(!basis){ bar.innerHTML = ""; bar.removeAttribute("aria-label"); }
+    else {
+      var pct = max > 0 ? Math.min(100, Math.round(wd.total * 100 / max)) : 0;
+      var minPct = max > 0 ? Math.min(100, Math.round(min * 100 / max)) : 0;
+      var over = wd.total > max;
+      bar.innerHTML = '<div class="hl-wbar-t"><div class="hl-wbar-f' + (over ? " over" : "") + '" style="width:' + pct + '%"></div>' +
+        (minPct > 0 ? '<i class="hl-wbar-m" style="left:' + minPct + '%"></i>' : "") + "</div>" +
+        '<div class="hl-wbar-l"><span>0</span><span>' + esc(t("hl.wa.maxLbl", {n:max})) + "</span></div>";
+      bar.setAttribute("aria-label", t("hl.wa.barAria", {n:wd.total, max:max}));
+    }
+  }
+  var stat = $("#hlWaStat");
+  if(stat){
+    if(!basis) stat.textContent = "";
+    else if(wd.total === 0) stat.textContent = t("hl.wa.stat0");
+    else if(wd.total < min) stat.textContent = t("hl.wa.statLow", {n:min - wd.total});
+    else if(wd.total <= max) stat.textContent = t("hl.wa.statOk");
+    else stat.textContent = t("hl.wa.statOver", {n:wd.total - max});
+  }
+  var chart = $("#hlWaChart");
+  if(chart){
+    if(!did){ chart.innerHTML = ""; }
+    else {
+      var days = [], i, maxBar = max || 1, base = new Date(), dd, key, tot, html, x, h;
+      for(i = 6; i >= 0; i--){
+        dd = new Date(base.getFullYear(), base.getMonth(), base.getDate() - i);
+        key = rtDateKey(dd); tot = hlWaterDay(key, did).total;
+        if(tot > maxBar) maxBar = tot;
+        days.push({key:key, d:dd, tot:tot, today:(i === 0)});
+      }
+      html = '<div class="hl-wc-h"><b>' + esc(t("hl.wa.chartTitle")) + "</b><span>" + esc(t("hl.wa.chartSub")) + '</span></div><div class="hl-wc">';
+      for(i = 0; i < days.length; i++){
+        x = days[i]; h = Math.round(x.tot * 100 / maxBar);
+        html += '<div class="hl-wc-col' + (x.today ? " today" : "") + '">' +
+          '<span class="hl-wc-v">' + (x.tot ? esc(String(x.tot)) : "") + "</span>" +
+          '<div class="hl-wc-bar">' + (x.tot ? '<i style="height:' + Math.max(4, h) + '%"></i>' : "") + "</div>" +
+          '<span class="hl-wc-d">' + esc(hlWdShort(x.d)) + "</span></div>";
+      }
+      html += "</div>";
+      chart.innerHTML = html;
+    }
+  }
+  var undoBtn = $("#hlWaUndo"); if(undoBtn) undoBtn.disabled = !(wd.list && wd.list.length);
+}
+function hlWaterAdd(ml){
+  var dog = hlDog(), msg = $("#hlWaMsg"); if(!dog) return;
+  ml = Math.round(Number(ml));
+  if(!(ml > 0 && ml <= 2000)){ if(msg) msg.textContent = t("hl.wa.need"); bkToast(t("hl.wa.need")); return; }
+  var dayKey = todayStr();
+  var before = JSON.parse(JSON.stringify(HL.water));
+  if(!HL.water[dayKey]) HL.water[dayKey] = {};
+  if(!HL.water[dayKey][dog.id]) HL.water[dayKey][dog.id] = [];
+  HL.water[dayKey][dog.id].push({ml:ml, ts:Date.now()});
+  HL.water = hlNormWater(HL.water);
+  if(!hlSaveNow(HLK.water, HL.water)){ HL.water = before; if(msg) msg.textContent = t("hl.saveFail"); return; }
+  if(msg) msg.textContent = "";
+  var inp = $("#hlWaIn"); if(inp) inp.value = "";
+  hlRender();
+  if(typeof arokkoTrack === "function") arokkoTrack("health_water_add", {ml:ml});
+}
+function hlWaterUndo(){
+  var dog = hlDog(), msg = $("#hlWaMsg"); if(!dog) return;
+  var dayKey = todayStr(), arr = HL.water[dayKey] && HL.water[dayKey][dog.id];
+  if(!arr || !arr.length){ if(msg) msg.textContent = t("hl.wa.nothing"); return; }
+  var before = JSON.parse(JSON.stringify(HL.water));
+  var last = arr[arr.length - 1];
+  arr.pop();
+  if(!arr.length) delete HL.water[dayKey][dog.id];
+  HL.water = hlNormWater(HL.water);
+  if(!hlSaveNow(HLK.water, HL.water)){ HL.water = before; if(msg) msg.textContent = t("hl.saveFail"); return; }
+  if(msg) msg.textContent = t("hl.wa.undone", {ml:last.ml});
+  hlRender();
+}
+
+/* ---------- 공통 그리기 · 이벤트 ---------- */
+function hlDogChipsHtml(){
+  var html = "", i, d, av;
+  for(i = 0; i < dogs.length; i++){
+    d = dogs[i];
+    av = AVATARS[((d.avatar % AVATARS.length) + AVATARS.length) % AVATARS.length];
+    html += '<button type="button" class="hl-dog' + (d.id === HL.dogId ? " on" : "") + '" data-hldog="' + esc(d.id) + '" aria-pressed="' + (d.id === HL.dogId ? "true" : "false") + '">' + dogAV(av, 22) + "<b>" + esc(d.name) + "</b></button>";
+  }
+  return html;
+}
+function hlRender(){
+  if(!$("#healthCard")) return;
+  var dog = hlDog();
+  var dogBox = $("#hlDogs");
+  if(dogBox) dogBox.innerHTML = dogs.length ? hlDogChipsHtml() : '<p class="hl-empty">' + esc(t("hl.noDog")) + "</p>";
+  var tabs = document.querySelectorAll("#healthCard [data-hltab]"), i, on;
+  for(i = 0; i < tabs.length; i++){
+    on = tabs[i].getAttribute("data-hltab") === HL.tab;
+    tabs[i].classList.toggle("on", on);
+    tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+  }
+  var panels = {weight:"#hlPanelW", meds:"#hlPanelM", log:"#hlPanelL", water:"#hlPanelWa"}, k, p;
+  for(k in panels){
+    if(!Object.prototype.hasOwnProperty.call(panels, k)) continue;
+    p = $(panels[k]); if(p) p.hidden = (k !== HL.tab);
+  }
+  hlRenderWeight(dog);
+  hlRenderMeds(dog);
+  hlRenderLog(dog);
+  hlRenderWater(dog);
+}
+function hlTick(){
+  if(!$("#healthCard")) return;
+  var tdy = todayStr();
+  if(tdy !== HL.day){ HL.day = tdy; hlRender(); return; }
+  var els = document.querySelectorAll("#healthCard [data-hlmedel]"), i, m, el, id, j;
+  if(!els.length) return;
+  for(i = 0; i < els.length; i++){
+    el = els[i]; id = el.getAttribute("data-hlmedel"); m = null;
+    for(j = 0; j < HL.meds.length; j++){ if(HL.meds[j].id === id){ m = HL.meds[j]; break; } }
+    if(m) el.textContent = hlMedElapsedLine(m);
+  }
+}
+function hlPickDog(id){
+  if(!id || id === HL.dogId || !hlDogById(id)) return;
+  HL.dogId = id; HL.editW = ""; HL.goalShown = ""; HL.bcs = 0;
+  hlClearPending();
+  if($("#hlWKg")) $("#hlWKg").value = "";
+  if($("#hlWDate")) $("#hlWDate").value = todayStr();
+  if($("#hlWMsg")) $("#hlWMsg").textContent = "";
+  hlRender();
+}
+function hlSetTab(tab){
+  if(["weight", "meds", "log", "water"].indexOf(tab) === -1) return;
+  HL.tab = tab;
+  hlRender();
+}
+function hlCardClick(e){
+  if(!e.target || !e.target.closest) return;
+  var el = e.target, b;
+  b = el.closest("[data-hldog]"); if(b){ hlPickDog(b.getAttribute("data-hldog")); return; }
+  b = el.closest("[data-hltab]"); if(b){ hlSetTab(b.getAttribute("data-hltab")); return; }
+  b = el.closest("[data-hlbcs]"); if(b){ var n = parseInt(b.getAttribute("data-hlbcs"), 10); HL.bcs = (HL.bcs === n ? 0 : n); var wb = $("#hlWBcs"); if(wb) wb.innerHTML = hlWBcsHtml(); return; }
+  b = el.closest("[data-hlwedit]"); if(b){ hlWEdit(b.getAttribute("data-hlwedit")); return; }
+  b = el.closest("[data-hlwdel]"); if(b){ hlWDel(b.getAttribute("data-hlwdel")); return; }
+  b = el.closest("[data-hlslot]"); if(b){ var sl = b.getAttribute("data-hlslot"); HL.mslot[sl] = !HL.mslot[sl]; if(!HL.mslot.am && !HL.mslot.pm) HL.mslot[sl] = true; hlMSlotsRender(); return; }
+  b = el.closest("[data-hlmedcheck]"); if(b){ hlMedToggle(b.getAttribute("data-hlmedcheck"), b.getAttribute("data-hlmslot")); return; }
+  b = el.closest("[data-hlmeddel]"); if(b){ hlMedDel(b); return; }
+  b = el.closest("[data-hlkind]"); if(b){ hlSetKind(b.getAttribute("data-hlkind")); return; }
+  b = el.closest("[data-hlst]"); if(b){ HL.status = b.getAttribute("data-hlst"); var stb = $("#hlLStatus"); if(stb) stb.innerHTML = hlLStatusHtml(); return; }
+  b = el.closest("[data-hlfilter]"); if(b){ HL.filter = b.getAttribute("data-hlfilter"); var fl = $("#hlLFilter"); if(fl) fl.innerHTML = hlLFilterHtml(); var ll = $("#hlLList"); if(ll) ll.innerHTML = hlLogListHtml(hlDog()); return; }
+  b = el.closest("[data-hllogdel]"); if(b){ hlLogDel(b.getAttribute("data-hllogdel")); return; }
+  b = el.closest("[data-hllogph]"); if(b){ hlPhotoView(b.getAttribute("data-hllogph")); return; }
+  b = el.closest("[data-hlwater]"); if(b){ hlWaterAdd(parseInt(b.getAttribute("data-hlwater"), 10)); return; }
+}
+function hlInit(){
+  hlLoad();
+  var card = $("#healthCard");
+  if(!card) return;
+  if($("#hlWDate")) $("#hlWDate").value = todayStr();
+  if($("#hlLWhen")) $("#hlLWhen").value = tlNowLocal();
+  hlRender();
+  card.addEventListener("click", hlCardClick);
+  var defs = [
+    ["#hlWAdd", hlWAdd], ["#hlWCancel", hlWCancelEdit], ["#hlMAdd", hlMAdd], ["#hlLAdd", hlLogAdd],
+    ["#hlWaAdd", function(){ hlWaterAdd($("#hlWaIn") ? $("#hlWaIn").value : ""); }], ["#hlWaUndo", hlWaterUndo]
+  ], i, p;
+  for(i = 0; i < defs.length; i++){
+    p = $(defs[i][0]);
+    if(p) p.addEventListener("click", (function(fn){ return function(e){ e.preventDefault(); fn(); }; })(defs[i][1]));
+  }
+  var pb = $("#hlLPhotoBtn"), pi = $("#hlLPhoto"), px = $("#hlLPhotoX");
+  if(pb && pi) pb.addEventListener("click", function(){ pi.click(); });
+  if(pi) pi.addEventListener("change", function(){ var f = this.files && this.files[0]; this.value = ""; if(f) hlPhotoHandle(f); });
+  if(px) px.addEventListener("click", hlClearPending);
+  var goal = $("#hlWGoal"); if(goal) goal.addEventListener("change", hlGoalSave);
+  var enter = function(sel, fn){
+    var x = $(sel); if(!x) return;
+    x.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); fn(); } });
+  };
+  enter("#hlWKg", hlWAdd); enter("#hlMName", hlMAdd); enter("#hlMMemo", hlMAdd); enter("#hlLMemo", hlLogAdd); enter("#hlWaIn", function(){ hlWaterAdd($("#hlWaIn") ? $("#hlWaIn").value : ""); });
+  var light = $("#hlLight");
+  if(light) light.addEventListener("click", function(e){
+    if(e.target === light || (e.target.closest && e.target.closest("[data-hllightclose]"))){ light.hidden = true; $("#hlLightImg").removeAttribute("src"); }
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && light && !light.hidden){ light.hidden = true; $("#hlLightImg").removeAttribute("src"); }
+  });
+}
+
 /* ============================ 데이터 백업 ============================ */
 var BK = {pending:null, lastJson:"", lastName:""};
 var BK_INDEX_KEYS = {"dogs:index":1, "hist:index":1};
@@ -15275,6 +16587,12 @@ function bkCleanValue(k, v){
   if(k === RT_KEY_TL) return rtTlNorm(v);
   if(k === VB_KEY) return vbNorm(v);
   if(k === RT_KEY_MED) return rtMedNorm(v);
+  if(k === HLK.weight) return hlNormWeight(v);
+  if(k === HLK.meds) return hlNormMeds(v);
+  if(k === HLK.medlog) return hlNormMedLog(v);
+  if(k === HLK.log) return hlNormLog(v);
+  if(k === HLK.water) return hlNormWater(v);
+  if(k === HLK.goal) return hlNormGoal(v);
   if(k === "place:fav") return favNorm(v);
   if(k === "dogs:index" || k === "hist:index" || k.indexOf("lab:idx:") === 0){
     if(!Array.isArray(v)) return undefined;
@@ -16274,6 +17592,7 @@ function init(){
   /* ?code= 링크로 들어왔으면 이용권을 먼저 자동 등록한다 — 유료 탭 잠금을 풀고 시작 탭을 정하기 전에 */
   payAutoUrlCode();
   rtInit();
+  if(typeof hlInit === "function") hlInit();
   ensureLabDog();
   ensureShareDog();
   renderLabDogs();
