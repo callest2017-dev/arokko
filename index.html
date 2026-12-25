@@ -2697,6 +2697,72 @@
   html.app-mode .pay-flow,
   html.app-mode .pay-honest,
   html.app-mode .pp-badges{display:none !important}
+  /* ===== 2026-12-25 이용권(탭) 설명 축소·밸런스 — 핵심(비교·가격·결제·코드)을 위로, 긴 안내는 접힘 ===== */
+  .plans .pl-head{display:block;margin:0 auto 8px;max-width:720px}
+  .plans .pl-head h2{font-size:17px}
+  .pl-lead{margin:5px 0 0;font-size:12px;font-weight:700;line-height:1.5;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+  .plans .pl-status{margin:6px 0 0}
+  .pl-cmp{max-width:720px;margin:0 auto 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:9px 9px 8px}
+  .pl-cmp-h{display:block;font-family:var(--display);font-weight:400;font-size:12.5px;line-height:1.35;letter-spacing:.005em;color:var(--ink);margin:0 2px 6px}
+  .pl-cmp-tbl{display:grid;gap:4px}
+  .pl-cmp-row{display:grid;grid-template-columns:minmax(56px,.8fr) minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:5px;
+    border:1px solid var(--line);border-radius:9px;background:var(--paper2);padding:6px 8px}
+  .pl-cmp-row b{font-family:var(--read);font-weight:800;font-size:11px;line-height:1.35;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+  .pl-cmp-row span{min-width:0;font-size:10.5px;line-height:1.4;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .pl-cmp-row span.on{color:var(--ink);font-weight:800}
+  .pl-cmp-row span.on::before{content:"\2713 ";color:var(--green);font-weight:800}
+  .pl-cmp-row.pl-cmp-hd{border:0;background:transparent;padding:0 8px;border-radius:0}
+  .pl-cmp-row.pl-cmp-hd b{font-size:10px;color:var(--ink-soft);font-weight:800}
+  .pl-cmp-row.pl-cmp-hd b.on{color:var(--ink)}
+  @media (max-width:340px){
+    .pl-cmp-row{grid-template-columns:minmax(48px,.75fr) minmax(0,1fr) minmax(0,1.25fr);padding:5px 6px}
+    .pl-cmp-row span{font-size:10px}
+  }
+  /* 이용권 카드: 가격·안심칩·결제 버튼을 앞으로 */
+  .pl-card{gap:10px;padding:13px 12px}
+  .pl-top b{font-size:16px}
+  .pl-price{font-size:24px}
+  .pl-per{font-size:11px}
+  .pl-was{font-size:11px}
+  .pl-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+  .pl-chips li{display:inline-flex;align-items:center;gap:3px;border:1px solid rgba(21,128,61,.25);background:var(--green-soft);color:var(--ink);
+    border-radius:999px;padding:3px 8px;font-size:10px;font-weight:800;line-height:1.35;word-break:keep-all}
+  .pl-chips li::before{content:"\2713";color:var(--green);font-weight:800}
+  .pl-opt{grid-template-columns:minmax(0,1fr);margin-top:0;gap:7px}
+  .pl-ch{padding:10px 10px 11px;gap:7px}
+  .pl-ch.best{border-color:var(--ink);background:var(--paper)}
+  .pl-ch>b{font-size:13px}
+  .pl-ch-sub{margin:0;font-size:11px;line-height:1.45;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .pl-ch .pl-buy,.pl-ch .pl-buy2{width:100%;min-height:50px;padding:9px 10px;font-size:13px;line-height:1.3;border-radius:11px;text-decoration:none}
+  .pl-ch .pl-buy{box-shadow:0 10px 20px -14px rgba(17,17,19,.55)}
+  a.pl-buy2{font-size:12px;border-radius:10px;min-height:44px;font-weight:800}
+  .pl-ch .pl-fee{font-size:9.5px;min-height:0;line-height:1.45}
+  /* 한국어: 리틀리가 1순위(진한 테두리), 검로드는 2순위(점선·밝게) / 외국어: 검로드만 보이고 1순위(진한 버튼) */
+  html[lang="ko"] #chGumroad6{background:var(--paper);border-style:dashed}
+  html:not([lang="ko"]) #chGumroad6{border-color:var(--ink);background:var(--paper)}
+  html:not([lang="ko"]) #chGumroad6 .pl-buy2{min-height:52px;font-size:13.5px;background:var(--ink);color:var(--btn-ink);border-color:var(--ink);border-radius:11px}
+  /* 이용 코드 입력 */
+  .pl-codebox{border:1px solid var(--line-2);border-radius:12px;background:var(--paper2);padding:10px 10px 9px}
+  .pl-codebox>label{display:block;font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.4;margin-bottom:6px;word-break:keep-all}
+  .pl-codebox .pay-form input{height:44px;font-size:13.5px;flex:1 1 170px}
+  .pl-codebox .pay-go{height:44px;padding:0 18px;font-size:13px}
+  .pl-code-note{margin:6px 0 0;font-size:10px;line-height:1.45;color:var(--ink-soft);word-break:keep-all}
+  .pl-code-help{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:2px;word-break:keep-all}
+  /* 접힘: 자세한 안내 · 환불 · 코드 분실 · 자주 묻는 질문 */
+  .pl-more{border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
+  .pl-more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding:11px 12px;font-size:11.5px;font-weight:800;line-height:1.4;color:var(--ink);word-break:keep-all}
+  .pl-more>summary::-webkit-details-marker{display:none}
+  .pl-more>summary::after{content:"\25BE";margin-left:auto;color:var(--ink-soft);font-size:11px;line-height:1;transition:transform .15s}
+  .pl-more[open]>summary::after{transform:rotate(180deg)}
+  .pl-more[open]>summary{border-bottom:1px solid var(--line);background:var(--paper2)}
+  .pl-more-body{display:grid;gap:8px;padding:10px 12px 12px}
+  .pl-more-body>*{margin:0}
+  .pl-notes{display:grid;gap:6px}
+  .pl-notes>*{margin:0}
+  .pl-three-h{margin:0 4px 5px;font-size:11px;font-weight:800;line-height:1.4;color:var(--ink-soft)}
+  html:not([lang="ko"]) .pl-three-w{display:none}
+  html.app-mode .pl-three-w{display:none !important}
+
 </style>
 </head>
 <body>
@@ -3581,113 +3647,149 @@
   </section>
 
   <!-- ===================== 이용권(구독) ===================== -->
+  <!-- 2026-12-25 밸런스 조정: 위에는 핵심(무료 vs 이용권 비교 → 가격·결제 버튼·코드 입력)만, 긴 안내·환불·FAQ는 접힘(details)으로 -->
   <section class="plans" id="plans" aria-labelledby="h-plans">
     <div class="pl-inner">
       <div class="pl-head">
         <h2 id="h-plans"><span class="dot"></span><span data-i18n="plan.title">아로꼬 이용권</span></h2>
-        <p class="pl-empathy" data-i18n="pay.empathy">밤새 구토할까 걱정될 때 · 병원에서 뭐라고 물어야 할지 모를 때 · 맡길 때 불안할 때</p>
-        <p class="pl-sub" data-i18n="plan.sub">간식 판독은 무료(1마리)예요. 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견(2마리 이상)은 6개월 이용권 하나로 열립니다. 국내는 비회원 카카오페이·네이버페이 3초 결제(리틀리 · 선착순 10명 3,900원 · 정가 5,900원), 해외는 검로드($9)에서 결제합니다.</p>
-        <p class="pl-reissue" data-i18n="pay.reissue">🔁 같은 코드를 다시 입력하면 다시 입력한 날부터 6개월이 새로 시작돼요 (1개월 맛보기 코드는 30일)</p>
-        <p class="pay-honest" data-i18n="pay.honest">🙏 얼리버드 초기 구매자분들께 감사드려요 — 아직 많이 팔리지 않은 솔직한 초기 서비스예요. 먼저 사 주신 분들에게 3,900원 특가와 앱 출시 후 추가 결제 없는 연동을 그대로 약속해요.</p>
-        <p class="pl-maker"><span data-i18n="pay.maker">반려견 3마리와 함께 살며 직접 쓰려고 만든 앱 아로꼬</span><span class="pm2" data-i18n="pay.maker2">사진 전공 · 기획·개발·운영까지 혼자 만드는 1인 앱</span></p>
-        <p class="pl-vetdb" data-i18n="pay.vetdb">전국 5,272개 동물병원 DB (행정안전부 공공데이터)</p>
-        <p class="pl-frame" data-i18n="pay.vetframe">동물병원 초진 상담 15,000원 vs 6개월 3,900원</p>
-        <p class="pl-frame" data-i18n="pay.day">하루 22원꼴 · 커피 한 잔도 안 되는 값</p>
-        <p class="pl-zero" data-i18n="pay.zero">설치 0초 · 회원가입 0초 · 카카오페이 3초</p>
-        <p class="pl-best" data-i18n="plan.best">✓ 리틀리 선착순 10명 3,900원 최저가 · 비회원 카카오페이·네이버페이 3초 결제 · 5~10분 내 코드 발송</p>
-        <div id="planNight"></div>
+        <p class="pl-lead" data-i18n="plan.lead">간식 판독은 무료(1마리). 나머지는 6개월 이용권 하나로 열려요.</p>
         <p class="pl-status" id="plStatus" hidden></p>
       </div>
 
-      <div id="planExtrasTop" class="pl-extras-top"></div>
-      <div id="planFlow" class="pl-flow"></div>
+      <!-- 무료 vs 6개월 이용권 한눈 비교 -->
+      <div class="pl-cmp" role="group" aria-labelledby="plCmpH">
+        <b class="pl-cmp-h" id="plCmpH" data-i18n="plan.cmp.h">무료 vs 6개월 이용권</b>
+        <div class="pl-cmp-tbl">
+          <div class="pl-cmp-row pl-cmp-hd" aria-hidden="true">
+            <span></span><b data-i18n="plan.cmp.free">무료</b><b class="on" data-i18n="plan.cmp.pass">6개월 이용권</b>
+          </div>
+          <div class="pl-cmp-row"><b data-i18n="plan.cmp.r1">간식 판독</b><span data-i18n="plan.cmp.f1">1마리</span><span class="on" data-i18n="plan.cmp.p1">다견 최대 10마리</span></div>
+          <div class="pl-cmp-row"><b data-i18n="plan.cmp.r2">오늘 루틴</b><span data-i18n="plan.cmp.f2">1단계 맛보기</span><span class="on" data-i18n="plan.cmp.p2">전체·달력·연속 일수</span></div>
+          <div class="pl-cmp-row"><b data-i18n="plan.cmp.r3">검사지 번역</b><span data-i18n="plan.cmp.f3">1회 체험</span><span class="on" data-i18n="plan.cmp.p3">계속·추이 그래프·PDF</span></div>
+          <div class="pl-cmp-row"><b data-i18n="plan.cmp.r4">병원·위치</b><span data-i18n="plan.cmp.f4">주변 2곳 미리보기</span><span class="on" data-i18n="plan.cmp.p4">전체 목록·지도·전화</span></div>
+          <div class="pl-cmp-row"><b data-i18n="plan.cmp.r5">맡김 공유</b><span data-i18n="plan.cmp.f5">예시 미리보기</span><span class="on" data-i18n="plan.cmp.p5">우리 아이 안내서·카드</span></div>
+        </div>
+      </div>
+
       <div class="pl-grid">
-        <!-- 1,900원 1개월 맛보기 vs 3,900원 6개월 한눈 비교 (한국어 화면 전용 · 앱 모드 숨김) -->
-        <div id="planThree" class="pl-three"></div>
         <article class="pl-card">
           <div class="pl-top">
             <b data-i18n="plan.p6">6개월 이용권</b>
-            <span class="pl-money"><span class="pl-price">3,900원</span><span class="pl-per" data-i18n="plan.per6">한 달 650원꼴</span></span><span class="pl-was">정가 5,900원</span>
+            <span class="pl-money"><span class="pl-price">3,900원</span><span class="pl-per" data-i18n="plan.per6">한 달 650원꼴 · 선착순 10명</span></span><span class="pl-was">정가 5,900원</span>
           </div>
-          <ul class="pl-inc">
-            <li data-i18n="plan.inc6">유료 기능 6개월 이용 — 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견</li>
-            <li data-i18n="plan.incCode">결제 후 받은 이용 코드를 넣으면 바로 열림 · 코드는 이 브라우저에만 저장</li>
-            <li data-i18n="plan.incUp">업데이트되는 기능 그대로 이용</li>
-            <li data-i18n="plan.incApp">📱 앱 출시 전 얼리버드 특가 — 선착순 10명 3,900원 (정가 5,900원 · 인앱 정가 9,900원 대비 약 60% 할인) · 지금 구매 시 전용 앱에서도 추가 결제 없이 그대로 연동 이용</li>
-            <li data-i18n="plan.incSup">구매한 판매처 메시지로 문의·지원</li>
+          <ul class="pl-chips" aria-label="이용권 안심 안내" data-i18n-aria="plan.chipsAria">
+            <li data-i18n="plan.chip1">1회 결제 · 자동결제 없음</li>
+            <li data-i18n="plan.chip2">회원가입 없음</li>
+            <li data-i18n="plan.chip3">5~10분 내 코드 메일</li>
+            <li data-i18n="plan.chip4">실패 시 100% 환불</li>
+            <li data-i18n="plan.chip5">앱 출시 후 추가 결제 없음</li>
           </ul>
-          <div class="pay-cmp" role="group" aria-label="결제 수단 한눈 비교" data-i18n-aria="cmp.aria">
-            <b class="pay-cmp-h" data-i18n="cmp.h">결제 수단 한눈 비교</b>
-            <div class="pay-cmp-grid">
-              <div class="pay-cmp-col">
-                <b class="pay-cmp-name" data-i18n="opt.kr">리틀리</b><span class="pay-best" data-i18n="cmp.best">최저가</span>
-                <ul>
-                  <li data-i18n="cmp.k1">비회원 카카오페이·네이버페이 3초 결제</li>
-                  <li data-i18n-html="cmp.k2">선착순 실결제 <strong>3,900원</strong> (정가 5,900원)</li>
-                  <li data-i18n="cmp.k3">결제 후 5~10분 내 이메일로 1회용 코드 발송</li>
-                </ul>
-              </div>
-              <div class="pay-cmp-col">
-                <b class="pay-cmp-name" data-i18n="opt.gd">검로드</b>
-                <ul>
-                  <li data-i18n="cmp.g1">해외결제 카드(Visa·Master)</li>
-                  <li data-i18n-html="cmp.g2"><strong>$9</strong></li>
-                  <li data-i18n="cmp.g3">결제 즉시 코드 발급</li>
-                </ul>
-              </div>
-            </div>
-          </div>
           <div class="pl-opt" id="planOpt6">
-            <div class="pl-ch" id="chLittly6">
+            <div class="pl-ch best" id="chLittly6">
               <b><span data-i18n="opt.kr">리틀리</span><span class="pay-best" data-i18n="cmp.best">최저가</span></b>
-              <ul>
-                <li data-i18n="opt.kr1">비회원 결제 · 회원가입 없이</li>
-                <li data-i18n="opt.kr2">카카오페이·네이버페이 3초 결제</li>
-                <li data-i18n="opt.kr3">결제 후 5~10분 내 이메일로 1회용 코드 발송</li>
-              </ul>
-              <p class="pay-reassure" data-i18n="pay.summary">회원가입 X · 자동결제 X · 5분 내 메일 발송</p>
-              <p class="pay-keepnow" data-i18n="pay.keepnow">결제 다녀와도 입력한 강아지 정보·성분 결과는 그대로 유지돼요</p>
-              <p class="pay-failcost" role="note" data-i18n="pay.failcost">실패 비용 대비 — 동물병원 초진 전 1분 확인 · 6개월 3,900원</p>
-              <p class="pay-failsafe" role="note" data-i18n="pay.failsafe">실패 시 100% 환불 — 코드 오류·미작동 시 전액 환불 또는 재발급</p>
-              <a class="btn-primary pl-buy" href="https://litt.ly/callest2017/sale/lIxJyNC" target="_blank" rel="noopener noreferrer" data-plan="littly6">카카오페이·네이버페이 3초 결제 · 선착순 3,900원</a>
+              <p class="pl-ch-sub" data-i18n="opt.kr1">비회원 결제 · 회원가입 없이</p>
+              <a class="btn-primary pl-buy" href="https://litt.ly/callest2017/sale/lIxJyNC" target="_blank" rel="noopener noreferrer" data-plan="littly6">비회원 카카오페이·네이버페이 3초 결제 · 선착순 3,900원</a>
               <p class="pl-fee" data-i18n="pay.fee">VAT 포함 3,900원 · 1회 결제 (선착순 10명 · 12.31까지)</p>
             </div>
             <div class="pl-ch" id="chGumroad6">
               <b data-i18n="opt.gd">검로드</b>
-              <ul>
-                <li data-i18n="opt.gd1">회원가입 없이 이메일·카드로</li>
-                <li data-i18n="opt.gd2">해외결제 카드(Visa·Master) 10초 결제</li>
-                <li data-i18n="opt.gd3">결제 후 바로 안내 파일 받기</li>
-              </ul>
-              <p class="pay-reassure" data-i18n="pay.summary">회원가입 X · 자동결제 X · 5분 내 메일 발송</p>
-              <p class="pay-gumnote" data-i18n="pay.gumnote">Apple Pay · Google Pay · 카드 10초 결제</p>
-              <p class="pay-keepnow" data-i18n="pay.keepnow">결제 다녀와도 입력한 강아지 정보·성분 결과는 그대로 유지돼요</p>
-              <p class="pay-failcost" role="note" data-i18n="pay.failcost">실패 비용 대비 — 동물병원 초진 전 1분 확인 · 6개월 3,900원</p>
-              <p class="pay-failsafe" role="note" data-i18n="pay.failsafe">실패 시 100% 환불 — 코드 오류·미작동 시 전액 환불 또는 재발급</p>
+              <p class="pl-ch-sub" data-i18n="opt.gd1">회원가입 없이 이메일·카드로</p>
               <a class="pl-buy2" href="https://callest.gumroad.com/l/arokko6month" target="_blank" rel="noopener noreferrer" data-plan="gumroad6" data-i18n="plan.buyGumroad">해외결제 카드(Visa·Master) 10초 결제 · $9</a>
               <p class="pl-fee" data-i18n="plan.gumFee">달러 청구 · 카드사 환율 적용</p>
             </div>
             <p class="pl-soon" data-plan-soon="six" data-i18n="plan.soon">판매 준비 중</p>
           </div>
-          <div id="planSteps"></div>
-          <div id="planCoupon" class="pl-coupon" data-i18n="pay.coupon">🎟️ 첫 검로드 구매 $1 할인 코드: WELCOME1</div>
-          <div class="pay-refund" role="note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.6 5.9v5.2c0 4.6 3 8 7.4 9.9 4.4-1.9 7.4-5.3 7.4-9.9V5.9L12 2.8Z"/><path d="m8.4 12.1 2.5 2.5 4.8-5"/></svg>
-            <span data-i18n="pay.refund">코드 미사용 시 7일 이내 전액 환불 · 오류 시 100% 재발급</span>
-          </div>
-          <div class="pay-trust" role="note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.4c0 4.3 2.9 7.5 7 9.1 4.1-1.6 7-4.8 7-9.1V6l-7-3Z"/><path d="m9 12 2 2 4-4.2"/></svg>
-            <span data-i18n="pay.trust">비회원 카카오페이·네이버페이 3초 결제 · 결제 후 5~10분 내 이메일로 1회용 코드 발송</span>
-          </div>
-          <div id="planExtras" class="pl-extras"></div>
-          <div class="pay-faq">
-            <p data-i18n="pay.faq0">Q. 같은 코드를 다시 입력하면 어떻게 되나요? → 다시 입력한 날부터 6개월이 새로 시작돼요 (1개월 맛보기 코드는 30일). 기기를 바꾸거나 브라우저 데이터를 지운 뒤에도 같은 이용 코드를 다시 넣으면 다시 열려요.</p>
-            <p data-i18n="pay.faq1">Q. 결제하면 코드는 어떻게 받나요? → 비회원 카카오페이·네이버페이 3초 결제 후 5~10분 내 결제하신 이메일로 이용 코드(AROKKO-XXXX-XXXX)와 누르면 바로 열리는 1회용 링크(?code=)가 발송돼요.</p>
-            <p data-i18n="pay.faq2">Q. 매달 자동 결제되나요? → 아니오, 1회 결제로 6개월 이용권이 열립니다.</p>
-            <p data-i18n="pay.faq3">Q. 기기를 바꾸거나 브라우저 데이터를 지우면 어떻게 되나요? → 같은 이용 코드를 다시 입력하면 새 기기나 지운 뒤에도 다시 열려요(다시 입력한 날부터 6개월 · 1개월 맛보기 코드는 30일). 반려견·루틴·판독 기록은 이 브라우저에만 저장되니, 바꾸기 전에 백업(JSON 파일 저장)으로 옮겨 새 기기에서 불러오세요.</p>
-            <p data-i18n="pay.faq4">Q. 구글 플레이 앱에서도 같은 코드를 쓸 수 있나요? → 네. 앱이 출시되면 지금 받은 같은 코드를 앱에 입력해 추가 결제 없이 그대로 이용할 수 있어요.</p>
+
+          <!-- 이용 코드 입력 -->
+          <div class="pl-codebox" id="planCodeBox">
+            <label for="planCodeInput" data-i18n="plan.codeL">이미 이용 코드가 있나요? (AROKKO-XXXX-XXXX)</label>
+            <div class="pay-form">
+              <input id="planCodeInput" type="text" data-paycode="plans" inputmode="text" autocomplete="off" spellcheck="false" maxlength="20" placeholder="AROKKO-XXXX-XXXX" aria-label="이용 코드" data-i18n-aria="pay.codeLabel">
+              <button type="button" class="pay-go" data-paygo="plans" data-i18n="pay.go">등록</button>
+            </div>
+            <p class="pay-msg" data-paymsg="plans" role="status" aria-live="polite"></p>
+            <p class="pl-code-note" data-i18n="plan.codeN">코드는 이 브라우저에만 저장돼요 · 간식 판독은 코드 없이도 무료</p>
+            <a class="pl-code-help" id="planCodeHelp" href="mailto:callest2017@gmail.com" data-i18n="plan.codeHelp">코드를 못 찾겠어요? 메일로 문의</a>
           </div>
         </article>
+
+        <!-- 1,900원 1개월 맛보기 vs 3,900원 6개월 vs 14,900원 1년 (한국어 화면 전용 · 앱 모드 숨김) -->
+        <div class="pl-three-w">
+          <p class="pl-three-h" data-i18n="plan.optH">다른 기간 옵션</p>
+          <div id="planThree" class="pl-three"></div>
+        </div>
+
+        <!-- 접힘: 자세한 안내 · 환불 · 코드 분실 · 자주 묻는 질문 -->
+        <details class="pl-more">
+          <summary data-i18n="plan.moreT">자세한 안내 · 환불 · 코드 분실 · 자주 묻는 질문</summary>
+          <div class="pl-more-body">
+            <ul class="pl-inc">
+              <li data-i18n="plan.inc6">유료 기능 6개월 이용 — 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견</li>
+              <li data-i18n="plan.incCode">결제 후 받은 이용 코드를 넣으면 바로 열림 · 코드는 이 브라우저에만 저장</li>
+              <li data-i18n="plan.incUp">업데이트되는 기능 그대로 이용</li>
+              <li data-i18n="plan.incApp">📱 앱 출시 전 얼리버드 특가 — 선착순 10명 3,900원 (정가 5,900원 · 인앱 정가 9,900원 대비 약 60% 할인) · 지금 구매 시 전용 앱에서도 추가 결제 없이 그대로 연동 이용</li>
+              <li data-i18n="plan.incSup">구매한 판매처 메시지로 문의·지원</li>
+            </ul>
+            <div id="planSteps"></div>
+            <div id="planExtras" class="pl-extras"></div>
+            <div class="pay-refund" role="note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.6 5.9v5.2c0 4.6 3 8 7.4 9.9 4.4-1.9 7.4-5.3 7.4-9.9V5.9L12 2.8Z"/><path d="m8.4 12.1 2.5 2.5 4.8-5"/></svg>
+              <span data-i18n="pay.refund">코드 미사용 시 7일 이내 전액 환불 · 오류 시 100% 재발급</span>
+            </div>
+            <div class="pay-trust" role="note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.4c0 4.3 2.9 7.5 7 9.1 4.1-1.6 7-4.8 7-9.1V6l-7-3Z"/><path d="m9 12 2 2 4-4.2"/></svg>
+              <span data-i18n="pay.trust">비회원 카카오페이·네이버페이 3초 결제 · 결제 후 5~10분 내 이메일로 1회용 코드 발송</span>
+            </div>
+            <div class="pl-notes">
+              <p class="pay-reassure" data-i18n="pay.summary">회원가입 X · 자동결제 X · 5분 내 메일 발송</p>
+              <p class="pay-gumnote" data-i18n="pay.gumnote">Apple Pay · Google Pay · 카드 10초 결제</p>
+              <p class="pay-keepnow" data-i18n="pay.keepnow">결제 다녀와도 입력한 강아지 정보·성분 결과는 그대로 유지돼요</p>
+              <p class="pay-failcost" role="note" data-i18n="pay.failcost">실패 비용 대비 — 동물병원 초진 전 1분 확인 · 6개월 3,900원</p>
+              <p class="pay-failsafe" role="note" data-i18n="pay.failsafe">실패 시 100% 환불 — 코드 오류·미작동 시 전액 환불 또는 재발급</p>
+            </div>
+            <div class="pay-cmp" role="group" aria-label="결제 수단 한눈 비교" data-i18n-aria="cmp.aria">
+              <b class="pay-cmp-h" data-i18n="cmp.h">결제 수단 한눈 비교</b>
+              <div class="pay-cmp-grid">
+                <div class="pay-cmp-col">
+                  <b class="pay-cmp-name" data-i18n="opt.kr">리틀리</b><span class="pay-best" data-i18n="cmp.best">최저가</span>
+                  <ul>
+                    <li data-i18n="cmp.k1">비회원 카카오페이·네이버페이 3초 결제</li>
+                    <li data-i18n-html="cmp.k2">선착순 실결제 <strong>3,900원</strong> (정가 5,900원)</li>
+                    <li data-i18n="cmp.k3">결제 후 5~10분 내 이메일로 1회용 코드 발송</li>
+                  </ul>
+                </div>
+                <div class="pay-cmp-col">
+                  <b class="pay-cmp-name" data-i18n="opt.gd">검로드</b>
+                  <ul>
+                    <li data-i18n="cmp.g1">해외결제 카드(Visa·Master)</li>
+                    <li data-i18n-html="cmp.g2"><strong>$9</strong></li>
+                    <li data-i18n="cmp.g3">결제 즉시 코드 발급</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="pay-faq">
+              <p data-i18n="pay.faq0">Q. 같은 코드를 다시 입력하면 어떻게 되나요? → 다시 입력한 날부터 6개월이 새로 시작돼요 (1개월 맛보기 코드는 30일). 기기를 바꾸거나 브라우저 데이터를 지운 뒤에도 같은 이용 코드를 다시 넣으면 다시 열려요.</p>
+              <p data-i18n="pay.faq1">Q. 결제하면 코드는 어떻게 받나요? → 비회원 카카오페이·네이버페이 3초 결제 후 5~10분 내 결제하신 이메일로 이용 코드(AROKKO-XXXX-XXXX)와 누르면 바로 열리는 1회용 링크(?code=)가 발송돼요.</p>
+              <p data-i18n="pay.faq2">Q. 매달 자동 결제되나요? → 아니오, 1회 결제로 6개월 이용권이 열립니다.</p>
+              <p data-i18n="pay.faq3">Q. 기기를 바꾸거나 브라우저 데이터를 지우면 어떻게 되나요? → 같은 이용 코드를 다시 입력하면 새 기기나 지운 뒤에도 다시 열려요(다시 입력한 날부터 6개월 · 1개월 맛보기 코드는 30일). 반려견·루틴·판독 기록은 이 브라우저에만 저장되니, 바꾸기 전에 백업(JSON 파일 저장)으로 옮겨 새 기기에서 불러오세요.</p>
+              <p data-i18n="pay.faq4">Q. 구글 플레이 앱에서도 같은 코드를 쓸 수 있나요? → 네. 앱이 출시되면 지금 받은 같은 코드를 앱에 입력해 추가 결제 없이 그대로 이용할 수 있어요.</p>
+            </div>
+            <div id="planExtrasTop" class="pl-extras-top"></div>
+            <div id="planFlow" class="pl-flow"></div>
+            <div id="planNight"></div>
+            <div id="planCoupon" class="pl-coupon" data-i18n="pay.coupon">🎟️ 첫 검로드 구매 $1 할인 코드: WELCOME1</div>
+            <p class="pl-sub" data-i18n="plan.sub">간식 판독은 무료(1마리)예요. 오늘 루틴·검사지 번역·병원·위치·맡김 공유·다견(2마리 이상)은 6개월 이용권 하나로 열립니다. 국내는 비회원 카카오페이·네이버페이 3초 결제(리틀리 · 선착순 10명 3,900원 · 정가 5,900원), 해외는 검로드($9)에서 결제합니다.</p>
+            <p class="pl-empathy" data-i18n="pay.empathy">밤새 구토할까 걱정될 때 · 병원에서 뭐라고 물어야 할지 모를 때 · 맡길 때 불안할 때</p>
+            <p class="pl-reissue" data-i18n="pay.reissue">🔁 같은 코드를 다시 입력하면 다시 입력한 날부터 6개월이 새로 시작돼요 (1개월 맛보기 코드는 30일)</p>
+            <p class="pay-honest" data-i18n="pay.honest">🙏 얼리버드 초기 구매자분들께 감사드려요 — 아직 많이 팔리지 않은 솔직한 초기 서비스예요. 먼저 사 주신 분들에게 3,900원 특가와 앱 출시 후 추가 결제 없는 연동을 그대로 약속해요.</p>
+            <p class="pl-vetdb" data-i18n="pay.vetdb">전국 5,272개 동물병원 DB (행정안전부 공공데이터)</p>
+            <p class="pl-frame" data-i18n="pay.vetframe">동물병원 초진 상담 15,000원 vs 6개월 3,900원</p>
+            <p class="pl-frame" data-i18n="pay.day">하루 22원꼴 · 커피 한 잔도 안 되는 값</p>
+            <p class="pl-zero" data-i18n="pay.zero">설치 0초 · 회원가입 0초 · 카카오페이 3초</p>
+            <p class="pl-best" data-i18n="plan.best">✓ 리틀리 선착순 10명 3,900원 최저가 · 비회원 카카오페이·네이버페이 3초 결제 · 5~10분 내 코드 발송</p>
+          </div>
+        </details>
       </div>
 
     </div>
@@ -4918,6 +5020,37 @@ var STR = {
   "pay.buyB": ["커피 한 잔 값으로 우리 아이 6개월 케어 · 선착순 3,900원", "6 months of dog care for the price of one coffee · $9", "コーヒー1杯の値段で愛犬の6か月ケア・¥1,200", "一杯咖啡的錢，換狗狗 6 個月照護 · NT$280"],
   "blur.ctaB": ["커피 한 잔 값으로 6개월 케어 · 3,900원", "6 months of care for a coffee · $9", "コーヒー1杯で6か月ケア・¥1,200", "一杯咖啡換 6 個月照護 · NT$280"],
   "plan.buyLittly6B": ["커피 한 잔 값으로 우리 아이 6개월 케어 · 선착순 3,900원", "6 months of dog care for the price of one coffee · ₩3,900 for the first 10", "コーヒー1杯の値段で愛犬の6か月ケア・先着3,900ウォン", "一杯咖啡的錢，換狗狗 6 個月照護 · 限量前 10 名 3,900 韓元"],
+  /* ---- 2026-12-25 이용권 탭 밸런스(비교표·안심칩·코드 입력·접힘) ---- */
+  "plan.lead": ["간식 판독은 무료(1마리). 나머지는 6개월 이용권 하나로 열려요.", "Treat check is free for one dog. Everything else opens with one 6-month pass.", "おやつ判定は無料（1匹）。ほかは6か月利用券ひとつで開きます。", "零食判讀免費（1 隻）。其他功能用一張 6 個月使用券開啟。"],
+  "plan.cmp.h": ["무료 vs 6개월 이용권", "Free vs 6-month pass", "無料 vs 6か月利用券", "免費 vs 6 個月使用券"],
+  "plan.cmp.free": ["무료", "Free", "無料", "免費"],
+  "plan.cmp.pass": ["6개월 이용권", "6-month pass", "6か月利用券", "6 個月使用券"],
+  "plan.cmp.r1": ["간식 판독", "Treat check", "おやつ判定", "零食判讀"],
+  "plan.cmp.f1": ["1마리", "1 dog", "1匹", "1 隻"],
+  "plan.cmp.p1": ["다견 최대 10마리", "Up to 10 dogs", "多頭 最大10匹", "多犬最多 10 隻"],
+  "plan.cmp.r2": ["오늘 루틴", "Daily routine", "ルーティン", "今日日常"],
+  "plan.cmp.f2": ["1단계 맛보기", "1-step preview", "1項目お試し", "1 個步驟體驗"],
+  "plan.cmp.p2": ["전체·달력·연속 일수", "All steps · calendar · streak", "全項目・カレンダー・連続日数", "全部·日曆·連續天數"],
+  "plan.cmp.r3": ["검사지 번역", "Lab report reading", "検査結果", "檢驗報告翻譯"],
+  "plan.cmp.f3": ["1회 체험", "1 free try", "1回お試し", "體驗 1 次"],
+  "plan.cmp.p3": ["계속·추이 그래프·PDF", "Keep going · trend · PDF", "継続・推移グラフ・PDF", "持續·走勢圖·PDF"],
+  "plan.cmp.r4": ["병원·위치", "Vets & places", "病院・場所", "醫院·位置"],
+  "plan.cmp.f4": ["주변 2곳 미리보기", "2 nearby preview", "近く2件プレビュー", "附近 2 家預覽"],
+  "plan.cmp.p4": ["전체 목록·지도·전화", "Full list · map · call", "全リスト・地図・電話", "完整清單·地圖·電話"],
+  "plan.cmp.r5": ["맡김 공유", "Care handover", "お預け共有", "托顧分享"],
+  "plan.cmp.f5": ["예시 미리보기", "Sample preview", "サンプルプレビュー", "範例預覽"],
+  "plan.cmp.p5": ["우리 아이 안내서·카드", "Your dog's sheet · card", "うちの子シート・カード", "自家狗狗說明·卡片"],
+  "plan.chipsAria": ["이용권 안심 안내", "Pass assurance", "利用券の安心案内", "使用券安心說明"],
+  "plan.chip1": ["1회 결제 · 자동결제 없음", "One-time payment · no auto-renewal", "1回決済・自動更新なし", "一次付款·不自動續扣"],
+  "plan.chip2": ["회원가입 없음", "No sign-up", "会員登録なし", "免註冊"],
+  "plan.chip3": ["5~10분 내 코드 메일", "Code emailed in 5–10 min", "5〜10分以内にコードメール", "5~10 分鐘內寄代碼"],
+  "plan.chip4": ["실패 시 100% 환불", "100% refund if it fails", "失敗時は100%返金", "失敗 100% 退款"],
+  "plan.chip5": ["앱 출시 후 추가 결제 없음", "No extra cost in the app", "アプリ公開後も追加決済なし", "App 上架後免再付費"],
+  "plan.codeL": ["이미 이용 코드가 있나요? (AROKKO-XXXX-XXXX)", "Already have a pass code? (AROKKO-XXXX-XXXX)", "利用コードをお持ちですか？（AROKKO-XXXX-XXXX）", "已經有使用代碼了嗎？（AROKKO-XXXX-XXXX）"],
+  "plan.codeN": ["코드는 이 브라우저에만 저장돼요 · 간식 판독은 코드 없이도 무료", "The code stays in this browser only · treat check is free without a code", "コードはこのブラウザにのみ保存されます・おやつ判定はコードなしでも無料", "代碼只存在這個瀏覽器 · 零食判讀不用代碼也免費"],
+  "plan.codeHelp": ["코드를 못 찾겠어요? 메일로 문의", "Lost your code? Email us", "コードが見つかりませんか？メールでお問い合わせ", "找不到代碼？寄信詢問"],
+  "plan.moreT": ["자세한 안내 · 환불 · 코드 분실 · 자주 묻는 질문", "Details · refunds · lost code · FAQ", "詳しい案内・返金・コード紛失・よくある質問", "詳細說明·退款·代碼遺失·常見問題"],
+  "plan.optH": ["다른 기간 옵션", "Other plan lengths", "ほかの期間オプション", "其他期限方案"],
   "ics.title": ["예방접종·약 D-day 캘린더", "Vaccine & medication D-day calendar", "ワクチン・薬 D-dayカレンダー", "疫苗·用藥 D-day 行事曆"],
   "ics.tag": ["이용권 포함", "Included in the pass", "利用券に含む", "使用券包含"],
   "ics.desc": ["오늘 루틴의 매일 일정과 예방접종·약 D-day를 휴대폰 캘린더 앱에 바로 넣을 수 있는 .ics 파일로 내려받아요.", "Download a .ics file that adds today's routine steps and vaccine or medication D-days straight into your phone calendar.", "今日のルーティンとワクチン・薬のD-dayをスマホのカレンダーにすぐ入れられる.icsファイルをダウンロードします。", "下載 .ics 檔，把今日日常與疫苗·用藥 D-day 直接加進手機行事曆。"],
@@ -5619,6 +5752,9 @@ function renderPlans(){
   if(pv) pv.textContent = localPrice();
   var pw = document.querySelector(".pl-card .pl-was");
   if(pw) pw.hidden = (AROKKO_LANG !== "ko");
+  /* 2026-12-25 이용권 탭 코드 입력 도움 링크 — 언어별 제목·본문이 채워진 메일 문의 링크 */
+  var pch = document.getElementById("planCodeHelp");
+  if(pch) pch.setAttribute("href", payMissingHref());
   /* 해외 화면의 하단 Sticky CTA 는 Gumroad 로 보낸다 */
   var sct = document.getElementById("stickyCta");
   if(sct){ sct.setAttribute("href", buyUrl()); sct.setAttribute("data-paybuy", buyChannel()); }
