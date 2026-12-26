@@ -2936,6 +2936,613 @@
   }
 
 </style>
+<style id="spacing-20261226">
+/* ==========================================================================
+   AROKKO UI 여백 개선 (TO-BE) — 2026-12-26
+   · 대상: 모바일(≤899px). 데스크톱(≥900px) 레이아웃은 건드리지 않는다.
+   · 범위: padding / gap / margin / line-height / radius / 그림자 완화만.
+     색·문구·기능·구조·가격·무료/유료 범위·링크·로직은 변경하지 않는다.
+   · 2026-12-20 로컬 시안(work/arokko-ui-spacing-20261220/tobe-spacing.css)을 현재 main 기준으로
+     재적용하고, 그 뒤 추가된 건강 기록 4종·설치 배너·응급/영수증/약/보관함 요소를 보강했다.
+   · 되돌리기: <style id="spacing-20261226"> 블록 하나만 삭제.
+   ========================================================================== */
+/* ==========================================================================
+   AROKKO UI 여백 개선 시안 (TO-BE) — 2026-12-20
+   · 대상: 모바일(≤899px). 데스크톱(≥900px) 레이아웃은 건드리지 않는다.
+   · 범위: padding / gap / margin / line-height / 테두리·그림자 정리만.
+     기능·잠금·GA4·Clarity·링크·문구·로직은 전혀 변경하지 않는다.
+   · 적용: index.html 의 기존 스타일 블록 끝(닫는 태그 직전)에 이 블록을 그대로 덧붙인다(로컬 시안).
+   ========================================================================== */
+@media (max-width:899px){
+  /* ---------- 1. 기본 여백 스케일 (호흡 확대) ---------- */
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}                /* 66px → 76px (독 높이 증가분) */
+  html[data-pay="free"]:not(.app-mode):not(.exit-open) body{padding-bottom:calc(128px + env(safe-area-inset-bottom))} /* 112px → 128px */
+
+  .wrap{padding:8px 16px 30px;gap:15px}                                      /* 6px 14px 26px / gap 13px → 8px 16px 30px / gap 15px */
+  .col-l,.col-r{gap:15px}                                                    /* gap 13px → 15px */
+
+  .card{
+    padding:16px 16px 17px;                                                  /* 14px 14px 15px → 16px 16px 17px */
+    border-radius:16px;                                                      /* 14px → 16px */
+    box-shadow:0 1px 2px rgba(17,17,19,.04);                                 /* 이중 그림자(2겹) → 얇은 1겹(노이즈 완화) */
+  }
+  .sec-head{gap:10px;margin-bottom:12px}                                     /* gap 9px / mb 10px → 10px / 12px */
+  .sec-head h2{font-size:16px;gap:8px;line-height:1.35}                      /* 15.5px / gap 7px → 16px / 8px / lh 1.35 */
+  .hint{margin:9px 2px 0;font-size:11px;line-height:1.6}                     /* mt 8px / 10.5px / lh 1.55 → 9px / 11px / 1.6 */
+
+  /* ---------- 2. 헤더 · 상단 띠 ---------- */
+  .head{padding:calc(14px + env(safe-area-inset-top)) 16px 0}                /* top 13px, 좌우 13px(≤419) → 14px 16px 0 */
+  .head-in{gap:12px}                                                         /* 8px(≤419) → 12px */
+  .brand{gap:11px}                                                           /* 9px(≤419) → 11px */
+  .brand p{margin-top:3px;line-height:1.5}                                   /* mt 2px / lh 1.45 → 3px / 1.5 */
+  .head-util{gap:8px;padding:6px 0 4px}                                      /* gap 6px / 4px 0 3px → 8px / 6px 0 4px */
+  .howto-btn{padding:5px 12px 5px 10px;font-size:11px;gap:6px}               /* 4px 10px 4px 8px / 10.5px / gap 5px → 5px 12px 5px 10px / 11px / 6px */
+  .tape{padding:4px 9px;line-height:1.4}                                     /* 2px 8px → 4px 9px, lh 1.4 */
+  .head-bk{padding:6px 8px;font-size:11px}                                   /* 4px 7px / 10.5px (≤419 4px 6px / 10px) → 6px 8px / 11px */
+
+  .plan-strip{padding:8px 16px 0}                                            /* 6px 14px 0 → 8px 16px 0 */
+  .plan-strip a{padding:9px 13px;gap:5px 8px;line-height:1.5;border-radius:13px} /* 7px 11px / gap 7px / lh 1.35 / r 11px → 9px 13px / 5px 8px / 1.5 / 13px */
+  .plan-strip .ps-more{margin-top:2px;line-height:1.5}                       /* lh 1.35 → 1.5, 위 여유 2px */
+
+  /* ---------- 3. 이용권 섹션 · 페이월 카드 ---------- */
+  .plans{padding:0 16px 28px}                                                /* 0 14px 24px → 0 16px 28px */
+  .pl-inner{padding:16px 14px 17px;border-radius:16px;box-shadow:0 1px 2px rgba(17,17,19,.04)} /* 13px / r 14px / 이중 그림자 → 16px 14px 17px / 16px / 1겹 */
+  .pl-head{gap:6px 10px;margin-bottom:13px}                                  /* gap 4px 9px / mb 10px → 6px 10px / 13px */
+  .pl-sub{line-height:1.7}                                                   /* 1.55 → 1.7 */
+  .pl-grid{gap:13px}                                                         /* 10px → 13px */
+  .pl-card{gap:12px;padding:15px 14px;border-radius:14px}                    /* gap 9px / 12px / r 12px → 12px / 15px 14px / 14px */
+  .pl-inc{gap:6px}                                                           /* 3px → 6px */
+  .pl-inc li{font-size:11.5px;line-height:1.65}                              /* 11px / 1.5 → 11.5px / 1.65 */
+  .pl-inc li::before{top:7px}                                                /* 6px → 7px (줄간격 보정) */
+  .pl-opt{gap:9px}                                                           /* 7px → 9px */
+  .pl-ch{gap:8px;padding:11px 11px 12px}                                     /* gap 6px / 9px 9px 10px → 8px / 11px 11px 12px */
+  .pl-ch ul{gap:4px}                                                         /* 2px → 4px */
+  .pl-ch li{font-size:10.5px;line-height:1.6}                                /* 10px / 1.45 → 10.5px / 1.6 */
+  .pl-ch .pl-buy,.pl-ch .pl-buy2{min-height:46px;padding:8px 6px;font-size:11px;line-height:1.4} /* 42px / 5px 4px / 10.5px / 1.25 → 46px / 8px 6px / 11px / 1.4 */
+  .pl-ch .pl-fee{font-size:9.5px;line-height:1.55;min-height:3.1em}          /* 9px / 1.45 → 9.5px / 1.55 */
+  .pl-status{padding:9px 11px;line-height:1.55}                              /* 7px 10px / 1.5 → 9px 11px / 1.55 */
+
+  /* 1,900원 vs 3,900원 선택 카드 */
+  .pay-two{gap:9px;margin:0 0 12px}                                          /* gap 7px / mb 10px → 9px / 12px */
+  .pay-opt{padding:11px 12px 12px;gap:2px;border-radius:12px}                /* 8px 9px 9px / gap 1px / r 11px → 11px 12px 12px / 2px / 12px */
+  .pay-opt .po-cap{line-height:1.4}                                          /* 기본 → 1.4 */
+  .pay-opt .po-price{line-height:1.2}                                        /* 1.15 → 1.2 */
+  .pay-opt .po-name{font-size:10.5px;line-height:1.5}                        /* 10px / 1.4 → 10.5px / 1.5 */
+  .pay-opt .po-go{margin-top:8px;padding:7px 6px;font-size:11px;line-height:1.35;border-radius:8px} /* mt 5px / 5px 4px / 10.5px / 1.3 / r 7px → 8px / 7px 6px / 11px / 1.35 / 8px */
+
+  /* 페이월 카드 (잠금 탭·시트 공용) */
+  .pay-lock{padding:12px 16px 44px}                                          /* 10px 14px 40px → 12px 16px 44px */
+  .pay-card{padding:20px 17px 19px;border-radius:16px;box-shadow:0 1px 2px rgba(17,17,19,.04)} /* 18px 16px 17px / r 14px / 이중 그림자 → 20px 17px 19px / 16px / 1겹 */
+  .pay-badge{padding:4px 10px;line-height:1.4}                               /* 3px 9px → 4px 10px / lh 1.4 */
+  .pay-card h2{font-size:17.5px;line-height:1.45;margin:13px 0 8px}          /* 17px / 1.35 / 11px 0 6px → 17.5px / 1.45 / 13px 0 8px */
+  .pay-desc{font-size:12.5px;line-height:1.7;margin:0 0 14px}                /* 12px / 1.62 / mb 13px → 12.5px / 1.7 / 14px */
+  .pay-empathy{padding:9px 11px;line-height:1.6;margin:0 0 10px}             /* 7px 9px / 1.55 / mb 9px → 9px 11px / 1.6 / 10px */
+  .pay-save{padding:9px 11px;line-height:1.55;margin:0 0 12px}               /* 7px 9px / 1.5 / mb 10px → 9px 11px / 1.55 / 12px */
+  .pay-reassure{margin:4px 0 8px;font-size:11px;line-height:1.45}            /* 2px 0 6px / 10.5px / 1.4 → 4px 0 8px / 11px / 1.45 */
+  .pay-buy{min-height:50px;padding:11px 12px;font-size:14px;line-height:1.35;border-radius:12px} /* 44px / 7px 10px / 13.5px / 1.3 / r 11px → 50px / 11px 12px / 14px / 1.35 / 12px */
+  .pay-buy2{min-height:44px;margin-top:9px;padding:10px 12px;line-height:1.4;border-radius:11px} /* 38px / mt 7px / 7px 10px / 1.3 / r 10px → 44px / 9px / 10px 12px / 1.4 / 11px */
+  .pay-fee{margin-top:8px;font-size:11px;line-height:1.55}                   /* mt 6px / 10.5px / 1.5 → 8px / 11px / 1.55 */
+  .pay-bestline{margin-top:9px;line-height:1.55}                             /* mt 6px / 1.45 → 9px / 1.55 */
+  .pay-early{margin-top:9px;font-size:11px;line-height:1.55}                 /* mt 7px / 10.5px / 1.5 → 9px / 11px / 1.55 */
+  .pay-last{margin-top:9px;font-size:11px;line-height:1.55}                  /* mt 7px / 10.5px / 1.45 → 9px / 11px / 1.55 */
+  .pay-frame{margin-top:8px;font-size:11px;line-height:1.55}                 /* mt 6px / 10.8px / 1.45 → 8px / 11px / 1.55 */
+  .pay-loss{margin-top:10px;padding:9px 11px;font-size:11px;line-height:1.55} /* mt 8px / 7px 9px / 10.5px / 1.5 → 10px / 9px 11px / 11px / 1.55 */
+  .pay-zero{margin-top:11px;font-size:10.5px;line-height:1.55}               /* mt 9px / 10px / 1.45 → 11px / 10.5px / 1.55 */
+  .pay-steps{gap:5px;margin-top:10px}                                        /* gap 3px / mt 7px → 5px / 10px */
+  .pay-step{gap:2px;padding:9px 4px 8px;border-radius:11px}                  /* gap 1px / 7px 3px 6px / r 10px → 2px / 9px 4px 8px / 11px */
+  .pay-step b{font-size:10.5px;line-height:1.4}                              /* 10px / 1.3 → 10.5px / 1.4 */
+  .pay-step i{font-size:9px;line-height:1.4}                                 /* 8.6px / 1.3 → 9px / 1.4 */
+  .pay-refund{margin-top:11px;padding:9px 11px;font-size:11.5px;line-height:1.45} /* mt 8px / 6px 9px / 11px / 1.35 → 11px / 9px 11px / 11.5px / 1.45 */
+  .pay-trust{margin-top:11px;padding:10px 11px;line-height:1.55}             /* mt 9px / 8px 10px / 1.45 → 11px / 10px 11px / 1.55 */
+  .pay-faq{gap:7px;margin-top:10px;padding:11px 11px}                        /* gap 5px / mt 7px / 9px 10px → 7px / 10px / 11px 11px */
+  .pay-faq p{font-size:11px;line-height:1.65}                                /* 10.5px / 1.55 → 11px / 1.65 */
+  .pay-cmp{margin-top:12px;padding:12px 12px 13px;border-radius:12px}        /* mt 10px / 9px 10px 10px / r 11px → 12px / 12px 12px 13px / 12px */
+  .pay-cmp-h{font-size:11px;margin-bottom:8px;line-height:1.4}               /* 10.5px / mb 6px → 11px / 8px / 1.4 */
+  .pay-cmp-grid{gap:9px}                                                     /* 7px → 9px */
+  .pay-cmp-col{padding:9px 10px 10px;border-radius:10px}                     /* 7px 8px 8px / r 9px → 9px 10px 10px / 10px */
+  .pay-cmp-col ul{gap:4px}                                                   /* 2px → 4px */
+  .pay-cmp-col li{font-size:10px;line-height:1.6}                            /* 9.8px / 1.45 → 10px / 1.6 */
+  .pay-coupon{margin-top:10px;padding:9px 11px;line-height:1.55}             /* mt 8px / 7px 9px / 1.5 → 10px / 9px 11px / 1.55 */
+  .pay-night{margin-top:10px;padding:10px 11px;line-height:1.6}              /* mt 8px / 8px 10px / 1.5 → 10px / 10px 11px / 1.6 */
+  .pay-alt{margin-top:10px;line-height:1.6}                                  /* mt 7px / 1.55 → 10px / 1.6 */
+  .pay-codebox{margin-top:18px;padding-top:16px}                             /* mt 15px / pt 14px → 18px / 16px */
+  .pay-codebox>label{margin-bottom:8px}                                      /* 6px → 8px */
+  .pay-form{gap:8px}                                                         /* 7px → 8px */
+  .pay-form input{height:46px}                                               /* 42px → 46px */
+  .pay-go{height:46px}                                                       /* 42px → 46px */
+  .pay-msg{margin-top:9px;line-height:1.55}                                  /* mt 7px / 1.5 → 9px / 1.55 */
+  .pay-note{margin-top:14px;font-size:11px;line-height:1.65}                 /* mt 12px / 10.5px / 1.6 → 14px / 11px / 1.65 */
+  .pay-keep{margin-top:11px;padding:10px 11px;line-height:1.65}              /* mt 9px / 8px 10px / 1.55 → 11px / 10px 11px / 1.65 */
+
+  /* 시트 공통 */
+  .sheet-body{padding:12px 16px calc(22px + env(safe-area-inset-bottom))}    /* 10px 16px 18px → 12px 16px 22px */
+  .sheet-grip{margin-bottom:10px}                                            /* 8px → 10px */
+  .sheet h3{margin:4px 0 14px;line-height:1.4}                               /* 2px 0 12px → 4px 0 14px / 1.4 */
+  .sheet-actions{gap:9px;margin-top:16px}                                    /* gap 7px / mt 14px → 9px / 16px */
+  .sheet-actions .btn-primary{padding:12px;font-size:14px}                   /* 10px → 12px */
+  .btn-primary{padding:13px 18px}                                            /* 10px 16px → 13px 18px */
+  .btn-ghost{padding:8px 13px;font-size:12px}                                /* 5px 10px / 11.5px → 8px 13px / 12px */
+
+  /* ---------- 4. ② 간식 판독 탭 ---------- */
+  .dog-bar{gap:10px;padding:3px 1px}                                         /* gap 8px / 2px 1px → 10px / 3px 1px */
+  .dog-card{padding:11px 9px 11px 11px;border-radius:14px}                   /* 8px 7px 8px 9px / r 12px → 11px 9px 11px 11px / 14px */
+  .dog-toggle{grid-template-columns:42px minmax(0,1fr);column-gap:9px;row-gap:7px} /* 38px / gap 8px,5px → 42px / 9px,7px */
+  .dog-av{width:42px;height:42px}                                            /* 38px → 42px */
+  .dog-edit{top:6px;right:4px}                                               /* 4px / 2px → 6px / 4px */
+  .dog-name{font-size:14.5px;line-height:1.45}                               /* 14px / 1.35 → 14.5px / 1.45 */
+  .dog-breed{font-size:10.5px;line-height:1.5;margin-top:2px}                /* 10px / 1.4 / 1px → 10.5px / 1.5 / 2px */
+  .dog-tags{gap:5px}                                                         /* 3px → 5px */
+  .tag{line-height:1.75;padding:0 7px 0 5px}                                 /* 1.6 / 0 6px 0 4px → 1.75 / 0 7px 0 5px */
+  .chip-all{padding:7px 13px;font-size:12px;line-height:1.3}                 /* 5px 11px / 11.5px → 7px 13px / 12px */
+  .dog-count{padding:3px;gap:3px}                                            /* 2px / 2px → 3px / 3px */
+  .dc-btn{width:26px;height:26px}                                            /* 24px (≤419 23px) → 26px */
+  .dc-n{min-width:30px;font-size:10.5px}                                     /* 32px / 10.5px (≤419 29px / 10px) → 30px / 10.5px */
+
+  .tabs{gap:4px;padding:4px;border-radius:11px}                              /* gap 3px / pad 3px / r 10px → 4px / 4px / 11px */
+  .tabs button{padding:7px 11px;font-size:12px;border-radius:9px}            /* 5px 10px / 11.5px / r 8px → 7px 11px / 12px / 9px */
+
+  .quick-sample{padding:13px 14px;margin:0 0 14px;gap:11px}                  /* 10px 12px / mb 11px / gap 9px → 13px 14px / 14px / 11px */
+  .quick-sample .qs-ic{width:30px;height:30px;font-size:14px}                /* 26px / 13px → 30px / 14px */
+  .quick-sample .qs-tx{gap:2px}                                              /* 1px → 2px */
+  .quick-sample .qs-tx b{font-size:14px;line-height:1.45}                    /* 13.5px / 1.35 → 14px / 1.45 */
+  .quick-sample .qs-tx i{font-size:11px;line-height:1.5}                     /* 10.5px / 1.4 → 11px / 1.5 */
+  .flabel{margin-bottom:8px}                                                 /* 6px → 8px */
+  #ing{padding:13px 14px;line-height:1.7;min-height:124px}                   /* 10px 12px / 1.65 / 118px → 13px 14px / 1.7 / 124px */
+  .row{gap:11px;margin-top:12px}                                             /* gap 9px / mt 9px → 11px / 12px */
+  .samples{margin-top:14px;padding-top:13px}                                 /* mt 11px / pt 10px → 14px / 13px */
+  .samples-label{font-size:11px;margin-bottom:8px}                           /* 10.5px / mb 6px → 11px / 8px */
+  .pills{gap:8px}                                                            /* 6px → 8px */
+  .pill{padding:8px 12px;font-size:12px;line-height:1.4}                     /* 6px 10px / 11.5px → 8px 12px / 12px / 1.4 */
+  .photo-drop{padding:20px 14px}                                             /* 16px 12px → 20px 14px */
+  .btn-photo{padding:11px 16px;font-size:13.5px}                             /* 9px 15px / 13px → 11px 16px / 13.5px */
+  .minor{margin-top:10px;font-size:11px;line-height:1.6}                     /* mt 8px / 10.5px / 1.5 → 10px / 11px / 1.6 */
+  .honest{margin-top:14px;padding:13px 14px;border-radius:14px}              /* mt 11px / 11px 12px / r 12px → 14px / 13px 14px / 14px */
+  .honest strong{font-size:12.5px;line-height:1.4}                           /* 12px → 12.5px / 1.4 */
+  .honest p{margin-top:8px;font-size:12px;line-height:1.7}                   /* mt 6px / 11.5px / 1.6 → 8px / 12px / 1.7 */
+
+  /* 결과 카드 */
+  .personal-band{padding:11px 13px;margin:0 0 12px;gap:9px;border-radius:14px} /* 9px 12px / mb 10px / r 12px → 11px 13px / 12px / 14px */
+  .personal-band .pb-d{line-height:1.5}                                      /* 1.4 → 1.5 */
+  .empty{padding:26px 16px 28px;gap:12px}                                    /* 20px 14px 22px / gap 10px → 26px 16px 28px / 12px */
+  .empty p{font-size:12.5px;line-height:1.75}                                /* 12px / 1.65 → 12.5px / 1.75 */
+  .rc{padding:15px 15px 16px;margin-bottom:14px;border-radius:16px;box-shadow:0 1px 2px rgba(17,17,19,.04)} /* 11px 12px 12px / mb 11px / r 14px / 이중 그림자 → 15px 15px 16px / 14px / 16px / 1겹 */
+  .rc-top{gap:11px}                                                          /* 9px → 11px */
+  .rc-top .dog-av{width:44px;height:44px}                                    /* 40px → 44px */
+  .rc-name{font-size:16px;line-height:1.45}                                  /* 15.5px / 1.4 → 16px / 1.45 */
+  .rc-sub{margin-top:2px;line-height:1.5}                                    /* mt 1px / 1.45 → 2px / 1.5 */
+  .rc-ok{margin-top:12px;line-height:1.7}                                    /* mt 10px / 1.6 → 12px / 1.7 */
+  .rc-note{margin-top:10px;font-size:11.5px;line-height:1.7}                 /* mt 8px / 11px / 1.6 → 10px / 11.5px / 1.7 */
+  .hits{margin-top:11px}                                                     /* 9px → 11px */
+  .hit{padding:9px 0;gap:8px;font-size:12.5px;line-height:1.6}               /* 6px 0 / gap 7px / 12px / 1.5 → 9px 0 / 8px / 12.5px / 1.6 */
+  .hit:first-child{padding-top:4px}                                          /* 2px → 4px */
+  .hit .why{font-size:11px;margin-top:2px;line-height:1.55}                  /* 10.5px / 1px / 1.5 → 11px / 2px / 1.55 */
+  .chips{gap:6px;margin-top:9px}                                             /* gap 4px / mt 7px → 6px / 9px */
+  .chip{padding:3px 8px;line-height:1.6}                                     /* 2px 6px / 1.5 → 3px 8px / 1.6 */
+
+  /* 샘플 판독 카드 */
+  .qs-card{padding:15px 15px 16px}                                           /* 11px 12px 12px → 15px 15px 16px */
+  .qs-head{gap:7px;margin-bottom:11px}                                       /* gap 6px / mb 9px → 7px / 11px */
+  .qs-snack{margin-top:10px;font-size:11.5px;line-height:1.6}                /* mt 8px / 11px / 1.5 → 10px / 11.5px / 1.6 */
+  .qs-bands{gap:8px;margin-top:11px}                                         /* gap 6px / mt 9px → 8px / 11px */
+  .qs-band{gap:9px;padding:10px 11px;border-radius:12px}                     /* gap 8px / 7px 9px / r 10px → 9px / 10px 11px / 12px */
+  .qs-band .qs-k{font-size:11px;line-height:1.6}                             /* 10.5px / 1.5 → 11px / 1.6 */
+  .qs-band .qs-v{font-size:11.5px;line-height:1.65}                          /* 11px / 1.55 → 11.5px / 1.65 */
+  .qs-band .qs-v ul{gap:6px}                                                 /* 4px → 6px */
+  .qs-band .qs-v li span{font-size:11px;line-height:1.55;margin-top:2px}     /* 10.5px / 1.45 / 1px → 11px / 1.55 / 2px */
+  .qs-band .qs-v .qs-none{font-size:11px}                                    /* 10.5px → 11px */
+  .qs-note{margin-top:11px;font-size:10.5px;line-height:1.6}                 /* mt 9px / 10px / 1.5 → 11px / 10.5px / 1.6 */
+  .qs-cta{margin:0 0 14px;padding:15px 15px 16px}                            /* mb 11px / 12px 13px 13px → 14px / 15px 15px 16px */
+  .qs-cta b{font-size:14.5px;line-height:1.45;margin-bottom:4px}             /* 14px / 1.4 / 3px → 14.5px / 1.45 / 4px */
+  .qs-cta p{margin-bottom:12px;font-size:11.5px;line-height:1.65}            /* mb 10px / 11px / 1.55 → 12px / 11.5px / 1.65 */
+
+  /* 잠금(블러) 카드 */
+  .rc-lock{margin-top:12px;border-radius:14px;min-height:158px}              /* mt 10px / r 12px / 152px → 12px / 14px / 158px */
+  .rc-lockover{gap:6px;padding:14px 14px 12px}                               /* gap 4px / 12px 12px 10px → 6px / 14px 14px 12px */
+  .rc-lockover b{font-size:13px;line-height:1.5}                             /* 12.5px / 1.4 → 13px / 1.5 */
+  .rc-lockover .sub{font-size:11px;line-height:1.55}                         /* 10.5px / 1.45 → 11px / 1.55 */
+  .rc-lockover .blur-buy,.rc-lockover .code-cta{margin-top:6px;min-height:44px;padding:10px 16px;font-size:12.5px} /* mt 3px / 40px / 8px 14px / 12px → 6px / 44px / 10px 16px / 12.5px */
+  .blur-buy,.code-cta{min-height:50px;padding:12px 18px;font-size:13.5px;line-height:1.35;border-radius:13px;box-shadow:0 8px 18px -10px rgba(17,17,19,.45),0 0 0 3px rgba(255,255,255,.92)} /* 46px / 10px 16px / 13px / 1.25 / r 12px → 50px / 12px 18px / 13.5px / 1.35 / 13px */
+
+  /* 대체 간식 · 공유 카드 · 기록 */
+  .alt-card{padding:15px 15px 16px;margin-bottom:14px}                       /* 12px 13px / mb 11px → 15px 15px 16px / 14px */
+  .alt-list{gap:8px}                                                         /* 6px → 8px */
+  .alt-item{padding:10px 12px}                                               /* 8px 10px → 10px 12px */
+  .alt-item b{font-size:13px;line-height:1.5}                                /* 12.5px / 1.4 → 13px / 1.5 */
+  .alt-item span{margin-top:2px;font-size:11px;line-height:1.55}             /* mt 1px / 10.5px / 1.45 → 2px / 11px / 1.55 */
+  .sc-bar{margin:14px 0 5px}                                                 /* 11px 0 3px → 14px 0 5px */
+  .sc-open{padding:13px 15px;gap:11px}                                       /* 11px 14px / gap 10px → 13px 15px / 11px */
+  .sc-open-tx b{line-height:1.45}                                            /* 1.35 → 1.45 */
+  .sc-open-tx span{line-height:1.5;margin-top:2px}                           /* 1.4 / 1px → 1.5 / 2px */
+  .banner{padding:13px 14px;margin-bottom:14px}                              /* 11px 12px / mb 11px → 13px 14px / 14px */
+  .banner ul{line-height:1.7}                                                /* 1.65 → 1.7 */
+  .hist-item{gap:9px;padding:3px 0}                                          /* gap 8px / 2px 0 → 9px / 3px 0 */
+  .hist-open{padding:10px 2px;gap:10px}                                      /* 8px 2px / 9px → 10px 2px / 10px */
+  .hist-name{line-height:1.45}                                               /* 기본 → 1.45 */
+  .hist-meta{margin-top:2px;line-height:1.45}                                /* mt 1px → 2px / 1.45 */
+
+  /* 간식 탭 하단 카드들 */
+  .kcal-grid{gap:8px;margin-top:10px}                                        /* gap 6px / mt 8px → 8px / 10px */
+  .kcal-out{margin-top:11px;padding:11px 12px}                               /* mt 9px / 9px 11px → 11px / 11px 12px */
+  .bl-btn{padding:11px 13px;margin-top:11px;gap:10px}                        /* 9px 11px / mt 9px / gap 8px → 11px 13px / 11px / 10px */
+  .bl-btn .bl-tx b{line-height:1.45}                                         /* 1.35 → 1.45 */
+  .bl-btn .bl-tx span{line-height:1.5}                                       /* 1.4 → 1.5 */
+  .em-chips{gap:7px;margin:10px 0 8px}                                       /* gap 5px / 8px 0 6px → 7px / 10px 0 8px */
+  .em-chip{padding:7px 12px;font-size:11.5px}                                /* 5px 10px / 11px → 7px 12px / 11.5px */
+  .em-search input{height:42px}                                              /* 38px → 42px */
+  .em-out{margin-top:10px}                                                   /* 8px → 10px */
+  .em-res{padding:12px 13px}                                                 /* 10px 11px → 12px 13px */
+  .wt-list{gap:8px;margin-top:10px}                                          /* gap 6px / mt 8px → 8px / 10px */
+  .wt-row{padding:10px 11px;gap:9px}                                         /* 8px 10px / gap 8px → 10px 11px / 9px */
+  .rep-card{margin-top:14px;padding:14px 15px}                               /* mt 11px / 12px 13px → 14px / 14px 15px */
+  .pwa-card{margin-top:14px;padding:13px 14px}                               /* mt 11px / 11px 12px → 14px / 13px 14px */
+
+  /* ---------- 5. ① 오늘 루틴 탭 ---------- */
+  .rt-hero{gap:12px}                                                         /* 10px → 12px */
+  .rt-top{gap:14px}                                                          /* 12px → 14px */
+  .rt-date .wd{margin-bottom:3px;line-height:1.4}                            /* 1px → 3px / 1.4 */
+  .rt-date b{line-height:1.25}                                               /* 기본 → 1.25 */
+  .rt-right{gap:12px}                                                        /* 10px → 12px */
+  .rt-streak{padding:7px 13px;font-size:12px;line-height:1.3}                /* 5px 11px / 11.5px → 7px 13px / 12px / 1.3 */
+  .rt-next{gap:8px;padding:10px 12px;font-size:12.5px;line-height:1.45;border-radius:12px} /* gap 7px / 8px 11px / 12px / 1.4 / r 10px → 8px / 10px 12px / 12.5px / 1.45 / 12px */
+  .rt-prog{gap:10px;margin:12px 2px 0}                                       /* gap 8px / 10px 2px 0 → 10px / 12px 2px 0 */
+  .rt-bar{height:6px}                                                        /* 5px → 6px */
+  .rt-prog span{font-size:11px}                                              /* 10.5px → 11px */
+  .rt-step{padding:14px 14px;margin-top:12px;border-radius:14px}             /* 10px 11px / mt 9px / r 12px → 14px 14px / 12px / 14px */
+  .rt-h{gap:9px}                                                             /* 7px → 9px */
+  .rt-n{width:24px;height:24px;font-size:12px}                               /* 21px / 11px → 24px / 12px */
+  .rt-time{font-size:12.5px}                                                 /* 12px → 12.5px */
+  .rt-name{font-size:13px;line-height:1.45}                                  /* 12.5px / 1.35 → 13px / 1.45 */
+  .rt-badge{padding:4px 10px;font-size:10px;line-height:1.3}                 /* 2px 8px / 9.5px → 4px 10px / 10px / 1.3 */
+  .rt-bell{width:30px;height:30px;border-radius:9px}                         /* 26px / r 8px → 30px / 9px */
+  .rt-dogs{gap:7px;margin-top:11px}                                          /* gap 5px / mt 8px → 7px / 11px */
+  .rt-dog{gap:5px;padding:4px 10px 4px 4px;font-size:11.5px}                 /* gap 4px / 3px 8px 3px 3px / 11px → 5px / 4px 10px 4px 4px / 11.5px */
+  .rt-dog img{width:22px;height:22px}                                        /* 20px → 22px */
+  .rt-acts{gap:8px;margin-top:12px}                                          /* gap 6px / mt 9px → 8px / 12px */
+  .rt-btn{padding:8px 13px;font-size:12px;border-radius:10px}                /* 5px 11px / 11.5px / r 8px → 8px 13px / 12px / 10px */
+  .rt-lock{margin-top:11px;font-size:11px;line-height:1.5}                   /* mt 8px / 10.5px / 1.4 → 11px / 11px / 1.5 */
+  .rt-cal{gap:8px;margin-top:12px}                                           /* gap 6px / mt 9px → 8px / 12px */
+  .rt-cal-h b{font-size:15px}                                                /* 14.5px → 15px */
+  .rt-cal-wd,.rt-cal-g{gap:5px}                                              /* 4px → 5px */
+  .rt-cd{min-height:40px;padding:7px 1px 6px}                                /* 36px / 5px 1px 4px → 40px / 7px 1px 6px */
+  .rt-cd b{font-size:12px}                                                   /* 11.5px → 12px */
+  .rt-add{margin-top:12px;padding:11px;font-size:12.5px}                     /* mt 10px / 9px / 12px → 12px / 11px / 12.5px */
+  .rt-addform{margin-top:12px;padding:13px 13px;gap:9px}                     /* mt 10px / 10px 11px / gap 7px → 12px / 13px 13px / 9px */
+  .rt-af-acts{gap:8px;margin-top:4px}                                        /* gap 6px / mt 2px → 8px / 4px */
+  .rt-af-acts .rt-btn{padding:10px;font-size:12.5px}                         /* 8px / 12px → 10px / 12.5px */
+  .rt-erow{gap:10px;margin-top:9px}                                          /* gap 9px / mt 7px → 10px / 9px */
+
+  /* 루틴 탭의 '우리 아이들' (2열 컴팩트 카드) — 가로 폭은 유지해 '골든리트리버 · 3살' 잘림 방지, 세로 여백만 확대 */
+  .rt-dogs-card .dog-bar{gap:6px}                                            /* 6px 유지(2열 폭 보존) */
+  .rt-dogs-card .dog-card{padding:9px 6px 9px 8px}                           /* 6px 6px 6px 8px → 9px 6px 9px 8px (세로 +3px) */
+  .rt-dogs-card .dog-toggle{grid-template-columns:30px minmax(0,1fr);column-gap:7px} /* 30px / 7px 유지 */
+  .rt-dogs-card .dog-av{width:30px;height:30px}                              /* 30px 유지 */
+  .rt-dogs-card .dog-name{font-size:13px;line-height:1.4}                    /* 13px / 1.35 → 13px / 1.4 */
+  .rt-dogs-card .dog-breed{font-size:9.5px;line-height:1.45;margin-top:1px}  /* 9.5px / 1.4 / 1px → 9.5px / 1.45 / 1px */
+  .rt-dogs-card .dog-edit{top:6px;right:3px}                                 /* 4px / 2px → 6px / 3px */
+  .rt-dogs-card .hint{margin-top:9px}                                        /* 6px → 9px */
+
+  /* 무료 루틴 맛보기 카드 */
+  .pay-lock .rt-teaser,.pay-lock .pz-teaser,.pay-lock .st-teaser{gap:13px}   /* 11px → 13px */
+  .rt-tcard,.pz-tcard,.st-tcard{padding:18px 16px 17px}                      /* 15px 15px 14px → 18px 16px 17px */
+  .rt-tcard h2,.pz-tcard h2,.st-tcard h2{margin:11px 0 6px;font-size:17.5px;line-height:1.4} /* 9px 0 4px / 17px / 1.35 → 11px 0 6px / 17.5px / 1.4 */
+  .rt-tdesc,.pz-desc,.st-desc{margin:0 0 13px;font-size:12px;line-height:1.7} /* 11.5px / 1.62 / mb 11px → 12px / 1.7 / 13px */
+  .rt-titem{gap:12px;padding:14px 14px;border-radius:14px}                   /* gap 10px / 11px 12px / r 12px → 12px / 14px 14px / 14px */
+  .rt-tname{font-size:13.5px;line-height:1.45}                               /* 13px / 1.35 → 13.5px / 1.45 */
+  .rt-ttime{font-size:11px;line-height:1.45;margin-top:1px}                  /* 10.5px → 11px / 1.45 / 1px */
+  .rt-tdog{padding:4px 10px 4px 4px;font-size:11.5px}                        /* 3px 8px 3px 3px / 11px → 4px 10px 4px 4px / 11.5px */
+  .rt-tdog img{width:22px;height:22px}                                       /* 20px → 22px */
+  .rt-tmore{padding:15px 15px 17px;border-radius:16px}                       /* 12px 13px / r 14px → 15px 15px 17px / 16px */
+  .rt-tmore-t{margin:0 0 10px;line-height:1.4}                               /* mb 8px → 10px / 1.4 */
+  .rt-tmore-list{gap:9px}                                                    /* 7px → 9px */
+  .rt-tmore-row{gap:9px;padding:11px 12px;font-size:12.5px}                  /* gap 8px / 9px 10px / 12px → 9px / 11px 12px / 12.5px */
+  .rt-tmore-cover{padding:18px 16px 14px;gap:6px}                            /* 16px 14px 12px / gap 4px → 18px 16px 14px / 6px */
+  .rt-tmore-cover .lk2{width:34px;height:34px}                               /* 30px → 34px */
+  .rt-tmore-cover b{font-size:13.5px;line-height:1.5}                        /* 13px / 1.4 → 13.5px / 1.5 */
+  .rt-tmore-cover .sub{font-size:11px;line-height:1.55}                      /* 10.5px / 1.45 → 11px / 1.55 */
+
+  /* ---------- 6. 하단 탭바 · 고정 CTA ---------- */
+  .tabbar{padding:6px 4px calc(7px + env(safe-area-inset-bottom));gap:2px}   /* 4px 3px calc(5px) / gap 1px → 6px 4px calc(7px) / 2px */
+  .tabbar button{gap:3px;padding:6px 0 5px;font-size:10px;line-height:1.35}  /* ≤470: gap 1px / 5px 0 4px / 10px / 1.25 → 3px / 6px 0 5px / 10px / 1.35 */
+  .tabbar .ico{width:34px;height:26px;border-radius:10px}                    /* ≤470: 30px×23px / r 8px → 34px×26px / 10px */
+  .tabbar .ico svg{width:18px;height:18px}                                   /* ≤470: 16.5px → 18px (잠금 배지 .lk svg 10px 는 유지) */
+  .sticky-cta{min-height:46px;padding:10px 12px;font-size:13px;line-height:1.4} /* 42px / 8px 12px / 12.5px / 1.25 → 46px / 10px 12px / 13px / 1.4 */
+
+  /* ---------- 7. 하단 안내 ---------- */
+  .page-note{margin-top:10px;padding:0 16px calc(18px + env(safe-area-inset-bottom));line-height:1.6} /* mt 6px / 1.5 → 10px / 1.6 */
+  .about{margin-top:22px;padding:20px 16px 12px;line-height:1.85}            /* mt 18px / 18px 16px 10px / 1.8 → 22px / 20px 16px 12px / 1.85 */
+
+  /* ================================================================
+     여백 보강 — 2026-12-21~25 추가분 (건강 기록 4종·설치 배너·응급/영수증/약/보관함·검사지 도구 등)
+     ================================================================ */
+
+  /* ---------- 8. 헤더 아래 한 줄 카피 · 홈 화면 추가 배너 ---------- */
+  .hero-line{margin:12px auto 0;padding:0 16px;font-size:11.5px;line-height:1.55}
+  .pwa-banner{margin:12px auto 0;padding:0 16px}
+  .pwa-banner-in{gap:9px;padding:11px 12px;border-radius:13px}
+  .pwa-banner-tx{font-size:11.5px;line-height:1.5}
+  .pwa-banner-btn{min-height:34px;padding:0 11px;border-radius:9px;font-size:11px}
+  .pwa-banner-x{width:30px;height:30px;font-size:13px}
+
+  /* ---------- 9. 읽은 원재료 배지 · 결과 맥락 CTA ---------- */
+  .ing-read{gap:9px;margin:0 0 12px;padding:10px 12px;border-radius:13px}
+  .ing-read .ir-badge{padding:7px 13px;font-size:13px}
+  .ing-read .ir-hint{font-size:11px;line-height:1.55}
+  .sc-score{gap:6px;margin:0 0 11px}
+  .sc-score-i{padding:3px 10px;font-size:11px}
+  .snack-ctas{gap:8px;margin:12px 0 0}
+  .sc-cta{min-height:46px;padding:10px 12px;font-size:12.5px;border-radius:12px}
+  .vetform-cta{gap:7px;margin:12px 0 0}
+  .vetform-btn{min-height:48px;padding:10px 12px;font-size:13px;border-radius:12px}
+
+  /* ---------- 10. 페이월 신규 요소 (12/21 전환 30선) ---------- */
+  .pay-stamps{gap:6px;margin:10px 0 0}
+  .pay-stamp{padding:4px 10px;font-size:10px;line-height:1.45}
+  .pay-breakdown{margin:10px 0 10px}
+  .pay-breakdown .pb-m{font-size:12px;line-height:1.5}
+  .pay-breakdown .pb-c{margin-top:3px;font-size:11px;line-height:1.5}
+  .pay-clock{gap:6px;margin:10px 0 0;padding:9px 11px;font-size:11px;line-height:1.55;border-radius:10px}
+  .pay-mailprev{margin:11px 0 0;padding:10px 11px}
+  .pay-mailprev .mp-body p{font-size:10.5px;line-height:1.55}
+  .pay-missing{margin:10px 0 0}
+  .pay-missing .pm-btn{min-height:40px;margin-top:6px;padding:8px 13px;font-size:11.5px}
+  .pay-vetprev{min-height:40px;margin:10px 0 0;padding:9px 12px;font-size:11.5px;line-height:1.4}
+  .pay-anx{margin:11px 0 0}
+  .pay-anx .ax-h{padding:10px 12px;font-size:11px}
+  .pay-anx summary{padding:10px 12px;font-size:11.2px;line-height:1.5}
+  .pay-anx .ax-a{padding:0 12px 10px;font-size:11px;line-height:1.6}
+  .pay-maker{margin:3px 0 10px;font-size:11px;line-height:1.55}
+  .pay-keepnow{margin:9px 0 0;padding:9px 11px;font-size:11px;line-height:1.5;border-radius:10px}
+  .pay-gumnote{margin:8px 0 0;font-size:11px;line-height:1.45}
+  .pay-three{gap:7px;margin:0 0 12px}
+  .pay-three .pay-opt{padding:9px 7px 10px}
+  .pay-reissue,.pl-reissue{margin:0 0 11px;padding:9px 11px;line-height:1.55}
+  .vp-doc{padding:13px 14px;border-radius:13px}
+  .vp-head{padding-bottom:8px;margin-bottom:9px}
+  .vp-line{margin:0 0 9px;padding:8px 10px;font-size:11px;line-height:1.55}
+  .vp-ask ol{line-height:1.7}
+  .vp-disc{margin:11px 0 0;font-size:10.5px;line-height:1.55}
+
+  /* ---------- 11. 건강 기록 4종 (체중·BCS / 복약 / 배변·구토 / 음수량) ---------- */
+  .hl-save{padding:3px 10px;font-size:10px}
+  .hl-lead{margin:0 0 11px}
+  .hl-dogs{gap:8px;margin:3px 0 11px}
+  .hl-dog{gap:6px;min-height:38px;padding:5px 12px 5px 6px;font-size:12px}
+  .hl-dog .dog-pic{width:24px;height:24px}
+  .hl-tabs{gap:5px;padding:4px;border-radius:12px}
+  .hl-tab{min-height:40px;padding:7px 2px;font-size:11.5px;line-height:1.3;border-radius:9px}
+  .hl-panel{margin-top:12px}
+  .hl-form{gap:9px}
+  .hl-row{gap:8px}
+  .hl-f{gap:4px;font-size:10.5px}
+  .hl-f input,.hl-form>input[type="text"],.hl-form>input[type="number"],
+  .hl-row>input[type="datetime-local"]{height:42px;padding:0 11px;font-size:12.5px;border-radius:10px}
+  .hl-add{min-height:42px;padding:0 16px;font-size:12px;border-radius:10px}
+  .hl-btns{gap:8px}
+  .hl-cancel{min-height:42px;padding:0 12px;font-size:11.5px;border-radius:10px}
+  .hl-bcs{gap:5px}
+  .hl-bcs-row{gap:5px}
+  .hl-bcs-b{height:38px;font-size:12px;border-radius:9px}
+  .hl-bcs-legend{gap:4px;font-size:10px;line-height:1.55}
+  .hl-note{margin:10px 0 0;font-size:10.5px;line-height:1.6}
+  .hl-chart{margin-top:11px;padding:8px 5px 4px;border-radius:12px}
+  .hl-chart .hl-empty{padding:18px 10px}
+  .hl-sum{margin:9px 0 0;font-size:11.5px;line-height:1.55}
+  .hl-empty{padding:8px 2px;font-size:11.5px;line-height:1.6}
+  .hl-list{gap:7px;margin-top:10px}
+  .hl-item{gap:7px;padding:9px 11px;font-size:11.5px;line-height:1.45;border-radius:11px}
+  .hl-i-date{font-size:10.5px}
+  .hl-i-kg{font-size:11.5px}
+  .hl-i-kg b{font-size:13.5px}
+  .hl-i-bcs{padding:3px 8px;font-size:10px}
+  .hl-i-btn{padding:6px 8px;font-size:10.5px}
+  .hl-i-x{width:28px;height:28px}
+  .hl-slots{gap:6px}
+  .hl-slot{min-height:40px;font-size:12px;border-radius:10px}
+  .hl-med-head{gap:9px;margin:4px 1px 8px;font-size:11px}
+  .hl-med-head b{font-size:13px}
+  .hl-today{gap:8px;margin-top:10px}
+  .hl-med{padding:11px 12px;border-radius:12px}
+  .hl-med-h{gap:7px}
+  .hl-med-nm{font-size:13px;line-height:1.45}
+  .hl-med-sl{padding:2px 8px;font-size:10px}
+  .hl-med-memo{margin:4px 0 0;font-size:11px;line-height:1.55}
+  .hl-checks{gap:6px;margin-top:9px}
+  .hl-check{gap:6px;min-height:38px;padding:4px 12px 4px 6px;font-size:11.5px}
+  .hl-med-time{margin:8px 0 0;font-size:11px;line-height:1.55}
+  .hl-medrow-nm{font-size:12px;line-height:1.45}
+  .hl-warn{margin:0 0 10px;padding:10px 12px;font-size:11px;line-height:1.6;border-radius:11px}
+  .hl-kinds{gap:6px}
+  .hl-kind{min-height:42px;font-size:12.5px;border-radius:10px}
+  .hl-chips,.hl-filters{gap:6px}
+  .hl-filters{margin:11px 0 0}
+  .hl-chip{min-height:36px;padding:5px 12px;font-size:11.5px}
+  .hl-photo-row{gap:8px}
+  .hl-photo-btn{min-height:38px;padding:0 12px;font-size:11.5px;border-radius:10px}
+  .hl-log-list{gap:8px;margin-top:11px}
+  .hl-log{gap:9px;padding:10px 11px;border-radius:12px}
+  .hl-log-memo{margin:5px 0 0;font-size:12px;line-height:1.55}
+  .hl-wtop{gap:12px}
+  .hl-wnum b{font-size:32px}
+  .hl-wrec{font-size:11px;line-height:1.55}
+  .hl-wbar{margin-top:10px}
+  .hl-wbar-l{margin-top:4px;font-size:9.5px}
+  .hl-wstat{margin:8px 0 0;font-size:11.5px;line-height:1.55}
+  .hl-wbtns{gap:6px;margin-top:10px}
+  .hl-wbtn{min-height:44px;font-size:13px;border-radius:11px}
+  .hl-wcustom{gap:8px;margin-top:8px}
+  .hl-wcustom input{height:42px;padding:0 11px;font-size:12.5px;border-radius:10px}
+  .hl-wc-h{margin:14px 0 0}
+  .hl-wc{gap:5px;margin-top:8px}
+
+  /* ---------- 12. 프로필 나이·검진 상자 ---------- */
+  .age-box{margin:4px 0 12px;padding:12px 13px;border-radius:13px}
+  .age-top{gap:7px;margin-bottom:7px}
+  .age-top b{font-size:13px;line-height:1.45}
+  .age-big{font-size:14px;line-height:1.5}
+  .age-note{margin:5px 0 9px;font-size:10.5px;line-height:1.55}
+  .age-chk{gap:6px}
+  .age-chk li{gap:7px;font-size:11.5px;line-height:1.55}
+  .age-save{min-height:40px;margin-top:10px;border-radius:10px;font-size:12px}
+  .age-hint{margin:8px 0 0;font-size:10.5px;line-height:1.55}
+
+  /* ---------- 13. .ics · 타임라인 · 가족 공유 · 즐겨찾기 · 칼로리 ---------- */
+  .ics-form{gap:8px;margin-top:10px}
+  .ics-form input{height:42px;padding:0 11px;border-radius:10px;font-size:12.5px}
+  .ics-form .btn-primary{height:42px;padding:0 14px;border-radius:10px;font-size:12px}
+  .ics-list{gap:7px;margin-top:10px}
+  .ics-row{gap:8px;padding:9px 11px;border-radius:11px;font-size:12px;line-height:1.45}
+  .ics-incl{margin:10px 0 0;font-size:11px;line-height:1.55}
+  .ics-go{min-height:44px;margin-top:10px;border-radius:11px;font-size:13px}
+  .tl-form{gap:8px;margin-top:10px}
+  .tl-row1{gap:8px}
+  .tl-row1 select,.tl-row1 input[type="datetime-local"],.tl-form input[type="text"]{height:42px;padding:0 11px;border-radius:10px;font-size:12.5px}
+  .tl-photo-btn{height:38px;padding:0 12px;border-radius:10px;font-size:11.5px}
+  .tl-list{gap:8px;margin-top:12px}
+  .tl-item{gap:9px;padding:10px 11px;border-radius:12px}
+  .tl-item .tl-tx{margin:4px 0 0;font-size:12px;line-height:1.55}
+  .tl-count{margin:10px 0 0;font-size:11px}
+  .rs-acts{gap:9px;margin-top:10px}
+  .rs-acts .btn-ghost{min-height:42px;padding:9px 11px;font-size:12px;line-height:1.4}
+  .rs-linkbox{margin-top:9px;padding:10px 12px;font-size:11px;line-height:1.55}
+  .rs-rep{margin:10px 0 4px;font-size:15.5px;line-height:1.4}
+  .rs-rep-d{margin:0 0 11px;font-size:11.5px;line-height:1.55}
+  .rs-step{gap:9px;padding:10px 12px;margin-top:8px;border-radius:11px;font-size:12.5px;line-height:1.45}
+  .fav-form{gap:8px;margin-top:10px}
+  .fav-form input{height:42px;padding:0 11px;border-radius:10px;font-size:12.5px}
+  .fav-form .btn-primary{height:42px;padding:0 14px;border-radius:10px;font-size:12px}
+  .fav-list{gap:8px;margin-top:10px}
+  .fav-row{gap:9px;padding:10px 11px;border-radius:11px}
+  .fav-erd{margin:7px 0 0;font-size:10.5px;line-height:1.5}
+  .fav-er{min-height:46px;margin-top:11px;border-radius:12px;font-size:13.5px}
+  .kcal-grid{gap:8px;margin-top:10px}
+  .kcal-grid input,.kcal-grid select{height:42px;padding:0 11px;border-radius:10px;font-size:12.5px}
+  .kcal-lock{margin-top:11px}
+  .kcal-table{margin-top:9px;font-size:11.5px}
+  .kcal-table th,.kcal-table td{padding-top:6px;padding-bottom:6px}
+  .hl-light{padding:20px}
+
+  /* ---------- 14. 응급 검색 · 병원비 · 약 알림 · 보관함 · 생일 ---------- */
+  .em-search input{height:42px;padding:0 12px;border-radius:10px;font-size:12.5px}
+  .em-res{padding:12px 13px}
+  .em-steps{gap:5px;margin-top:8px}
+  .em-rec{min-height:42px;margin-top:10px;padding:9px 12px;font-size:12px}
+  .em-disc{margin:9px 0 0;font-size:10px;line-height:1.55}
+  .vb-form{gap:8px;margin-top:10px}
+  .vb-form input{height:42px;padding:0 11px;border-radius:10px;font-size:12.5px}
+  .vb-form .btn-primary{height:42px;padding:0 14px;border-radius:10px;font-size:12px}
+  .vb-chart{margin-top:12px;padding:10px 10px 0;border-radius:12px}
+  .vb-sum{margin:10px 0 0;line-height:1.55}
+  .vb-list{gap:7px;margin-top:10px}
+  .vb-row{gap:8px;padding:9px 11px;border-radius:11px;font-size:11.5px;line-height:1.45}
+  .med-form{gap:8px;margin-top:10px}
+  .med-form input,.med-form select{height:42px;padding:0 11px;border-radius:10px;font-size:12.5px}
+  .med-form .btn-primary{height:42px;padding:0 14px;border-radius:10px;font-size:12px}
+  .med-list{gap:7px;margin-top:10px}
+  .med-row{gap:8px;padding:9px 11px;border-radius:11px;font-size:12px;line-height:1.45}
+  .vault-grid,.groom-grid{gap:8px;margin-top:10px}
+  .vault-grid label,.groom-grid label{gap:4px;font-size:11px}
+  .vault-grid input,.groom-grid input{height:42px;padding:0 11px;border-radius:10px;font-size:12.5px}
+  .vault-copy{min-height:42px;margin-top:10px;border-radius:11px;font-size:12px}
+  .soc-chips{gap:6px;margin-top:6px}
+  .soc-chip{padding:7px 12px;font-size:11.5px}
+  .bday-list{gap:6px;margin-top:10px}
+  .bday-pill{gap:6px;padding:4px 11px 4px 4px;font-size:11.5px}
+  .bday-pill .bd-av{width:24px;height:24px}
+  .bday-edit{padding:4px 11px;font-size:10.5px}
+  .bday-hint{margin:9px 0 0;font-size:10.5px;line-height:1.55}
+}
+
+/* ==========================================================================
+   2026-12-26 — 결제창·이용권 전환 보강분 스타일 (전 폭 공통)
+   ========================================================================== */
+/* #21 무료 1마리 · 간식 판독 먼저 써 보기 */
+.pay-freestrip{display:flex;flex-direction:column;gap:9px;margin:0 0 12px;padding:13px 14px;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper)}
+.pay-freestrip .pfs-tx{display:grid;gap:3px;min-width:0}
+.pay-freestrip .pfs-tx b{font-family:var(--display);font-weight:400;font-size:14px;line-height:1.4;color:var(--ink);word-break:keep-all}
+.pay-freestrip .pfs-tx span{font-size:11.5px;line-height:1.55;color:var(--ink-soft);word-break:keep-all}
+.pay-freestrip .pfs-go{display:block;width:100%;min-height:42px;padding:9px 14px;border-radius:11px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--display);font-size:12.5px;line-height:1.3;cursor:pointer;word-break:keep-all}
+.pay-freestrip .pfs-go:active{background:var(--paper2)}
+.pl-freestrip{max-width:720px;margin:0 auto 10px}
+
+/* #26 위험 성분 경고 예시 미리보기 */
+.pay-example{margin:10px 0 12px;padding:12px 13px 11px;border:1px solid var(--line-2);border-radius:13px;background:var(--paper2)}
+.pay-example .pe-hd{display:flex;align-items:center;gap:6px;margin-bottom:7px;font-size:10.5px;font-weight:800;line-height:1.4;color:var(--ink-soft)}
+.pay-example .pe-tag{display:inline-block;padding:2px 7px;border-radius:999px;background:var(--ink);color:var(--btn-ink);font-size:9.5px;font-weight:800;line-height:1.35;white-space:nowrap}
+.pay-example .pe-snack{display:block;margin:0 0 7px;font-family:var(--display);font-weight:400;font-size:13.5px;line-height:1.4;color:var(--ink);word-break:keep-all}
+.pay-example .pe-hit{display:flex;align-items:flex-start;gap:7px;padding:8px 10px;border-radius:10px;font-size:11.5px;line-height:1.45;word-break:keep-all}
+.pay-example .pe-hit + .pe-hit{margin-top:5px}
+.pay-example .pe-hit.danger{background:var(--red-soft);border:1px solid rgba(220,38,38,.28);color:var(--ink)}
+.pay-example .pe-hit.warn{background:var(--amber-soft);border:1px solid rgba(180,83,9,.25);color:var(--ink)}
+.pay-example .pe-hit b{display:block;font-weight:800;font-size:12px;line-height:1.4}
+.pay-example .pe-hit .why{display:block;font-size:10.5px;line-height:1.45;color:var(--ink-soft)}
+.pay-example .pe-ic{flex:0 0 auto;line-height:1.4}
+.pay-example .pe-note{margin:8px 0 0;font-size:10px;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
+
+/* #32 맡김·공유 카드 미니 미리보기 1줄 */
+.pay-shareprev{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:var(--paper)}
+.pay-shareprev .psp-ic{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff}
+.pay-shareprev .psp-ic svg{width:18px;height:18px;display:block}
+.pay-shareprev .psp-tx{display:grid;gap:2px;min-width:0}
+.pay-shareprev .psp-tx b{font-family:var(--display);font-weight:400;font-size:12.5px;line-height:1.4;color:var(--ink);word-break:keep-all}
+.pay-shareprev .psp-tx span{font-size:10.5px;line-height:1.45;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+
+/* #23 1줄 비교 앵커 · #27 하루 단가 */
+.pay-anchor{margin:10px 0 0;padding:8px 11px;border:1px dashed var(--line-2);border-radius:10px;background:var(--paper2);font-size:11.5px;font-weight:700;line-height:1.5;color:var(--ink);text-align:center;word-break:keep-all}
+.pay-perday{margin:7px 0 0;font-size:11.5px;font-weight:700;line-height:1.45;color:var(--ink);text-align:center;word-break:keep-all}
+
+/* #28 자동결제·구독 없음 · #29 앱에서도 무료 이용 배지 (CTA 바로 위) */
+.pay-assure{display:grid;gap:6px;margin:12px 0 0}
+.pay-assure .pa-i{display:block;padding:9px 11px;border-radius:10px;font-size:11.5px;font-weight:800;line-height:1.45;text-align:center;word-break:keep-all}
+.pay-assure .pa-nosub{background:var(--ink);color:var(--btn-ink)}
+.pay-assure .pa-app{background:var(--green-soft);color:var(--ink);border:1px solid rgba(21,128,61,.3)}
+
+/* #33·#34 CTA 아래 보조줄 */
+.pay-cta-foot{margin:9px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink-soft);text-align:center;word-break:keep-all}
+.pay-cta-foot a{display:inline-block;margin-top:2px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+/* #35 12Tester 별점 5점 1줄 */
+.pay-social{margin:8px 0 10px;padding:7px 10px;border:1px dashed var(--line-2);border-radius:10px;background:var(--paper2);font-size:10.5px;line-height:1.5;color:var(--ink-soft);text-align:center;word-break:keep-all}
+.pl-social{margin:0}
+
+/* #30 이용 코드 입력 — 기본 접힘 details */
+details.pay-codebox>summary,details.pl-codebox>summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:11.5px;font-weight:800;line-height:1.4;color:var(--ink);word-break:keep-all}
+details.pay-codebox>summary::-webkit-details-marker,details.pl-codebox>summary::-webkit-details-marker{display:none}
+details.pay-codebox>summary::after,details.pl-codebox>summary::after{content:"\25BE";margin-left:auto;color:var(--ink-soft);font-size:11px;line-height:1;transition:transform .15s}
+details.pay-codebox[open]>summary::after,details.pl-codebox[open]>summary::after{transform:rotate(180deg)}
+details.pay-codebox[open]>summary,details.pl-codebox[open]>summary{margin-bottom:8px}
+details.pay-codebox,details.pl-codebox{margin-top:15px}
+details.pl-codebox{margin-top:0}
+
+/* 이용권 미리보기 묶음 */
+.pl-preview{max-width:720px;margin:0 auto 10px}
+.pl-preview .pay-shareprev{margin-bottom:0}
+
+@media (max-width:899px){
+  /* #22 페이월·이용권 카드 내부 여백 한 번 더 */
+  .pay-card{padding:21px 17px 20px}
+  .pl-inner{padding:17px 14px 18px}
+
+  /* #31 유료 옵션이 2개 이상 보이면 2열 나란히 */
+  .pl-opt:not(.one){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pl-opt:not(.one) .pl-ch{padding:10px 8px 11px;gap:6px}
+  .pl-opt:not(.one) .pl-ch .pl-buy,.pl-opt:not(.one) .pl-ch .pl-buy2{padding:8px 6px;font-size:12px}
+  .pl-opt:not(.one) .pl-ch .pl-fee{font-size:9px}
+  .pay-three{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .pay-three .pay-opt{padding:10px 9px 11px;gap:2px}
+  .pay-three .pay-opt:nth-child(3){grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px}
+  .pay-three .pay-opt:nth-child(3) .po-name{flex:1 1 100%}
+  .pay-three .pay-opt:nth-child(3) .po-go{margin-top:0;margin-left:auto;padding:7px 12px}
+
+  /* EN/JA/繁中 잘림 방지 — 우리 아이들 카드 폭 확보 (여백 증가분 일부 되돌림) */
+  .dog-bar{gap:8px}
+  .dog-card{padding:9px 7px 9px 9px}
+  .dog-toggle{grid-template-columns:38px minmax(0,1fr);column-gap:7px;row-gap:6px}
+  .dog-av{width:38px;height:38px}
+  .dog-breed{font-size:10px;line-height:1.5;margin-top:2px}
+  .rc{padding:13px 12px 14px}
+  .rc-top{gap:8px}
+}
+</style>
 </head>
 <body>
 
@@ -3935,20 +4542,31 @@
         <p class="pl-status" id="plStatus" hidden></p>
       </div>
 
-      <!-- 무료 vs 6개월 이용권 한눈 비교 -->
+      <!-- #21 무료 1마리 · 간식 판독 먼저 써 보기 (결제 안내보다 먼저) -->
+      <div class="pay-freestrip pl-freestrip" id="planFreeStrip">
+        <div class="pfs-tx">
+          <b data-i18n="pay.freeT">무료 1마리 · 간식 판독 먼저 써 보기</b>
+          <span data-i18n="pay.freeD">결제 없이 지금 바로. 성분표를 붙여넣으면 못 먹는 성분을 3초에 걸러 드려요.</span>
+        </div>
+        <button type="button" class="pfs-go" data-freego="snack" data-i18n="pay.freeGo">간식 판독 무료로 시작하기 →</button>
+      </div>
+
+      <!-- 무료 vs 6개월 이용권 한눈 비교 (4행 압축 #25) -->
       <div class="pl-cmp" role="group" aria-labelledby="plCmpH">
         <b class="pl-cmp-h" id="plCmpH" data-i18n="plan.cmp.h">무료 vs 6개월 이용권</b>
         <div class="pl-cmp-tbl">
           <div class="pl-cmp-row pl-cmp-hd" aria-hidden="true">
             <span></span><b data-i18n="plan.cmp.free">무료</b><b class="on" data-i18n="plan.cmp.pass">6개월 이용권</b>
           </div>
-          <div class="pl-cmp-row"><b data-i18n="plan.cmp.r1">간식 판독</b><span data-i18n="plan.cmp.f1">1마리</span><span class="on" data-i18n="plan.cmp.p1">다견 최대 10마리</span></div>
-          <div class="pl-cmp-row"><b data-i18n="plan.cmp.r2">오늘 루틴</b><span data-i18n="plan.cmp.f2">1단계 맛보기</span><span class="on" data-i18n="plan.cmp.p2">전체·달력·연속 일수</span></div>
-          <div class="pl-cmp-row"><b data-i18n="plan.cmp.r3">검사지 번역</b><span data-i18n="plan.cmp.f3">1회 체험</span><span class="on" data-i18n="plan.cmp.p3">계속·추이 그래프·PDF</span></div>
-          <div class="pl-cmp-row"><b data-i18n="plan.cmp.r4">병원·위치</b><span data-i18n="plan.cmp.f4">주변 2곳 미리보기</span><span class="on" data-i18n="plan.cmp.p4">전체 목록·지도·전화</span></div>
-          <div class="pl-cmp-row"><b data-i18n="plan.cmp.r5">맡김 공유</b><span data-i18n="plan.cmp.f5">예시 미리보기</span><span class="on" data-i18n="plan.cmp.p5">우리 아이 안내서·카드</span></div>
+          <div class="pl-cmp-row"><b data-i18n="plan.cmp.r1">간식 성분 판독</b><span data-i18n="plan.cmp.f1">1마리 무료</span><span class="on" data-i18n="plan.cmp.p1">다견 교차 알러지</span></div>
+          <div class="pl-cmp-row"><b data-i18n="plan.cmp.r2">다견 등록</b><span data-i18n="plan.cmp.f2">1마리</span><span class="on" data-i18n="plan.cmp.p2">최대 10마리</span></div>
+          <div class="pl-cmp-row"><b data-i18n="plan.cmp.r3">혈액검사 PDF</b><span data-i18n="plan.cmp.f3">1회 무료 체험</span><span class="on" data-i18n="plan.cmp.p3">계속·추이 그래프·PDF 저장</span></div>
+          <div class="pl-cmp-row"><b data-i18n="plan.cmp.r4">펫시터/공유 카드</b><span data-i18n="plan.cmp.f4">예시 미리보기</span><span class="on" data-i18n="plan.cmp.p4">우리 아이 안내서·카드</span></div>
         </div>
       </div>
+
+      <!-- #26 위험 성분 경고 예시 · #32 맡김/공유 카드 미니 미리보기 (renderPlans가 채움) -->
+      <div class="pl-preview" id="planPreview"></div>
 
       <div class="pl-grid">
         <article class="pl-card">
@@ -3956,6 +4574,8 @@
             <b data-i18n="plan.p6">6개월 이용권</b>
             <span class="pl-money"><span class="pl-price">3,900원</span><span class="pl-per" data-i18n="plan.per6">한 달 650원꼴 · 선착순 10명</span></span><span class="pl-was">정가 5,900원</span>
           </div>
+          <p class="pay-perday pl-perday" data-i18n="pay.perday">하루 약 21원 (3,900원 ÷ 180일)</p>
+          <p class="pay-anchor pl-anchor" data-i18n="pay.anchor">동물병원 초진·상담 대비 6개월 3,900원</p>
           <ul class="pl-chips" aria-label="이용권 안심 안내" data-i18n-aria="plan.chipsAria">
             <li data-i18n="plan.chip1">1회 결제 · 자동결제 없음</li>
             <li data-i18n="plan.chip2">회원가입 없음</li>
@@ -3963,6 +4583,11 @@
             <li data-i18n="plan.chip4">실패 시 100% 환불</li>
             <li data-i18n="plan.chip5">앱 출시 후 추가 결제 없음</li>
           </ul>
+          <p class="pay-social pl-social" data-i18n="pay.social">12Tester 테스터 별점 5점 — “great” · “also good for animals”</p>
+          <div class="pay-assure pl-assure">
+            <span class="pa-i pa-nosub">✓&nbsp;<span data-i18n="pay.nosub">자동결제·구독 없음 · 6개월 1회 결제</span></span>
+            <span class="pa-i pa-app">📱&nbsp;<span data-i18n="pay.apppromise">앱 출시 전 웹 결제자는 출시 후 앱에서도 무료 이용</span></span>
+          </div>
           <div class="pl-opt" id="planOpt6">
             <div class="pl-ch best" id="chLittly6">
               <b><span data-i18n="opt.kr">리틀리</span><span class="pay-best" data-i18n="cmp.best">최저가</span></b>
@@ -3979,9 +4604,10 @@
             <p class="pl-soon" data-plan-soon="six" data-i18n="plan.soon">판매 준비 중</p>
           </div>
 
-          <!-- 이용 코드 입력 -->
-          <div class="pl-codebox" id="planCodeBox">
-            <label for="planCodeInput" data-i18n="plan.codeL">이미 이용 코드가 있나요? (AROKKO-XXXX-XXXX)</label>
+          <!-- 이용 코드 입력 — 기본 접힘(#30) -->
+          <details class="pl-codebox" id="planCodeBox">
+            <summary data-i18n="pay.codeSummary">이미 코드가 있어요</summary>
+            <label for="planCodeInput" data-i18n="pay.codeLabel">이용 코드</label>
             <div class="pay-form">
               <input id="planCodeInput" type="text" data-paycode="plans" inputmode="text" autocomplete="off" spellcheck="false" maxlength="20" placeholder="AROKKO-XXXX-XXXX" aria-label="이용 코드" data-i18n-aria="pay.codeLabel">
               <button type="button" class="pay-go" data-paygo="plans" data-i18n="pay.go">등록</button>
@@ -3989,7 +4615,7 @@
             <p class="pay-msg" data-paymsg="plans" role="status" aria-live="polite"></p>
             <p class="pl-code-note" data-i18n="plan.codeN">코드는 이 브라우저에만 저장돼요 · 간식 판독은 코드 없이도 무료</p>
             <a class="pl-code-help" id="planCodeHelp" href="mailto:callest2017@gmail.com" data-i18n="plan.codeHelp">코드를 못 찾겠어요? 메일로 문의</a>
-          </div>
+          </details>
         </article>
 
         <!-- 1,900원 1개월 맛보기 vs 3,900원 6개월 vs 14,900원 1년 (한국어 화면 전용 · 앱 모드 숨김) -->
@@ -5296,6 +5922,29 @@ var STR = {
   "steps.s3d": ["코드·링크 1초 적용", "code/link in 1 sec", "コード・リンク1秒適用", "代碼·連結 1 秒套用"],
   "cmp.best": ["최저가", "Lowest", "最安", "最便宜"],
   "pay.bestline": ["리틀리 선착순 10명 3,900원 · 카카오페이·네이버페이 3초 결제", "6-month pass $9 · Gumroad card checkout", "6か月利用券 ¥1,200・Gumroad決済", "6 個月使用券 NT$280 · Gumroad 結帳"],
+  /* ---- 2026-12-26 결제창·이용권 전환 보강 ---- */
+  "pay.freeT": ["무료 1마리 · 간식 판독 먼저 써 보기", "Try it first — free treat check for 1 dog", "まずは無料で — おやつ判定1匹", "先免費試 — 零食判讀 1 隻"],
+  "pay.freeD": ["결제 없이 지금 바로. 성분표를 붙여넣으면 못 먹는 성분을 3초에 걸러 드려요.", "No payment needed. Paste the ingredient list and see unsafe ingredients in 3 seconds.", "決済なしで今すぐ。原材料を貼り付けると危険な成分を3秒で絞り込みます。", "不必付款、現在就能試。貼上成分表，3 秒篩出不能吃的成分。"],
+  "pay.freeGo": ["간식 판독 무료로 시작하기 →", "Start the free treat check →", "無料のおやつ判定をはじめる →", "免費開始零食判讀 →"],
+  "pay.nosub": ["자동결제·구독 없음 · 6개월 1회 결제", "No auto-renewal, no subscription · one payment for 6 months", "自動更新・サブスクなし・6か月1回決済", "不自動扣款·非訂閱 · 6 個月一次付款"],
+  "pay.apppromise": ["앱 출시 전 웹 결제자는 출시 후 앱에서도 무료 이용", "Web buyers before launch use the app free after launch", "アプリ公開前のWeb購入者は公開後もアプリで無料利用", "App 上架前於網頁購買者，上架後在 App 也能免費使用"],
+  "pay.anchor": ["동물병원 초진·상담 대비 6개월 3,900원", "Vet visit ~$60 / £50 vs AROKKO 6 mo $9 (approx.)", "動物病院の初診 約¥6,000（目安）vs 6か月 ¥1,200", "動物醫院初診 約 NT$1,500（參考）vs 6 個月 NT$280"],
+  "pay.perday": ["하루 약 21원 (3,900원 ÷ 180일)", "~$0.05/day ($9 ÷ 180 days)", "1日 約¥7（¥1,200 ÷ 180日）", "每天約 NT$1.6（NT$280 ÷ 180 天）"],
+  "pay.codeSummary": ["이미 코드가 있어요", "I already have a code", "すでにコードをお持ちの方はこちら", "我已經有代碼"],
+  "pay.ctafoot": ["결제 후 5~10분 내 이메일로 코드 발급 · 야간(0~8시)에는 다음 날 오전 8시까지", "Code emailed within 5–10 minutes of payment · late night (0–8 a.m.) by 8 a.m. next day", "決済後5〜10分以内にメールでコード送信・深夜（0〜8時）は翌朝8時まで", "付款後 5~10 分鐘內以 Email 發代碼 · 深夜（0~8 點）至隔天早上 8 點"],
+  "pay.ctahelp": ["막혔나요? 1탭 문의 메일", "Stuck? One-tap help email", "困ったら1タップでメール相談", "卡住了嗎？一鍵寄信詢問"],
+  "pay.social": ["12Tester 테스터 별점 5점 — “great” · “also good for animals”", "12Tester tester 5/5 — “great” · “also good for animals”", "12Tester テスター評価★5 — “great” · “also good for animals”", "12Tester 測試員 5 星 — “great” · “also good for animals”"],
+  "pay.exTitle": ["위험 성분 경고 미리보기", "Warning preview", "危険成分の警告プレビュー", "危險成分警告預覽"],
+  "pay.exTag": ["예시", "Example", "例", "範例"],
+  "pay.exSnack": ["초코 크런치 (예시 원재료)", "Choco crunch (sample ingredients)", "チョコクランチ（例の原材料）", "巧克力脆片（範例原料）"],
+  "pay.exDanger": ["초콜릿·카카오", "Chocolate · cacao", "チョコレート・カカオ", "巧克力·可可"],
+  "pay.exDangerWhy": ["테오브로민 중독 위험 — 급여 금지", "Theobromine poisoning risk — do not feed", "テオブロミン中毒の恐れ — 与えないで", "可可鹼中毒風險 — 禁止餵食"],
+  "pay.exWarn": ["설탕", "Sugar", "砂糖", "糖"],
+  "pay.exWarnWhy": ["과다 섭취 주의", "High amounts to avoid", "過剰摂取に注意", "過量攝取需注意"],
+  "pay.exNote": ["실제 판독 화면에서 이런 경고를 먼저 보여 드려요", "This is the kind of warning the real check shows first", "実際の判定画面では、このような警告を先に表示します", "實際判讀畫面會先顯示這樣的警告"],
+  "pay.shareTitle": ["맡김·공유 카드 미리보기", "Handover / share card preview", "お預け・共有カードのプレビュー", "托顧·分享卡片預覽"],
+  "pay.shareLine": ["아찌 · 말티즈 5살 · 아침 8시 급여 · 저녁 7시 산책 · 알러지: 닭고기", "Aji · Maltese 5 yrs · breakfast 8 a.m. · walk 7 p.m. · allergy: chicken", "アジ・マルチーズ5歳・朝8時ごはん・夕方7時散歩・アレルギー：鶏肉", "阿吉 · 馬爾濟斯 5 歲 · 早上 8 點餵食 · 晚上 7 點散步 · 過敏：雞肉"],
+  "pay.dogs.tN": ["우리 집 {n}마리 한 화면 알러지 비교 열기", "Open the {n}-dog allergy comparison on one screen", "うちの{n}匹のアレルギーを1画面で比較する", "打開家中 {n} 隻一頁過敏比較"],
   "plan.best": ["✓ 리틀리 선착순 10명 3,900원 최저가 · 비회원 카카오페이·네이버페이 3초 결제 · 5~10분 내 코드 발송", "✓ 6-month pass $9 · one-time payment · code emailed in 5–10 min", "✓ 6か月利用券 ¥1,200（$9）・1回決済・5〜10分以内にコード送信", "✓ 6 個月使用券 NT$280（$9）· 一次付款 · 5~10 分鐘內寄送代碼"],
   "pay.buyB": ["커피 한 잔 값으로 우리 아이 6개월 케어 · 선착순 3,900원", "6 months of dog care for the price of one coffee · $9", "コーヒー1杯の値段で愛犬の6か月ケア・¥1,200", "一杯咖啡的錢，換狗狗 6 個月照護 · NT$280"],
   "blur.ctaB": ["커피 한 잔 값으로 6개월 케어 · 3,900원", "6 months of care for a coffee · $9", "コーヒー1杯で6か月ケア・¥1,200", "一杯咖啡換 6 個月照護 · NT$280"],
@@ -5305,21 +5954,18 @@ var STR = {
   "plan.cmp.h": ["무료 vs 6개월 이용권", "Free vs 6-month pass", "無料 vs 6か月利用券", "免費 vs 6 個月使用券"],
   "plan.cmp.free": ["무료", "Free", "無料", "免費"],
   "plan.cmp.pass": ["6개월 이용권", "6-month pass", "6か月利用券", "6 個月使用券"],
-  "plan.cmp.r1": ["간식 판독", "Treat check", "おやつ判定", "零食判讀"],
-  "plan.cmp.f1": ["1마리", "1 dog", "1匹", "1 隻"],
-  "plan.cmp.p1": ["다견 최대 10마리", "Up to 10 dogs", "多頭 最大10匹", "多犬最多 10 隻"],
-  "plan.cmp.r2": ["오늘 루틴", "Daily routine", "ルーティン", "今日日常"],
-  "plan.cmp.f2": ["1단계 맛보기", "1-step preview", "1項目お試し", "1 個步驟體驗"],
-  "plan.cmp.p2": ["전체·달력·연속 일수", "All steps · calendar · streak", "全項目・カレンダー・連続日数", "全部·日曆·連續天數"],
-  "plan.cmp.r3": ["검사지 번역", "Lab report reading", "検査結果", "檢驗報告翻譯"],
-  "plan.cmp.f3": ["1회 체험", "1 free try", "1回お試し", "體驗 1 次"],
-  "plan.cmp.p3": ["계속·추이 그래프·PDF", "Keep going · trend · PDF", "継続・推移グラフ・PDF", "持續·走勢圖·PDF"],
-  "plan.cmp.r4": ["병원·위치", "Vets & places", "病院・場所", "醫院·位置"],
-  "plan.cmp.f4": ["주변 2곳 미리보기", "2 nearby preview", "近く2件プレビュー", "附近 2 家預覽"],
-  "plan.cmp.p4": ["전체 목록·지도·전화", "Full list · map · call", "全リスト・地図・電話", "完整清單·地圖·電話"],
-  "plan.cmp.r5": ["맡김 공유", "Care handover", "お預け共有", "托顧分享"],
-  "plan.cmp.f5": ["예시 미리보기", "Sample preview", "サンプルプレビュー", "範例預覽"],
-  "plan.cmp.p5": ["우리 아이 안내서·카드", "Your dog's sheet · card", "うちの子シート・カード", "自家狗狗說明·卡片"],
+  "plan.cmp.r1": ["간식 성분 판독", "Treat ingredient check", "おやつ成分判定", "零食成分判讀"],
+  "plan.cmp.f1": ["1마리 무료", "1 dog free", "1匹無料", "1 隻免費"],
+  "plan.cmp.p1": ["다견 교차 알러지", "Cross-check every dog", "多頭の交差アレルギー", "多犬交叉過敏"],
+  "plan.cmp.r2": ["다견 등록", "Multi-dog", "多頭登録", "多犬登記"],
+  "plan.cmp.f2": ["1마리", "1 dog", "1匹", "1 隻"],
+  "plan.cmp.p2": ["최대 10마리", "Up to 10 dogs", "最大10匹", "最多 10 隻"],
+  "plan.cmp.r3": ["혈액검사 PDF", "Lab report PDF", "血液検査 PDF", "血液檢驗 PDF"],
+  "plan.cmp.f3": ["1회 무료 체험", "1 free try", "1回お試し", "體驗 1 次"],
+  "plan.cmp.p3": ["계속·추이 그래프·PDF 저장", "Continue · trend graph · save PDF", "継続・推移グラフ・PDF保存", "持續·走勢圖·PDF 存檔"],
+  "plan.cmp.r4": ["펫시터/공유 카드", "Pet-sitter card", "ペットシッター共有カード", "保母/分享卡片"],
+  "plan.cmp.f4": ["예시 미리보기", "Sample preview", "サンプルプレビュー", "範例預覽"],
+  "plan.cmp.p4": ["우리 아이 안내서·카드", "Your dog's sheet · card", "うちの子シート・カード", "自家狗狗說明·卡片"],
   "plan.chipsAria": ["이용권 안심 안내", "Pass assurance", "利用券の安心案内", "使用券安心說明"],
   "plan.chip1": ["1회 결제 · 자동결제 없음", "One-time payment · no auto-renewal", "1回決済・自動更新なし", "一次付款·不自動續扣"],
   "plan.chip2": ["회원가입 없음", "No sign-up", "会員登録なし", "免註冊"],
@@ -5541,7 +6187,7 @@ var STR = {
   "pay.maker": ["반려견 3마리와 함께 살며 직접 쓰려고 만든 앱 아로꼬", "Made by a dog parent of three, for my own dogs — AROKKO", "3匹の愛犬と暮らす飼い主が、自分のために作ったアプリ アロッコ", "和 3 隻狗狗一起生活，為了自己用而做的 AROKKO"],
   "pay.lastchance": ["구글 플레이 출시 전 마지막 특가 — 앱 출시 후 무료 연동", "Last early-bird price before Google Play launch — free app sync after launch", "Google Play リリース前の最後の特別価格 — アプリ公開後は無料連携", "Google Play 上架前最後特價 — App 上架後免費連動"],
   "pay.vetdb": ["전국 5,272개 동물병원 DB (행정안전부 공공데이터)", "5,272 vet clinics nationwide (Korean government open data)", "全国5,272件の動物病院DB（行政安全部オープンデータ）", "全國 5,272 家動物醫院資料庫（韓國行政安全部公開資料）"],
-  "pay.day": ["하루 22원꼴 · 커피 한 잔도 안 되는 값", "About $1.50 a month — less than a coffee", "1日約¥6・コーヒー1杯にもならない", "每天約 NT$1.5 · 連一杯咖啡都不到"],
+  "pay.day": ["하루 약 21원꼴 · 커피 한 잔도 안 되는 값", "About $1.50 a month — less than a coffee", "1日約¥6・コーヒー1杯にもならない", "每天約 NT$1.5 · 連一杯咖啡都不到"],
   "pay.snackframe": ["간식 1봉지 값으로 우리 아이 6개월 알러지 방어", "One bag of treats buys 6 months of allergy defence for your dog", "おやつ1袋の値段で愛犬の6ヶ月のアレルギー防衛", "一包零食的價格，換狗狗 6 個月的過敏防護"],
   "pay.vetframe": ["동물병원 초진 상담 15,000원 vs 6개월 3,900원", "A first vet visit vs $9 for a 6-month pass", "動物病院の初診相談 vs 6か月利用券 ¥1,200", "動物醫院初診諮詢 vs 6 個月使用券 NT$280"],
   "foot.report": ["불편한 점 1초 제보 · callest2017@gmail.com", "Report a problem in 1 second · callest2017@gmail.com", "不便な点を1秒で報告・callest2017@gmail.com", "一秒回報問題 · callest2017@gmail.com"],
@@ -6183,6 +6829,11 @@ function renderPlans(){
   if(eThree) eThree.innerHTML = inAppModeOn() ? "" : payThreeHtml("plans");
   var eEx = document.getElementById("planExtras");
   if(eEx) eEx.innerHTML = inAppModeOn() ? "" : (payClockHtml() + payMailPrevHtml() + payVetPrevHtml() + payMissingHtml() + payAnxHtml() + payMakerHtml() + payGumNoteHtml());
+  /* 2026-12-26 #21 무료 체험 먼저 안내 · #26/#32 미리보기 */
+  var pfs = document.getElementById("planFreeStrip");
+  if(pfs) pfs.hidden = payOn();
+  var pv = document.getElementById("planPreview");
+  if(pv) pv.innerHTML = payExampleHtml() + paySharePrevHtml();
   if(typeof kcalRender === "function") kcalRender();
   if(typeof repMailHref === "function") repMailHref();
   if(typeof favRender === "function") favRender();
@@ -6968,6 +7619,50 @@ function payCmpHtml(){
       "</ul></div>" +
     "</div></div>";
 }
+/* ===== 2026-12-26 결제창·이용권 전환 보강 블록 ===== */
+/* #21 무료 1마리 · 간식 판독 먼저 써 보기 — 결제 버튼보다 먼저 상단에 안내 */
+function payFreeStripHtml(){
+  return '<div class="pay-freestrip" role="note">' +
+    '<div class="pfs-tx"><b>' + esc(t("pay.freeT")) + '</b><span>' + esc(t("pay.freeD")) + '</span></div>' +
+    '<button type="button" class="pfs-go" data-freego="snack">' + esc(t("pay.freeGo")) + '</button>' +
+  '</div>';
+}
+/* #26 위험 성분 경고 예시 미리보기 1장 */
+function payExampleHtml(){
+  return '<div class="pay-example" role="img" aria-label="' + esc(t("pay.exTitle")) + '">' +
+    '<div class="pe-hd"><span class="pe-tag">' + esc(t("pay.exTag")) + '</span><span>' + esc(t("pay.exTitle")) + '</span></div>' +
+    '<b class="pe-snack">' + esc(t("pay.exSnack")) + '</b>' +
+    '<div class="pe-hit danger"><span class="pe-ic" aria-hidden="true">❌</span><span><b>' + esc(t("pay.exDanger")) + '</b><span class="why">' + esc(t("pay.exDangerWhy")) + '</span></span></div>' +
+    '<div class="pe-hit warn"><span class="pe-ic" aria-hidden="true">⚠️</span><span><b>' + esc(t("pay.exWarn")) + '</b><span class="why">' + esc(t("pay.exWarnWhy")) + '</span></span></div>' +
+    '<p class="pe-note">' + esc(t("pay.exNote")) + '</p>' +
+  '</div>';
+}
+/* #32 맡김·공유 카드 미니 미리보기 1줄 */
+function paySharePrevHtml(){
+  return '<div class="pay-shareprev" role="img" aria-label="' + esc(t("pay.shareTitle")) + '">' +
+    '<span class="psp-ic" aria-hidden="true">' + scPawSvg("psp-paw") + '</span>' +
+    '<span class="psp-tx"><b>' + esc(t("pay.shareTitle")) + '</b><span>' + esc(t("pay.shareLine")) + '</span></span>' +
+  '</div>';
+}
+/* #23 1줄 비교 앵커 (언어별, 근사 표기 포함) */
+function payAnchorHtml(){ return '<p class="pay-anchor" role="note">' + esc(t("pay.anchor")) + '</p>'; }
+/* #27 하루 단가 병기 */
+function payPerdayHtml(){ return '<p class="pay-perday">' + esc(t("pay.perday")) + '</p>'; }
+/* #28 자동결제·구독 없음 배지 + #29 앱에서도 무료 이용 보증 배지 — CTA 바로 위 */
+function payAssureHtml(){
+  return '<div class="pay-assure">' +
+    '<span class="pa-i pa-nosub">✓&nbsp;' + esc(t("pay.nosub")) + '</span>' +
+    '<span class="pa-i pa-app">📱&nbsp;' + esc(t("pay.apppromise")) + '</span>' +
+  '</div>';
+}
+/* #33·#34 CTA 아래 보조줄 — 코드 발급 소요 + 원탭 문의 메일 */
+function payCtaFootHtml(){
+  return '<p class="pay-cta-foot">' + esc(t("pay.ctafoot")) +
+    '<br><a href="' + payMissingHref() + '" data-mailhelp="1">✉️ ' + esc(t("pay.ctahelp")) + '</a></p>';
+}
+/* #35 12Tester 별점 5점 실측 피드백 1줄 */
+function paySocialHtml(){ return '<p class="pay-social">' + esc(t("pay.social")) + '</p>'; }
+
 function payLockHtml(fk, inSheet){
   var f = PAY_FEATURES[fk] || fk;
   var id = "payIn-" + (inSheet ? "sheet-" : "") + f;
@@ -6975,20 +7670,30 @@ function payLockHtml(fk, inSheet){
   var topX = app ? "" : (payStampsHtml() + payBreakdownHtml());
   var midX = app ? "" : (payClockHtml() + payMailPrevHtml() + payVetPrevHtml() + payMissingHtml() + payAnxHtml() + payMakerHtml());
   var botX = app ? "" : payGumNoteHtml();
+  /* #24 다견 등록·2마리째 시도 시 헤드라인 개인화 */
+  var headT = t("pay." + f + ".t");
+  if(f === "dogs" && typeof dogs !== "undefined" && dogs && dogs.length >= 1){
+    headT = t("pay.dogs.tN", {n: (dogs.length >= 2 ? dogs.length : 2)});
+  }
   return '<div class="pay-card">' +
     '<span class="pay-badge">' + payIconLock() + "<span>" + esc(t("pay.badge")) + "</span></span>" +
-    "<h2" + (inSheet ? ' id="paySheetTitle"' : "") + ">" + esc(t("pay." + f + ".t")) + "</h2>" +
+    "<h2" + (inSheet ? ' id="paySheetTitle"' : "") + ">" + esc(headT) + "</h2>" +
     '<p class="pay-desc">' + t("pay." + f + ".d") + "</p>" +
+    payFreeStripHtml() +
     (app ? "" : payDemoHtml()) +
     (app ? "" : '<p class="pay-reissue">' + esc(t("pay.reissue")) + "</p>") +
     '<p class="pay-empathy">' + esc(t("pay.empathy")) + "</p>" +
     '<p class="pay-save">' + esc(t("pay.save")) + "</p>" +
     (app ? "" : payHonestHtml()) +
+    (app ? "" : paySocialHtml()) +
+    payExampleHtml() +
     topX +
     payThreeHtml("paywall") +
+    (app ? "" : payAnchorHtml() + payPerdayHtml()) +
     (app ? "" : paySummaryHtml()) +
     (app ? "" : '<p class="pay-keepnow">' + esc(t("pay.keepnow")) + "</p>") +
     (app ? "" : payFailCostHtml() + payFailSafeHtml()) +
+    (app ? "" : payAssureHtml()) +
     (AROKKO_LANG === "ko"
       ? '<a class="pay-buy" href="' + LITTLY_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="littly">' +
           payIconLock() + payBuyInnerHtml(payBuyText()) + "</a>" +
@@ -7000,6 +7705,7 @@ function payLockHtml(fk, inSheet){
           ? '<a class="pay-buy" href="' + GUMROAD_AROKKO_URL + '" target="_blank" rel="noopener noreferrer" data-paybuy="gumroad">' +
               payIconLock() + payBuyInnerHtml(t("pay.gumBtn")) + "</a>"
           : "")) +
+    (app ? "" : payCtaFootHtml()) +
     botX +
     payBestLineHtml() +
     payRefundHtml() +
@@ -7018,14 +7724,15 @@ function payLockHtml(fk, inSheet){
     payCouponHtml() +
     payCmpHtml() +
     '<p class="pay-alt">' + esc(t("pay.alt")) + "</p>" +
-    '<div class="pay-codebox">' +
+    '<details class="pay-codebox pay-codebox-d">' +
+      '<summary>' + esc(t("pay.codeSummary")) + "</summary>" +
       '<label for="' + id + '">' + esc(t("pay.codeLabel")) + "</label>" +
       '<div class="pay-form">' +
         '<input id="' + id + '" type="text" data-paycode="' + f + '" inputmode="text" autocomplete="off" spellcheck="false" maxlength="20" placeholder="AROKKO-XXXX-XXXX · ARK1M-XXXX-XXXX" aria-label="' + esc(t("pay.codeLabel")) + '">' +
         '<button type="button" class="pay-go" data-paygo="' + f + '">' + esc(t("pay.go")) + "</button>" +
       "</div>" +
       '<p class="pay-msg" data-paymsg="' + f + '" role="status" aria-live="polite"></p>' +
-    "</div>" +
+    "</details>" +
     '<p class="pay-note">' + t("pay.note") + "</p>" +
     '<p class="pay-keep">' + esc(t("pay.keep")) + "</p>" +
     (inAppModeOn() ? "" : '<p class="pay-review">' + t("pay.review") + "</p>") +
@@ -7761,6 +8468,16 @@ function payInitEvents(){
     if(lb){ payGate("lab"); return; }
     var lsb = el.closest("[data-ltsample]");
     if(lsb){ if(typeof arokkoTrack === "function") arokkoTrack("lab_sample_click", {}); loadSampleLab(); return; }
+    var fg = el.closest("[data-freego]");
+    if(fg){
+      payGateClose({unlocked:true});
+      if(typeof setMainTab === "function") setMainTab("t1");
+      setTimeout(function(){
+        var q = document.getElementById("quickSample");
+        if(q && q.scrollIntoView){ try{ q.scrollIntoView({block:"center"}); }catch(e){} }
+      }, 80);
+      return;
+    }
     var g = el.closest("[data-paygate]");
     if(g){ payGate(g.getAttribute("data-paygate"), g.getAttribute("data-payfrom") || ""); return; }
     var vfb = el.closest("[data-vetform]");
