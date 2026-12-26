@@ -3614,6 +3614,51 @@ details.pl-codebox{margin-top:0}
 .pdf-a{display:inline-block;font-size:10.5px;font-weight:800;line-height:1.4;color:var(--ink);border:1px dashed var(--line-2);border-radius:999px;padding:6px 11px;background:var(--paper);text-decoration:none;word-break:keep-all}
 html.app-mode .pdf-line{display:none}
 </style>
+<style id="allfix-20261226">
+/* ==========================================================================
+   2026-12-26 시인성·페이월 잔여 3건 (allfix)
+   ① KO 페이월 상단 — 잠금 데모 칩 분리 · 연속 배너 톤 정리 · 12Tester 후기 한글 병기(i18n)
+   ② 하단 탭 '무료' 배지 여백  ③ 홈 상단 가격 띠 2줄 슬림 칩
+   · 가격·결제 URL·무료/유료 경계·GA4/Clarity 이벤트는 변경하지 않는다.
+   ========================================================================== */
+
+/* ①-1 '결제 후 이렇게 풀려요' 데모 — 잠김/열림 문구를 중앙 칩으로 분리해 블러 카드와 겹침 제거 */
+.pd-chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 12px;border-radius:999px;line-height:1.3;white-space:nowrap;letter-spacing:-.01em}
+.pd-lock .pd-chip{background:rgba(255,255,255,.95);border:1px solid var(--line-2);color:var(--ink);box-shadow:0 1px 4px rgba(17,17,19,.12)}
+.pd-open .pd-chip{background:#ECFDF5;border:1px solid rgba(21,128,61,.35);color:var(--green);box-shadow:0 1px 4px rgba(21,128,61,.12)}
+/* 데모 무대 높이를 조금 늘려 칩 위아래 여백 확보 */
+.pay-demo .pd-stage{height:70px}
+.pay-demo .pd-mock{inset:6px 6px auto 6px}
+
+/* ①-2 페이월 연속 배너 — 강조 색은 핵심 가치(살구 pay-save)·얼리버드(점선 pay-honest) 2개만 남기고
+       나머지(재입력 안내·공감 문구·후기)는 차분한 중립 톤과 간결한 간격으로 정돈 (문구 원문 유지) */
+.pay-card .pay-demo{margin:10px 0 8px}
+.pay-card .pay-reissue{margin:0 0 8px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink-soft);font-size:10.5px;font-weight:700;line-height:1.5}
+.pay-card .pay-empathy{margin:0 0 8px;padding:0;border:0;border-radius:0;background:none;font-size:10.5px;line-height:1.55;color:var(--ink-soft);text-align:center}
+.pay-card .pay-save{margin:0 0 8px}
+.pay-card .pay-honest{margin:0 0 8px}
+.pay-card .pay-social{margin:0 0 10px;padding:0;border:0;border-radius:0;background:none;font-size:10.5px;line-height:1.55;color:var(--ink-soft);text-align:center}
+
+/* ② 하단 탭바 '무료/Free' 배지 — 아이콘 위로 살짝 띄워 여백 확보 (t2 버튼 윗 여백 + 배지 위치) */
+@media (max-width:899px){
+  /* 독이 배지 여백만큼 높아진 만큼 본문 하단 여유도 함께 늘려 마지막 크레딧이 스티키 CTA에 가리지 않게 */
+  body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  html[data-pay="free"]:not(.app-mode):not(.exit-open) body{padding-bottom:calc(134px + env(safe-area-inset-bottom))}
+  .tabbar{padding-top:6px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+  .tabbar button{padding-top:13px}
+  .tabbar .tr{top:0;right:calc(50% - 20px)}
+}
+
+/* ③ 홈 상단 가격 띠 — 4줄 → 2줄 슬림 칩 (무료 범위·유료 경계·가격 핵심 정보 유지) */
+@media (max-width:899px){
+  .plan-strip{padding:6px 16px 0}
+  .plan-strip a{padding:8px 9px;gap:4px 4px;border-radius:12px;font-size:10.5px;line-height:1.45;letter-spacing:-.02em}
+  .plan-strip .ico{width:10px;height:10px;margin-top:0}
+  .plan-strip .ps-t{font-size:10.5px;line-height:1.45;white-space:normal;word-break:keep-all}
+  .plan-strip .ps-price{font-size:10.5px;line-height:1.45}
+  .plan-strip .ps-more{flex:0 1 auto;margin-top:0;font-size:10.5px;line-height:1.45}
+}
+</style>
 </head>
 <body>
 
@@ -3735,9 +3780,9 @@ html.app-mode .pdf-line{display:none}
 <section class="plan-strip" aria-labelledby="planStripT">
   <a href="#plans" id="planStripA">
     <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5V7a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V17a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-2.5a2.5 2.5 0 0 0 0-5Z"/><path d="M12 7.6v8.8"/></svg>
-    <span class="ps-t" id="planStripT">무료 — 간식 판독 1마리 · 검사지 1회 체험</span>
-    <span class="ps-price" id="planStripSub">유료 — 루틴·병원·맡김·다견</span>
-    <span class="ps-more" id="planStripMore">인앱 정가 <del>9,900원</del> → 선착순 10명 <b>3,900원</b> <span class="ps-sub2">(정가 5,900원 · 리틀리 최저가 · 6개월 · 앱 출시 시 무료 연동)</span></span>
+    <span class="ps-t" id="planStripT">무료 간식 판독 1마리·검사지 1회 체험</span>
+    <span class="ps-price" id="planStripSub">· 유료 루틴·병원·맡김·다견</span>
+    <span class="ps-more" id="planStripMore">인앱 정가 <del>9,900원</del> → 선착순 10명 <b>3,900원</b> <span class="ps-sub2">(정가 5,900원 · 6개월)</span></span>
   </a>
 </section>
 
@@ -4698,7 +4743,7 @@ html.app-mode .pdf-line{display:none}
             <li data-i18n="plan.chip4">실패 시 100% 환불</li>
             <li data-i18n="plan.chip5">앱 출시 후 추가 결제 없음</li>
           </ul>
-          <p class="pay-social pl-social" data-i18n="pay.social">12Tester 테스터 별점 5점 — “great” · “also good for animals”</p>
+          <p class="pay-social pl-social" data-i18n="pay.social">12Tester 테스터 별점 5점 — “great”(훌륭해요) · “also good for animals”(동물에게도 좋아요)</p>
           <div class="pay-assure pl-assure">
             <span class="pa-i pa-nosub">✓&nbsp;<span data-i18n="pay.nosub">자동결제·구독 없음 · 6개월 1회 결제</span></span>
             <span class="pa-i pa-app">📱&nbsp;<span data-i18n="pay.apppromise">앱 출시 전 웹 결제자는 출시 후 앱에서도 무료 이용</span></span>
@@ -5913,9 +5958,9 @@ var STR = {
   "lt.descApp": ["이용 코드 없이 검사지 사진·PDF 1장을 그대로 읽어 수치와 쉬운 말 풀이, 수의사에게 물어볼 것까지 보여 드려요. 체험을 마친 뒤에는 받으신 이용 코드를 넣으면 이어서 쓸 수 있어요.", "No pass code needed: one lab report photo or PDF is read for real — values, plain-language notes and what to ask your vet. After the try, enter the pass code you received to keep going.", "利用コードなしで、検査結果の写真・PDF1枚をそのまま読み取り、数値とやさしい解説、獣医師に聞くことまでお見せします。体験のあとは受け取った利用コードを入れると続けて使えます。", "不需使用代碼，直接讀取 1 張檢驗報告照片·PDF，給您數值、白話說明與可以問獸醫的事。體驗後輸入您收到的使用代碼即可繼續使用。"],
   "lt.usedDescApp": ["지금 화면의 풀이는 계속 볼 수 있어요. 새 검사지부터는 받으신 이용 코드를 넣으면 열려요.", "The notes on this screen stay open. New reports open when you enter the pass code you received.", "今の画面の解説はそのまま見られます。新しい検査結果は、受け取った利用コードを入れると開きます。", "目前畫面的說明仍可繼續查看。新的檢驗報告起，輸入您收到的使用代碼即可開啟。"],
   "lt.footDescApp": ["새 검사지부터는 이용 코드를 넣으면 열려요. 간식 판독은 무료예요.", "New reports open with your pass code. Treat check stays free.", "新しい検査結果は利用コードを入れると開きます。おやつ判定は無料です。", "新的檢驗報告起，輸入使用代碼即可開啟。零食判讀免費。"],
-  "pay.stripFree": ["무료 — 간식 판독 1마리 · 검사지 1회 체험", "Free — treat check for 1 dog + one lab report try", "無料 — おやつ判定1匹・検査結果1回体験", "免費 — 零食判讀 1 隻 · 檢驗報告體驗 1 次"],
-  "pay.stripFreeSub": ["유료 — 루틴·병원·맡김·다견", "Paid — routine, vets, handover, multi-dog", "有料 — ルーティン・病院・お預け・多頭", "付費 — 日常·醫院·托顧·多犬"],
-  "pay.stripFreeMore": ["인앱 정가 <del>9,900원</del> → 선착순 10명 <b>3,900원</b> <span class=\"ps-sub2\">(정가 5,900원 · 리틀리 최저가 · 6개월 · 앱 출시 시 무료 연동)</span>", "6-month pass <b>$9</b> <span class=\"ps-sub2\">(one-time payment · free app sync at launch)</span>", "6か月利用券 <b>¥1,200</b> <span class=\"ps-sub2\">（1回決済・アプリ公開時に無料連携）</span>", "6 個月使用券 <b>NT$280</b> <span class=\"ps-sub2\">（一次付款 · App 上架後免費連動）</span>"],
+  "pay.stripFree": ["무료 간식 판독 1마리·검사지 1회 체험", "Free — treat check 1 dog · 1 lab report", "無料 おやつ判定1匹・検査1回", "免費 零食判讀1隻·檢驗1次"],
+  "pay.stripFreeSub": ["· 유료 루틴·병원·맡김·다견", "Paid — routine, vets, handover, multi-dog", "·有料 ルーティン・病院・預け・多頭", "· 付費 日常·醫院·托顧·多犬"],
+  "pay.stripFreeMore": ["인앱 정가 <del>9,900원</del> → 선착순 10명 <b>3,900원</b> <span class=\"ps-sub2\">(정가 5,900원 · 6개월)</span>", "6-month pass <b>$9</b> <span class=\"ps-sub2\">(one-time)</span>", "6か月利用券 <b>¥1,200</b> <span class=\"ps-sub2\">（1回決済）</span>", "6 個月使用券 <b>NT$280</b> <span class=\"ps-sub2\">（一次付款）</span>"],
   "pay.stripOn": ["이용권 사용 중", "Pass active", "利用券 使用中", "使用券使用中"],
   "pay.stripOnSub": ["{date}까지", "until {date}", "{date}まで", "至 {date}"],
   "pay.stripOnMore": ["이용권 안내", "Pass details", "利用券の案内", "使用券說明"],
@@ -6048,7 +6093,7 @@ var STR = {
   "pay.codeSummary": ["이미 코드가 있어요", "I already have a code", "すでにコードをお持ちの方はこちら", "我已經有代碼"],
   "pay.ctafoot": ["결제 후 5~10분 내 이메일로 코드 발급 · 야간(0~8시)에는 다음 날 오전 8시까지", "Code emailed within 5–10 minutes of payment · late night (0–8 a.m.) by 8 a.m. next day", "決済後5〜10分以内にメールでコード送信・深夜（0〜8時）は翌朝8時まで", "付款後 5~10 分鐘內以 Email 發代碼 · 深夜（0~8 點）至隔天早上 8 點"],
   "pay.ctahelp": ["막혔나요? 1탭 문의 메일", "Stuck? One-tap help email", "困ったら1タップでメール相談", "卡住了嗎？一鍵寄信詢問"],
-  "pay.social": ["12Tester 테스터 별점 5점 — “great” · “also good for animals”", "12Tester tester 5/5 — “great” · “also good for animals”", "12Tester テスター評価★5 — “great” · “also good for animals”", "12Tester 測試員 5 星 — “great” · “also good for animals”"],
+  "pay.social": ["12Tester 테스터 별점 5점 — “great”(훌륭해요) · “also good for animals”(동물에게도 좋아요)", "12Tester tester 5/5 — “great” · “also good for animals”", "12Tester テスター評価★5 — “great” · “also good for animals”", "12Tester 測試員 5 星 — “great” · “also good for animals”"],
   "pay.exTitle": ["위험 성분 경고 미리보기", "Warning preview", "危険成分の警告プレビュー", "危險成分警告預覽"],
   "pay.exTag": ["예시", "Example", "例", "範例"],
   "pay.exSnack": ["초코 크런치 (예시 원재료)", "Choco crunch (sample ingredients)", "チョコクランチ（例の原材料）", "巧克力脆片（範例原料）"],
@@ -7608,8 +7653,8 @@ function payDemoHtml(){
       '<div class="pd-mock"><b></b><b></b><b></b></div>' +
       '<div class="pd-blur"></div>' +
       '<div class="pd-code">AROKKO-XXXX</div>' +
-      '<div class="pd-lock">' + esc(t("demo.lock")) + '</div>' +
-      '<div class="pd-open">' + esc(t("demo.open")) + '</div>' +
+      '<div class="pd-lock"><span class="pd-chip">' + esc(t("demo.lock")) + '</span></div>' +
+      '<div class="pd-open"><span class="pd-chip">' + esc(t("demo.open")) + '</span></div>' +
     '</div>' +
     '<p class="pay-demo-cap">' + esc(t("demo.cap")) + '</p>' +
   '</div>';
