@@ -6,9 +6,9 @@
 - 언어: 한국어 / English / 日本語 / 繁體中文(대만·홍콩 번체, 헤더 繁中 · ?lang=zh-TW)
 - 공유 카드용 언어 주소: /en/ · /ja/ · /zh-TW/ (그 언어 OG 태그를 담은 정적 페이지, 열면 ?lang=xx 로 넘어감)
 - 형태: 단일 HTML 웹 앱 (서버·로그인 없음, 데이터는 localStorage)
-- 요금: 무료 = 간식 판독(1마리) + 검사지 번역 1회 무료 체험 / 유료 = 오늘 루틴·병원·위치·맡김 공유·다견(2마리 이상)과 검사지 번역 계속 이용. 유료 기능은 6개월 이용권 하나로 열립니다 — 리틀리 비회원 카카오페이·네이버페이 3초 결제 선착순 10명 3,900원(정가 5,900원 · 국내 · VAT 포함, 인앱 정가 9,900원 대비 약 60% 할인 · ~12.31), 결제 후 5~10분 내 이메일로 1회용 코드 발송) / 검로드 $9(해외, 해외결제 카드 10초 결제) 판매 중. 이메일로 받은 이용 코드(AROKKO-XXXX-XXXX)를 앱의 코드 입력란에 넣으면 그날부터 6개월 열립니다.
+- 요금: 무료 = 간식 판독(1마리) + 검사지 번역 1회 무료 체험 / 유료 = 오늘 루틴·병원·위치·맡김 공유·다견(2마리 이상)과 검사지 번역 계속 이용. 유료 기능은 6개월 이용권 하나로 열립니다 — 리틀리 비회원 카카오페이·네이버페이 3초 결제 선착순 10명 3,900원(정가 5,900원 · 국내 · VAT 포함, 인앱 정가 9,900원 대비 약 60% 할인 · ~12.31), 결제 후 5~10분 내 이메일로 1회용 코드 발송) / 검로드 FIRST10 $4.99(정가 $9 · 지역별 부가세 별도 · 해외, 해외결제 카드 10초 결제) 판매 중. 이메일로 받은 이용 코드(AROKKO-XXXX-XXXX)를 앱의 코드 입력란에 넣으면 그날부터 6개월 열립니다.
 - 단계: 공개 베타 (사진·PDF 글자 인식 내장, 서버 AI 없음)
-- 이 문서의 갱신: 2026-12-22
+- 이 문서의 갱신: 2026-12-26
 
 ## 무엇인가
 
@@ -42,7 +42,7 @@
 - 1개월 맛보기 **1,900원** (30일) — 리틀리 셀러 페이지 https://litt.ly/callest2017 · 코드 형식 `ARK1M-XXXX-XXXX` (30일) · 기존 6개월 코드 `AROKKO-XXXX-XXXX`
 - 무료 가이드: [강아지 혈액검사 수치 해석](https://callest2017-dev.github.io/arokko/dog-blood-test.html) · [강아지 간식 성분표 읽는 법](https://callest2017-dev.github.io/arokko/dog-snack-check.html)
 - 무료 상세 가이드(2026-12-22 추가 10장): [강아지 닭고기 알러지 간식](https://callest2017-dev.github.io/arokko/guide/chicken-allergy-treats.html) · [가수분해 닭고기 뜻](https://callest2017-dev.github.io/arokko/guide/hydrolyzed-chicken.html) · [강아지 초콜릿 응급량](https://callest2017-dev.github.io/arokko/guide/chocolate-emergency-dose.html) · [포도·건포도 먹었을 때](https://callest2017-dev.github.io/arokko/guide/grape-emergency.html) · [양파·마늘 먹었을 때](https://callest2017-dev.github.io/arokko/guide/onion-garlic-emergency.html) · [자일리톨 응급량](https://callest2017-dev.github.io/arokko/guide/xylitol-emergency.html) · [노령견 간식 주의](https://callest2017-dev.github.io/arokko/guide/senior-dog-treats.html) · [ALT·ALP 간수치](https://callest2017-dev.github.io/arokko/guide/liver-alt-alp-treats.html) · [BUN·CREA 신장수치](https://callest2017-dev.github.io/arokko/guide/kidney-bun-crea-treats.html) · [간식 첨가물 확인법](https://callest2017-dev.github.io/arokko/guide/dog-treat-additives.html)
-- 6개월 이용권 **$9** — [검로드](https://callest.gumroad.com/l/arokko6month) (해외, 판매 중 · 해외결제 카드(Visa·Master) 10초 결제)
+- 6개월 이용권 **FIRST10 $4.99** (정가 $9 · 지역별 부가세 별도) — [검로드](https://callest.gumroad.com/l/arokko6month/FIRST10?wanted=true) (해외, 판매 중 · 해외결제 카드(Visa·Master) 10초 결제)
 - 이용권은 6개월권 하나로 운영합니다.
 - 이용권으로 아로꼬 전 기능을 기간 동안 이어서 씁니다. 업데이트되는 기능도 그대로 적용됩니다.
 
@@ -50,7 +50,7 @@
 
 - 사이트: https://callest2017-dev.github.io/arokko/
 - 6개월 이용권(리틀리 · 카카오페이·네이버페이 3초 결제): https://litt.ly/callest2017/sale/lIxJyNC
-- 6개월 이용권(검로드): https://callest.gumroad.com/l/arokko6month
+- 6개월 이용권(검로드): https://callest.gumroad.com/l/arokko6month/FIRST10?wanted=true
 
 ---
 
@@ -61,7 +61,7 @@
 - URL: https://callest2017-dev.github.io/arokko/
 - Languages: Korean / English / Japanese / Traditional Chinese (zh-TW)
 - Form: single-page web app, no server, data in localStorage
-- Pricing: free = treat check (one dog); paid = daily routine, lab report reading, vets & places, care handover, multi-dog (2+). One 6-month pass opens the paid set — ₩3,900 for the first 10 (list ₩5,900) incl. VAT via guest KakaoPay · NaverPay 3-second checkout on Littly (Korea; one-time code emailed within 5–10 min) or $9 on Gumroad (international card, 10-sec checkout). Enter the code you receive (AROKKO-XXXX-XXXX) in the app and it opens for 6 months.
+- Pricing: free = treat check (one dog); paid = daily routine, lab report reading, vets & places, care handover, multi-dog (2+). One 6-month pass opens the paid set — ₩3,900 for the first 10 (list ₩5,900) incl. VAT via guest KakaoPay · NaverPay 3-second checkout on Littly (Korea; one-time code emailed within 5–10 min) or $4.99 on Gumroad (first 10 · list $9, plus local VAT; international card, 10-sec checkout). Enter the code you receive (AROKKO-XXXX-XXXX) in the app and it opens for 6 months.
 - Stage: public beta (on-device OCR for photos and PDFs, no server-side AI)
 
 ## What it does
@@ -92,7 +92,7 @@ Also: JSON backup and restore of all profiles and records, and a Korean/English/
 
 ## Pricing
 
-- 6-month pass **$9** — [Gumroad](https://callest.gumroad.com/l/arokko6month) (on sale · international card, 10-sec checkout)
+- 6-month pass **$4.99 (first 10 · list $9, plus local VAT)** — [Gumroad](https://callest.gumroad.com/l/arokko6month/FIRST10?wanted=true) (on sale · international card, 10-sec checkout)
 - 6-month pass **₩3,900 for the first 10** (list ₩5,900, until Dec 31) — [Littly](https://litt.ly/callest2017/sale/lIxJyNC) (Korea, on sale · guest KakaoPay · NaverPay 3-second checkout · VAT incl. · one-time code emailed within 5–10 min)
 - Paid guides: [dog blood test values](https://callest2017-dev.github.io/arokko/dog-blood-test.html) · [how to read dog treat labels](https://callest2017-dev.github.io/arokko/dog-snack-check.html)
 
@@ -100,4 +100,4 @@ Also: JSON backup and restore of all profiles and records, and a Korean/English/
 
 - Site: https://callest2017-dev.github.io/arokko/
 - 6-month pass on Littly (Korea · KakaoPay · NaverPay): https://litt.ly/callest2017/sale/lIxJyNC
-- 6-month pass on Gumroad: https://callest.gumroad.com/l/arokko6month
+- 6-month pass on Gumroad: https://callest.gumroad.com/l/arokko6month/FIRST10?wanted=true
