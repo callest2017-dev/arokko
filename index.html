@@ -5933,6 +5933,12 @@ var STR = {
   "pay.bad": ["코드가 맞지 않아요. 결제하신 이메일로 받은 코드를 한 번 더 확인해 주세요.", "That code doesn't match. Please check the code emailed to you after payment.", "コードが一致しません。決済後にメールで届いたコードをもう一度ご確認ください。", "代碼不符。請再確認寄到您付款 Email 的代碼。"],
   "pay.fmt": ["코드 형식이 아니에요. 예) AROKKO-7K2M-9QPD · ARK1M-7K2M-9QPD", "That isn't a code. Examples: AROKKO-7K2M-9QPD · ARK1M-7K2M-9QPD", "コードの形式ではありません。例）AROKKO-7K2M-9QPD・ARK1M-7K2M-9QPD", "不是代碼格式。例）AROKKO-7K2M-9QPD · ARK1M-7K2M-9QPD"],
   "pay.ok": ["이용권이 열렸어요 · {date}까지", "Pass unlocked · valid until {date}", "利用券が開きました・{date}まで", "使用券已開啟 · 有效至 {date}"],
+  "pay.ok7d": ["7일 체험 이용권이 열렸어요 · {date}까지", "7-day trial pass unlocked · valid until {date}", "7日間トライアル利用券が開きました・{date}まで", "7 天體驗使用券已開啟 · 有效至 {date}"],
+  "pay.autoOk7d": ["7일 체험 이용권이 자동 등록되었어요 · 전체 기능 7일간 사용 가능 ({date}까지)", "7-day trial applied automatically · all features for 7 days (until {date})", "7日間トライアル利用券が自動で登録されました・全機能を7日間利用可能（{date}まで）", "7 天體驗使用券已自動登錄 · 全部功能可使用 7 天（至 {date}）"],
+  "pay.kept7d": ["이미 더 긴 이용권을 쓰고 있어요 · 기존 이용권 유지 ({date}까지)", "You already have a longer pass · your current pass stays active (until {date})", "すでに長い利用券をお持ちです・既存の利用券をそのまま維持（{date}まで）", "您已有較長的使用券 · 維持現有使用券（至 {date}）"],
+  "pay.autoKept7d": ["이미 더 긴 이용권을 쓰고 있어요 · 기존 이용권 유지 ({date}까지)", "You already have a longer pass · your current pass stays active (until {date})", "すでに長い利用券をお持ちです・既存の利用券をそのまま維持（{date}まで）", "您已有較長的使用券 · 維持現有使用券（至 {date}）"],
+  "pay.stripOn7d": ["7일 체험 사용 중", "7-day trial active", "7日間トライアル使用中", "7 天體驗使用中"],
+  "pay.plansOn7d": ["7일 체험 사용 중 · {date}까지 (코드 등록됨)", "7-day trial active · until {date} (code applied)", "7日間トライアル使用中・{date}まで（コード登録済み）", "7 天體驗使用中 · 至 {date}（已登錄代碼）"],
   "pay.autoOk": ["이용권이 자동 등록되었어요 · 6개월 사용 가능 ({date}까지)", "Pass applied automatically · valid for 6 months (until {date})", "利用券が自動で登録されました・6か月利用可能（{date}まで）", "使用券已自動登錄 · 可使用 6 個月（至 {date}）"],
   "pay.expired": ["이용 기간({date})이 끝나 다시 잠겼어요. 새 코드로 이어서 열 수 있어요.", "Your pass ended on {date}, so the paid features are locked again. A new code reopens them.", "利用期間（{date}）が終わり、再びロックされました。新しいコードで続けて開けます。", "使用期間（{date}）結束，已重新鎖定。可用新代碼繼續開啟。"],
   "pay.note": ["간식 판독은 코드 없이 계속 무료예요. 코드는 이 브라우저에만 저장되고 서버로 보내지 않아요.", "Treat check stays free without a code. The code is stored only in this browser and never sent to a server.", "おやつ判定はコードなしで無料のままです。コードはこのブラウザにのみ保存され、サーバーには送信しません。", "零食判讀不需代碼，永久免費。代碼只存在這個瀏覽器，不會傳到伺服器。"],
@@ -7355,6 +7361,7 @@ function writeSS(k, v){ try{ SS.setItem(k, v); }catch(e){} }
 var PAY_KEY = "arokko:pass";
 var PAY_MONTHS = 6;
 var PAY_DAYS_1M = 30;   /* 1개월 맛보기 코드(ARK1M-XXXX-XXXX)는 30일 */
+var PAY_DAYS_7D = 7;    /* 7일 체험 코드(ARK7D-XXXX-XXXX)는 7일 전체 */
 var PAY_FREE_DOGS = 1;
 var PAY_HASHES = [
   "f87c26ca1e6324cc908bdc7058047f6a4d091e7f2b3685d76611589f15cbbd52",
@@ -7411,6 +7418,40 @@ var PAY_HASHES_1M = [
   "3c4f684097087b9932fa6e795ec864cee60dfae70eea9925c6aa83e098fc1b6b",
   "b00b500d3fddb8cb3d0cd543318bac47b8f24e9462b7c6ff93dd3c61f00ffe81",
   "47f90a9233402e8f7b5d73d4c89d38d577e49a9b72001bc0ddf72cf807fc597d"
+];
+/* 7일 체험 코드 ARK7D-XXXX-XXXX 전용 SHA-256 해시 (30개 · 2026-12-26 홍보 체험용).
+   평문 목록은 저장소 밖 work/promo-7day-codes-20261226/arokko-ark7d-30.txt 에만 둔다. */
+var PAY_HASHES_7D = [
+  "6a72ee697259d4eed814ff99c8021c6b1785a9e94379ed89798571ec2db9781d",
+  "91c51d8e8ec19fac73a9e3c69eba3c7ae5a42e85d5b12ae179f038f9cebd3bd0",
+  "69758450fbc78b8bd2983958c39652a9afe05b107d7fdc3d4d0a498374a8ef3a",
+  "36a0a17616b7105b958310943682c7ede53c08d60eec281c9182daaa1b1937c0",
+  "433f665dd83cddd17f722eb8c2398d6c1784a134feb1094aee6c598dcedcb549",
+  "d9ffaa9547a9825cb1fc562f1a201eb2818944b83160a4202ed1ea2551e1d613",
+  "346d5d82ec5763757326efe310cdb5376fe03344f39708436e3ef55f7dc6ea83",
+  "7bebf22be01b88e9d270dc6e8fefc005f95e68d99719d29a45860286b4de825a",
+  "66255d35ad852b33ed565c3e8800bee393d815235debe30f27b92c61daedf285",
+  "cdb9b9a1536aa80fc63cb62430eb78eb7593339632e52a9944a46b49eff9271c",
+  "a8b5b8d4676bbfc68570c86a4cd35b7eb61335cc6257214d39e651f7f85c9f48",
+  "dc1a6ea887cefbcb64b06d6b1245cf69ebfe02e021edb9ff692c0341d027e08c",
+  "1db2879b5f16d39d9b4f824f735bb2cf2884dc9552165295245f9a589417dcf4",
+  "8235fd05716af5b433f0b68424fdb1e607fb8207ded81ed26b9c84550ab43367",
+  "c2560d907e33449ef4b89df726ceff9f3c54122c4d82f773105199e2dfef52d9",
+  "96eac82494d0220cb796ccdd26a4bb95a0115f2edfc20822ea484bc041d22a8a",
+  "78e794d9cd99c1a8afa2c7c19c8f8f2abe4681d6dc26bded4e885db8c50f541c",
+  "642f2c6e789c7833f28e46bc7025aea9d9b3cc3b76b7ba0b7df0e46e267f2cbd",
+  "d5c6da463027d68c3cd6c6a0720ced8828b770e7b845ee97007ddbb70b2f3e7b",
+  "b9bdf546832dca7e8c69f050d1d5c172d3e51b772dfd40ef8c1eb77bc98774bb",
+  "fca3803d5a58862de09c1ba59c2490471ac9bd011c0a62159f2ed9e32bfc55ec",
+  "919e5bb8d16e579c8739370719fbb5a1adc3dff7113c1affe38df8a3957d4e18",
+  "81a44e99d910bcfdaf4efd4483eb95033196df132ee3584db61cd42c08b3ab4e",
+  "104d96f65a9edd10b9ffd2af8d306c2afef8a766171c17a52960718722b89feb",
+  "38dcc6184780b15c30244e0d691cc555e45529240f7fd97815f662e611ae0831",
+  "a64e5c46d74c4828b3165f693545a623a8afabe469739b9ea0f8f05bed8477ef",
+  "4768ce4096c9df956924c57b9eeea569333d65c2c0db95e2d75b0c0bb494849a",
+  "a4a2a97520564a923e994209a68a416c8d5240e3cc0b6b7645807fd7e77304d8",
+  "49db99337d382738125140f6f7c8031c232e188d70a115606c19afa9c3552935",
+  "d4133bba6ff7181f0dabddd1bab157548401ada633d542d61e02a0ad15429c1f"
 ];
 var PAY_TABS = ["t5", "t3", "t4"];
 var PAY_FEATURES = {t5:"routine", t2:"lab", t3:"place", t4:"share"};
@@ -7586,6 +7627,10 @@ function payFmt(ts){
 /* 입력한 코드를 AROKKO-XXXX-XXXX 또는 ARK1M-XXXX-XXXX 형태로 되돌린다(띄우기·소문자·대시 생략 허용) */
 function payNorm(raw){
   var s = String(raw == null ? "" : raw).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if(s.indexOf("ARK7D") === 0){
+    s = s.slice(5);
+    return s.length === 8 ? "ARK7D-" + s.slice(0, 4) + "-" + s.slice(4) : "";
+  }
   if(s.indexOf("ARK1M") === 0){
     s = s.slice(5);
     return s.length === 8 ? "ARK1M-" + s.slice(0, 4) + "-" + s.slice(4) : "";
@@ -7597,13 +7642,25 @@ function payNorm(raw){
 function payTry(raw){
   var code = payNorm(raw);
   if(!code) return {ok:false, reason:"format"};
-  var h = sha256hex(code), i, hit = false, months = PAY_MONTHS;
+  var h = sha256hex(code), i, hit = false, months = PAY_MONTHS, is7d = false;
   for(i = 0; i < PAY_HASHES.length; i++){ if(PAY_HASHES[i] === h){ hit = true; break; } }
   if(!hit){
     for(i = 0; i < PAY_HASHES_1M.length; i++){ if(PAY_HASHES_1M[i] === h){ hit = true; months = 1; break; } }
   }
+  if(!hit){
+    for(i = 0; i < PAY_HASHES_7D.length; i++){ if(PAY_HASHES_7D[i] === h){ hit = true; is7d = true; break; } }
+  }
   if(!hit) return {ok:false, reason:"mismatch"};
   var now = Date.now();
+  if(is7d){
+    /* 이미 유효한 6개월/1개월 유료 이용권이 있으면 짧은 7일 체험으로 덮어쓰지 않고 기존 이용권을 유지한다 */
+    var cur = payRec();
+    if(cur && (cur.plan === "6m" || cur.plan === "1m")) return {ok:true, kept:true, rec:cur};
+    var exp7 = now + PAY_DAYS_7D * 864e5;
+    var rec7 = {v:1, start:now, exp:exp7, tag:h.slice(0, 8), plan:"7d"};
+    writeLS(PAY_KEY, rec7);
+    return {ok:true, rec:rec7};
+  }
   var exp = (months === 1) ? (now + PAY_DAYS_1M * 864e5) : payAddMonths(now, PAY_MONTHS);
   var rec = {v:1, start:now, exp:exp, tag:h.slice(0, 8), plan:(months === 1 ? "1m" : "6m")};
   writeLS(PAY_KEY, rec);
@@ -8588,9 +8645,20 @@ function paySubmit(fk){
     return;
   }
   if(inp) inp.classList.remove("bad");
-  payMsg(fk, "ok", t("pay.ok", {date:payFmt(res.rec.exp)}));
+  if(res.kept){
+    var kmsg = t("pay.kept7d", {date:payFmt(res.rec.exp)});
+    payMsg(fk, "ok", kmsg);
+    if(typeof arokkoTrack === "function") arokkoTrack("pay_code_try", {ok:true, feature:fk, reason:"kept"});
+    bkToast(kmsg);
+    payGateClose({unlocked:true});
+    applyPaywall();
+    if(mainTab && (mainTab === "t2" || PAY_TABS.indexOf(mainTab) >= 0)) setMainTab(mainTab);
+    return;
+  }
+  var okmsg = t((res.rec && res.rec.plan === "7d") ? "pay.ok7d" : "pay.ok", {date:payFmt(res.rec.exp)});
+  payMsg(fk, "ok", okmsg);
   if(typeof arokkoTrack === "function") arokkoTrack("unlock_ok", {feature:fk});
-  bkToast(t("pay.ok", {date:payFmt(res.rec.exp)}));
+  bkToast(okmsg);
   payGateClose({unlocked:true});
   applyPaywall();
   if(mainTab && (mainTab === "t2" || PAY_TABS.indexOf(mainTab) >= 0)) setMainTab(mainTab);
@@ -8632,10 +8700,11 @@ function payRenderStatus(){
   var on = payOn(), r = payRec();
   var a = $("#planStripT"), b = $("#planStripSub"), c = $("#planStripMore"), st = $("#plStatus");
   if(on){
-    if(a) a.textContent = t("pay.stripOn");
+    var is7 = r.plan === "7d";
+    if(a) a.textContent = t(is7 ? "pay.stripOn7d" : "pay.stripOn");
     if(b) b.textContent = t("pay.stripOnSub", {date:payFmt(r.exp)});
     if(c) c.textContent = t("pay.stripOnMore");
-    if(st){ st.hidden = false; st.textContent = t("pay.plansOn", {date:payFmt(r.exp)}); }
+    if(st){ st.hidden = false; st.textContent = t(is7 ? "pay.plansOn7d" : "pay.plansOn", {date:payFmt(r.exp)}); }
   } else {
     if(a) a.textContent = t("pay.stripFree");
     if(b) b.textContent = t("pay.stripFreeSub");
@@ -8737,7 +8806,12 @@ function payAutoUrlCode(){
     var qs = sp.toString();
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + (location.hash || ""));
   }catch(e){}
-  var msg = t((res.rec && res.rec.plan === "1m") ? "pay.autoOk1m" : "pay.autoOk", {date:payFmt(res.rec.exp)});
+  var msg;
+  if(res.kept) msg = t("pay.autoKept7d", {date:payFmt(res.rec.exp)});
+  else {
+    var akey = (res.rec && res.rec.plan === "7d") ? "pay.autoOk7d" : ((res.rec && res.rec.plan === "1m") ? "pay.autoOk1m" : "pay.autoOk");
+    msg = t(akey, {date:payFmt(res.rec.exp)});
+  }
   setTimeout(function(){ bkToast(msg); }, 180);
   if(typeof arokkoTrack === "function"){
     arokkoTrack("pay_code_try", {ok:true, feature:"auto"});
@@ -17580,7 +17654,7 @@ function bkCleanValue(k, v){
     if(!isFinite(pst) || !isFinite(pex) || pex <= pst || pex <= Date.now()) return undefined;
     var pout = {v:1, start:pst, exp:pex};
     if(typeof v.tag === "string" && v.tag) pout.tag = v.tag.replace(/[^a-zA-Z0-9]/g, "").slice(0, 16);
-    if(v.plan === "1m" || v.plan === "6m") pout.plan = v.plan;
+    if(v.plan === "1m" || v.plan === "6m" || v.plan === "7d") pout.plan = v.plan;
     return pout;
   }
   if(k === RT_KEY_DDAY) return rtDdayNorm(v);
