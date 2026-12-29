@@ -2403,7 +2403,8 @@
     font-family:var(--display);font-size:13px;line-height:1.3;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
   .wl-cta2{display:flex;align-items:center;justify-content:center;min-height:38px;margin-top:7px;padding:7px 12px;border-radius:10px;border:1px solid var(--line-2);
     background:var(--paper);color:var(--ink);text-decoration:none;font-size:11.5px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all}
-  .wl-close{width:100%;margin-top:7px;border:0;background:transparent;color:var(--ink-soft);font-size:11px;padding:6px;cursor:pointer}
+  .wl-close{width:100%;min-height:40px;margin-top:7px;border:1px solid var(--line-2);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:9px;cursor:pointer}
+  .wl-close.wl-hide7{margin-top:6px;min-height:34px;padding:7px;font-size:12px;font-weight:500;border-color:transparent;background:transparent;color:var(--ink-soft)}
   .mp-note{margin:8px 0 0;font-size:10px;color:var(--ink-soft);line-height:1.45;text-align:center}
 
   /* ===== 2차 틈새 기능 (#61~#70) ===== */
@@ -4797,7 +4798,7 @@ html.app-mode .pdf-line{display:none}
           </div>
           <div class="pl-opt" id="planOpt6">
             <div class="pl-ch best" id="chLittly6">
-              <b><span data-i18n="opt.kr">리틀리</span><span class="pay-best" data-i18n="cmp.best">최저가</span></b>
+              <b><span data-i18n="opt.kr">리틀리</span><span class="pay-best" data-i18n="cmp.best">추천</span></b>
               <p class="pl-ch-sub" data-i18n="opt.kr1">비회원 결제 · 회원가입 없이</p>
               <a class="btn-primary pl-buy" href="https://litt.ly/callest2017/sale/lIxJyNC" target="_blank" rel="noopener noreferrer" data-plan="littly6">비회원 카카오페이·네이버페이 3초 결제 · 선착순 3,900원</a>
               <p class="pl-fee" data-i18n="pay.fee">VAT 포함 3,900원 · 1회 결제 (선착순 10명 · 12.31까지)</p>
@@ -4848,6 +4849,10 @@ html.app-mode .pdf-line{display:none}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.6 5.9v5.2c0 4.6 3 8 7.4 9.9 4.4-1.9 7.4-5.3 7.4-9.9V5.9L12 2.8Z"/><path d="m8.4 12.1 2.5 2.5 4.8-5"/></svg>
               <span data-i18n="pay.refund">코드 미사용 시 7일 이내 환불 · 코드 오류 시 재발급</span>
             </div>
+            <div class="pay-refund pay-withdraw" role="note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.6 5.9v5.2c0 4.6 3 8 7.4 9.9 4.4-1.9 7.4-5.3 7.4-9.9V5.9L12 2.8Z"/><path d="m8.4 12.1 2.5 2.5 4.8-5"/></svg>
+              <span data-i18n="pay.withdraw">청약철회 안내: 디지털 콘텐츠 특성상 무료 체험(미리보기) 제공 후 이용권 코드를 입력·개시하면 청약철회가 제한됩니다. 미사용 코드는 결제일로부터 7일 이내 이메일(callest2017@gmail.com)로 청약철회 요청 시 영업일 3일 이내 전액 환급.</span>
+            </div>
             <div class="pay-trust" role="note">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.4c0 4.3 2.9 7.5 7 9.1 4.1-1.6 7-4.8 7-9.1V6l-7-3Z"/><path d="m9 12 2 2 4-4.2"/></svg>
               <span data-i18n="pay.trust">비회원 카카오페이·네이버페이 3초 결제 · 결제 후 5~10분 내 이메일로 1회용 코드 발송</span>
@@ -4863,7 +4868,7 @@ html.app-mode .pdf-line{display:none}
               <b class="pay-cmp-h" data-i18n="cmp.h">결제 수단 한눈 비교</b>
               <div class="pay-cmp-grid">
                 <div class="pay-cmp-col">
-                  <b class="pay-cmp-name" data-i18n="opt.kr">리틀리</b><span class="pay-best" data-i18n="cmp.best">최저가</span>
+                  <b class="pay-cmp-name" data-i18n="opt.kr">리틀리</b><span class="pay-best" data-i18n="cmp.best">추천</span>
                   <ul>
                     <li data-i18n="cmp.k1">비회원 카카오페이·네이버페이 3초 결제</li>
                     <li data-i18n-html="cmp.k2">선착순 실결제 <strong>3,900원</strong> (정가 5,900원)</li>
@@ -4899,7 +4904,7 @@ html.app-mode .pdf-line{display:none}
             <p class="pl-frame" data-i18n="pay.vetframe">동물병원 초진 상담 15,000원 vs 6개월 3,900원</p>
             <p class="pl-frame" data-i18n="pay.day">하루 22원꼴 · 커피 한 잔도 안 되는 값</p>
             <p class="pl-zero" data-i18n="pay.zero">설치 0초 · 회원가입 0초 · 카카오페이 3초</p>
-            <p class="pl-best" data-i18n="plan.best">✓ 리틀리 선착순 10명 3,900원 최저가 · 비회원 카카오페이·네이버페이 3초 결제 · 5~10분 내 코드 발송</p>
+            <p class="pl-best" data-i18n="plan.best">✓ 리틀리 선착순 10명 3,900원 · 비회원 카카오페이·네이버페이 3초 결제 · 5~10분 내 코드 발송</p>
           </div>
         </details>
       </div>
@@ -4911,7 +4916,7 @@ html.app-mode .pdf-line{display:none}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
     <span data-i18n-html="dock.note"><b>참고용 정보이며, 알러지·질병 판단은 수의사 상담이 우선입니다.</b></span>
   </div>
-  <p class="foot-report"><a id="footReport" href="mailto:callest2017@gmail.com" data-i18n="foot.report">불편한 점 1초 제보 · callest2017@gmail.com</a></p>
+  <p class="foot-report"><a id="footReport" href="mailto:callest2017@gmail.com" data-i18n="foot.report">불편한 점 1초 제보 · callest2017@gmail.com</a> · <a id="footPrivacy" href="privacy.html" data-i18n="foot.privacy">개인정보처리방침</a></p>
 
   <!-- 서비스 요약: 화면을 해치지 않게 하단에 두고, 검색·AI 코롤러가 JS 없이도 서비스 내용을 읽는다 -->
   <section class="about" data-i18n-html="about.body">
@@ -5173,6 +5178,7 @@ html.app-mode .pdf-line{display:none}
       <a class="wl-cta" href="https://litt.ly/callest2017/sale/sPYPOkR" target="_blank" rel="noopener noreferrer" data-link1m="1" data-paybuy="littly1m" data-paywhere="welcome"><span data-i18n="wl.cta">1,900원 1개월 맛보기 시작</span></a>
       <a class="wl-cta2" href="https://litt.ly/callest2017/sale/lIxJyNC" target="_blank" rel="noopener noreferrer" data-paybuy="littly" data-paywhere="welcome6"><span data-i18n="wl.cta6">6개월 이용권 3,900원 보기</span></a>
       <button type="button" class="wl-close" data-wlclose="1" data-i18n="wl.close">나중에</button>
+      <button type="button" class="wl-close wl-hide7" data-wlhide7="1" data-i18n="wl.hide7">7일간 보지 않기</button>
     </div>
   </div>
 </div>
@@ -6156,7 +6162,7 @@ var STR = {
   "steps.s2d": ["5~10분 내 코드", "code in 5–10 min", "5〜10分でコード", "5~10 分鐘內代碼"],
   "steps.s3": ["자동 활성화", "Auto unlock", "自動で有効化", "自動啟用"],
   "steps.s3d": ["코드·링크 1초 적용", "code/link in 1 sec", "コード・リンク1秒適用", "代碼·連結 1 秒套用"],
-  "cmp.best": ["최저가", "Lowest", "最安", "最便宜"],
+  "cmp.best": ["추천", "Recommended", "おすすめ", "推薦"],
   "pay.bestline": ["리틀리 선착순 10명 3,900원 · 카카오페이·네이버페이 3초 결제", "6-month pass $4.99 (first 10 · list $9) · Gumroad card checkout", "6か月利用券 $4.99（先着10名・定価 ¥1,200 / $9）・Gumroad決済", "6 個月使用券 $4.99（前 10 名・原價 NT$280 / $9）· Gumroad 結帳"],
   /* ---- 2026-12-26 결제창·이용권 전환 보강 ---- */
   "pay.freeT": ["무료 1마리 3회 · 간식 판독 먼저 써 보기", "Try it first — 3 free treat checks for 1 dog", "まずは無料で — おやつ判定1匹・3回", "先免費試 — 零食判讀 1 隻・3 次"],
@@ -6181,7 +6187,7 @@ var STR = {
   "pay.shareTitle": ["맡김·공유 카드 미리보기", "Handover / share card preview", "お預け・共有カードのプレビュー", "托顧·分享卡片預覽"],
   "pay.shareLine": ["아찌 · 말티즈 5살 · 아침 8시 급여 · 저녁 7시 산책 · 알러지: 닭고기", "Aji · Maltese 5 yrs · breakfast 8 a.m. · walk 7 p.m. · allergy: chicken", "アジ・マルチーズ5歳・朝8時ごはん・夕方7時散歩・アレルギー：鶏肉", "阿吉 · 馬爾濟斯 5 歲 · 早上 8 點餵食 · 晚上 7 點散步 · 過敏：雞肉"],
   "pay.dogs.tN": ["우리 집 {n}마리 한 화면 알러지 비교 열기", "Open the {n}-dog allergy comparison on one screen", "うちの{n}匹のアレルギーを1画面で比較する", "打開家中 {n} 隻一頁過敏比較"],
-  "plan.best": ["✓ 리틀리 선착순 10명 3,900원 최저가 · 비회원 카카오페이·네이버페이 3초 결제 · 5~10분 내 코드 발송", "✓ 6-month pass $4.99 (first 10 · list $9) · one-time payment · code emailed in 5–10 min", "✓ 6か月利用券 $4.99（先着10名・定価 ¥1,200 / $9）・1回決済・5〜10分以内にコード送信", "✓ 6 個月使用券 $4.99（前 10 名・原價 NT$280 / $9）· 一次付款 · 5~10 分鐘內寄送代碼"],
+  "plan.best": ["✓ 리틀리 선착순 10명 3,900원 · 비회원 카카오페이·네이버페이 3초 결제 · 5~10분 내 코드 발송", "✓ 6-month pass $4.99 (first 10 · list $9) · one-time payment · code emailed in 5–10 min", "✓ 6か月利用券 $4.99（先着10名・定価 ¥1,200 / $9）・1回決済・5〜10分以内にコード送信", "✓ 6 個月使用券 $4.99（前 10 名・原價 NT$280 / $9）· 一次付款 · 5~10 分鐘內寄送代碼"],
   "pay.buyB": ["커피 한 잔 값으로 우리 아이 6개월 케어 · 선착순 3,900원", "6 months of dog care for the price of one coffee · $4.99 (first 10 · list $9)", "コーヒー1杯の値段で愛犬の6か月ケア・$4.99（先着10名・定価 ¥1,200）", "一杯咖啡的錢，換狗狗 6 個月照護 · $4.99（前 10 名・原價 NT$280）"],
   "blur.ctaB": ["커피 한 잔 값으로 6개월 케어 · 3,900원", "6 months of care for a coffee · $4.99 (first 10 · list $9)", "コーヒー1杯で6か月ケア・$4.99（先着10名・定価 ¥1,200）", "一杯咖啡換 6 個月照護 · $4.99（前 10 名・原價 NT$280）"],
   "plan.buyLittly6B": ["커피 한 잔 값으로 우리 아이 6개월 케어 · 선착순 3,900원", "6 months of dog care for the price of one coffee · ₩3,900 for the first 10", "コーヒー1杯の値段で愛犬の6か月ケア・先着3,900ウォン", "一杯咖啡的錢，換狗狗 6 個月照護 · 限量前 10 名 3,900 韓元"],
@@ -6371,6 +6377,7 @@ var STR = {
   "wl.cta": ["1,900원 1개월 맛보기 시작", "Start the ₩1,900 1-month trial", "1,900ウォンで1か月お試し開始", "以 1,900 韓元開始 1 個月體驗"],
   "wl.cta6": ["6개월 이용권 3,900원 보기 (선착순 10명)", "See the $4.99 6-month pass (first 10 · list $9)", "6か月利用券 $4.99を見る（先着10名・定価 ¥1,200）", "查看 6 個月使用券 $4.99（前 10 名・原價 NT$280）"],
   "wl.close": ["나중에", "Later", "あとで", "稍後"],
+  "wl.hide7": ["7일간 보지 않기", "Don’t show for 7 days", "7日間表示しない", "7 天內不再顯示"],
   "wl.left": ["웰컴 혜택 남은 시간 {h}시간", "Welcome offer left: {h}h", "ウェルカム特典の残り時間 {h}時間", "歡迎優惠剩下 {h} 小時"],
   "mp.badge": ["잠깐! 나가시기 전에", "Wait — before you go", "ちょっと待って！その前に", "等等！離開前"],
   "mp.title": ["1,900원 1개월 맛보기부터 시작해 보세요", "Try it for 1 month at ₩1,900", "まずは1,900ウォンの1か月お試しから", "先用 1,900 韓元的 1 個月體驗開始吧"],
@@ -6381,6 +6388,7 @@ var STR = {
   "pay.save": ["응급 진료비·안 맞는 간식 사느라 쓴 돈, 3,900원으로 미리 걸러 내세요", "Vet bills, or treats your dog can't eat — catch them first for $4.99 (first 10 · list $9)", "救急診療費や合わないおやつ代を、$4.99（先着10名・定価 ¥1,200）で先にチェック", "急診費、不適合的零食錢 — 用 $4.99（前 10 名・原價 NT$280）先篩掉"],
   "pay.zero": ["설치 0초 · 회원가입 0초 · 카카오페이 3초", "0-sec install · 0-sec sign-up · card in 10 sec", "インストール0秒・会員登録0秒・カード10秒決済", "安裝 0 秒 · 註冊 0 秒 · 信用卡 10 秒結帳"],
   "pay.refund": ["코드 미사용 시 7일 이내 환불 · 코드 오류 시 재발급", "Refund within 7 days if the code is unused · reissued if the code errors", "コード未使用なら7日以内に返金・コードエラー時は再発行", "代碼未使用 7 天內退款 · 代碼有誤時重新發放"],
+  "pay.withdraw": ["청약철회 안내: 디지털 콘텐츠 특성상 무료 체험(미리보기) 제공 후 이용권 코드를 입력·개시하면 청약철회가 제한됩니다. 미사용 코드는 결제일로부터 7일 이내 이메일(callest2017@gmail.com)로 청약철회 요청 시 영업일 3일 이내 전액 환급.", "申込撤回（クーリングオフ）案内：デジタルコンテンツの性質上、無料体験（プレビュー）の提供後に利用コードを入力・利用を開始すると申込撤回が制限されます。未使用のコードは決済日から7日以内にメール(callest2017@gmail.com)で申込撤回を請求された場合、営業日3日以内に全額返金します。", "Withdrawal notice: Because this is digital content, the right of withdrawal is limited once the pass code is entered and use begins after the free preview/trial. For an unused code, email callest2017@gmail.com within 7 days of payment to request withdrawal; a full refund follows within 3 business days.", "撤回權（청약철회）說明：數位內容性質，免費體驗（預覽）後輸入並開始使用序號時，撤回權會受到限制。未使用的序號於付款日起 7 天內寄信至 callest2017@gmail.com 申請撤回時，將於 3 個營業日內全額退款。"],
   "pay.night": ["🌙 야간 결제 안심 — 지금 결제하면 코드는 오전 8시에 차례로 발송돼요. 결제는 그대로 유효해요.", "🌙 Night checkout — codes are sent from 8 a.m. in order. Your payment stays valid.", "🌙 夜間決済も安心 — いま決済するとコードは午前8時から順にお送りします。決済はそのまま有効です。", "🌙 夜間結帳安心 — 現在付款，代碼會從早上 8 點起依序寄出。付款依然有效。"],
   "pay.coupon": ["🎟️ FIRST10 자동 적용 — 선착순 10명 $4.99 (정가 $9 · 지역별 부가세 별도)", "🎟️ FIRST10 applied automatically — first 10: $4.99 (list $9, plus local VAT)", "🎟️ FIRST10 自動適用 — 先着10名 $4.99（定価 ¥1,200 / $9・地域のVAT別）", "🎟️ 自動套用 FIRST10 — 前 10 名 $4.99（原價 NT$280 / $9・另加當地 VAT）"],
   "sticky.cta": ["선착순 10명 3,900원 · 카카오페이 3초 결제", "6-month pass $4.99 (first 10 · list $9) · card checkout", "6か月利用券 $4.99（先着10名・定価 ¥1,200 / $9）・カード決済", "6 個月使用券 $4.99（前 10 名・原價 NT$280 / $9）· 信用卡結帳"],
@@ -6427,6 +6435,7 @@ var STR = {
   "pay.snackframe": ["간식 1봉지 값으로 우리 아이 6개월 알러지 방어", "One bag of treats buys 6 months of allergy defence for your dog", "おやつ1袋の値段で愛犬の6ヶ月のアレルギー防衛", "一包零食的價格，換狗狗 6 個月的過敏防護"],
   "pay.vetframe": ["동물병원 초진 상담 15,000원 vs 6개월 3,900원", "A first vet visit vs $4.99 (first 10 · list $9) for a 6-month pass", "動物病院の初診相談 vs 6か月利用券 $4.99（先着10名・定価 ¥1,200）", "動物醫院初診諮詢 vs 6 個月使用券 $4.99（前 10 名・原價 NT$280）"],
   "foot.report": ["불편한 점 1초 제보 · callest2017@gmail.com", "Report a problem in 1 second · callest2017@gmail.com", "不便な点を1秒で報告・callest2017@gmail.com", "一秒回報問題 · callest2017@gmail.com"],
+  "foot.privacy": ["개인정보처리방침", "Privacy Policy", "プライバシーポリシー", "隱私權政策"],
 
   /* ===== 2차 틈새 기능 (#61~#70) ===== */
   "wt.title": ["몸무게로 보는 간식 1일 허용량", "Daily treat limit from weight", "体重から見るおやつの1日上限", "依體重看零食 1 日上限"],
@@ -6552,7 +6561,7 @@ var STR = {
   "shop.lead": ["주의 성분이 나왔다면, 같은 성분이 없는 간식을 골라 주세요. G마켓 검색으로 이어 드려요.", "Found a flagged ingredient? Look for treats without it — opens a G마켓 search.", "注意成分が見つかったら、同じ成分を含まないおやつを選びましょう。Gマーケット検索に移動します。", "出現注意成分時，請挑沒有相同成分的零食。將開啟 Gmarket 搜尋。"],
   "shop.cta": ["주의 성분 확인 → 대체 안전 간식 찾아보기", "Check flagged ingredients → find safer treats", "注意成分を確認 → 代替の安全なおやつを探す", "確認注意成分 → 尋找替代安全零食"],
   "shop.note": ["G마켓 검색으로 이동합니다 · 제휴 수수료 없는 일반 링크예요 · 실제 구매 전 성분표를 꼭 확인하세요", "Opens a G마켓 search — a plain link with no affiliate commission. Always check the label before buying.", "Gマーケットの検索ページに移動します・アフィリエイト報酬なしの通常リンクです・購入前に必ず成分表を確認してください", "開啟 Gmarket 搜尋 · 無聯盟佣金的普通連結 · 購買前請務必確認成分表"],
-  "pay.review": ["✍️ <b>솔직한 후기 1줄</b>을 남기면 <b>1개월 무료 연장</b> — <a href=\"mailto:callest2017@gmail.com?subject=%5BAROKKO%5D%20%ED%9B%84%EA%B8%B0%201%EC%A4%84\">메일로 보내기</a>", "✍️ Leave <b>one honest line</b> and get a <b>free 1-month extension</b> — <a href=\"mailto:callest2017@gmail.com?subject=%5BAROKKO%5D%20one%20line%20review\">send by email</a>", "✍️ <b>率直なレビュー1行</b>で<b>1か月無料延長</b> — <a href=\"mailto:callest2017@gmail.com?subject=%5BAROKKO%5D%20review\">メールで送る</a>", "✍️ 留下一句<b>真實心得</b>就<b>免費延長 1 個月</b> — <a href=\"mailto:callest2017@gmail.com?subject=%5BAROKKO%5D%20review\">以 Email 寄送</a>"],
+  "pay.review": ["✍️ <b>솔직한 후기 1줄</b>을 남기면 <b>1개월 무료 연장</b> — <a href=\"mailto:callest2017@gmail.com?subject=%5BAROKKO%5D%20%ED%9B%84%EA%B8%B0%201%EC%A4%84\">메일로 보내기</a> (후기 작성 혜택으로 1개월 연장 제공 — 대가성 안내)", "✍️ Leave <b>one honest line</b> and get a <b>free 1-month extension</b> — <a href=\"mailto:callest2017@gmail.com?subject=%5BAROKKO%5D%20one%20line%20review\">send by email</a> (1-month extension given in exchange for a review — disclosure)", "✍️ <b>率直なレビュー1行</b>で<b>1か月無料延長</b> — <a href=\"mailto:callest2017@gmail.com?subject=%5BAROKKO%5D%20review\">メールで送る</a>（レビュー投稿特典として1か月延長を提供 — 対価関係の表示）", "✍️ 留下一句<b>真實心得</b>就<b>免費延長 1 個月</b> — <a href=\"mailto:callest2017@gmail.com?subject=%5BAROKKO%5D%20review\">以 Email 寄送</a>（以撰寫心得作為回饋提供 1 個月延長 — 對價關係揭露）"],
   "play.alert": ["📱 <b>구글 플레이 앱 출시 알림</b> — 출시되면 이메일로 알려드려요. 앱이 나와도 지금 받은 이용 코드는 그대로 쓸 수 있어요.", "📱 <b>Google Play launch notice</b> — we'll email you when the app is out. Your pass code keeps working in the app.", "📱 <b>Google Play リリース通知</b> — 公開時にメールでお知らせします。受け取った利用コードはアプリでもそのまま使えます。", "📱 <b>Google Play 上架通知</b> — 上架時會以 Email 通知您。已取得的代碼在 App 也能繼續使用。"],
   "play.cta": ["출시 알림 신청 (메일)", "Notify me by email", "リリース通知を申し込む（メール）", "用 Email 申請上架通知"],
   /* ===== 결제 전환 30 (2026-12-21) ===== */
@@ -7890,7 +7899,7 @@ function payBestLineHtml(){ return '<p class="pay-bestline">' + esc(t("pay.bestl
 function payRefundSvg(){
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.6 5.9v5.2c0 4.6 3 8 7.4 9.9 4.4-1.9 7.4-5.3 7.4-9.9V5.9L12 2.8Z"/><path d="m8.4 12.1 2.5 2.5 4.8-5"/></svg>';
 }
-function payRefundHtml(){ return '<div class="pay-refund" role="note">' + payRefundSvg() + '<span>' + esc(t("pay.refund")) + '</span></div>'; }
+function payRefundHtml(){ return '<div class="pay-refund" role="note">' + payRefundSvg() + '<span>' + esc(t("pay.refund")) + '</span></div>' + '<div class="pay-refund pay-withdraw" role="note">' + payRefundSvg() + '<span>' + esc(t("pay.withdraw")) + '</span></div>'; }
 /* 2026-12-22 #1 결제 버튼 바로 위 1줄 배지 — 3차 학습 H2 사실 보장(재판독 1회 무료) */
 function payFailSafeHtml(){ return '<div class="pay-failsafe" role="note">' + payRefundSvg() + '<span>' + esc(t("pay.failsafe")) + '</span></div>'; }
 /* 2026-12-22 #6 실패 비용 대비 1줄 (병원 초진 전 1분 확인) */
@@ -8833,8 +8842,11 @@ function welcomeDue(){
     return o;
   }catch(e){ return null; }
 }
+var WL_HIDE7_KEY = "arokko:welcomeHide7";
+function welcomeHide7Active(){ try{ var v = LS.getItem(WL_HIDE7_KEY); return !!v && Number(v) > Date.now(); }catch(e){ return false; } }
 function welcomeOpen(){
   if(payOn() || inAppModeOn() || AROKKO_LANG !== "ko") return false;
+  if(welcomeHide7Active()) return false;
   var sh = $("#welcomeSheet"); if(!sh) return false;
   sh.hidden = false;
   if(typeof arokkoTrack === "function") arokkoTrack("welcome_offer_view", {variant:payVariant()});
@@ -8853,6 +8865,7 @@ function welcomeOfferAfterFirstSave(){
 function welcomeInit(){
   var sh = $("#welcomeSheet");
   if(sh) sh.addEventListener("click", function(e){
+    if(e.target && e.target.closest && e.target.closest("[data-wlhide7]")){ try{ LS.setItem(WL_HIDE7_KEY, String(Date.now() + 7 * 864e5)); }catch(err){} welcomeClose(); return; }
     if(e.target && e.target.closest && (e.target.closest("[data-wlclose]") || e.target.closest(".sheet-bg"))) welcomeClose();
   });
   var m = $("#mpSheet");
