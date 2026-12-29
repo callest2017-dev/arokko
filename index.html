@@ -57,9 +57,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundR.woff2">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap"></noscript>
+<!-- 2026-12-29 LCP: NanumSquareRoundR.woff2(247KB) preload 제거 — @font-face(font-display:swap)가 필요 시점에 로드 -->
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="아로꼬 (AROKKO)">
 <meta property="og:title" content="아로꼬 (AROKKO) — 강아지 간식 성분·알러지 판독 | 강아지 혈액검사 수치 해석·동물병원 찾기">
@@ -3574,7 +3576,8 @@ details.pl-codebox{margin-top:0}
 @media (max-width:359px){ .v10-acts{grid-template-columns:minmax(0,1fr)} }
 
 /* #18 다견 비교표 미리보기 — 샘플 2마리 */
-.dog-cmp-prev{grid-column:1 / -1;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper);padding:11px 11px 10px;min-width:0}
+.dog-cmp-prev{grid-column:1 / -1;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper);padding:11px 11px 10px;min-width:0;cursor:pointer}
+.dog-cmp-prev:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .dcp-tag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.02em;color:var(--ink);background:var(--paper2);border:1px solid var(--line-2);border-radius:999px;padding:2px 8px;line-height:1.4;word-break:keep-all}
 .dcp-snack{display:block;margin:6px 0 6px;font-family:var(--read);font-size:12.5px;font-weight:800;line-height:1.35;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
 .dcp-row{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:7px;row-gap:1px;align-items:center;border-radius:10px;padding:7px 9px;min-width:0}
@@ -5051,7 +5054,7 @@ html.app-mode .pdf-line{display:none}
       <button type="button" class="vid-close" id="howtoClose" aria-label="사용법 영상 닫기" data-i18n-aria="howto.close">✕</button>
     </div>
     <div class="vid-frame">
-      <video id="howtoVideo" src="howto.mp4?v=20261225" poster="howto-poster.jpg?v=20261225" playsinline preload="metadata" controls muted loop></video>
+      <video id="howtoVideo" src="howto.mp4?v=20261225" data-poster="howto-poster.jpg?v=20261225" playsinline preload="metadata" controls muted loop></video>
     </div>
     <p class="vid-cap" data-i18n="howto.cap">간식 판독·오늘 루틴·건강 기록 4종·검사지·병원·맡김까지 한 번에 보세요. 소리는 영상 오른쪽 아래 스피커로 켤 수 있고, 자막만 봐도 바로 이해돼요.</p>
     <div class="vid-foot">
@@ -8782,6 +8785,12 @@ function payInitEvents(){
       paySubmit(i.getAttribute("data-paycode"));
       return;
     }
+    /* 2026-12-29 Clarity 데드클릭 보정 — 다견 비교표 미리보기 카드(role=button) Enter/Space → 이용권 안내 시트 */
+    if((e.key === "Enter" || e.key === " ") && i && i.classList && i.classList.contains("dog-cmp-prev")){
+      e.preventDefault();
+      payGate(i.getAttribute("data-paygate") || "dogs", i.getAttribute("data-payfrom") || "dog_cmp_preview");
+      return;
+    }
     var s = $("#paySheet");
     if(e.key === "Escape" && s && !s.hidden) payGateClose();
   });
@@ -9203,7 +9212,7 @@ function dogLockCard(n){
 /* #18 2마리째 비교표 맛보기 — 샘플 2마리(아찌/솔이) 알러지 비교 결과를 잠금 카드 아래에 또렷하게 보여 준다.
    실제 2마리째 등록·저장은 기존대로 이용권 잠금을 유지한다. */
 function dogCmpPreviewHtml(){
-  return '<div class="dog-cmp-prev" role="group" aria-label="' + esc(t("v18.aria")) + '">' +
+  return '<div class="dog-cmp-prev" role="button" tabindex="0" data-paygate="dogs" data-payfrom="dog_cmp_preview" aria-haspopup="dialog" aria-label="' + esc(t("v18.aria")) + '">' +
     '<span class="dcp-tag">' + esc(t("v18.tag")) + '</span>' +
     '<b class="dcp-snack">' + esc(t("v18.snack")) + '</b>' +
     '<div class="dcp-row bad"><span class="dcp-nm">' + esc(t("v18.aName")) + '</span>' +
@@ -18233,6 +18242,8 @@ function init(){
     if(!sh) return;
     sh.hidden = false;
     if(v){
+      /* 2026-12-29 LCP: 숨김 모달의 사용법 포스터(155KB)는 열 때 내려받는다(첫 로드 대역 경쟁 제거) */
+      try{ if(!v.getAttribute("poster") && v.getAttribute("data-poster")) v.setAttribute("poster", v.getAttribute("data-poster")); }catch(e){}
       try{ v.muted = true; v.setAttribute("muted", ""); v.setAttribute("autoplay", ""); }catch(e){}
       try{ v.currentTime = 0; }catch(e){}
       try{ var p = v.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
