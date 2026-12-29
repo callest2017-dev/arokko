@@ -3700,6 +3700,86 @@ html.app-mode .pdf-line{display:none}
   html[lang="en"] .plan-strip .ps-more::before{content:"·";margin-right:4px;color:var(--ink-soft)}
 }
 </style>
+<style id="mobile-clean-20261229">
+/* ==========================================================================
+   아로꼬 모바일 대청소 시안 — 2026-12-29 (390×844)
+   · 대상: 모바일(≤899px)만. 데스크톱(≥900px) 레이아웃은 건드리지 않는다.
+   · 원칙: 덜어 내기 · 중복 제거 · 시각적 위계 · 한글 줄바꿈만.
+     기능·잠금·가격·무료 범위·링크·DOM ID·JS 이벤트는 그대로.
+   · 되돌리기: 이 <style id="mobile-clean-20261229"> 블록 하나만 삭제.
+   ========================================================================== */
+@media (max-width:899px){
+  /* ---------- 0. 한글 줄바꿈: 낱말 가운데에서 끊기지 않게 (한국어 화면만) ---------- */
+  html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word}
+
+  /* ---------- 1. 헤더: 로고·이름·언어만 남기고 보조 버튼은 차분하게 ---------- */
+  .head{padding:calc(8px + env(safe-area-inset-top)) 16px 0}
+  .brand p{display:none}                       /* 헤더 두 줄 소개 — 바로 아래 무료 띠와 겹쳐 덜어 낸다 */
+  .brand-mark{width:36px;height:36px;border-radius:12px}
+  h1{font-size:21px}
+  .tape{display:none}                          /* v1.0 장식 알약 제거 */
+  .head-util{padding:2px 0 0;gap:8px}
+  .util-acts{margin-left:auto}
+  .howto-btn{background:var(--paper);color:var(--ink);border:1px solid var(--line-2);box-shadow:none;font-weight:700}
+  .howto-btn svg{filter:none;opacity:.75}
+  .howto-btn:hover{filter:none;box-shadow:none;background:var(--paper2)}
+  .howto-btn:focus-visible{outline-color:var(--accent)}
+
+  /* ---------- 2. 첫 화면 위 군더더기 덜어 내기 ---------- */
+  #heroLine{display:none}                      /* 한 줄 광고 카피 — 첫 화면에서는 내린다 */
+  #pwaBanner{display:none !important}          /* '홈 화면에 추가' 안내가 탭 아래 #pwaCard에 한 번 더 있어 1곳만 남긴다 */
+
+  /* 무료/유료 띠: 3줄 → 무료 범위 한 줄만. 가격은 하단 고정 바 한 곳에서만 말한다 */
+  .plan-strip{padding:2px 16px 0}
+  .plan-strip a{border:0;background:none;padding:0;gap:5px;border-radius:0}
+  .plan-strip .ps-price,.plan-strip .ps-more{display:none}
+  .plan-strip .ps-t{font-size:11.5px;color:var(--ink-soft);line-height:1.4}
+  .plan-strip .ico{width:11px;height:11px;opacity:.55}
+  /* ?app=1 앱 모드에서도 '무료 범위' 이 한 줄은 남긴다 — 가격·결제 문구(ps-price·ps-more)는 위에서 이미 숨겨 0건 */
+  html.app-mode .plan-strip{display:block !important}
+  html.app-mode .plan-strip a{pointer-events:none}
+
+  /* '병원 가기 전 10초 체크' — 빨간 테두리·붉은 배경을 걷어 내 보조 바로 낮춘다 */
+  .vet-chip{border:1px solid var(--line-2);background:var(--paper);padding:9px 12px;border-radius:13px}
+  .vet-chip .vc-tx b{color:var(--ink)}
+  .vet-chip .vc-ar{color:var(--ink-soft);font-weight:600}
+  .vet-chip .vc-ic{font-size:15px}
+
+  /* ---------- 3. 우리 아이들: 잠금 미리보기 2겹 → 안내 한 줄 1겹 ---------- */
+  .wrap.t1{gap:11px}
+  .wrap.t1 > .profiles{padding:12px 14px 13px}
+  .wrap.t1 > .profiles .sec-head{margin-bottom:7px}
+  .dog-bar{gap:6px}
+  #dogHint{font-size:11px;line-height:1.55;margin-top:6px}
+  .dog-cmp-prev{display:none}                  /* 다견 비교표 미리보기(202px) — 바로 위 잠금 안내와 같은 말을 두 번 한다 */
+  .dog-lock-blur{min-height:0}
+  .dog-lock-blur .dl-blurlist{display:none}    /* 흐린 가짜 목록 제거 */
+  .dog-lock-blur .dl-cover{position:static;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 11px;background:none;text-align:left}
+  .dog-lock-blur .dl-cover .dl-tt{align-self:flex-start}
+  .dog-lock-blur .dl-cover .blur-buy{display:none}  /* 가격 CTA는 하단 고정 바 1곳만 */
+  .dog-lock-blur .dl-cover .dl-tt span{font-size:11px;line-height:1.45}
+
+  /* ---------- 4. 성분표(핵심 행동) 카드를 첫 화면으로 ---------- */
+  .wrap.t1 > .col-l{gap:11px}
+  .pv--inline{display:none}                    /* 흐린 예시 미리보기 — 1탭 체험(샘플 간식)과 겹쳐 위에서 덜어 낸다 */
+  .card.intake{padding:12px 14px 13px}
+  .card.intake .sec-head{margin-bottom:8px}
+  .card.intake .tabs button{min-height:38px;padding:6px 10px;font-size:12px}
+  .card.intake .tabs button .new{font-size:8.5px;padding:1px 4px}
+  .card.intake .tabs button:not([aria-selected="true"]) .new{background:var(--green-soft);color:var(--green)}
+  /* '예시 보기'는 보조 — 검정 테두리·회색 바탕을 걷어 내고 한 줄로 */
+  .quick-sample{background:var(--paper2);border:1px solid var(--line);padding:7px 11px;margin-bottom:8px}
+  .quick-sample .qs-ic{width:24px;height:24px;font-size:12px}
+  .quick-sample .qs-tx i{display:none}
+  .quick-sample .qs-tx b{font-size:13px}
+  #ing{min-height:84px}
+  .card.intake .row{margin-top:8px}
+  #run{min-height:52px;font-size:16px}
+
+  /* ---------- 5. 가로 스크롤로 오해할 수 있는 나열형 영역 — 세로 스크롤만 잡게 ---------- */
+  .tabs,.tabbar,.pills,.em-quick,.em-chips,.v10-links,.guide-links{touch-action:pan-y}
+}
+</style>
 </head>
 <body>
 
@@ -5467,7 +5547,7 @@ var STR = {
   "t1.quickSample": ["샘플 간식 1초 판독해 보기", "Check a sample treat in 1 second", "サンプルおやつを1秒判定", "1 秒判讀範例零食"],
   "t1.quickSampleSub": ["성분표 없어도 눌러서 바로 결과를 볼 수 있어요", "No label needed — tap to see a result right away", "原材料なしで、タップするだけで結果が見られます", "不用成分表，點一下就看結果"],
   "t1.hintSeeded": ["지금은 <b>아찌·아로·솔이·꼬멩이</b> 기본 예시예요. 눌러서 실제 정보로 수정할 수 있어요. 켜둔 아이만 판독해요.", "These are sample profiles for <b>Aji, Aro, Sori and Kkomeng</b>. Tap one to make it yours. Only dogs you switch on are checked.", "今は<b>アッチ・アロ・ソリ・コメンギ</b>のサンプルです。押して実際の情報に変えられます。オンの犬だけを判定します。", "目前是 <b>Achi、Aro、Soli、Kkomengi</b> 的預設範例。點一下就能改成真實資料。只判讀開啟的狗狗。"],
-  "t1.hintFree": ["지금은 <b>예시 프로필</b>이에요. 눌러서 실제 정보로 바꿔 주세요. <b>간식 판독은 1마리 3회까지 무료</b>이고, 4회째 판독과 다견은 이용권으로 열립니다.", "These are sample profiles — tap one to make it yours. <b>Treat check is free for one dog, 3 checks</b>; a 4th check and a second dog open with the pass.", "今は<b>サンプルのプロフィール</b>です。押して実際の情報に変えてください。<b>おやつ判定は1匹・3回まで無料</b>、4回目と多頭は利用券で開きます。", "目前是<b>範例資料</b>，點一下就能改成實際資訊。<b>零食判讀 1 隻 3 次免費</b>，第 4 次與多犬要用使用券開啟。"],
+  "t1.hintFree": ["지금은 <b>예시 프로필</b>이에요. 눌러서 실제 정보로 바꿔 주세요.", "These are sample profiles — tap one to make it yours.", "今は<b>サンプルのプロフィール</b>です。押して実際の情報に変えてください。", "目前是<b>範例資料</b>，點一下就能改成實際資訊。"],
   "t1.hintEmpty": ["아이를 등록하면 그 아이 기준으로 성분을 대조해 드려요.", "Add a dog and ingredients are checked against that dog.", "犬を登録すると、その子を基準に原材料を照合します。", "登記狗狗後，就會用那隻狗狗的標準比對成分。"],
   "t1.noDogs": ["아직 등록된 아이가 없어요. 오른쪽 위 <b>+</b> 버튼으로 첫 아이를 추가해 주세요.", "No dogs yet. Use the <b>+</b> button at the top right to add your first one.", "まだ犬が登録されていません。右上の<b>＋</b>ボタンから追加してください。", "還沒有登記狗狗。請用右上角 <b>+</b> 按鈕新增第一隻。"],
   "t1.select": ["선택", "Select", "選択", "選擇"],
