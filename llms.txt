@@ -6,7 +6,7 @@
 - 언어: 한국어 / English / 日本語 / 繁體中文(대만·홍콩 번체, 헤더 繁中 · ?lang=zh-TW)
 - 공유 카드용 언어 주소: /en/ · /ja/ · /zh-TW/ (그 언어 OG 태그를 담은 정적 페이지, 열면 ?lang=xx 로 넘어감)
 - 형태: 단일 HTML 웹 앱 (서버·로그인 없음, 데이터는 localStorage)
-- 요금: 무료 = 간식 판독(1마리) + 검사지 번역 1회 무료 체험 / 유료 = 오늘 루틴·병원·위치·맡김 공유·다견(2마리 이상)과 검사지 번역 계속 이용. 유료 기능은 6개월 이용권 하나로 열립니다 — 리틀리 비회원 카카오페이·네이버페이 3초 결제 선착순 10명 3,900원(정가 5,900원 · 국내 · VAT 포함, 인앱 정가 9,900원 대비 약 60% 할인 · ~12.31), 결제 후 5~10분 내 이메일로 1회용 코드 발송) / 검로드 FIRST10 $4.99(정가 $9 · 지역별 부가세 별도 · 해외, 해외결제 카드 10초 결제) 판매 중. 이메일로 받은 이용 코드(AROKKO-XXXX-XXXX)를 앱의 코드 입력란에 넣으면 그날부터 6개월 열립니다.
+- 요금: 무료 = 간식 판독(1마리·3회, 결과 전체) + 최근 판독 기록 1건 + 검사지 번역 1회 무료 체험 / 유료 = 4회째부터의 간식 판독·전체 기록·결과 저장(PNG/PDF)·고급 분석(알러지 20종 전체 대조·위험 성분 상세)·오늘 루틴·병원·위치·맡김 공유·다견(2마리 이상)과 검사지 번역 계속 이용. (위험 성분 경고는 무료·횟수와 무관하게 항상 표시) 유료 기능은 6개월 이용권 하나로 열립니다 — 리틀리 비회원 카카오페이·네이버페이 3초 결제 선착순 10명 3,900원(정가 5,900원 · 국내 · VAT 포함, 인앱 정가 9,900원 대비 약 60% 할인 · ~12.31), 결제 후 5~10분 내 이메일로 1회용 코드 발송) / 검로드 FIRST10 $4.99(정가 $9 · 지역별 부가세 별도 · 해외, 해외결제 카드 10초 결제) 판매 중. 이메일로 받은 이용 코드(AROKKO-XXXX-XXXX)를 앱의 코드 입력란에 넣으면 그날부터 6개월 열립니다.
 - 단계: 공개 베타 (사진·PDF 글자 인식 내장, 서버 AI 없음)
 - 이 문서의 갱신: 2026-12-26
 
@@ -16,7 +16,7 @@
 
 ## 다섯 가지 기능(탭 5개)
 
-1. **간식 판독 (①)** — 원재료명을 붙여넣으면 대조 결과를 보여 줍니다. **무료 기능이며 아이 1마리까지** 쓸 수 있습니다. 2마리 이상 등록해 한 번에 판독하는 다견(최대 10마리)은 이용권으로 엽니다. 강아지 공통 위험 성분(포도·건포도, 자일리톨, 양파, 마늘, 부추, 초콜릿·카카오, 마카다미아, 알코올, 카페인, 아보카도, 사카린, 뼈, 훈제·염장, 나트륨)과 20가지 알러지 원료 그룹(닭고기, 소고기, 돼지고기, 유제품, 밀·글루텐, 생선, 계란, 대두, 옥수수, 양고기, 오리, 칠면조, 감자, 고구마, 쌀, 땅콩, 견과류, 갑각류·패류, 효모, 토마토)을 한국어·영어·일본어 표기로 함께 잡습니다. "육류부산물", "동물성유지", "조미료"처럼 표기가 모호한 원료도 따로 표시합니다.
+1. **간식 판독 (①)** — 원재료명을 붙여넣으면 대조 결과를 보여 줍니다. **무료 기능이며 아이 1마리 3회까지 결과 전체를** 쓸 수 있습니다(4회째부터 이용권 · 위험 성분 경고는 무료로도 항상 표시). 2마리 이상 등록해 한 번에 판독하는 다견(최대 10마리)은 이용권으로 엽니다. 강아지 공통 위험 성분(포도·건포도, 자일리톨, 양파, 마늘, 부추, 초콜릿·카카오, 마카다미아, 알코올, 카페인, 아보카도, 사카린, 뼈, 훈제·염장, 나트륨)과 20가지 알러지 원료 그룹(닭고기, 소고기, 돼지고기, 유제품, 밀·글루텐, 생선, 계란, 대두, 옥수수, 양고기, 오리, 칠면조, 감자, 고구마, 쌀, 땅콩, 견과류, 갑각류·패류, 효모, 토마토)을 한국어·영어·일본어 표기로 함께 잡습니다. "육류부산물", "동물성유지", "조미료"처럼 표기가 모호한 원료도 따로 표시합니다.
 2. **검사지 번역 (②)** — BUN·CREA·ALT·ALP·GLU·SDMA 수치를 회차별로 저장하고, 쉬운 말 풀이와 수의사에게 물어볼 질문을 만들어 줍니다.
 3. **병원·위치 (③)** — 현재 위치나 동네·역 이름으로 반경 3km의 동물병원·반려견 공원·공원을 OpenStreetMap 지도에 표시하고(Overpass API), 각 항목을 네이버 지도·카카오맵 길찾기로 연결합니다.
 4. **맡김용 공유 (④)** — 맡길 아이의 알러지·식사·특이사항을 한 장 안내서로 정리해 미리보기·텍스트 복사할 수 있습니다.
@@ -31,8 +31,8 @@
 
 ## 무료와 유료의 경계
 
-- **무료(코드 없이)**: 간식 판독, 우리 아이 1마리 등록, 판독 기록, 데이터 백업·불러오기, 다국어, **검사지 번역 1회 무료 체험**(사진·PDF 1장 실제 OCR·수치 번역).
-- **유료(이용 코드)**: 오늘 루틴, 검사지 번역 계속 이용(체험 1회를 쓴 뒤), 병원·위치 지도, 맡김 공유 카드, 다견(2마리 이상) 등록·비교.
+- **무료(코드 없이)**: 간식 판독(1마리·3회, 결과 전체), 우리 아이 1마리 등록, 최근 판독 기록 1건, 데이터 백업·불러오기, 다국어, **검사지 번역 1회 무료 체험**(사진·PDF 1장 실제 OCR·수치 번역). 위험 성분 경고는 무료·횟수와 무관하게 항상 표시.
+- **유료(이용 코드)**: 4회째부터의 간식 판독, 전체 판독 기록, 결과 저장(PNG/PDF), 고급 분석(알러지 20종 전체 대조·위험 성분 상세), 오늘 루틴, 검사지 번역 계속 이용(체험 1회를 쓴 뒤), 병원·위치 지도, 맡김 공유 카드, 다견(2마리 이상) 등록·비교.
 - 유료 탭을 열면 잠금 화면에 6개월 이용권 결제 링크와 이용 코드 입력란이 나옵니다. 코드는 서버 없이 해시 대조로 확인하고, 해제 시각과 6개월 만료일을 그 브라우저(localStorage)에만 저장합니다.
 - 앱(안드로이드)에서는 구글플레이 결제 정책에 따라 결제 링크를 감추고 코드 입력만 둡니다.
 
@@ -61,7 +61,7 @@
 - URL: https://callest2017-dev.github.io/arokko/
 - Languages: Korean / English / Japanese / Traditional Chinese (zh-TW)
 - Form: single-page web app, no server, data in localStorage
-- Pricing: free = treat check (one dog); paid = daily routine, lab report reading, vets & places, care handover, multi-dog (2+). One 6-month pass opens the paid set — ₩3,900 for the first 10 (list ₩5,900) incl. VAT via guest KakaoPay · NaverPay 3-second checkout on Littly (Korea; one-time code emailed within 5–10 min) or $4.99 on Gumroad (first 10 · list $9, plus local VAT; international card, 10-sec checkout). Enter the code you receive (AROKKO-XXXX-XXXX) in the app and it opens for 6 months.
+- Pricing: free = treat check (one dog, 3 checks, full result) + latest check record; paid = treat checks from the 4th, full history, saving results (PNG/PDF), advanced analysis (all 20 allergen groups, hazard details), daily routine, lab report reading, vets & places, care handover, multi-dog (2+). (Hazard warnings are always shown, free and regardless of count.) One 6-month pass opens the paid set — ₩3,900 for the first 10 (list ₩5,900) incl. VAT via guest KakaoPay · NaverPay 3-second checkout on Littly (Korea; one-time code emailed within 5–10 min) or $4.99 on Gumroad (first 10 · list $9, plus local VAT; international card, 10-sec checkout). Enter the code you receive (AROKKO-XXXX-XXXX) in the app and it opens for 6 months.
 - Stage: public beta (on-device OCR for photos and PDFs, no server-side AI)
 
 ## What it does
@@ -70,7 +70,7 @@ For each dog in the household the app checks a food's ingredient list against th
 
 ## Five features (five tabs)
 
-1. **Treat check** — paste ingredients, get a per-dog result. Free for one dog; checking several dogs at once (up to 10) opens with the pass. Hazards checked: grapes and raisins, xylitol, onion, garlic, chives, chocolate and cacao, macadamia, alcohol, caffeine, avocado, saccharin, cooked bone, smoked or cured food, sodium. Allergen groups (20): chicken, beef, pork, dairy, wheat/gluten, fish, egg, soy, corn, lamb, duck, turkey, potato, sweet potato, rice, peanut, nuts, shellfish, yeast, tomato — matched in Korean, English and Japanese spellings. Vague labels ("meat by-products", "animal fat", "seasoning") are flagged separately.
+1. **Treat check** — paste ingredients, get a per-dog result. Free for one dog, 3 checks (full result; the 4th check opens the pass); checking several dogs at once (up to 10) opens with the pass. Hazard warnings are always shown, even free. Hazards checked: grapes and raisins, xylitol, onion, garlic, chives, chocolate and cacao, macadamia, alcohol, caffeine, avocado, saccharin, cooked bone, smoked or cured food, sodium. Allergen groups (20): chicken, beef, pork, dairy, wheat/gluten, fish, egg, soy, corn, lamb, duck, turkey, potato, sweet potato, rice, peanut, nuts, shellfish, yeast, tomato — matched in Korean, English and Japanese spellings. Vague labels ("meat by-products", "animal fat", "seasoning") are flagged separately.
 2. **Lab report notes** — store BUN, CREA, ALT, ALP, GLU and SDMA values visit by visit, with plain-language notes and questions for the vet.
 3. **Vets & places** — nearby vets, emergency clinics and walking spots in Naver Map or Kakao Map (Google or Apple Maps abroad), based on current location.
 4. **Care handover** — allergies, feeding and special notes on one sheet to preview or copy.
@@ -85,8 +85,8 @@ Also: JSON backup and restore of all profiles and records, and a Korean/English/
 
 ## Free vs paid
 
-- **Free (no code)**: treat check, one dog, check history, JSON backup and restore, four languages.
-- **Paid (pass code)**: daily routine, lab report reading (photo/PDF OCR), vets & places map, care handover card, multi-dog (2+).
+- **Free (no code)**: treat check (one dog, 3 checks, full result), latest check record, JSON backup and restore, four languages. Hazard warnings are always shown.
+- **Paid (pass code)**: treat checks from the 4th, full check history, saving results (PNG/PDF), advanced analysis (all 20 allergen groups, hazard details), daily routine, lab report reading (photo/PDF OCR), vets & places map, care handover card, multi-dog (2+).
 - A locked tab shows the pass link and a code field. The code is checked against SHA-256 hashes in the page (no server); the unlock date and 6-month expiry stay in that browser's localStorage.
 - In the Android app the payment link is hidden for Google Play policy; the code field remains.
 
