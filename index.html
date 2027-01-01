@@ -3780,6 +3780,48 @@ html.app-mode .pdf-line{display:none}
   .tabs,.tabbar,.pills,.em-quick,.em-chips,.v10-links,.guide-links{touch-action:pan-y}
 }
 </style>
+<style id="short-card-20270101">
+/* ==========================================================================
+   2027-01-01 — 아로꼬 유튜브 쇼츠 카드 (FEATURED_SHORT · 7편 6K7Uv9M8C70)
+   · 9:16 썸네일(로컬 저장 assets/) + 재생 배지 + 새 창 링크 — YouTube iframe 없음
+   · 간식 판독 결과 영역(.col-r) 맨 아래에 두어 핵심 CTA(판독하기)를 밀거나 가리지 않는다
+   · ?app=1(안드로이드 WebView) 앱 모드에서는 JS 렌더도 CSS 표시도 하지 않는다
+   ========================================================================== */
+html.app-mode #featuredShort{display:none !important}
+.fs-card{display:flex;align-items:center;gap:12px;min-width:0;width:100%;padding:10px 12px 10px 10px;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);
+  color:var(--ink);text-decoration:none;
+  transition:border-color .15s,box-shadow .18s,transform .12s}
+.fs-card:hover{border-color:rgba(214,64,26,.45);box-shadow:0 2px 4px rgba(17,17,19,.05),0 12px 24px -18px rgba(214,64,26,.5)}
+.fs-card:active{transform:translateY(1px)}
+.fs-card:focus-visible{outline:2px solid #D6401A;outline-offset:2px}
+.fs-thumb{position:relative;flex:0 0 auto;display:block;width:68px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;
+  background:#0C1F17;box-shadow:0 8px 16px -12px rgba(17,17,19,.7)}
+.fs-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.fs-play{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#D6401A 0%,#B9320D 100%);
+  box-shadow:0 4px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.fs-play svg{width:13px;height:13px;display:block;margin-left:2px;fill:#fff}
+.fs-info{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:1 1 auto;min-width:0}
+.fs-badge{display:block;font-size:10px;font-weight:800;letter-spacing:.05em;line-height:1.5;color:#B9320D;text-transform:uppercase}
+.fs-title{display:block;font-family:var(--display);font-weight:800;font-size:15px;line-height:1.32;letter-spacing:-.005em;
+  color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.fs-sub{display:block;font-size:12px;line-height:1.45;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+.fs-cta{display:inline-flex;align-items:center;margin-top:5px;padding:3px 10px;border:1px solid rgba(214,64,26,.42);
+  border-radius:999px;background:#FFF8F5;color:#B9320D;font-size:11.5px;font-weight:800;line-height:1.4;white-space:nowrap;
+  transition:background .15s,color .15s,border-color .15s}
+.fs-card:hover .fs-cta{background:#D6401A;border-color:#D6401A;color:#fff}
+@media (min-width:940px){
+  .fs-card{gap:16px;padding:12px 16px 12px 12px}
+  .fs-thumb{width:92px;border-radius:12px}
+  .fs-info{gap:3px}
+  .fs-badge{font-size:10.5px}
+  .fs-title{font-size:18px}
+  .fs-sub{font-size:13px}
+  .fs-cta{margin-top:6px;padding:4px 12px;font-size:12px}
+}
+</style>
 </head>
 <body>
 
@@ -4410,6 +4452,22 @@ html.app-mode .pdf-line{display:none}
             <div id="histList"></div>
           </section>
         </section>
+
+        <!-- 2027-01-01 아로꼬 유튜브 쇼츠 카드 — 7편 6K7Uv9M8C70 (9:16 썸네일 + 재생 배지 + 새 창 링크 · iframe 없음)
+             새 편이 올라오면 스크립트의 FEATURED_SHORT(id·url·badge·title{4}·sub{4}·thumb) 한 곳만 바꾸면 이 카드가 그대로 갱신된다.
+             판독 결과(.results) 바로 아래에 두어 핵심 CTA(판독하기)를 밀거나 가리지 않는다. ?app=1(WebView)은 렌더·표시하지 않는다. -->
+        <a class="fs-card" id="featuredShort" href="https://www.youtube.com/shorts/6K7Uv9M8C70" target="_blank" rel="noopener">
+          <span class="fs-thumb">
+            <img id="fsThumb" src="assets/featured-short-6K7Uv9M8C70.jpg" alt="강아지 소고기 져키, 뒷면 1순위는? — 아로꼬 유튜브 쇼츠 썸네일" width="540" height="960" loading="lazy" decoding="async">
+            <span class="fs-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 4.6v14.8L20 12 8 4.6Z"/></svg></span>
+          </span>
+          <span class="fs-info">
+            <span class="fs-badge" id="fsBadge">YouTube Shorts · 간식 판독</span>
+            <span class="fs-title" id="fsTitle">강아지 소고기 져키, 뒷면 1순위는?</span>
+            <span class="fs-sub" id="fsSub">3초 확대 퀴즈로 성분표 뜯어보기</span>
+            <span class="fs-cta" id="fsCta">YouTube Shorts에서 보기 ↗</span>
+          </span>
+        </a>
       </div>
 
       <!-- 강아지별 금지 성분 블랙리스트 카드 (#28) -->
@@ -6963,7 +7021,11 @@ var STR = {
   "rv.subj": ["[AROKKO] 후기·개선 의견", "[AROKKO] Review / feedback", "[AROKKO] レビュー・改善のご意見", "[AROKKO] 評價／改善建議"],
   "rv.body": ["아로꼬를 써 본 느낌을 한 줄로 적어 주세요 (좋았던 점·불편한 점 모두 환영해요):", "Tell us in a line how AROKKO worked for you (good or bad):", "アロッコを使ってみた感想をひとことどうぞ（良い点・悪い点どちらも歓迎です）：", "請用一句話寫下使用 AROKKO 的感受（優點、缺點都歡迎）："],
   "pdf.blood": ["무료 PDF · 혈액검사지 질문 리스트 (영문)", "Free PDF · Bloodwork question list", "無料PDF・血液検査の質問リスト（英語）", "免費 PDF · 血液檢查問題清單（英文）"],
-  "pdf.toxic": ["무료 PDF · 강아지 위험 음식 체크표 (영문)", "Free PDF · Dog toxic foods quick sheet", "無料PDF・犬の危険な食べ物チェック表（英語）", "免費 PDF · 狗狗危險食物檢查表（英文）"]
+  "pdf.toxic": ["무료 PDF · 강아지 위험 음식 체크표 (영문)", "Free PDF · Dog toxic foods quick sheet", "無料PDF・犬の危険な食べ物チェック表（英語）", "免費 PDF · 狗狗危險食物檢查表（英文）"],
+  /* ---- 2027-01-01 아로꼬 유튜브 쇼츠 카드 (FEATURED_SHORT · 7편 6K7Uv9M8C70) ---- */
+  "sc.cta": ["YouTube Shorts에서 보기 ↗", "Watch on YouTube Shorts ↗", "YouTube Shorts で見る ↗", "在 YouTube Shorts 觀看 ↗"],
+  "sc.aria": ["아로꼬 유튜브 쇼츠 보기 — {title} (새 창)", "Watch AROKKO's YouTube Short — {title} (new tab)", "アロッコのYouTube Shortsを見る — {title}（新しいタブ）", "觀看 AROKKO 的 YouTube Shorts — {title}（新分頁）"],
+  "sc.alt": ["{title} — 아로꼬 유튜브 쇼츠 썸네일", "{title} — AROKKO YouTube Shorts thumbnail", "{title} — アロッコ YouTube Shorts サムネイル", "{title} — AROKKO YouTube Shorts 縮圖"]
 };
 
 /* =====================================================================
@@ -7093,6 +7155,61 @@ function renderSamplePills(){
   }
   box.innerHTML = html;
 }
+
+/* ================================================================
+   2027-01-01 — 아로꼬 유튜브 쇼츠 카드 (#featuredShort · 간식 판독 결과 아래)
+   수·토 새 편이 올라오면 아래 FEATURED_SHORT 값만 바꾸면 카드 전체가 그대로 갱신된다.
+     id     유튜브 영상 ID (GA4 video_id·주소 확인용)
+     url    쇼츠 주소 (https://www.youtube.com/shorts/<id>) — 카드의 새 창 링크
+     badge  카드 위 작은 라벨 (4개 언어)
+     title  카드 제목 (4개 언어)
+     sub    한 줄 설명 (4개 언어)
+     thumb  저장소에 커밋한 9:16 썸네일 경로 (외부 핫링크 없음 · assets/featured-short-<id>.jpg)
+   ?app=1(안드로이드 WebView) 앱 모드에서는 이 카드를 렌더하지 않고 CSS로도 숨긴다. ===== */
+const FEATURED_SHORT = {
+  id: '6K7Uv9M8C70',
+  url: 'https://www.youtube.com/shorts/6K7Uv9M8C70',
+  badge: {
+    ko: 'YouTube Shorts · 간식 판독',
+    en: 'YouTube Shorts · Treat check',
+    ja: 'YouTube Shorts · おやつ判定',
+    'zh-TW': 'YouTube Shorts · 零食判讀'
+  },
+  title: {
+    ko: '강아지 소고기 져키, 뒷면 1순위는?',
+    en: "Beef jerky: what's really No.1?",
+    ja: 'ビーフジャーキー、裏面の1番目は？',
+    'zh-TW': '狗狗牛肉乾，成分表第 1 位是？'
+  },
+  sub: {
+    ko: '3초 확대 퀴즈로 성분표 뜯어보기',
+    en: 'A 3-second zoom quiz on the label',
+    ja: '3秒ズームクイズで原材料をチェック',
+    'zh-TW': '3 秒放大問答，拆解成分標示'
+  },
+  thumb: 'assets/featured-short-6K7Uv9M8C70.jpg'
+};
+/* FEATURED_SHORT 의 4개 언어 값 중 현재 화면 언어를 고른다 (없으면 한국어) */
+function fsLang(o){
+  if(!o) return '';
+  var v = o[AROKKO_LANG];
+  return (v != null && v !== '') ? v : (o.ko || '');
+}
+function renderFeaturedShort(){
+  const card = document.getElementById('featuredShort'); if(!card) return;
+  /* ?app=1 앱 모드: 카드를 렌더하지 않는다(링크·이미지 주소를 채우지 않고 CSS로도 숨김) */
+  if(document.documentElement.classList.contains('app-mode')) return;
+  const s = FEATURED_SHORT;
+  const ttl = fsLang(s.title), sub = fsLang(s.sub), bdg = fsLang(s.badge);
+  card.setAttribute('href', s.url);
+  const th = document.getElementById('fsThumb'); if(th) th.setAttribute('src', s.thumb);
+  const b = document.getElementById('fsBadge'); if(b) b.textContent = bdg;
+  const ti = document.getElementById('fsTitle'); if(ti) ti.textContent = ttl;
+  const su = document.getElementById('fsSub'); if(su) su.textContent = sub;
+  const ct = document.getElementById('fsCta'); if(ct) ct.textContent = t('sc.cta');
+  card.setAttribute('aria-label', t('sc.aria', {title: ttl}));
+  if(th) th.setAttribute('alt', t('sc.alt', {title: ttl}));
+}
 /* 일본어는 둥근 고딕(Zen Maru Gothic)을 JA를 골랐을 때만 더 받는다 — KO/EN 첫 로딩은 가볍게 */
 var JA_FONT_HREF = "https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap";
 function ensureJaFont(){
@@ -7117,6 +7234,7 @@ function setLang(lang){
   renderLabTrial();
   syncMapLinks();
   renderSamplePills();
+  renderFeaturedShort();
   renderDogs();
   if(current) renderResults(); else renderEmpty();
   renderHistory();
@@ -18436,6 +18554,7 @@ function init(){
   /* 언어: URL ?lang= → 저장된 선택 → 브라우저 언어(한/일 외에는 영어) */
   AROKKO_LANG = readLang();
   applyI18n();
+  renderFeaturedShort();
   ensureJaFont();
   renderPlans();
   syncMapLinks();
@@ -18558,6 +18677,11 @@ function init(){
   /* 샘플 간식 1초 판독 버튼 + 결과 아래 '내 아이 등록' CTA */
   var qsBtn = $("#quickSample");
   if(qsBtn) qsBtn.addEventListener("click", function(){ runQuickSample(); });
+  /* 아로꼬 유튜브 쇼츠 카드 — 클릭 GA4(short_card_click). 새 창 링크(target=_blank)는 기본 동작 그대로 둔다. */
+  var fsCard = $("#featuredShort");
+  if(fsCard) fsCard.addEventListener("click", function(){
+    if(typeof arokkoTrack === "function") arokkoTrack("short_card_click", {video_id: FEATURED_SHORT.id, where: "t1_results"});
+  });
   $("#resList").addEventListener("click", function(e){
     if(e.target.closest("[data-qscta]")) quickSampleCta();
     if(e.target.closest("[data-altcheck]")) snackAltCheckGo();
