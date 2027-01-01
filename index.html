@@ -3782,44 +3782,48 @@ html.app-mode .pdf-line{display:none}
 </style>
 <style id="short-card-20270101">
 /* ==========================================================================
-   2027-01-01 — 아로꼬 유튜브 쇼츠 카드 (FEATURED_SHORT · 7편 6K7Uv9M8C70)
-   · 9:16 썸네일(로컬 저장 assets/) + 재생 배지 + 새 창 링크 — YouTube iframe 없음
+   2027-01-01 (v2) — 아로꼬 유튜브 쇼츠 카드 (FEATURED_SHORT · 7편 6K7Uv9M8C70)
+   · 사용자 지시: "자동재생을 해야지 암실처럼" · "그리고좀 키워칸을"
+   · 50:50 2분할 — 왼쪽 .fs-info(라벨·제목·서브·버튼) / 오른쪽 .fs-media(9:16 <video> 무음 자동재생·루프)
+   · YouTube iframe 없음 — 저장소에 커밋한 경량 MP4(assets/featured-short-<id>.mp4 · -an 540×960)를 재생,
+     소리·댓글은 카드 클릭(전체가 <a>)으로 새 창 YouTube Shorts 에서
    · 간식 판독 결과 영역(.col-r) 맨 아래에 두어 핵심 CTA(판독하기)를 밀거나 가리지 않는다
-   · ?app=1(안드로이드 WebView) 앱 모드에서는 JS 렌더도 CSS 표시도 하지 않는다
+   · ?app=1(안드로이드 WebView) 앱 모드에서는 JS 렌더도 CSS 표시도 하지 않는다(MP4·포스터 요청 0건)
    ========================================================================== */
 html.app-mode #featuredShort{display:none !important}
-.fs-card{display:flex;align-items:center;gap:12px;min-width:0;width:100%;padding:10px 12px 10px 10px;
+.fs-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;
+  min-width:0;width:100%;max-width:560px;margin:0 auto;padding:0;overflow:hidden;
   background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);
   color:var(--ink);text-decoration:none;
   transition:border-color .15s,box-shadow .18s,transform .12s}
 .fs-card:hover{border-color:rgba(214,64,26,.45);box-shadow:0 2px 4px rgba(17,17,19,.05),0 12px 24px -18px rgba(214,64,26,.5)}
 .fs-card:active{transform:translateY(1px)}
 .fs-card:focus-visible{outline:2px solid #D6401A;outline-offset:2px}
-.fs-thumb{position:relative;flex:0 0 auto;display:block;width:68px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;
-  background:#0C1F17;box-shadow:0 8px 16px -12px rgba(17,17,19,.7)}
-.fs-thumb img{display:block;width:100%;height:100%;object-fit:cover}
-.fs-play{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,#D6401A 0%,#B9320D 100%);
-  box-shadow:0 4px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3)}
-.fs-play svg{width:13px;height:13px;display:block;margin-left:2px;fill:#fff}
-.fs-info{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:1 1 auto;min-width:0}
-.fs-badge{display:block;font-size:10px;font-weight:800;letter-spacing:.05em;line-height:1.5;color:#B9320D;text-transform:uppercase}
-.fs-title{display:block;font-family:var(--display);font-weight:800;font-size:15px;line-height:1.32;letter-spacing:-.005em;
+.fs-info{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;
+  min-width:0;padding:14px 8px 14px 14px}
+.fs-badge{display:block;font-size:8.5px;font-weight:800;letter-spacing:.07em;line-height:1.5;color:#B9320D;
+  text-transform:uppercase;overflow-wrap:anywhere}
+.fs-title{display:block;font-family:var(--display);font-weight:800;font-size:17px;line-height:1.26;letter-spacing:-.005em;
   color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
-.fs-sub{display:block;font-size:12px;line-height:1.45;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
-.fs-cta{display:inline-flex;align-items:center;margin-top:5px;padding:3px 10px;border:1px solid rgba(214,64,26,.42);
-  border-radius:999px;background:#FFF8F5;color:#B9320D;font-size:11.5px;font-weight:800;line-height:1.4;white-space:nowrap;
+.fs-sub{display:block;font-size:12px;line-height:1.5;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+.fs-cta{display:inline-flex;align-items:center;max-width:100%;margin-top:4px;padding:5px 8px;border:1px solid rgba(214,64,26,.42);
+  border-radius:999px;background:#FFF8F5;color:#B9320D;font-size:10px;font-weight:800;line-height:1.3;
+  white-space:nowrap;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;
   transition:background .15s,color .15s,border-color .15s}
 .fs-card:hover .fs-cta{background:#D6401A;border-color:#D6401A;color:#fff}
+.fs-media{position:relative;display:block;min-width:0;aspect-ratio:9/16;background:#0C1F17;overflow:hidden}
+.fs-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.fs-sound{position:absolute;right:6px;bottom:6px;max-width:calc(100% - 12px);padding:3px 6px;border-radius:999px;
+  background:rgba(17,17,19,.62);color:#fff;font-size:8.5px;font-weight:700;line-height:1.35;letter-spacing:.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 @media (min-width:940px){
-  .fs-card{gap:16px;padding:12px 16px 12px 12px}
-  .fs-thumb{width:92px;border-radius:12px}
-  .fs-info{gap:3px}
-  .fs-badge{font-size:10.5px}
-  .fs-title{font-size:18px}
-  .fs-sub{font-size:13px}
-  .fs-cta{margin-top:6px;padding:4px 12px;font-size:12px}
+  .fs-card{max-width:560px;border-radius:16px}
+  .fs-info{gap:9px;padding:24px 16px 24px 24px}
+  .fs-badge{font-size:10px;letter-spacing:.1em}
+  .fs-title{font-size:23px;line-height:1.28}
+  .fs-sub{font-size:12.5px;line-height:1.6}
+  .fs-cta{margin-top:4px;padding:7px 13px;border-radius:999px;font-size:11.5px}
+  .fs-sound{right:8px;bottom:8px;font-size:9.5px;padding:4px 8px}
 }
 </style>
 </head>
@@ -4453,19 +4457,20 @@ html.app-mode #featuredShort{display:none !important}
           </section>
         </section>
 
-        <!-- 2027-01-01 아로꼬 유튜브 쇼츠 카드 — 7편 6K7Uv9M8C70 (9:16 썸네일 + 재생 배지 + 새 창 링크 · iframe 없음)
-             새 편이 올라오면 스크립트의 FEATURED_SHORT(id·url·badge·title{4}·sub{4}·thumb) 한 곳만 바꾸면 이 카드가 그대로 갱신된다.
-             판독 결과(.results) 바로 아래에 두어 핵심 CTA(판독하기)를 밀거나 가리지 않는다. ?app=1(WebView)은 렌더·표시하지 않는다. -->
+        <!-- 2027-01-01 아로꼬 유튜브 쇼츠 카드 — 7편 6K7Uv9M8C70 (50:50 2분할 · 왼쪽 정보 / 오른쪽 9:16 <video> 무음 자동재생·루프 · iframe 없음)
+             새 편이 올라오면 스크립트의 FEATURED_SHORT(id·url·badge·title{4}·sub{4}·thumb·video) 한 곳만 바꾸면 이 카드가 그대로 갱신된다.
+             video·poster(src·poster)는 renderFeaturedShort() 가 웹에서만 채운다 — ?app=1(WebView)에서는 요청 자체가 없다.
+             판독 결과(.results) 바로 아래에 두어 핵심 CTA(판독하기)를 밀거나 가리지 않는다. -->
         <a class="fs-card" id="featuredShort" href="https://www.youtube.com/shorts/6K7Uv9M8C70" target="_blank" rel="noopener">
-          <span class="fs-thumb">
-            <img id="fsThumb" src="assets/featured-short-6K7Uv9M8C70.jpg" alt="강아지 소고기 져키, 뒷면 1순위는? — 아로꼬 유튜브 쇼츠 썸네일" width="540" height="960" loading="lazy" decoding="async">
-            <span class="fs-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 4.6v14.8L20 12 8 4.6Z"/></svg></span>
-          </span>
           <span class="fs-info">
             <span class="fs-badge" id="fsBadge">YouTube Shorts · 간식 판독</span>
             <span class="fs-title" id="fsTitle">강아지 소고기 져키, 뒷면 1순위는?</span>
             <span class="fs-sub" id="fsSub">3초 확대 퀴즈로 성분표 뜯어보기</span>
             <span class="fs-cta" id="fsCta">YouTube Shorts에서 보기 ↗</span>
+          </span>
+          <span class="fs-media">
+            <video class="fs-video" id="fsVideo" muted loop playsinline autoplay preload="metadata" width="540" height="960" aria-hidden="true" tabindex="-1"></video>
+            <span class="fs-sound" id="fsSound" data-i18n="sc.sound">무음 재생 중 · 탭하여 열기</span>
           </span>
         </a>
       </div>
@@ -7025,6 +7030,7 @@ var STR = {
   /* ---- 2027-01-01 아로꼬 유튜브 쇼츠 카드 (FEATURED_SHORT · 7편 6K7Uv9M8C70) ---- */
   "sc.cta": ["YouTube Shorts에서 보기 ↗", "Watch on YouTube Shorts ↗", "YouTube Shorts で見る ↗", "在 YouTube Shorts 觀看 ↗"],
   "sc.aria": ["아로꼬 유튜브 쇼츠 보기 — {title} (새 창)", "Watch AROKKO's YouTube Short — {title} (new tab)", "アロッコのYouTube Shortsを見る — {title}（新しいタブ）", "觀看 AROKKO 的 YouTube Shorts — {title}（新分頁）"],
+  "sc.sound": ["무음 재생 중 · 탭하여 열기", "Muted autoplay · tap to open", "無音で自動再生中・タップで開く", "靜音自動播放中 · 點一下開啟"],
   "sc.alt": ["{title} — 아로꼬 유튜브 쇼츠 썸네일", "{title} — AROKKO YouTube Shorts thumbnail", "{title} — アロッコ YouTube Shorts サムネイル", "{title} — AROKKO YouTube Shorts 縮圖"]
 };
 
@@ -7160,12 +7166,13 @@ function renderSamplePills(){
    2027-01-01 — 아로꼬 유튜브 쇼츠 카드 (#featuredShort · 간식 판독 결과 아래)
    수·토 새 편이 올라오면 아래 FEATURED_SHORT 값만 바꾸면 카드 전체가 그대로 갱신된다.
      id     유튜브 영상 ID (GA4 video_id·주소 확인용)
-     url    쇼츠 주소 (https://www.youtube.com/shorts/<id>) — 카드의 새 창 링크
+     url    쇼츠 주소 (https://www.youtube.com/shorts/<id>) — 카드의 새 창 링크(소리·댓글은 YouTube에서)
      badge  카드 위 작은 라벨 (4개 언어)
      title  카드 제목 (4개 언어)
      sub    한 줄 설명 (4개 언어)
-     thumb  저장소에 커밋한 9:16 썸네일 경로 (외부 핫링크 없음 · assets/featured-short-<id>.jpg)
-   ?app=1(안드로이드 WebView) 앱 모드에서는 이 카드를 렌더하지 않고 CSS로도 숨긴다. ===== */
+     thumb  저장소에 커밋한 9:16 썸네일 경로 (video poster · 외부 핫링크 없음 · assets/featured-short-<id>.jpg)
+     video  저장소에 커밋한 무음 자동재생용 경량 MP4 (assets/featured-short-<id>.mp4 · 540×960 H.264 Main yuv420p · -an · -movflags +faststart · 0.7~1.4MB)
+   ?app=1(안드로이드 WebView) 앱 모드에서는 이 카드를 렌더하지 않고 CSS로도 숨긴다(MP4·포스터 요청 0건). ===== */
 const FEATURED_SHORT = {
   id: '6K7Uv9M8C70',
   url: 'https://www.youtube.com/shorts/6K7Uv9M8C70',
@@ -7187,7 +7194,8 @@ const FEATURED_SHORT = {
     ja: '3秒ズームクイズで原材料をチェック',
     'zh-TW': '3 秒放大問答，拆解成分標示'
   },
-  thumb: 'assets/featured-short-6K7Uv9M8C70.jpg'
+  thumb: 'assets/featured-short-6K7Uv9M8C70.jpg',
+  video: 'assets/featured-short-6K7Uv9M8C70.mp4'
 };
 /* FEATURED_SHORT 의 4개 언어 값 중 현재 화면 언어를 고른다 (없으면 한국어) */
 function fsLang(o){
@@ -7195,20 +7203,32 @@ function fsLang(o){
   var v = o[AROKKO_LANG];
   return (v != null && v !== '') ? v : (o.ko || '');
 }
+/* 카드 오른쪽 9:16 <video> — 음소거 자동재생·루프. source/poster 는 웹에서만 채운다(앱 모드는 위에서 return) */
+function fsPrimeVideo(){
+  var v = document.getElementById('fsVideo'); if(!v) return;
+  var s = FEATURED_SHORT;
+  try{ v.muted = true; v.defaultMuted = true; }catch(e){}
+  if(!v.getAttribute('poster')) v.setAttribute('poster', s.thumb);
+  if(!v.getAttribute('src')){
+    v.setAttribute('src', s.video);
+    try{ v.load(); }catch(e){}
+  }
+  try{ var p = v.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
+}
 function renderFeaturedShort(){
   const card = document.getElementById('featuredShort'); if(!card) return;
-  /* ?app=1 앱 모드: 카드를 렌더하지 않는다(링크·이미지 주소를 채우지 않고 CSS로도 숨김) */
+  /* ?app=1 앱 모드: 카드를 렌더하지 않는다(링크·영상·포스터 주소를 채우지 않고 CSS로도 숨김) */
   if(document.documentElement.classList.contains('app-mode')) return;
   const s = FEATURED_SHORT;
   const ttl = fsLang(s.title), sub = fsLang(s.sub), bdg = fsLang(s.badge);
   card.setAttribute('href', s.url);
-  const th = document.getElementById('fsThumb'); if(th) th.setAttribute('src', s.thumb);
   const b = document.getElementById('fsBadge'); if(b) b.textContent = bdg;
   const ti = document.getElementById('fsTitle'); if(ti) ti.textContent = ttl;
   const su = document.getElementById('fsSub'); if(su) su.textContent = sub;
   const ct = document.getElementById('fsCta'); if(ct) ct.textContent = t('sc.cta');
+  const sd = document.getElementById('fsSound'); if(sd) sd.textContent = t('sc.sound');
   card.setAttribute('aria-label', t('sc.aria', {title: ttl}));
-  if(th) th.setAttribute('alt', t('sc.alt', {title: ttl}));
+  fsPrimeVideo();
 }
 /* 일본어는 둥근 고딕(Zen Maru Gothic)을 JA를 골랐을 때만 더 받는다 — KO/EN 첫 로딩은 가볍게 */
 var JA_FONT_HREF = "https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap";
