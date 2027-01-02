@@ -4457,15 +4457,15 @@ html.app-mode #featuredShort{display:none !important}
           </section>
         </section>
 
-        <!-- 2027-01-01 아로꼬 유튜브 쇼츠 카드 — 7편 6K7Uv9M8C70 (50:50 2분할 · 왼쪽 정보 / 오른쪽 9:16 <video> 무음 자동재생·루프 · iframe 없음)
+        <!-- 2027-01-01 아로꼬 유튜브 쇼츠 카드 — 8편 kAUBKfFhaaE (50:50 2분할 · 왼쪽 정보 / 오른쪽 9:16 <video> 무음 자동재생·루프 · iframe 없음)
              새 편이 올라오면 스크립트의 FEATURED_SHORT(id·url·badge·title{4}·sub{4}·thumb·video) 한 곳만 바꾸면 이 카드가 그대로 갱신된다.
              video·poster(src·poster)는 renderFeaturedShort() 가 웹에서만 채운다 — ?app=1(WebView)에서는 요청 자체가 없다.
              판독 결과(.results) 바로 아래에 두어 핵심 CTA(판독하기)를 밀거나 가리지 않는다. -->
-        <a class="fs-card" id="featuredShort" href="https://www.youtube.com/shorts/6K7Uv9M8C70" target="_blank" rel="noopener">
+        <a class="fs-card" id="featuredShort" href="https://www.youtube.com/shorts/kAUBKfFhaaE" target="_blank" rel="noopener">
           <span class="fs-info">
             <span class="fs-badge" id="fsBadge">YouTube Shorts · 간식 판독</span>
-            <span class="fs-title" id="fsTitle">강아지 소고기 져키, 뒷면 1순위는?</span>
-            <span class="fs-sub" id="fsSub">3초 확대 퀴즈로 성분표 뜯어보기</span>
+            <span class="fs-title" id="fsTitle">강아지가 먹어도 되는 음식 vs 안 되는 음식</span>
+            <span class="fs-sub" id="fsSub">겨울간식 21종 한 장 정리 · 10초 쇼츠</span>
             <span class="fs-cta" id="fsCta">YouTube Shorts에서 보기 ↗</span>
           </span>
           <span class="fs-media">
@@ -7174,8 +7174,8 @@ function renderSamplePills(){
      video  저장소에 커밋한 무음 자동재생용 경량 MP4 (assets/featured-short-<id>.mp4 · 540×960 H.264 Main yuv420p · -an · -movflags +faststart · 0.7~1.4MB)
    ?app=1(안드로이드 WebView) 앱 모드에서는 이 카드를 렌더하지 않고 CSS로도 숨긴다(MP4·포스터 요청 0건). ===== */
 const FEATURED_SHORT = {
-  id: '6K7Uv9M8C70',
-  url: 'https://www.youtube.com/shorts/6K7Uv9M8C70',
+  id: 'kAUBKfFhaaE',
+  url: 'https://www.youtube.com/shorts/kAUBKfFhaaE',
   badge: {
     ko: 'YouTube Shorts · 간식 판독',
     en: 'YouTube Shorts · Treat check',
@@ -7183,19 +7183,19 @@ const FEATURED_SHORT = {
     'zh-TW': 'YouTube Shorts · 零食判讀'
   },
   title: {
-    ko: '강아지 소고기 져키, 뒷면 1순위는?',
-    en: "Beef jerky: what's really No.1?",
-    ja: 'ビーフジャーキー、裏面の1番目は？',
-    'zh-TW': '狗狗牛肉乾，成分表第 1 位是？'
+    ko: '강아지가 먹어도 되는 음식 vs 안 되는 음식',
+    en: 'Safe vs Toxic Foods for Dogs',
+    ja: '犬が食べていい物・ダメな物',
+    'zh-TW': '狗狗能吃與不能吃的食物'
   },
   sub: {
-    ko: '3초 확대 퀴즈로 성분표 뜯어보기',
-    en: 'A 3-second zoom quiz on the label',
-    ja: '3秒ズームクイズで原材料をチェック',
-    'zh-TW': '3 秒放大問答，拆解成分標示'
+    ko: '겨울간식 21종 한 장 정리 · 10초 쇼츠',
+    en: '21 winter snacks chart · 10s Short',
+    ja: '冬おやつ21種まとめ・10秒ショート',
+    'zh-TW': '冬季零食21種懶人圖・10秒短片'
   },
-  thumb: 'assets/featured-short-6K7Uv9M8C70.jpg',
-  video: 'assets/featured-short-6K7Uv9M8C70.mp4'
+  thumb: 'assets/featured-short-kAUBKfFhaaE.jpg',
+  video: 'assets/featured-short-kAUBKfFhaaE.mp4'
 };
 /* FEATURED_SHORT 의 4개 언어 값 중 현재 화면 언어를 고른다 (없으면 한국어) */
 function fsLang(o){
